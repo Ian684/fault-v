@@ -1,9 +1,14 @@
+# Fault-V Demo v0.3
+
+以 v0.1 後端及當時的 v0.3 介面重新封裝；無需重建 Extension C Bitstream。
+以下保留原 v0.1 操作說明；頁面數、影片及其他介面功能以本版本實際 HTML 為準。
+
 # Fault-V 2026 決賽 Demo v0.1
 
-將本資料夾內的檔案放到 fault-v/demo/competition_2026/。不修改原 RTL，也不需重建 bitstream。Python 3.9+，Windows PowerShell。離線展示只使用 Python 標準函式庫；實板模式需事先安裝 Paramiko。
+將本資料夾內的檔案放到 fault-v/demo/fault-v-cnn-demo-v0.3/。不修改原 RTL，也不需重建 bitstream。Python 3.9+，Windows PowerShell。離線展示只使用 Python 標準函式庫；實板模式需事先安裝 Paramiko。
 
 ```powershell
-cd <你的 fault-v repository>\demo\competition_2026
+cd <你的 fault-v repository>\demo\fault-v-cnn-demo-v0.3
 python -m unittest -v
 powershell -ExecutionPolicy Bypass -File .\start_demo.ps1
 ```
