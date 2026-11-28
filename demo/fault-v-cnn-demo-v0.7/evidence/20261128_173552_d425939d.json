@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-28T09:35:45.446344+00:00",
+  "host": "192.168.2.99",
+  "mode": "live",
+  "status": "failed",
+  "case_id": 3,
+  "stdout": "CAPTURED CNN run=1 bytes=153\n",
+  "stderr": "[sudo] password for xilinx: Traceback (most recent call last):\n  File \"/home/xilinx/fault_v_demo_49e25b853d094de8b859a143479c9e03/receive_cnn.py\", line 49, in <module>\n    data,errors,debug=capture(uart,control)\n  File \"/home/xilinx/fault_v_demo_49e25b853d094de8b859a143479c9e03/receive_cnn.py\", line 38, in capture\n    raise RuntimeError('Short UART packet: bytes={} expected={} errors={} debug={:#x}'.format(len(data),expected,errors,debug))\nRuntimeError: Short UART packet: bytes=141 expected=153 errors=32 debug=0x5a73205\n",
+  "exit_code": 1,
+  "remote_directory": "/home/xilinx/fault_v_demo_49e25b853d094de8b859a143479c9e03",
+  "error": "Board acceptance failed; inspect evidence log"
+}

@@ -1,0 +1,263 @@
+{
+  "timestamp": "2026-11-28T08:37:49.276985+00:00",
+  "host": "192.168.2.99",
+  "mode": "live",
+  "status": "passed",
+  "case_id": 0,
+  "stdout": "CAPTURED CNN run=1 bytes=153\nCAPTURED CNN run=2 bytes=153\nCAPTURED CNN run=3 bytes=153\nCNN UART CAPTURE COMPLETE\n",
+  "stderr": "[sudo] password for xilinx: ",
+  "exit_code": 0,
+  "remote_directory": "/home/xilinx/fault_v_demo_c203467b3e28418bad566e50b1f7e0ed",
+  "result": {
+    "clock_mhz": 50.0,
+    "runs": [
+      {
+        "run": 1,
+        "uart_hex": "4656433200f4fdffff2a000000e7ffffff64feffff7e000000d3ffffff74ffffff1a010000abffffffe8000000140100005a00000000020000900000001400000058020000f4ffffff6e000000d001000040ffffff2800000088000000d4feffff320000000003000008000012000f11062009012600071d00030900036c04000015fdffffacfcffffba01000012f4f30700000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -524,
+            42,
+            -25,
+            -412,
+            126,
+            -45,
+            -140,
+            282,
+            -85,
+            232,
+            276,
+            90,
+            512,
+            144,
+            20,
+            600,
+            -12,
+            110,
+            464,
+            -192,
+            40,
+            136,
+            -300,
+            50
+          ],
+          "features": [
+            0,
+            3,
+            0,
+            0,
+            8,
+            0,
+            0,
+            18,
+            0,
+            15,
+            17,
+            6,
+            32,
+            9,
+            1,
+            38,
+            0,
+            7,
+            29,
+            0,
+            3,
+            9,
+            0,
+            3
+          ],
+          "dense_raw": [
+            1132,
+            -747,
+            -852,
+            442
+          ],
+          "logits": [
+            18,
+            -12,
+            -13,
+            7
+          ],
+          "prediction": 0
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "uart_hex": "4656433200f4fdffff2a000000e7ffffff64feffff7e000000d3ffffff74ffffff1a010000abffffffe8000000140100005a00000000020000900000001400000058020000f4ffffff6e000000d001000040ffffff2800000088000000d4feffff320000000003000008000012000f11062009012600071d00030900036c04000015fdffffacfcffffba01000012f4f30700000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -524,
+            42,
+            -25,
+            -412,
+            126,
+            -45,
+            -140,
+            282,
+            -85,
+            232,
+            276,
+            90,
+            512,
+            144,
+            20,
+            600,
+            -12,
+            110,
+            464,
+            -192,
+            40,
+            136,
+            -300,
+            50
+          ],
+          "features": [
+            0,
+            3,
+            0,
+            0,
+            8,
+            0,
+            0,
+            18,
+            0,
+            15,
+            17,
+            6,
+            32,
+            9,
+            1,
+            38,
+            0,
+            7,
+            29,
+            0,
+            3,
+            9,
+            0,
+            3
+          ],
+          "dense_raw": [
+            1132,
+            -747,
+            -852,
+            442
+          ],
+          "logits": [
+            18,
+            -12,
+            -13,
+            7
+          ],
+          "prediction": 0
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "uart_hex": "4656433200f4fdffff2a000000e7ffffff64feffff7e000000d3ffffff74ffffff1a010000abffffffe8000000140100005a00000000020000900000001400000058020000f4ffffff6e000000d001000040ffffff2800000088000000d4feffff320000000003000008000012000f11062009012600071d00030900036c04000015fdffffacfcffffba01000012f4f30700000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -524,
+            42,
+            -25,
+            -412,
+            126,
+            -45,
+            -140,
+            282,
+            -85,
+            232,
+            276,
+            90,
+            512,
+            144,
+            20,
+            600,
+            -12,
+            110,
+            464,
+            -192,
+            40,
+            136,
+            -300,
+            50
+          ],
+          "features": [
+            0,
+            3,
+            0,
+            0,
+            8,
+            0,
+            0,
+            18,
+            0,
+            15,
+            17,
+            6,
+            32,
+            9,
+            1,
+            38,
+            0,
+            7,
+            29,
+            0,
+            3,
+            9,
+            0,
+            3
+          ],
+          "dense_raw": [
+            1132,
+            -747,
+            -852,
+            442
+          ],
+          "logits": [
+            18,
+            -12,
+            -13,
+            7
+          ],
+          "prediction": 0
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      }
+    ],
+    "case_id": 0,
+    "image_sha256": {
+      "fault_v_extension_b.bit": "bb1059f71f4282cb2f92910c555cc8cbf13279fcbe412540ec26805b05e49c31",
+      "fault_v_extension_b.hwh": "6737d19b11cb5e816b2df0e48276ff8f54b7740a7415b7cc04cb96b20e729841"
+    },
+    "physical_benchmark_run": false,
+    "passed": true
+  }
+}

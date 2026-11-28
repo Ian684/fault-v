@@ -1,0 +1,261 @@
+{
+  "timestamp": "2026-11-28T07:54:30.786255+00:00",
+  "host": "192.168.2.99",
+  "mode": "live",
+  "status": "passed",
+  "stdout": "CAPTURED CNN run=1 bytes=152\nCAPTURED CNN run=2 bytes=152\nCAPTURED CNN run=3 bytes=152\nCNN UART CAPTURE COMPLETE\n",
+  "stderr": "[sudo] password for xilinx: ",
+  "exit_code": 0,
+  "remote_directory": "/home/xilinx/fault_v_demo_0b71a7617bf944f5a80c1d42f052fbdb",
+  "result": {
+    "clock_mhz": 50.0,
+    "runs": [
+      {
+        "run": 1,
+        "uart_hex": "46564331aaf3ffffd613000053ffffff6cfdffff791d00003ff8ffff3bffffff5f04000086e9ffff1a2000006a060000c30b0000bfddffff620c00004004000067fdffff7e0700000bf1ffffde12000025ecffffa9010000caffffffb4e1ffffa70a0000004500006700000f00601620002b0c001a0039000500001d4e0d0000c011000018f7ffffc6190000121aeb2803000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -3158,
+            5078,
+            -173,
+            -660,
+            7545,
+            -1985,
+            -197,
+            1119,
+            -5754,
+            8218,
+            1642,
+            3011,
+            -8769,
+            3170,
+            1088,
+            -665,
+            1918,
+            -3829,
+            4830,
+            -5083,
+            425,
+            -54,
+            -7756,
+            2727
+          ],
+          "features": [
+            0,
+            69,
+            0,
+            0,
+            103,
+            0,
+            0,
+            15,
+            0,
+            96,
+            22,
+            32,
+            0,
+            43,
+            12,
+            0,
+            26,
+            0,
+            57,
+            0,
+            5,
+            0,
+            0,
+            29
+          ],
+          "dense_raw": [
+            3406,
+            4544,
+            -2280,
+            6598
+          ],
+          "logits": [
+            18,
+            26,
+            -21,
+            40
+          ],
+          "prediction": 3
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "uart_hex": "46564331aaf3ffffd613000053ffffff6cfdffff791d00003ff8ffff3bffffff5f04000086e9ffff1a2000006a060000c30b0000bfddffff620c00004004000067fdffff7e0700000bf1ffffde12000025ecffffa9010000caffffffb4e1ffffa70a0000004500006700000f00601620002b0c001a0039000500001d4e0d0000c011000018f7ffffc6190000121aeb2803000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -3158,
+            5078,
+            -173,
+            -660,
+            7545,
+            -1985,
+            -197,
+            1119,
+            -5754,
+            8218,
+            1642,
+            3011,
+            -8769,
+            3170,
+            1088,
+            -665,
+            1918,
+            -3829,
+            4830,
+            -5083,
+            425,
+            -54,
+            -7756,
+            2727
+          ],
+          "features": [
+            0,
+            69,
+            0,
+            0,
+            103,
+            0,
+            0,
+            15,
+            0,
+            96,
+            22,
+            32,
+            0,
+            43,
+            12,
+            0,
+            26,
+            0,
+            57,
+            0,
+            5,
+            0,
+            0,
+            29
+          ],
+          "dense_raw": [
+            3406,
+            4544,
+            -2280,
+            6598
+          ],
+          "logits": [
+            18,
+            26,
+            -21,
+            40
+          ],
+          "prediction": 3
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "uart_hex": "46564331aaf3ffffd613000053ffffff6cfdffff791d00003ff8ffff3bffffff5f04000086e9ffff1a2000006a060000c30b0000bfddffff620c00004004000067fdffff7e0700000bf1ffffde12000025ecffffa9010000caffffffb4e1ffffa70a0000004500006700000f00601620002b0c001a0039000500001d4e0d0000c011000018f7ffffc6190000121aeb2803000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -3158,
+            5078,
+            -173,
+            -660,
+            7545,
+            -1985,
+            -197,
+            1119,
+            -5754,
+            8218,
+            1642,
+            3011,
+            -8769,
+            3170,
+            1088,
+            -665,
+            1918,
+            -3829,
+            4830,
+            -5083,
+            425,
+            -54,
+            -7756,
+            2727
+          ],
+          "features": [
+            0,
+            69,
+            0,
+            0,
+            103,
+            0,
+            0,
+            15,
+            0,
+            96,
+            22,
+            32,
+            0,
+            43,
+            12,
+            0,
+            26,
+            0,
+            57,
+            0,
+            5,
+            0,
+            0,
+            29
+          ],
+          "dense_raw": [
+            3406,
+            4544,
+            -2280,
+            6598
+          ],
+          "logits": [
+            18,
+            26,
+            -21,
+            40
+          ],
+          "prediction": 3
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      }
+    ],
+    "image_sha256": {
+      "fault_v_extension_b.bit": "c30d236f581db26a999f7a327b521cfc70a3680c31f5d1a297110b2ef59f6ab6",
+      "fault_v_extension_b.hwh": "917cde754e528f3a48ec03c01d1e482ce78c1bf6bb7df7399bae4df1c1533bb0"
+    },
+    "physical_benchmark_run": false,
+    "passed": true
+  }
+}

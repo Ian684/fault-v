@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-28T08:29:44.150692+00:00",
+  "host": "192.168.2.99",
+  "mode": "live",
+  "status": "failed",
+  "case_id": 0,
+  "stdout": "CAPTURED CNN run=1 bytes=153\nCAPTURED CNN run=2 bytes=153\n",
+  "stderr": "[sudo] password for xilinx: Traceback (most recent call last):\n  File \"/home/xilinx/fault_v_demo_b019ffc11c9e4cf8b148c7e9e0268439/receive_cnn.py\", line 32, in <module>\n    if status&1:raise RuntimeError('FIFO not drained')\nRuntimeError: FIFO not drained\n",
+  "exit_code": 1,
+  "remote_directory": "/home/xilinx/fault_v_demo_b019ffc11c9e4cf8b148c7e9e0268439",
+  "error": "Board acceptance failed; inspect evidence log"
+}

@@ -1,0 +1,263 @@
+{
+  "timestamp": "2026-11-28T08:38:42.625078+00:00",
+  "host": "192.168.2.99",
+  "mode": "live",
+  "status": "passed",
+  "case_id": 2,
+  "stdout": "CAPTURED CNN run=1 bytes=153\nCAPTURED CNN run=2 bytes=153\nCAPTURED CNN run=3 bytes=153\nCNN UART CAPTURE COMPLETE\n",
+  "stderr": "[sudo] password for xilinx: ",
+  "exit_code": 0,
+  "remote_directory": "/home/xilinx/fault_v_demo_0c89c07a7dc341d8a78ec70ff8a5f3af",
+  "result": {
+    "clock_mhz": 50.0,
+    "runs": [
+      {
+        "run": 1,
+        "uart_hex": "46564332026cfdffff9204000025feffff800300008c040000e00100001406000052ffffff7b0200009c0200007afbffffb9000000e0fdffff6cfdffffa8fdffff70fdffffec01000098feffff6c0000008e020000e100000058010000d4feffff3a02000000490038491e6100282a000c000000001f0007290e160024d6ffffffd9ffffff180d000000f3ffffffff34cc02000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -660,
+            1170,
+            -475,
+            896,
+            1164,
+            480,
+            1556,
+            -174,
+            635,
+            668,
+            -1158,
+            185,
+            -544,
+            -660,
+            -600,
+            -656,
+            492,
+            -360,
+            108,
+            654,
+            225,
+            344,
+            -300,
+            570
+          ],
+          "features": [
+            0,
+            73,
+            0,
+            56,
+            73,
+            30,
+            97,
+            0,
+            40,
+            42,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            31,
+            0,
+            7,
+            41,
+            14,
+            22,
+            0,
+            36
+          ],
+          "dense_raw": [
+            -42,
+            -39,
+            3352,
+            -3328
+          ],
+          "logits": [
+            -1,
+            -1,
+            52,
+            -52
+          ],
+          "prediction": 2
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 2,
+        "uart_hex": "46564332026cfdffff9204000025feffff800300008c040000e00100001406000052ffffff7b0200009c0200007afbffffb9000000e0fdffff6cfdffffa8fdffff70fdffffec01000098feffff6c0000008e020000e100000058010000d4feffff3a02000000490038491e6100282a000c000000001f0007290e160024d6ffffffd9ffffff180d000000f3ffffffff34cc02000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -660,
+            1170,
+            -475,
+            896,
+            1164,
+            480,
+            1556,
+            -174,
+            635,
+            668,
+            -1158,
+            185,
+            -544,
+            -660,
+            -600,
+            -656,
+            492,
+            -360,
+            108,
+            654,
+            225,
+            344,
+            -300,
+            570
+          ],
+          "features": [
+            0,
+            73,
+            0,
+            56,
+            73,
+            30,
+            97,
+            0,
+            40,
+            42,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            31,
+            0,
+            7,
+            41,
+            14,
+            22,
+            0,
+            36
+          ],
+          "dense_raw": [
+            -42,
+            -39,
+            3352,
+            -3328
+          ],
+          "logits": [
+            -1,
+            -1,
+            52,
+            -52
+          ],
+          "prediction": 2
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      },
+      {
+        "run": 3,
+        "uart_hex": "46564332026cfdffff9204000025feffff800300008c040000e00100001406000052ffffff7b0200009c0200007afbffffb9000000e0fdffff6cfdffffa8fdffff70fdffffec01000098feffff6c0000008e020000e100000058010000d4feffff3a02000000490038491e6100282a000c000000001f0007290e160024d6ffffffd9ffffff180d000000f3ffffffff34cc02000000454e4421",
+        "uart_errors": 0,
+        "debug": 4613,
+        "status": 1,
+        "halt_cause": 9,
+        "actual": {
+          "conv_raw": [
+            -660,
+            1170,
+            -475,
+            896,
+            1164,
+            480,
+            1556,
+            -174,
+            635,
+            668,
+            -1158,
+            185,
+            -544,
+            -660,
+            -600,
+            -656,
+            492,
+            -360,
+            108,
+            654,
+            225,
+            344,
+            -300,
+            570
+          ],
+          "features": [
+            0,
+            73,
+            0,
+            56,
+            73,
+            30,
+            97,
+            0,
+            40,
+            42,
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            31,
+            0,
+            7,
+            41,
+            14,
+            22,
+            0,
+            36
+          ],
+          "dense_raw": [
+            -42,
+            -39,
+            3352,
+            -3328
+          ],
+          "logits": [
+            -1,
+            -1,
+            52,
+            -52
+          ],
+          "prediction": 2
+        },
+        "comparison": {
+          "matched": 57,
+          "total": 57,
+          "passed": true
+        }
+      }
+    ],
+    "case_id": 2,
+    "image_sha256": {
+      "fault_v_extension_b.bit": "bb1059f71f4282cb2f92910c555cc8cbf13279fcbe412540ec26805b05e49c31",
+      "fault_v_extension_b.hwh": "6737d19b11cb5e816b2df0e48276ff8f54b7740a7415b7cc04cb96b20e729841"
+    },
+    "physical_benchmark_run": false,
+    "passed": true
+  }
+}
