@@ -4,6 +4,23 @@ Fault-V 是一顆 32 位元 RV32I 多週期處理器，加上 12 條面向量化
 
 > 這是研究用的投片前設計，沒有實際製造，也沒有經過 foundry 簽核。限制見下方。
 
+## FPGA Live Demo
+
+![Fault-V Edge AI Live Demo](docs/figures/demo-v1.0.gif)
+
+自主設計的 RISC-V AI SoC 部署於 PYNQ-Z2 FPGA，
+以 50 MHz 執行完整 INT8 CNN 推論。
+
+- 完整 CNN 加速：**5.20×**
+- 運算週期減少：**80.77%**
+- 成功實板推論：**7,596 次**
+- 數值正確性比對：**432,972 項**
+- 連續壓力測試：**195 輪**
+
+![FPGA inference results](docs/figures/demo-v1.0-pass.png)
+
+### Demo Videos
+
 ## 主要結果
 
 | 項目 | 結果 |
