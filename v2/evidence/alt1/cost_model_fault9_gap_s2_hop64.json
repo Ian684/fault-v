@@ -1,0 +1,135 @@
+{
+ "evidence_class": "THEORETICAL (measured A0 interval; historical job overhead; swept assumptions)",
+ "model": "model_gap_s2.json",
+ "hop": 64,
+ "new_outputs_per_layer": [
+  16,
+  4,
+  2
+ ],
+ "dots_dense": [
+  [
+   2112,
+   2
+  ],
+  [
+   1056,
+   8
+  ],
+  [
+   512,
+   16
+  ],
+  [
+   16,
+   4
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "dots_reuse": [
+  [
+   128,
+   2
+  ],
+  [
+   64,
+   8
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   16,
+   4
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "base_params": {
+  "job_overhead": 110,
+  "single_job_extra": 7,
+  "cpu_requant_store": 25,
+  "engine_per_output": 1,
+  "layer_descriptor": 60,
+  "sw_ring_mgmt_per_window": 150
+ },
+ "sweeps": {
+  "job_overhead": [
+   60,
+   110,
+   160
+  ],
+  "cpu_requant_store": [
+   15,
+   25,
+   40
+  ],
+  "engine_per_output": [
+   0,
+   1,
+   3
+  ],
+  "layer_descriptor": [
+   30,
+   60,
+   120
+  ],
+  "new_feed_cyc_per_group": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "sw_ring_mgmt_per_window": [
+   50,
+   150,
+   300
+  ]
+ },
+ "nominal_cycles": {
+  "B2_v1_dense": 673067.64,
+  "B7SW_v1_reuse": 45181.799999999996,
+  "F_feed_only_reuse": 36888.0,
+  "B6HW_engine_dense": 24969.0,
+  "B7_engine_swstate_reuse": 2079.0,
+  "ALT1_engine_hwstate_reuse": 1689.0
+ },
+ "ratio_summary": {
+  "ALT1_vs_B2": {
+   "nominal": 398.50067495559506,
+   "min": 124.28112489660876,
+   "max": 648.1508085106382
+  },
+  "ALT1_vs_B7SW_v1": {
+   "nominal": 26.750621669626995,
+   "min": 8.310394265232974,
+   "max": 43.62893617021277
+  },
+  "ALT1_vs_feed_only": {
+   "nominal": 21.840142095914743,
+   "min": 6.404190791287565,
+   "max": 37.746808510638296
+  },
+  "ALT1_vs_B6HW_dense": {
+   "nominal": 14.783303730017762,
+   "min": 14.376,
+   "max": 15.081720430107527
+  },
+  "ALT1_vs_engine_swstate": {
+   "nominal": 1.2309058614564832,
+   "min": 1.0480633305060787,
+   "max": 1.52
+  },
+  "B7SW_v1_vs_B2": {
+   "nominal": 14.896875290493076,
+   "min": 14.831883600181627,
+   "max": 14.954901167149936
+  }
+ },
+ "n_sweep_points": 729
+}

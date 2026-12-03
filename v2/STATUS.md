@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G0. Direction (a) was executed: harder data, Speech Commands, GAP test. **Verdict: NO_GO for the core C2/H-J claim (ADR-0007).** Waiting for the human to choose the next direction (Alt-1 recommended).
+- **Current gate:** G0 for Alt-1. C2 was NO_GO (ADR-0007). Alt-1 is a **CONDITIONAL GO (ADR-0008)**, awaiting human approval to enter G1.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
@@ -40,9 +40,14 @@ All results are SIM / op-count estimates on the CWRU tune split. Evidence: g0_pi
 - Speech INT8 PTQ loses 14-18 pp (needs QAT in G1).
 - Local only: nothing pushed (user rule 2026-12-03).
 
+## Alt-1 G0 (human chose Alt-1, 2026-12-03) - ADR-0008
+- Fault-V 1.0 feed measured: 7.01 cyc/group (0.57 MAC/cycle). New engine microprototype: 1.01-1.02 cyc/group (98-99%), 0 errors, 540 LUT vs 1,015 (no validation logic yet).
+- HW-state vs SW-state (theoretical): >= 1.2x only for small hops with GAP heads (1.23-1.42 nominal); otherwise <= 1.13.
+- Verdict: CONDITIONAL GO, pending human approval; R03 INDETERMINATE.
+
 ## Needs a human decision
 
-1. Next direction after NO_GO (G00_REPORT §12.4 / ADR-0007): Alt-1 exact-streaming state engine + memory-feed co-design (recommended), Alt-2 H-A only, Alt-3 keep C2 (not recommended).
+1. Approve Alt-1 CONDITIONAL GO into G1 (ADR-0008): accept that R03 may end NOT_SUPPORTED; primary hop chosen by an application latency requirement, full hop sweep reported.
 2. Written confirmation from the organizer on competition rules (AI use, same-work rule, public GitHub and anonymity).
 3. GitHub: user said do not push (2026-12-03); everything stays local.
 

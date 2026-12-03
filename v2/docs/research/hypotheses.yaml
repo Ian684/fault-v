@@ -44,3 +44,18 @@ hypotheses:
     threshold: legally fed utilization >= 80% (R04); PPA Pareto improvement at equal resources
     falsified_if: [resources, bandwidth, fmax or latency cancel the gain]
     g0_pilot: {status: not_tested, rtl_reading: "A0 issues A_REQ->A_WAIT->B_REQ->B_WAIT->PUSH, >=5 FSM cycles per 4 MACs (<=0.8 MAC/cycle before memory latency), with one global outstanding transaction; the 1rw1r SRAM second read port is unused in the ASIC"}
+
+# ---- Version 1 registration for Alt-1 (2026-12-03, direction chosen by the human; NOT frozen until G1) ----
+alt1_hypotheses:
+  H-A1:
+    claim: A decoupled dual-port feed sustains >= 80% of DOT4 peak on legal layouts inside the same 18x2 KiB macros, at <= the 1.0 accelerator logic
+    control: Fault-V 1.0 A0 (measured 7.01 cyc/group, 0.57 MAC/cycle)
+    g0: {status: supported_microprototype, measured: "1.01-1.02 cyc/group, 98-99%; adverse 66-75%", evidence: [EV-A1-FEED-V1, EV-A1-ENGINE, EV-A1-OOC]}
+  H-R2:
+    claim: Hardware ring/epoch state is bit-exact to full recomputation (Theorem R) incl. reset/gap invalidation, with no stale read possible
+    control: independent oracle (full recompute)
+    g0: {status: supported_in_software_sim_only, note: "HW state engine not yet built"}
+  H-J2:
+    claim: HW state engine + feed beats the strongest exact-streaming baseline on the SAME new engine (firmware-managed, overlap-optimized state) by >= 1.20x L2 (spec R03, unchanged)
+    control: engine + optimized firmware state (double-buffered descriptors)
+    g0: {status: indeterminate, theoretical: "GAP hop32 1.42 [1.09-1.91], hop64 1.23 [1.05-1.52]; flat <= 1.13", bias: "baseline overlap not modelled; SW ring cost assumed"}

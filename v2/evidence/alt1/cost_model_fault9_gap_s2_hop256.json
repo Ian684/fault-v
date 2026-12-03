@@ -1,0 +1,135 @@
+{
+ "evidence_class": "THEORETICAL (measured A0 interval; historical job overhead; swept assumptions)",
+ "model": "model_gap_s2.json",
+ "hop": 256,
+ "new_outputs_per_layer": [
+  64,
+  16,
+  8
+ ],
+ "dots_dense": [
+  [
+   2112,
+   2
+  ],
+  [
+   1056,
+   8
+  ],
+  [
+   512,
+   16
+  ],
+  [
+   16,
+   4
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "dots_reuse": [
+  [
+   512,
+   2
+  ],
+  [
+   256,
+   8
+  ],
+  [
+   128,
+   16
+  ],
+  [
+   16,
+   4
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "base_params": {
+  "job_overhead": 110,
+  "single_job_extra": 7,
+  "cpu_requant_store": 25,
+  "engine_per_output": 1,
+  "layer_descriptor": 60,
+  "sw_ring_mgmt_per_window": 150
+ },
+ "sweeps": {
+  "job_overhead": [
+   60,
+   110,
+   160
+  ],
+  "cpu_requant_store": [
+   15,
+   25,
+   40
+  ],
+  "engine_per_output": [
+   0,
+   1,
+   3
+  ],
+  "layer_descriptor": [
+   30,
+   60,
+   120
+  ],
+  "new_feed_cyc_per_group": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "sw_ring_mgmt_per_window": [
+   50,
+   150,
+   300
+  ]
+ },
+ "nominal_cycles": {
+  "B2_v1_dense": 673067.64,
+  "B7SW_v1_reuse": 167524.19999999998,
+  "F_feed_only_reuse": 136152.0,
+  "B6HW_engine_dense": 24969.0,
+  "B7_engine_swstate_reuse": 6591.0,
+  "ALT1_engine_hwstate_reuse": 6201.0
+ },
+ "ratio_summary": {
+  "ALT1_vs_B2": {
+   "nominal": 108.54179003386551,
+   "min": 33.833794190497635,
+   "max": 174.07478857142854
+  },
+  "ALT1_vs_B7SW_v1": {
+   "nominal": 27.015674891146585,
+   "min": 8.418839600690536,
+   "max": 43.3408
+  },
+  "ALT1_vs_feed_only": {
+   "nominal": 21.956458635703918,
+   "min": 6.455903325076934,
+   "max": 37.36514285714286
+  },
+  "ALT1_vs_B6HW_dense": {
+   "nominal": 4.026608611514272,
+   "min": 4.0189111747851,
+   "max": 4.038202247191011
+  },
+  "ALT1_vs_engine_swstate": {
+   "nominal": 1.0628930817610063,
+   "min": 1.012846671200786,
+   "max": 1.146067415730337
+  },
+  "B7SW_v1_vs_B2": {
+   "nominal": 4.017733796072449,
+   "min": 4.009881669753465,
+   "max": 4.020836185793253
+  }
+ },
+ "n_sweep_points": 729
+}

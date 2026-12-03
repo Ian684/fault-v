@@ -33,3 +33,18 @@ Data files live outside the repo in data/cwru (not redistributed); see SHA256SUM
 | EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T084135Z_ec604b7f` (Speech kws10 flat, hop 128) |
 | superseded | — | `evidence/runs/g0_harder_20261203T080605Z_b5169242` (script edited mid-run; SUPERSEDED.md) |
 | EV-G0-DATA | data | Speech Commands v0.02 tar.gz SHA256 `af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58` (2,428,923,189 B, CC BY 4.0); CWRU now 36 files in `data/cwru/SHA256SUMS` |
+
+## Alt-1 G0
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-A1-FEED-V1 | SIM | `verify/baseline_feed/feed_d1.log`, `feed_d2.log` (tb_feed_baseline.sv, run_feed.ps1) |
+| EV-A1-FEED-V1 | historical | `history/19_asic_synthesis_sta/logs/stream_mode0.csv` (1.0 regression, DOT ACC/CPU rows) |
+| EV-A1-ENGINE | SIM | `verify/feed/engine.log`, `verify/feed/mutants_result.txt` |
+| EV-A1-OOC | ROUTED-OOC | `fpga/alt1_ooc/util_*.rpt`, `timing_*.rpt`, `vivado.log` |
+| EV-A1-COST | THEORETICAL | `evidence/alt1/cost_model_fault9_*_hop*.json` (scripts/alt1_cost_model.py, 729 points each) |
+4fe392b837b8cff71e539854354d9f8f4e330dce7f2c54432bb334f270095c33  verify/baseline_feed/feed_d1.log
+78553fdf9748bc01314b739d2c1e0b760e094f4ac3355722560b9b20655397c4  verify/baseline_feed/feed_d2.log
+73c082432bbc984a3a72c39b94dfd896be16166cb724c7c8b0bbd40dfa552bea  verify/feed/engine.log
+5849a0cc8ddb090eeff8be635c836dcd56074db748fb8f8dad65edac8d71cfd3  verify/feed/mutants_result.txt
+a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/util_fv2_dot_engine.rpt
+420a6e772384546fe508665c65f83e36123e49121787eafa9e805f7a7a6fad1a  fpga/alt1_ooc/util_fault_v_accelerator.rpt

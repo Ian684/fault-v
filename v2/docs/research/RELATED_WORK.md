@@ -73,3 +73,24 @@ The **candidate differentiation that can be tested** (claim D1–D3, in `novelty
 - **D3, bound metadata stored with the reused state.** The per-frame maximum is computed once when the frame is produced and reused by all T/hop windows that contain it.
 
 If a reviewer shows that D1–D3 already exist (for example in the C2 paper that was not found, or in the ACCO cost model), spec §6 allows up to two rounds of revising the hypothesis, and after that `NO_GO_NOVELTY`.
+
+---
+
+## Alt-1 (hardware exact-streaming state + memory feed): full-text pass, 2026-12-03
+
+These were read in full from arXiv HTML. Section and figure numbers refer to those versions.
+
+| Work | Reuse / state | Exactness | Resets and gaps | Hardware | Relevance to Alt-1 |
+|---|---|---|---|---|---|
+| StreamiNNC (Kechris, Dan, Miranda, Atienza; arXiv:2408.03223 v1; cited as AAAI 2025 vol. 39 pp. 17805–17813 by TinyDéjàVu) | Processes only the new sub-window; buffers signal-padding activations per conv layer (Sec. III-A, III-C) | Claims "equivalent output"; still has 2.03% NRMSE with retrained signal padding (Table I). Pooling must align (Sec. III-B, VI) | Not stated | C++ model only (Sec. IV) | Software C1. Not bit-exact, no invalidation, no HW |
+| TinyDéjàVu (Huang, Baccelli; arXiv:2512.09786 v2, ISIoT 2026) | Operators rewritten as SSMs with a circular buffer of length τ (Sec. IV, Alg. 1) | Float deviation < 1e-8 (Sec. VI). BF16 drops accuracy (Table II) | Not stated (only a one-time preheat) | microTVM C on STM32F746NG | Strongest software B7 reference. Not integer bit-exact, no invalidation, no HW |
+| ACCO (Yin, Mei, Guntoro, Verhelst; ICCD 2023, DOI 10.1109/ICCD58817.2023.00065) | Depth-first caching; stride-to-dilation conversion via gcd (Sec. III-B) | "Mathematically equivalent"; no numeric check (Sec. V-A) | Not stated | Analytical cost model only (DeFiNES) | Scheduling and cost model. FC layers explicitly left as future work |
+| SSR (Schuiki, Zaruba, Hoefler, Benini; arXiv:1911.08356) | n/a. Operand streams use address generators plus FIFOs (Sec. II-C, III-A) | n/a | n/a | RI5CY/PULP, 22FDX synthesis: +11% area, ~100% FPU utilization | **Prior art for the decoupled feed.** Fault-V must not claim the feed concept as new |
+| StreamingDPD (Wu, Wang, Gao; arXiv:2611.23101 v2) | Caches **past inputs** in FF shift registers, not conv outputs (Sec. III-A) | Bit-accurate against its own quantized model (Sec. IV-C), but no batch-recompute comparison stated | Zeroes histories on restart (Sec. III-A) | 12 nm post-layout, 0.10 mm², FPGA HIL | Closest HW streaming work found. Input-history caching only; RF domain |
+| US 11,200,889 B2 (Sonos/Snips; priority 2018-11-15) | Claim 2: caches each dilation layer's convolution result per time step | Not stated | Not stated | Not described | Prior art for "cache conv results across steps" |
+| UltraTrail; Giraldo, Jain, Verhelst (TCN KWS); TCN-CUTIE | — | — | — | — | **UNAVAILABLE.** The UltraTrail PDF host refused the connection; ResearchGate returned 403; the TCN-CUTIE arXiv id was not verified. Must be re-checked via IEEE Xplore before G0 closes |
+
+**Differentiation candidates (testable, narrow):**
+- **D-A1, bit-exact integer streaming in hardware with checked state validity.** Every ring slot carries a global-index/epoch tag, reads must match the tag, and resets or gaps invalidate the state. Theorem R is proved for the whole pipeline. None of the six sources read states integer bit-exactness, gap/reset invalidation and a hardware realization together.
+- **D-A2, feed co-design under a fixed macro budget.** Dual-port 1rw1r macros serve two operand streams per cycle (measured at 98–99% utilization) while state rings and write-back are placed in separate banks. The feed concept itself is prior art (SSR); only the co-design with the streaming state layout is candidate novelty.
+- **D-A3, the second Amdahl shift.** After exact reuse, per-hop compute becomes small enough that state and control management dominate. A hardware state engine then gives 1.23–1.42× (theoretical) over a software-managed baseline at small hops. This is not yet measured.

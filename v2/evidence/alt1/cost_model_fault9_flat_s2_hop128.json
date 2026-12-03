@@ -1,0 +1,135 @@
+{
+ "evidence_class": "THEORETICAL (measured A0 interval; historical job overhead; swept assumptions)",
+ "model": "model_flat_s2.json",
+ "hop": 128,
+ "new_outputs_per_layer": [
+  32,
+  8,
+  4
+ ],
+ "dots_dense": [
+  [
+   2112,
+   2
+  ],
+  [
+   1056,
+   8
+  ],
+  [
+   512,
+   16
+  ],
+  [
+   16,
+   128
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "dots_reuse": [
+  [
+   256,
+   2
+  ],
+  [
+   128,
+   8
+  ],
+  [
+   64,
+   16
+  ],
+  [
+   16,
+   128
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "base_params": {
+  "job_overhead": 110,
+  "single_job_extra": 7,
+  "cpu_requant_store": 25,
+  "engine_per_output": 1,
+  "layer_descriptor": 60,
+  "sw_ring_mgmt_per_window": 150
+ },
+ "sweeps": {
+  "job_overhead": [
+   60,
+   110,
+   160
+  ],
+  "cpu_requant_store": [
+   15,
+   25,
+   40
+  ],
+  "engine_per_output": [
+   0,
+   1,
+   3
+  ],
+  "layer_descriptor": [
+   30,
+   60,
+   120
+  ],
+  "new_feed_cyc_per_group": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "sw_ring_mgmt_per_window": [
+   50,
+   150,
+   300
+  ]
+ },
+ "nominal_cycles": {
+  "B2_v1_dense": 686975.48,
+  "B7SW_v1_reuse": 99870.43999999999,
+  "F_feed_only_reuse": 71960.0,
+  "B6HW_engine_dense": 26953.0,
+  "B7_engine_swstate_reuse": 5567.0,
+  "ALT1_engine_hwstate_reuse": 5177.0
+ },
+ "ratio_summary": {
+  "ALT1_vs_B2": {
+   "nominal": 132.6976009271779,
+   "min": 42.91821187771312,
+   "max": 198.50245614035086
+  },
+  "ALT1_vs_B7SW_v1": {
+   "nominal": 19.29118022020475,
+   "min": 6.5937415719959365,
+   "max": 27.977201540436457
+  },
+  "ALT1_vs_feed_only": {
+   "nominal": 13.899942051381108,
+   "min": 4.444813891197931,
+   "max": 22.005776636713737
+  },
+  "ALT1_vs_B6HW_dense": {
+   "nominal": 5.206297083252849,
+   "min": 4.941618373041425,
+   "max": 5.615132118824881
+  },
+  "ALT1_vs_engine_swstate": {
+   "nominal": 1.0753332045586246,
+   "min": 1.0158331004936203,
+   "max": 1.163727959697733
+  },
+  "B7SW_v1_vs_B2": {
+   "nominal": 6.878666800706997,
+   "min": 6.486217560919502,
+   "max": 7.108741157368047
+  }
+ },
+ "n_sweep_points": 729
+}

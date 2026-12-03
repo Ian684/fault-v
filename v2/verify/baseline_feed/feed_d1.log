@@ -1,0 +1,30 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Dec  3 17:08:28 2026
+# Process ID: 2980
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/baseline_feed/sim
+# Command line: xsim.exe -log ..\feed_d1.log -mode tcl -source {xsim.dir/feed_d1/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/baseline_feed/sim/../feed_d1.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/baseline_feed/sim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/feed_d1/xsim_script.tcl
+# xsim {feed_d1} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PRELOAD_CHECK bad=0 a0=47d148ef mem0=47d148ef a1=2853979d mem1=2853979d
+RESULT kind=acc delay=1 n=1 cycles=14 cyc_per_group=14.000 mac_per_cycle=0.286 mem_req=3 expected=-2518
+RESULT kind=acc delay=1 n=4 cycles=35 cyc_per_group=8.750 mac_per_cycle=0.457 mem_req=9 expected=59162
+RESULT kind=acc delay=1 n=16 cycles=119 cyc_per_group=7.438 mac_per_cycle=0.538 mem_req=33 expected=67674
+RESULT kind=acc delay=1 n=64 cycles=455 cyc_per_group=7.109 mac_per_cycle=0.563 mem_req=129 expected=55189
+RESULT kind=acc delay=1 n=256 cycles=1799 cyc_per_group=7.027 mac_per_cycle=0.569 mem_req=513 expected=246199
+RESULT kind=acc delay=1 n=512 cycles=3591 cyc_per_group=7.014 mac_per_cycle=0.570 mem_req=1025 expected=642374
+RESULT kind=dma delay=1 n=1 cycles=7 cyc_per_word=7.000 mem_req=2
+RESULT kind=dma delay=1 n=16 cycles=97 cyc_per_word=6.062 mem_req=32
+RESULT kind=dma delay=1 n=256 cycles=1537 cyc_per_word=6.004 mem_req=512
+DONE errors=0 PASS
+$finish called at time : 87625 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/baseline_feed/tb_feed_baseline.sv" Line 141
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 17:08:34 2026...

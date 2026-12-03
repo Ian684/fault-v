@@ -1,0 +1,26 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Dec  3 17:13:32 2026
+# Process ID: 8752
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/sim
+# Command line: xsim.exe -log ..\engine.log -mode tcl -source {xsim.dir/tb_dot_engine/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/sim/../engine.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/sim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_dot_engine/xsim_script.tcl
+# xsim {tb_dot_engine} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+RESULT case=dense_A0_B1_long G=256 M=1 groups_total=256 cycles=262 cyc_per_group=1.023 mac_per_cycle=3.908 issue=256 stall_wq=0 busy=260
+RESULT case=dense_rows_A0_B1 G=32 M=16 groups_total=512 cycles=518 cyc_per_group=1.012 mac_per_cycle=3.954 issue=512 stall_wq=0 busy=516
+RESULT case=conv_slide_A0_B1 G=8 M=64 groups_total=512 cycles=518 cyc_per_group=1.012 mac_per_cycle=3.954 issue=512 stall_wq=0 busy=516
+RESULT case=same_bank_A_B_bank0 G=16 M=16 groups_total=256 cycles=262 cyc_per_group=1.023 mac_per_cycle=3.908 issue=256 stall_wq=0 busy=260
+RESULT case=dst_in_A_bank_conflict G=2 M=64 groups_total=128 cycles=194 cyc_per_group=1.516 mac_per_cycle=2.639 issue=128 stall_wq=60 busy=192
+RESULT case=tiny_G1 G=1 M=64 groups_total=64 cycles=85 cyc_per_group=1.328 mac_per_cycle=3.012 issue=64 stall_wq=15 busy=83
+DONE errors=0 PASS
+$finish called at time : 39265 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/tb_dot_engine.sv" Line 98
+exit
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 17:13:37 2026...

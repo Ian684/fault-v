@@ -1,0 +1,135 @@
+{
+ "evidence_class": "THEORETICAL (measured A0 interval; historical job overhead; swept assumptions)",
+ "model": "model_flat_s2.json",
+ "hop": 64,
+ "new_outputs_per_layer": [
+  16,
+  4,
+  2
+ ],
+ "dots_dense": [
+  [
+   2112,
+   2
+  ],
+  [
+   1056,
+   8
+  ],
+  [
+   512,
+   16
+  ],
+  [
+   16,
+   128
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "dots_reuse": [
+  [
+   128,
+   2
+  ],
+  [
+   64,
+   8
+  ],
+  [
+   32,
+   16
+  ],
+  [
+   16,
+   128
+  ],
+  [
+   9,
+   4
+  ]
+ ],
+ "base_params": {
+  "job_overhead": 110,
+  "single_job_extra": 7,
+  "cpu_requant_store": 25,
+  "engine_per_output": 1,
+  "layer_descriptor": 60,
+  "sw_ring_mgmt_per_window": 150
+ },
+ "sweeps": {
+  "job_overhead": [
+   60,
+   110,
+   160
+  ],
+  "cpu_requant_store": [
+   15,
+   25,
+   40
+  ],
+  "engine_per_output": [
+   0,
+   1,
+   3
+  ],
+  "layer_descriptor": [
+   30,
+   60,
+   120
+  ],
+  "new_feed_cyc_per_group": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "sw_ring_mgmt_per_window": [
+   50,
+   150,
+   300
+  ]
+ },
+ "nominal_cycles": {
+  "B2_v1_dense": 686975.48,
+  "B7SW_v1_reuse": 59089.64,
+  "F_feed_only_reuse": 38872.0,
+  "B6HW_engine_dense": 26953.0,
+  "B7_engine_swstate_reuse": 4063.0,
+  "ALT1_engine_hwstate_reuse": 3673.0
+ },
+ "ratio_summary": {
+  "ALT1_vs_B2": {
+   "nominal": 187.03389055268173,
+   "min": 61.18176168531928,
+   "max": 273.36490276959336
+  },
+  "ALT1_vs_B7SW_v1": {
+   "nominal": 16.08756874489518,
+   "min": 5.799820934825543,
+   "max": 22.222934590453743
+  },
+  "ALT1_vs_feed_only": {
+   "nominal": 10.583174516743806,
+   "min": 3.5807768268597764,
+   "max": 16.26605774896877
+  },
+  "ALT1_vs_B6HW_dense": {
+   "nominal": 7.338143207187585,
+   "min": 6.758897818599311,
+   "max": 8.262014006278676
+  },
+  "ALT1_vs_engine_swstate": {
+   "nominal": 1.1061802341410292,
+   "min": 1.022651565622918,
+   "max": 1.2238805970149254
+  },
+  "B7SW_v1_vs_B2": {
+   "nominal": 11.625988582770178,
+   "min": 10.48937372854497,
+   "max": 12.341934460876699
+  }
+ },
+ "n_sweep_points": 729
+}
