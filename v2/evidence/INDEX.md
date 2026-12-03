@@ -48,3 +48,18 @@ Data files live outside the repo in data/cwru (not redistributed); see SHA256SUM
 5849a0cc8ddb090eeff8be635c836dcd56074db748fb8f8dad65edac8d71cfd3  verify/feed/mutants_result.txt
 a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/util_fv2_dot_engine.rpt
 420a6e772384546fe508665c65f83e36123e49121787eafa9e805f7a7a6fad1a  fpga/alt1_ooc/util_fault_v_accelerator.rpt
+
+## G1 first batch
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G1-EXPORT | SIM | `evidence/g1/export_check.log` (12/12 PASS, negative control) |
+| EV-G1-NATIVE | SIM | `evidence/g1/native_all.log` (12/12 bit-exact); `native_all_before_xring_fix.log` (kept FAIL) |
+| EV-G1-DATA | data | `models/manifests/cwru_fault9.json`, `speech_kws10.json` |
+| EV-G1-REPRO | SIM (1.0 RTL) | `evidence/g1/baseline_repro/` (logs + stream_mode0/1.csv identical to history) |
+| EV-G1-FW | SIM (1.0 RTL) | `evidence/g1/fw_v1/{gap,flat}/` (result_*.json, xsim logs, artifacts.sha256) |
+| EV-G1-MODELS | artifact | `models/cwru_pilot/fault9_v1/`, `models/speech_pilot/kws10_v1/` (re-exported, ADR-0009) |
+005d2fb4e18a8252f25c02322844a47db0a805d761d73360c3d5be057071d9bc  evidence/g1/export_check.log
+305e3bb8d6eda5fff95e5bfeaa2b5a34f1b9612ecaedd26e59569696ec7a3d0e  evidence/g1/native_all.log
+6fef479371cd16ef95c0a1b93e335aee168f1a0d1c6a9add2e0edd7f3d6ba4b8  evidence/g1/baseline_repro/stream_mode0.csv
+7a516c8767d204d3c2f9eda979433e821ce6fffc288f47fb78d74297e2642bd1  evidence/g1/fw_v1/gap/result_fv2_fw_b1_MODE_STREAM.json
+2a7280ff7d664d0004b2cadc323ef61ab60225245eaa782cc2fd3b645201f556  evidence/g1/fw_v1/flat/result_fv2_fw_b1_MODE_STREAM.json

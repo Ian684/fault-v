@@ -42,3 +42,18 @@ On bearing vibration, the GAP head **Pareto-dominates** every flat head with or 
 The cost of the pairwise certificate grows with K²: K = 9 gives 72 pairs and about 5.5 k bound operations per window. That removes the net benefit at 9 classes.
 
 H-C and H-J are **not supported** on CWRU fault9. A second domain where temporal order matters (Speech Commands) is the last test of the C2 premise before NO_GO. If the GAP head also matches the flat head there, C2 is rejected for G0, and the core research direction has to change (see G00_REPORT).
+
+## Correction after ADR-0009 (exporter tap-order bug), 2026-12-03
+
+Every INT8 accuracy above was measured on models whose conv taps were reversed by the exporter. The models were re-exported from the same FP32 weights; all 12 pass the export consistency check. The fault9 hop-128 evaluation was re-run: `g0_harder_20261203T095401Z_0197052b`.
+
+| | before fix | after fix |
+|---|---|---|
+| Flat head INT8 accuracy, mean (per seed) | 0.899 | **0.929** (0.889 / 0.957 / 0.941) |
+| GAP head INT8 accuracy, mean (per seed) | 0.928 | **0.933** (0.922 / 0.945 / 0.930) |
+| Best deployable B9/B7 | 0.96–1.03 | 0.97–1.03 |
+| B9/B7 with an ideal free bound | 1.11–1.17 | 1.12–1.17 |
+
+Oracle checks after the fix: 2,592 / 2,592 exact. Certificate mismatches: 0.
+
+**Conclusion unchanged.** The GAP head is as accurate as the flat head and 1.73× cheaper.

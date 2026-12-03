@@ -44,3 +44,6 @@
 3. **Remaining G0 items before GO:**
    - Find accessible full texts of UltraTrail, Giraldo et al. and TCN-CUTIE (IEEE Xplore DOIs), or record them as unavailable.
    - Measure the firmware ring-management cost on the 1.0 CPU, using the repo assembler on xsim.
+
+## Human decision (2026-12-03)
+The user approved "核准進 G1": Alt-1 enters G1 under the conditions above. R03 is unchanged and may end NOT_SUPPORTED. The full hop sweep is reported. The G0 carry-over items (three unavailable full texts, measured firmware ring cost) are tracked as G1 tasks.

@@ -1,0 +1,55 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Dec  3 18:25:29 2026
+# Process ID: 32924
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/fw_v1/build/flat/xsim
+# Command line: xsim.exe -log E:\Codex\Fault_V2_Diamond\fault-v\v2\fpga\fw_v1\build\flat\xsim_fv2_fw_b1_MODE_STREAM.log -mode tcl -source {xsim.dir/tb_fw/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/fw_v1/build/flat/xsim_fv2_fw_b1_MODE_STREAM.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/fw_v1/build/flat/xsim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_fw/xsim_script.tcl
+# xsim {tb_fw} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WIN 0 cycles=1956509 at=1956509 retired=262087
+WIN 1 cycles=354461 at=2310970 retired=310317
+WIN 2 cycles=355037 at=2666007 retired=358643
+WIN 3 cycles=355997 at=3022004 retired=407129
+WIN 4 cycles=357581 at=3379585 retired=455879
+WIN 5 cycles=358205 at=3737790 retired=504733
+WIN 6 cycles=358877 at=4096667 retired=553699
+WIN 7 cycles=358685 at=4455352 retired=602633
+WIN 8 cycles=359261 at=4814613 retired=651663
+WIN 9 cycles=359693 at=5174306 retired=700765
+WIN 10 cycles=358685 at=5532991 retired=749699
+WIN 11 cycles=359261 at=5892252 retired=798729
+WIN 12 cycles=359933 at=6252185 retired=847871
+WIN 13 cycles=359741 at=6611926 retired=896981
+WIN 14 cycles=360317 at=6972243 retired=946187
+WIN 15 cycles=361037 at=7333280 retired=995513
+HALT cause=9 status=1 cycles=7333443 retired=995533 fault_pc=00000008 fault_addr=00000000
+OUT 0 4
+OUT 1 4
+OUT 2 4
+OUT 3 4
+OUT 4 4
+OUT 5 4
+OUT 6 4
+OUT 7 4
+OUT 8 4
+OUT 9 4
+OUT 10 4
+OUT 11 4
+OUT 12 4
+OUT 13 4
+OUT 14 4
+OUT 15 4
+DONE
+$finish called at time : 73381066 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/fw_v1/tb_fw.sv" Line 64
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:34 . Memory (MB): peak = 239.703 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 12880 KB (Peak: 12880 KB), Simulation CPU Usage: 33781 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec  3 18:26:06 2026...

@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G0 for Alt-1. C2 was NO_GO (ADR-0007). Alt-1 is a **CONDITIONAL GO (ADR-0008)**, awaiting human approval to enter G1.
+- **Current gate:** G1 (Alt-1 approved by the human on 2026-12-03). The first G1 batch is done (G01_REPORT.md). **Waiting for human approval of the freeze proposal (§6).**
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
@@ -9,7 +9,7 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 0 | 5 (E01–E05) | 0 | 0 | 51 |
+| E (56) | 0 | 11 (E01–E10, E33) | 0 | 0 | 45 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
@@ -45,9 +45,17 @@ All results are SIM / op-count estimates on the CWRU tune split. Evidence: g0_pi
 - HW-state vs SW-state (theoretical): >= 1.2x only for small hops with GAP heads (1.23-1.42 nominal); otherwise <= 1.13.
 - Verdict: CONDITIONAL GO, pending human approval; R03 INDETERMINATE.
 
+## G1 first batch (2026-12-03)
+- Exporter tap-order bug found and fixed (ADR-0009). All 12 models re-exported. Export check 12/12 PASS; native C 12/12 bit-exact.
+- 1.0 regressions reproduced cycle-identical (744 runs).
+- B1 firmware measured on the 1.0 RTL (hop 128, cycles per window):
+  - GAP: B7-SW 276,487; B6 1,946,377.
+  - flat: B7-SW 358,877; B6 2,033,079.
+  - The cost model underestimated the 1.0 control overhead by about 3.2x.
+
 ## Needs a human decision
 
-1. Approve Alt-1 CONDITIONAL GO into G1 (ADR-0008): accept that R03 may end NOT_SUPPORTED; primary hop chosen by an application latency requirement, full hop sweep reported.
+1. G1 freeze proposal (G01_REPORT §6). Recommended: Speech kws10 as the primary domain, hop 128 = 16 ms; CWRU fault9 as the secondary domain; improve the speech model on tune before freezing.
 2. Written confirmation from the organizer on competition rules (AI use, same-work rule, public GitHub and anonymity).
 3. GitHub: user said do not push (2026-12-03); everything stays local.
 

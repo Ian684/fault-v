@@ -45,3 +45,18 @@ input scaling is required before any speech accuracy claim. The CWRU INT8 loss i
 - **Alt-2: H-A only** (high-utilization memory/feeding architecture study), the spec's named fallback topic.
 - **Alt-3: keep C2** with a different model family (e.g. deeper position-sensitive heads, many-class tasks with cheap
   hierarchical bounds). Not recommended: every measured regime points the other way.
+
+## Correction after ADR-0009, 2026-12-03
+
+The NO_GO verdict was re-checked with the corrected (re-exported) models.
+
+| Task | Evidence | Deployable B9/B7 | Free-bound B9/B7 |
+|---|---|---|---|
+| CWRU fault9, hop 128 | g0_harder_20261203T095401Z_0197052b | 0.97–1.03 | 1.12–1.17 |
+| Speech kws10, hop 256 | g0_harder_20261203T095631Z_e7a20c24 | 0.92–0.95 (class certificate) | 1.03–1.08 |
+
+Speech streaming accuracy is now 0.40 for the flat head and 0.41 for the GAP head. This is a center-label metric over every window of the concatenated streams, and many of those windows straddle two clips. Per-clip FP32 accuracy remains flat 55.6% vs GAP 44.5%.
+
+All oracle spot checks are exact and there are 0 certificate mismatches.
+
+**The verdict is unchanged: NO_GO for C2/H-J.**

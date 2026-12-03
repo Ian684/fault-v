@@ -29,6 +29,19 @@ ARCH = dict(
 HIST = 128  # history samples fed in training (receptive field is 68)
 
 
+def fq_w(w):
+    """Per-tensor symmetric INT8 weight fake-quant with straight-through gradient (matches the exporter)."""
+    sc = w.detach().abs().max() / 127.0
+    q = torch.clamp(torch.round(w / sc), -127, 127) * sc
+    return w + (q - w).detach()
+
+
+def fq_a(a, sc):
+    """Post-ReLU activation fake-quant to [0,127]*sc (export uses the same sc)."""
+    q = torch.clamp(torch.round(a / sc), 0, 127) * sc
+    return a + (q - a).detach()
+
+
 class Net(nn.Module):
     def __init__(self):
         super().__init__()
@@ -40,11 +53,15 @@ class Net(nn.Module):
         fan_in = t * ARCH["convs"][-1]["cout"] if ARCH["head"] == "flat" else ARCH["convs"][-1]["cout"]
         self.fc1 = nn.Linear(fan_in, ARCH["hidden"])
         self.fc2 = nn.Linear(ARCH["hidden"], ARCH["classes"])
+        self.qat = None  # list of activation scales [conv1, conv2, conv3, fc1] when QAT is active
 
     def features(self, x):  # x: (B,1,HIST+W) ; causal pad k-s on the left
         acts = []
-        for conv, c in zip(self.convs, ARCH["convs"]):
-            x = F.relu(conv(F.pad(x, (c["k"] - c["s"], 0))))
+        for li, (conv, c) in enumerate(zip(self.convs, ARCH["convs"])):
+            w = fq_w(conv.weight) if self.qat else conv.weight
+            x = F.relu(F.conv1d(F.pad(x, (c["k"] - c["s"], 0)), w, conv.bias, stride=c["s"]))
+            if self.qat:
+                x = fq_a(x, self.qat[li])
             acts.append(x)
         return acts
 
@@ -55,6 +72,9 @@ class Net(nn.Module):
             f = f.mean(dim=2)  # integer form: per-channel rolling sum of T frames, 1/T folded into the requant
         else:
             f = f.permute(0, 2, 1).reshape(f.shape[0], -1)  # frame-major (f*C + c)
+        if self.qat:
+            h = fq_a(F.relu(F.linear(f, fq_w(self.fc1.weight), self.fc1.bias)), self.qat[3])
+            return F.linear(h, fq_w(self.fc2.weight), self.fc2.bias), acts + [h]
         h = F.relu(self.fc1(f))
         return self.fc2(h), acts + [h]
 
@@ -93,6 +113,9 @@ def main():
     ap.add_argument("--dataset", default="cwru", choices=["cwru", "speech"])
     ap.add_argument("--classset", default="cwru4")
     ap.add_argument("--cap-per-class", type=int, default=2000)
+    ap.add_argument("--qat-epochs", type=int, default=0)
+    ap.add_argument("--init-from", default=None, help="load a saved *_fp32.pt state dict before training/export")
+    ap.add_argument("--input-pct", type=float, default=99.9, help="train-split percentile of |x| mapped to 127")
     ap.add_argument("--head", default="flat", choices=["flat", "gap"])
     a = ap.parse_args()
     global data
@@ -116,10 +139,14 @@ def main():
     else:
         train = data.recordings("train", a.classset)
         tune = data.recordings("tune", a.classset)
-    scale = data.input_scale(train)
+    off = data.HIST if a.dataset == "speech" else 0
+    scale = float(np.percentile(np.concatenate([np.abs(r["signal"][off:]) for r in train]), a.input_pct) / 127.0)
     Xtr, Ytr = make_windows(train, scale, 128, 900)
     Xtu, Ytu = make_windows(tune, scale, 512, 10**9)
     net = Net()
+    if a.init_from:
+        net.load_state_dict(torch.load(a.init_from))
+    acc = float("nan")
     opt = torch.optim.Adam(net.parameters(), lr=2e-3)
     for ep in range(a.epochs):
         perm = torch.randperm(len(Xtr))
@@ -135,11 +162,32 @@ def main():
             acc = (net(Xtu)[0].argmax(1) == Ytu).float().mean().item()
         print(f"epoch {ep} loss {loss.item():.4f} tune_fp32_acc {acc:.4f}", flush=True)
 
-    # ---- post-training quantization (calibration = train windows only) ----
+    # ---- calibration (train windows only) ----
     net.eval()
     with torch.no_grad():
         _, acts = net(Xtr)
     act_scale = [float(np.percentile(t.numpy(), 99.99) / 127.0) or 1e-6 for t in acts]
+    if a.init_from and a.epochs == 0:
+        with torch.no_grad():
+            acc = (net(Xtu)[0].argmax(1) == Ytu).float().mean().item()
+    acc_fp32 = acc
+    if a.qat_epochs:
+        net.qat = act_scale  # fixed activation scales; weights re-quantized every step
+        opt = torch.optim.Adam(net.parameters(), lr=5e-4)
+        for ep in range(a.qat_epochs):
+            perm = torch.randperm(len(Xtr))
+            net.train()
+            for i in range(0, len(perm), 128):
+                idx = perm[i:i + 128]
+                loss = F.cross_entropy(net(Xtr[idx])[0], Ytr[idx])
+                opt.zero_grad()
+                loss.backward()
+                opt.step()
+            net.eval()
+            with torch.no_grad():
+                acc = (net(Xtu)[0].argmax(1) == Ytu).float().mean().item()
+            print(f"qat epoch {ep} loss {loss.item():.4f} tune_fakequant_acc {acc:.4f}", flush=True)
+        net.qat = None
     layers = []
     s_in = scale
     mods = list(net.convs) + [net.fc1]
@@ -150,6 +198,10 @@ def main():
             s_in = s_in / net.frames  # FC1 input is the integer sum of T frames
         sw = np.abs(w).max() / 127.0
         wq = np.clip(np.round(w / sw), -127, 127).astype(int)
+        if li < len(ARCH["convs"]):
+            # numeric contract: tap i multiplies input index n*s+s-1-i (newest first); torch conv1d is
+            # cross-correlation (tap i multiplies the i-th oldest input of the window) -> reverse the taps.
+            wq = wq[:, :, ::-1]
         bq = np.round(b / (sw * s_in)).astype(int)
         s_out = act_scale[li]
         M, sh = rqnt_params(sw * s_in / s_out)
@@ -167,8 +219,11 @@ def main():
                 bias=np.round(b2 / (s2 * s_in)).astype(int).tolist())
     model = dict(format="faultv2-int8-causal-conv1d-v0", arch=ARCH, input_scale=scale,
                  convs=layers[:3], fc1=layers[3], fc2=head, classes=data.CLASSSETS[a.classset][0],
-                 training=dict(seed=a.seed, epochs=a.epochs, train_groups=[r["group"] for r in train],
-                               tune_fp32_acc=acc, calibration="train windows, 99.99th pct activations"))
+                 training=dict(seed=a.seed, epochs=a.epochs, qat_epochs=a.qat_epochs, input_pct=a.input_pct,
+                               init_from=os.path.basename(a.init_from) if a.init_from else None,
+                               exporter="v1-taps-reversed (ADR-0009)",
+                               train_groups=sorted({r["group"] for r in train}),
+                               tune_fp32_acc=acc_fp32, tune_fakequant_acc=(acc if a.qat_epochs else None), calibration="train windows, 99.99th pct activations (fixed during QAT)"))
     blob = json.dumps(model, sort_keys=True).encode()
     model["model_sha256_of_body"] = hashlib.sha256(blob).hexdigest()
     with open(a.out, "w") as f:
