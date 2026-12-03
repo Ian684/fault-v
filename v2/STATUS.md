@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G1. Speech frozen and test evaluated once (primary INT8 65.7%, drop 3.5 pp vs FP32 misses the <=2 pp target; see G01_REPORT §8). Next: Paderborn models, then the G1 gate.
+- **Current gate:** G1 PASS WITH DOCUMENTED SHORTFALLS (ADR-0014). Next: G2 (perf counters, memory/feed baseline instrumentation).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
@@ -9,7 +9,7 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 0 | 11 (E01–E10, E33) | 0 | 0 | 45 |
+| E (56) | 1 (E06) | 10 | 0 | 0 | 45 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 

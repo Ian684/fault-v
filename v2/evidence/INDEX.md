@@ -63,3 +63,4 @@ a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/
 6fef479371cd16ef95c0a1b93e335aee168f1a0d1c6a9add2e0edd7f3d6ba4b8  evidence/g1/baseline_repro/stream_mode0.csv
 7a516c8767d204d3c2f9eda979433e821ce6fffc288f47fb78d74297e2642bd1  evidence/g1/fw_v1/gap/result_fv2_fw_b1_MODE_STREAM.json
 2a7280ff7d664d0004b2cadc323ef61ab60225245eaa782cc2fd3b645201f556  evidence/g1/fw_v1/flat/result_fv2_fw_b1_MODE_STREAM.json
+| EV-G1-TEST | SIM | `evidence/g1/test_once/` (speech), `evidence/g1/test_once_pu/` (Paderborn); freeze manifests `models/manifests/freeze_g1*.json` |
