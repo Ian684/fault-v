@@ -23,6 +23,8 @@ ARCH = dict(
     convs=[dict(cin=1, cout=8, k=8, s=4), dict(cin=8, cout=16, k=4, s=4), dict(cin=16, cout=16, k=4, s=2)],
     hidden=16,
     classes=4,
+    head="flat",  # 'flat': FC1 over frame-major T*C features; 'gap': FC1 over the per-channel sum of the T frames
+    classset="cwru4",
 )
 HIST = 128  # history samples fed in training (receptive field is 68)
 
@@ -35,7 +37,8 @@ class Net(nn.Module):
         for c in ARCH["convs"]:
             t //= c["s"]
         self.frames = t
-        self.fc1 = nn.Linear(t * ARCH["convs"][-1]["cout"], ARCH["hidden"])
+        fan_in = t * ARCH["convs"][-1]["cout"] if ARCH["head"] == "flat" else ARCH["convs"][-1]["cout"]
+        self.fc1 = nn.Linear(fan_in, ARCH["hidden"])
         self.fc2 = nn.Linear(ARCH["hidden"], ARCH["classes"])
 
     def features(self, x):  # x: (B,1,HIST+W) ; causal pad k-s on the left
@@ -48,7 +51,10 @@ class Net(nn.Module):
     def forward(self, x):
         acts = self.features(x)
         f = acts[-1][:, :, -self.frames:]  # last T frames belong to the window
-        f = f.permute(0, 2, 1).reshape(f.shape[0], -1)  # frame-major (f*C + c)
+        if ARCH["head"] == "gap":
+            f = f.mean(dim=2)  # integer form: per-channel rolling sum of T frames, 1/T folded into the requant
+        else:
+            f = f.permute(0, 2, 1).reshape(f.shape[0], -1)  # frame-major (f*C + c)
         h = F.relu(self.fc1(f))
         return self.fc2(h), acts + [h]
 
@@ -84,11 +90,32 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--epochs", type=int, default=12)
+    ap.add_argument("--dataset", default="cwru", choices=["cwru", "speech"])
+    ap.add_argument("--classset", default="cwru4")
+    ap.add_argument("--cap-per-class", type=int, default=2000)
+    ap.add_argument("--head", default="flat", choices=["flat", "gap"])
     a = ap.parse_args()
+    global data
+    if a.dataset == "speech":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "speech_data", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "speech_pilot", "data.py"))
+        data = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(data)
+        ARCH["window"] = data.CLIP
+        ARCH["convs"] = [dict(cin=1, cout=8, k=16, s=8), dict(cin=8, cout=16, k=8, s=4), dict(cin=16, cout=8, k=8, s=4)]
+    ARCH["dataset"] = a.dataset
+    ARCH["head"] = a.head
+    ARCH["classset"] = a.classset
+    ARCH["classes"] = len(data.CLASSSETS[a.classset][0])
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
-    train = data.recordings("train")
-    tune = data.recordings("tune")
+    if a.dataset == "speech":
+        train = data.recordings("train", a.classset, cap_per_class=a.cap_per_class)
+        tune = data.recordings("tune", a.classset)
+    else:
+        train = data.recordings("train", a.classset)
+        tune = data.recordings("tune", a.classset)
     scale = data.input_scale(train)
     Xtr, Ytr = make_windows(train, scale, 128, 900)
     Xtu, Ytu = make_windows(tune, scale, 512, 10**9)
@@ -119,6 +146,8 @@ def main():
     for li, m in enumerate(mods):
         w = m.weight.detach().numpy().astype(np.float64)
         b = m.bias.detach().numpy().astype(np.float64)
+        if li == len(ARCH["convs"]) and ARCH["head"] == "gap":
+            s_in = s_in / net.frames  # FC1 input is the integer sum of T frames
         sw = np.abs(w).max() / 127.0
         wq = np.clip(np.round(w / sw), -127, 127).astype(int)
         bq = np.round(b / (sw * s_in)).astype(int)
@@ -128,7 +157,7 @@ def main():
         if li < len(ARCH["convs"]):
             L.update(ARCH["convs"][li])
         else:  # fc1 weight layout (hidden, frames*channels) frame-major
-            L.update(dict(kind="fc", fan_in=int(wq.shape[1])))
+            L.update(dict(kind="fc", fan_in=int(wq.shape[1]), input="frame_sum" if ARCH["head"] == "gap" else "frames"))
         layers.append(L)
         s_in = s_out
     w2 = net.fc2.weight.detach().numpy().astype(np.float64)
@@ -137,7 +166,7 @@ def main():
     head = dict(weight=np.clip(np.round(w2 / s2), -127, 127).astype(int).tolist(),
                 bias=np.round(b2 / (s2 * s_in)).astype(int).tolist())
     model = dict(format="faultv2-int8-causal-conv1d-v0", arch=ARCH, input_scale=scale,
-                 convs=layers[:3], fc1=layers[3], fc2=head, classes=data.CLASSES,
+                 convs=layers[:3], fc1=layers[3], fc2=head, classes=data.CLASSSETS[a.classset][0],
                  training=dict(seed=a.seed, epochs=a.epochs, train_groups=[r["group"] for r in train],
                                tune_fp32_acc=acc, calibration="train windows, 99.99th pct activations"))
     blob = json.dumps(model, sort_keys=True).encode()

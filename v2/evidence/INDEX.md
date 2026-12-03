@@ -23,3 +23,13 @@ Evidence classes: SIM, THEORETICAL, SYNTH, ROUTED(OOC). Nothing here is BOARD_ME
 
 Earlier pilot runs are kept and superseded, not deleted: g0_pilot_20261203T073841Z_e4221ab9 (frame-major only, hop 512 smoke), g0_pilot_20261203T074047Z_fedc7430 (hidden-major smoke, hop 512).
 Data files live outside the repo in data/cwru (not redistributed); see SHA256SUMS.
+
+## Second batch (direction (a))
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T080801Z_5285416a` (CWRU fault9, hop 128) |
+| EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T084025Z_efebe69b` (CWRU fault9 flat, hop 64) |
+| EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T082536Z_2457358b` (Speech kws10, hop 256) |
+| EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T084135Z_ec604b7f` (Speech kws10 flat, hop 128) |
+| superseded | — | `evidence/runs/g0_harder_20261203T080605Z_b5169242` (script edited mid-run; SUPERSEDED.md) |
+| EV-G0-DATA | data | Speech Commands v0.02 tar.gz SHA256 `af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58` (2,428,923,189 B, CC BY 4.0); CWRU now 36 files in `data/cwru/SHA256SUMS` |

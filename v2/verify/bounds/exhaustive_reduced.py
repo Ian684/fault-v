@@ -37,9 +37,18 @@ def certify(b, W, lo, hi, strict=True):
     return None
 
 
+def certify_class(b, W, lo, hi):
+    zl = [b[k] + sum(min(W[k][j] * lo[j], W[k][j] * hi[j]) for j in range(H)) for k in range(K)]
+    zu = [b[k] + sum(max(W[k][j] * lo[j], W[k][j] * hi[j]) for j in range(H)) for k in range(K)]
+    for k in range(K):
+        if all(zl[k] > zu[m] for m in range(K) if m != k):
+            return k
+    return None
+
+
 def main():
     vals = (-1, 0, 1)
-    checked = cert = unsound = neg_unsound = 0
+    checked = cert = unsound = neg_unsound = cert_c = unsound_c = 0
     example = None
     for Wflat in itertools.product(vals, repeat=K * H):
         W = [Wflat[k * H:(k + 1) * H] for k in range(K)]
@@ -61,13 +70,19 @@ def main():
                             if k != truth:
                                 unsound += 1
                                 example = example or dict(W=W, b=b, U=U, h=h, lo=lo, hi=hi, k=k, truth=truth)
+                        kc = certify_class(b, W, lo, hi)
+                        if kc is not None:
+                            cert_c += 1
+                            unsound_c += int(kc != truth)
                         kn = certify(b, W, lo, hi, strict=False)
                         if kn is not None and kn != truth:
                             neg_unsound += 1
     res = dict(domain="K=3,H=2,W2,b2 in {-1,0,1},U in 0..3,h in 0..U, steps 0..1, both orders",
                states_checked=checked, certified=cert, unsound_certificates=unsound, counterexample=example,
                negative_control_nonstrict_unsound=neg_unsound,
-               verdict="PASS" if unsound == 0 and cert > 0 and neg_unsound > 0 else "FAIL")
+               class_interval_certified=cert_c, class_interval_unsound=unsound_c,
+               verdict="PASS" if unsound == 0 and unsound_c == 0 and cert > 0 and cert_c > 0 and neg_unsound > 0
+               else "FAIL")
     print(json.dumps(res, indent=1))
     if len(sys.argv) > 1:
         json.dump(res, open(sys.argv[1], "w"), indent=1)

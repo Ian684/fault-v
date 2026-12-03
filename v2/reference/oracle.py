@@ -79,7 +79,10 @@ class Oracle:
         l2 = mk(1, l1)
         l3 = mk(2, l2)
         frames = l3(N - self.T, N - 1)  # (C, T)
-        feat = frames.T.reshape(-1)  # frame-major f*C + c
+        if self.f1.get("input") == "frame_sum":  # GAP head: exact integer per-channel sum of the T frames
+            feat = np.array([sum(int(v) for v in frames[c]) for c in range(frames.shape[0])], dtype=np.int64)
+        else:
+            feat = frames.T.reshape(-1)  # frame-major f*C + c
         hidden = []
         for j in range(self.W1.shape[0]):
             acc = self.B1[j] + int(np.dot(self.W1[j], feat))

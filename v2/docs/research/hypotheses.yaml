@@ -16,6 +16,7 @@ hypotheses:
     falsified_if: [reuse misses exactness on any supported window, state exceeds SRAM budget, management overhead removes the latency gain]
     confounders: [easy dataset, cold-window share, ring tag overhead, CPU-side control overhead]
     g0_pilot: {status: supported_in_pilot, b6_over_b7_opcount_hop128: 4.96, oracle_exact: "6612/6612", evidence: g0_pilot_20261203T074141Z_33948b0c}
+    g0_verdict: {status: supported_in_pilot_but_prior_art_in_software, adr: ADR-0007}
   H-C:
     claim: An integer hidden-major certificate guarantees the same class as the full INT8 head, and the MACs it skips outweigh the cost of checking
     control: same model and dataflow with the full head (B6 vs B8, B7 vs B9)
@@ -23,6 +24,7 @@ hypotheses:
     falsified_if: [any accepted window disagrees with full INT8 class, net head work >= full head work]
     confounders: [easy dataset -> high certification rate, bound-op cost weight, certifier implemented in parallel hardware vs serial]
     g0_pilot: {status: partially_supported, mismatches: 0, cert_rate: 1.0, head_work_reduction_opw1: 0.21, head_work_reduction_opw2: 0.05, note: "cert 100% because CWRU 0.007in is trivially separable; not representative"}
+    g0_verdict: {status: exactness_supported_benefit_not_supported, adr: ADR-0007, note: "harder data (fault9, speech): deployable B9/B7 0.68-1.04; 0 mismatches everywhere"}
   H-P:
     claim: INT4 approximation with a rigorous error bound and INT8 fallback costs less than INT8 directly
     control: native INT8 head; static INT4 reported separately (accuracy only)
@@ -35,6 +37,7 @@ hypotheses:
     threshold: B9 or B10 / B7 >= 1.20 on primary L2 with CI excluding 1 (spec R03); G0 gate needs >= 1.10 estimated
     falsified_if: [gain only vs weak baselines, gain needs more resources, a position-invariant head model (GAP) at equal accuracy makes B7' cheaper than B9]
     g0_pilot: {status: indeterminate, b9_over_b7: {opw1: 1.102, opw2: 1.023}, amdahl_cap: 1.806, note: "below R03 1.20; borderline for G0 10% (opw1 only)"}
+    g0_verdict: {status: not_supported, adr: ADR-0007, note: "no deployable variant > 1.04 on non-trivial tasks; ideal free bound max 1.245 (one seed, hop 64) where a GAP head is more accurate and 1.73x cheaper"}
   H-A:
     claim: Decoupled operand supply and memory parallelism raise real MAC utilization and are more PPA-efficient than stacking PEs
     control: Fault-V 1.0 DOT4 accelerator (A0)

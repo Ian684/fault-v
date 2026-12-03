@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G0 (first batch done). **Verdict: INDETERMINATE — not GO.** Waiting for a human decision on direction.
+- **Current gate:** G0. Direction (a) was executed: harder data, Speech Commands, GAP test. **Verdict: NO_GO for the core C2/H-J claim (ADR-0007).** Waiting for the human to choose the next direction (Alt-1 recommended).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
@@ -34,17 +34,23 @@ All results are SIM / op-count estimates on the CWRU tune split. Evidence: g0_pi
 - Literature: no full text has been read yet. Two leads named in the spec were not found.
 - Competition: the AI-use rule is not on the public pages, and eligibility needs confirmation. Both need a human to contact the organizer.
 
+## Second batch (direction (a), 2026-12-03)
+- CWRU fault9 (cross-load) and Speech Commands kws10 (speaker split, 0 overlap): all oracle spot checks exact, 0 certificate mismatches.
+- Deployable B9/B7 on non-trivial tasks: 0.68-1.04 (needs >= 1.20). GAP head on fault9: INT8 92.8% vs flat 90.0% and 1.73x cheaper than flat B7.
+- Speech INT8 PTQ loses 14-18 pp (needs QAT in G1).
+- Local only: nothing pushed (user rule 2026-12-03).
+
 ## Needs a human decision
 
-1. Direction (G00_REPORT §9). I recommend (a): run a pilot on harder data together with a GAP-head threat test, then make the GO/NO_GO call.
+1. Next direction after NO_GO (G00_REPORT §12.4 / ADR-0007): Alt-1 exact-streaming state engine + memory-feed co-design (recommended), Alt-2 H-A only, Alt-3 keep C2 (not recommended).
 2. Written confirmation from the organizer on competition rules (AI use, same-work rule, public GitHub and anonymity).
-3. Permission to push or tag on GitHub. The default is no.
+3. GitHub: user said do not push (2026-12-03); everything stays local.
 
 ## Next tasks (not tied to the direction decision)
 
-- Read the closest papers in full and search IEEE Xplore for the two missing leads.
-- Run a second-domain data pilot.
-- Install the missing toolchain.
-- Serial certifier (ADR-0005).
+- Install the missing toolchain (needed by any direction).
+- Speech INT8: QAT / input scaling (G1 model work, needed by any direction).
+- After the direction is chosen: a new novelty search for that direction (full text, IEEE Xplore hardware streaming accelerators), re-register the hypotheses, then G1.
+- ADR-0005 (serial certifier) is moot under NO_GO and only kept for the record.
 
 **Critical path:** the human decision on direction, then the harder-data pilot, then G0 GO/NO_GO. The internal plan has core prior-art review and the prototype done by 12/20.

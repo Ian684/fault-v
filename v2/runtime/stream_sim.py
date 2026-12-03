@@ -297,6 +297,43 @@ class CertifiedHead:
         return dict(cls=int(np.argmax(z)), certified=False, frames_done=H, macs=macs, bound_ops=ops, checks=H,
                     logits=z)
 
+    def run_hm_class(self, frames, fmax):
+        """Hidden-major certificate with per-class logit intervals (O(K) per step instead of O(K^2)).
+
+        zl_k = B2_k + sum_j min(W2_kj*lo_j, W2_kj*hi_j), zu_k likewise with max; certify k iff
+        zl_k > zu_m for all m != k (sound: z_k >= zl_k > zu_m >= z_m). Looser than pairwise margins
+        because it ignores that z_k and z_m share the same h.
+        """
+        feat = frames.T.reshape(-1)
+        H, K = self.H, self.K
+        U = relu_rq(self.B1 + (self.Pos * fmax[None, :]).sum(axis=1), self.M1, self.S1)
+        ops = H * self.T + 2 * H
+        lo = np.zeros(H, dtype=np.int64)
+        hi = U.copy()
+        zl = self.B2 + np.minimum(self.W2 * lo, self.W2 * hi).sum(axis=1)
+        zu = self.B2 + np.maximum(self.W2 * lo, self.W2 * hi).sum(axis=1)
+        ops += 4 * K * H
+        macs = 0
+        for step, j in enumerate(self._w2_order, 1):
+            h = int(relu_rq(np.array([self.B1[j] + self.W1[j] @ feat]), self.M1, self.S1)[0])
+            macs += self.W1.shape[1]
+            w = self.W2[:, j]
+            zl = zl - np.minimum(w * lo[j], w * hi[j]) + w * h
+            zu = zu - np.maximum(w * lo[j], w * hi[j]) + w * h
+            ops += 4 * K
+            lo[j] = hi[j] = h
+            if step == H:
+                break
+            ops += 2 * K
+            k = int(np.argmax(zl))
+            if all(zl[k] > zu[m] for m in range(K) if m != k):
+                return dict(cls=k, certified=True, frames_done=step, macs=macs, bound_ops=ops, checks=step,
+                            logits=None)
+        z = self.B2 + self.W2 @ lo
+        macs += K * H
+        return dict(cls=int(np.argmax(z)), certified=False, frames_done=H, macs=macs, bound_ops=ops, checks=H,
+                    logits=z)
+
     @property
     def _w2_order(self):
         infl = np.abs(self.W2).max(axis=0)
