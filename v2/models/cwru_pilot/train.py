@@ -117,6 +117,11 @@ def main():
     ap.add_argument("--init-from", default=None, help="load a saved *_fp32.pt state dict before training/export")
     ap.add_argument("--input-pct", type=float, default=99.9, help="train-split percentile of |x| mapped to 127")
     ap.add_argument("--head", default="flat", choices=["flat", "gap"])
+    ap.add_argument("--arch", default=None, choices=[None, "speech_a", "speech_c", "speech_d"],
+                    help="speech conv presets (ADR-0010); default keeps the dataset's original architecture")
+    ap.add_argument("--hidden", type=int, default=None)
+    ap.add_argument("--aug-shift", type=int, default=0, help="train-only random time shift (samples), zero fill")
+    ap.add_argument("--lr", type=float, default=2e-3)
     a = ap.parse_args()
     global data
     if a.dataset == "speech":
@@ -126,7 +131,15 @@ def main():
         data = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(data)
         ARCH["window"] = data.CLIP
-        ARCH["convs"] = [dict(cin=1, cout=8, k=16, s=8), dict(cin=8, cout=16, k=8, s=4), dict(cin=16, cout=8, k=8, s=4)]
+        presets = {
+            "speech_a": [dict(cin=1, cout=8, k=16, s=8), dict(cin=8, cout=16, k=8, s=4), dict(cin=16, cout=8, k=8, s=4)],
+            "speech_c": [dict(cin=1, cout=16, k=32, s=8), dict(cin=16, cout=24, k=8, s=4), dict(cin=24, cout=16, k=8, s=8)],
+            "speech_d": [dict(cin=1, cout=16, k=32, s=8), dict(cin=16, cout=32, k=8, s=4), dict(cin=32, cout=16, k=8, s=8)],
+        }
+        ARCH["convs"] = presets[a.arch or "speech_a"]
+        ARCH["arch_preset"] = a.arch or "speech_a"
+    if a.hidden:
+        ARCH["hidden"] = a.hidden
     ARCH["dataset"] = a.dataset
     ARCH["head"] = a.head
     ARCH["classset"] = a.classset
@@ -147,13 +160,26 @@ def main():
     if a.init_from:
         net.load_state_dict(torch.load(a.init_from))
     acc = float("nan")
-    opt = torch.optim.Adam(net.parameters(), lr=2e-3)
+    opt = torch.optim.Adam(net.parameters(), lr=a.lr)
+    n_bytes = sum(p_.numel() for n_, p_ in net.named_parameters() if n_.endswith("weight"))
+    print(f"model int8 weight bytes {n_bytes} (+ int32 biases)", flush=True)
+
+    def augment(xb):
+        if not a.aug_shift:
+            return xb
+        out = torch.zeros_like(xb)
+        for b_, sh_ in enumerate(torch.randint(-a.aug_shift, a.aug_shift + 1, (xb.shape[0],)).tolist()):
+            if sh_ >= 0:
+                out[b_, :, sh_:] = xb[b_, :, :xb.shape[2] - sh_]
+            else:
+                out[b_, :, :sh_] = xb[b_, :, -sh_:]
+        return out
     for ep in range(a.epochs):
         perm = torch.randperm(len(Xtr))
         net.train()
         for i in range(0, len(perm), 128):
             idx = perm[i:i + 128]
-            loss = F.cross_entropy(net(Xtr[idx])[0], Ytr[idx])
+            loss = F.cross_entropy(net(augment(Xtr[idx]))[0], Ytr[idx])
             opt.zero_grad()
             loss.backward()
             opt.step()
@@ -179,7 +205,7 @@ def main():
             net.train()
             for i in range(0, len(perm), 128):
                 idx = perm[i:i + 128]
-                loss = F.cross_entropy(net(Xtr[idx])[0], Ytr[idx])
+                loss = F.cross_entropy(net(augment(Xtr[idx]))[0], Ytr[idx])
                 opt.zero_grad()
                 loss.backward()
                 opt.step()

@@ -11,6 +11,7 @@
 extern const int8_t X_STREAM[];
 volatile int32_t g_out[N_WINDOWS];
 
+#ifndef PLAIN_C
 #define DOT4ACC(acc, a, b) __asm__ volatile(".insn r 0x0b, 0, 1, %0, %1, %2" : "+r"(acc) : "r"(a), "r"(b))
 #define MAC16(acc, a, b)   __asm__ volatile(".insn r 0x0b, 1, 1, %0, %1, %2" : "+r"(acc) : "r"(a), "r"(b))
 static inline int32_t rqnt8(int32_t acc, int32_t cfg) {
@@ -18,6 +19,19 @@ static inline int32_t rqnt8(int32_t acc, int32_t cfg) {
     __asm__ volatile(".insn r 0x0b, 4, 1, %0, %1, %2" : "=r"(r) : "r"(acc), "r"(cfg));
     return r;
 }
+#else
+/* PLAIN_C (B0 on rv32i, B3/B4 on rv32im): identical algorithm and data layout, standard ISA only. */
+#define DOT4ACC(acc, a, b) do { int32_t _a = (a), _b = (b);     (acc) += (int32_t)(int8_t)_a * (int8_t)_b + (int32_t)(int8_t)(_a >> 8) * (int8_t)(_b >> 8)            + (int32_t)(int8_t)(_a >> 16) * (int8_t)(_b >> 16) + (int32_t)(int8_t)(_a >> 24) * (int8_t)(_b >> 24); } while (0)
+#define MAC16(acc, a, b) do { (acc) += (int32_t)(int16_t)(a) * (int16_t)(b); } while (0)
+static inline int32_t rqnt8(int32_t acc, int32_t cfg) {     /* Fault-V RQNT8, zero point 0 */
+    int32_t M = (int16_t)(cfg & 0xffff), sh = (cfg >> 16) & 31;
+    int64_t sc = (int64_t)acc * M;
+    uint64_t mag = sc < 0 ? (uint64_t)(-sc) : (uint64_t)sc;
+    if (sh) mag = (mag + ((uint64_t)1 << (sh - 1))) >> sh;
+    int64_t v = sc < 0 ? -(int64_t)mag : (int64_t)mag;
+    return v > 127 ? 127 : (v < -128 ? -128 : (int32_t)v);
+}
+#endif
 static inline int32_t relu_q(int32_t acc, int32_t cfg) { int32_t v = rqnt8(acc, cfg); return v > 0 ? v : 0; }
 #define CFG(M, SH) ((int32_t)(((SH) << 16) | ((M) & 0xffff)))
 

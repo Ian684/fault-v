@@ -36,9 +36,10 @@ def main(paths):
         n = 0
         for r in recs:
             x = sd.quantize_signal(r["signal"], m["input_scale"])
-            e = StreamEngine(m, 128)
+            e = StreamEngine(m, int(np.prod([c["s"] for c in m["convs"]])))
             e.push(x)
-            fr, _ = e.frames_for_window(len(x) - 1)
+            S = int(np.prod([c['s'] for c in m['convs']]))
+            fr, _ = e.frames_for_window((len(x) // S) * S - 1)  # same last frame as the torch model
             ok += int(int8_class(m, hd, fr) == r["label"])
             n += 1
         t = m["training"]

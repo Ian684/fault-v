@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 #define FV2_MAX_LAYERS 3
-#define FV2_MAX_CH 16
+#define FV2_MAX_CH 32
 #define FV2_MAX_HIDDEN 32
 #define FV2_MAX_FRAMES 64
 #define FV2_MAX_RING 160
