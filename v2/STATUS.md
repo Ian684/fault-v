@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G1 (Alt-1 approved by the human on 2026-12-03). The first G1 batch is done (G01_REPORT.md). **Waiting for human approval of the freeze proposal (§6).**
+- **Current gate:** G1. Speech frozen and test evaluated once (primary INT8 65.7%, drop 3.5 pp vs FP32 misses the <=2 pp target; see G01_REPORT §8). Next: Paderborn models, then the G1 gate.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
