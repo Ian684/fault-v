@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-03
-- **Current gate:** G1 PASS WITH DOCUMENTED SHORTFALLS (ADR-0014). Next: G2 (perf counters, memory/feed baseline instrumentation).
+- **Current gate:** G2 batch 1 done (G02_REPORT.md): counters PASS, 1.0 profile, M2 feed chosen, BMC found+fixed stale completion. Next: descriptor validation, reset/abort, SoC integration of engine + state rings.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
 
@@ -9,7 +9,7 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 1 (E06) | 10 | 0 | 0 | 45 |
+| E (56) | 2 (E06, E12) | 12 | 0 | 0 | 42 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 

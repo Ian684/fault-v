@@ -33,16 +33,17 @@ def to_hex(binpath, hexpath):
     return len(words)
 
 
-def compile_sim(work):
+def compile_sim(work, tb="tb_fw"):
     os.makedirs(work, exist_ok=True)
     order = ["fault_v_pkg.sv", "a_stream_pkg.sv"]
     files = [os.path.join(RTL, f) for f in order] + sorted(
         os.path.join(RTL, f) for f in os.listdir(RTL) if f.endswith(".sv") and f not in order)
-    files += [os.path.join(REPO, "final", "design", "macros", "model.v"), os.path.join(os.path.dirname(__file__), "tb_fw.sv")]
+    files += [os.path.join(REPO, "final", "design", "macros", "model.v"), os.path.join(V2, "rtl", "perf", "fv2_perf.sv"),
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), tb + ".sv")]
     r = subprocess.run([os.path.join(VIV, "xvlog.bat"), "--sv"] + files, cwd=work, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("xvlog failed:\n" + r.stdout[-2000:])
-    r = subprocess.run([os.path.join(VIV, "xelab.bat"), "tb_fw", "-s", "tb_fw", "--debug", "off"], cwd=work,
+    r = subprocess.run([os.path.join(VIV, "xelab.bat"), tb, "-s", tb, "--debug", "off"], cwd=work,
                        capture_output=True, text=True)
     if r.returncode:
         raise SystemExit("xelab failed:\n" + r.stdout[-2000:])

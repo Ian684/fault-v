@@ -2,16 +2,17 @@
 // Alt-1 G0: fv2_dot_engine on 4 x sky130_sram_2kbyte_1rw1r_32x512_8 behavioural models (the same model file the
 // Fault-V 1.0 ASIC flow simulates). Stream A uses port0 (RW) of its bank, stream B uses port1 (R) of its bank,
 // writes use port0 when that bank's port0 is not reading A this cycle. Checks every output against a TB reference.
-module tb_dot_engine;
+module tb_dot_engine #(parameter bit DUAL = 1);
     localparam int AW = 11, NB = 4;
     logic clk = 0, rst = 1;
     always #5 clk = ~clk;
     logic start = 0; logic [AW-1:0] a_base, b_base, dst_base, a_stride, b_stride; logic [10:0] groups, outputs;
     logic [31:0] bias;
-    logic busy, done, ra_en, rb_en, w_valid, w_ready;
+    logic busy, done, accept, ra_en, rb_en, w_valid, w_ready;
     logic [AW-1:0] ra_addr, rb_addr, w_addr; logic [31:0] ra_data, rb_data, w_data;
     logic [31:0] cnt_busy, cnt_issue, cnt_stall_wq;
-    fv2_dot_engine #(.AW(AW)) dut(.*);
+    logic [2:0] dbg_q_count, dbg_inflight;
+    fv2_dot_engine #(.AW(AW), .DUAL(DUAL)) dut(.*);
 
     // ---- banked memory: bank = addr[10:9], row = addr[8:0] ----
     logic [NB-1:0] csb0, web0, csb1;
@@ -33,13 +34,14 @@ module tb_dot_engine;
         if (pl_en) begin csb0[pl_addr[10:9]] = 0; web0[pl_addr[10:9]] = 0; addr0[pl_addr[10:9]] = pl_addr[8:0];
                          din0[pl_addr[10:9]] = pl_data; end
         if (ra_en) begin csb0[ba] = 0; addr0[ba] = ra_addr[8:0]; end
-        if (rb_en) begin csb1[bb] = 0; addr1[bb] = rb_addr[8:0]; end
+        if (rb_en && DUAL) begin csb1[bb] = 0; addr1[bb] = rb_addr[8:0]; end
+        if (rb_en && !DUAL) begin csb0[bb] = 0; addr0[bb] = rb_addr[8:0]; end
         if (w_valid && w_ready) begin csb0[bw] = 0; web0[bw] = 0; addr0[bw] = w_addr[8:0]; din0[bw] = w_data; end
     end
     logic [1:0] ba_q, bb_q;
     always_ff @(posedge clk) begin ba_q <= ba; bb_q <= bb; end
     assign ra_data = dout0[ba_q];
-    assign rb_data = dout1[bb_q];
+    assign rb_data = DUAL ? dout1[bb_q] : dout0[bb_q];
 
     // ---- reference model ----
     logic [31:0] mem [0:2047];
@@ -76,8 +78,8 @@ module tb_dot_engine;
             end
             mem[dst + o] = exp_v;
         end
-        $display("RESULT case=%s G=%0d M=%0d groups_total=%0d cycles=%0d cyc_per_group=%0.3f mac_per_cycle=%0.3f issue=%0d stall_wq=%0d busy=%0d",
-                 name, g, m, g * m, t1 - t0, real'(t1 - t0) / (g * m), 4.0 * g * m / real'(t1 - t0), cnt_issue,
+        $display("RESULT dual=%0d case=%s G=%0d M=%0d groups_total=%0d cycles=%0d cyc_per_group=%0.3f mac_per_cycle=%0.3f issue=%0d stall_wq=%0d busy=%0d",
+                 DUAL, name, g, m, g * m, t1 - t0, real'(t1 - t0) / (g * m), 4.0 * g * m / real'(t1 - t0), cnt_issue,
                  cnt_stall_wq, cnt_busy);
     endtask
 
@@ -98,3 +100,6 @@ module tb_dot_engine;
         $finish;
     end
 endmodule
+
+module tb_m1; tb_dot_engine #(.DUAL(0)) u(); endmodule
+module tb_m2; tb_dot_engine #(.DUAL(1)) u(); endmodule

@@ -64,3 +64,11 @@ a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/
 7a516c8767d204d3c2f9eda979433e821ce6fffc288f47fb78d74297e2642bd1  evidence/g1/fw_v1/gap/result_fv2_fw_b1_MODE_STREAM.json
 2a7280ff7d664d0004b2cadc323ef61ab60225245eaa782cc2fd3b645201f556  evidence/g1/fw_v1/flat/result_fv2_fw_b1_MODE_STREAM.json
 | EV-G1-TEST | SIM | `evidence/g1/test_once/` (speech), `evidence/g1/test_once_pu/` (Paderborn); freeze manifests `models/manifests/freeze_g1*.json` |
+
+## G2 batch 1
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G2-PERF | SIM | `verify/perf/perf_result.txt` (unit test + mutants) |
+| EV-G2-PROF | SIM (1.0 RTL) | `verify/fw_v1/profile_fv2_fw_b1_MODE_STREAM.json`, `profile_regions_b1_stream.json`, `fpga/fw_v1/build/gap/prof_*.log` |
+| EV-G2-FEED | SIM + ROUTED-OOC | `verify/feed/engine_tb_m1.log`, `engine_tb_m2.log`, `mutants_result.txt`; `fpga/alt1_ooc/util_engine_dual*.rpt` |
+| EV-G2-FORMAL | FORMAL_BOUNDED (depth 30) | `verify/formal/bmc_dual0.log`, `bmc_dual1.log`, `bmc_mut_e5.log` (negative control FAILED as required) |
