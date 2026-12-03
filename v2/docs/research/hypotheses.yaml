@@ -1,0 +1,43 @@
+# Pre-registered hypotheses (spec §2.1). Version 0 = G0 pilot registration, 2026-12-03.
+# G1 freezes: primary dataset, model, split, workloads and thresholds below. Pilot numbers are SIM/THEORETICAL.
+version: 0
+frozen: false            # becomes true at G1 with commit hash; edits after that need an ADR + human approval
+primary_metric: L2 latency (prepared tensor -> class), median over warm windows, cycles at a fixed clock
+analysis_script: v2/scripts/g0_pilot.py (G0); G10 script TBD and hash-locked before the frozen run
+statistics: 3 warmups + 30 paired runs per cell; paired bootstrap 95% CI, 2000 draws, seed 20261203;
+            recording/session-level block bootstrap for overlapping windows
+hypotheses:
+  H-R:
+    claim: Reusing exact causal state across overlapping windows reduces MACs and bytes, net of management, under the same SRAM limit
+    control: B6 (same SoC, dense full-window recompute); B7 is the optimized reuse itself
+    unit: one window classification on a warm stream
+    workload: primary dataset test split, hop in {64,128,256,512}; primary hop 128 (pilot choice, to be confirmed at G1)
+    threshold: B6/B7 L2 speedup >= 2.0 with CI excluding 1, at primary hop
+    falsified_if: [reuse misses exactness on any supported window, state exceeds SRAM budget, management overhead removes the latency gain]
+    confounders: [easy dataset, cold-window share, ring tag overhead, CPU-side control overhead]
+    g0_pilot: {status: supported_in_pilot, b6_over_b7_opcount_hop128: 4.96, oracle_exact: "6612/6612", evidence: g0_pilot_20261203T074141Z_33948b0c}
+  H-C:
+    claim: An integer hidden-major certificate guarantees the same class as the full INT8 head, and the MACs it skips outweigh the cost of checking
+    control: same model and dataflow with the full head (B6 vs B8, B7 vs B9)
+    threshold: class mismatch == 0 (hard); net head work reduction > 0 including bound ops (op weight 2 as the pessimistic case)
+    falsified_if: [any accepted window disagrees with full INT8 class, net head work >= full head work]
+    confounders: [easy dataset -> high certification rate, bound-op cost weight, certifier implemented in parallel hardware vs serial]
+    g0_pilot: {status: partially_supported, mismatches: 0, cert_rate: 1.0, head_work_reduction_opw1: 0.21, head_work_reduction_opw2: 0.05, note: "cert 100% because CWRU 0.007in is trivially separable; not representative"}
+  H-P:
+    claim: INT4 approximation with a rigorous error bound and INT8 fallback costs less than INT8 directly
+    control: native INT8 head; static INT4 reported separately (accuracy only)
+    threshold: mean head work < INT8 head work with a realistic INT4 cost weight for the target datapath
+    falsified_if: [bound cannot be made sound, fallback rate makes the double compute cost more]
+    g0_pilot: {status: not_supported_on_faultv1_datapath, cert_rate: 0.572, head_work_vs_int8: {int4_cost_0.5: 0.924, int4_cost_1.0: 1.420}, note: "Fault-V 1.0 DOT8 gives the same products/beat as DOT4, so INT4 cost weight ~1.0 there; only a native 2x INT4 datapath could give the 0.92 case"}
+  H-J:
+    claim: Reuse plus certification has a net benefit beyond each alone and beyond strong exact streaming, under the same SRAM and hardware budget
+    control: B7 (optimized exact streaming + full head) is the primary strong baseline; also B6 and B8
+    threshold: B9 or B10 / B7 >= 1.20 on primary L2 with CI excluding 1 (spec R03); G0 gate needs >= 1.10 estimated
+    falsified_if: [gain only vs weak baselines, gain needs more resources, a position-invariant head model (GAP) at equal accuracy makes B7' cheaper than B9]
+    g0_pilot: {status: indeterminate, b9_over_b7: {opw1: 1.102, opw2: 1.023}, amdahl_cap: 1.806, note: "below R03 1.20; borderline for G0 10% (opw1 only)"}
+  H-A:
+    claim: Decoupled operand supply and memory parallelism raise real MAC utilization and are more PPA-efficient than stacking PEs
+    control: Fault-V 1.0 DOT4 accelerator (A0)
+    threshold: legally fed utilization >= 80% (R04); PPA Pareto improvement at equal resources
+    falsified_if: [resources, bandwidth, fmax or latency cancel the gain]
+    g0_pilot: {status: not_tested, rtl_reading: "A0 issues A_REQ->A_WAIT->B_REQ->B_WAIT->PUSH, >=5 FSM cycles per 4 MACs (<=0.8 MAC/cycle before memory latency), with one global outstanding transaction; the 1rw1r SRAM second read port is unused in the ASIC"}

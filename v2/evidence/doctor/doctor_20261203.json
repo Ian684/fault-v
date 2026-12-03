@@ -1,0 +1,210 @@
+{
+ "utc": "2026-12-03T07:50:01.594481+00:00",
+ "probes": {
+  "git": {
+   "cmd": [
+    "git",
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "git version 2.56.1.windows.1\n",
+   "stderr": ""
+  },
+  "python": {
+   "cmd": [
+    "python",
+    "--version"
+   ],
+   "exit": 0,
+   "stdout": "Python 3.12.10\r\n",
+   "stderr": ""
+  },
+  "vivado": {
+   "cmd": [
+    "D:\\Xilinx\\Vivado\\2022.2\\bin\\vivado.bat",
+    "-version"
+   ],
+   "exit": 0,
+   "stdout": "Vivado v2022.2 (64-bit)\r\nSW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022\r\nIP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022\r\nTool Version Limit: 2022.10\r\nCopyright 1986-2022 Xilinx, Inc. All Rights Reserved.\r\n",
+   "stderr": ""
+  },
+  "wsl_list": {
+   "cmd": [
+    "wsl",
+    "-l",
+    "-v"
+   ],
+   "exit": 0,
+   "stdout": "  NAME            STATE           VERSION\r\n* Ubuntu-D        Stopped         2\r\n  Ubuntu-22.04    Stopped         2\r\n",
+   "stderr": ""
+  },
+  "wsl_iverilog": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "iverilog -V 2>&1 | head -1"
+   ],
+   "exit": 0,
+   "stdout": "Icarus Verilog version 12.0 (stable) ()\n",
+   "stderr": ""
+  },
+  "wsl_gcc": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "gcc --version | head -1"
+   ],
+   "exit": 0,
+   "stdout": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n",
+   "stderr": ""
+  },
+  "wsl_riscv_gcc": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v riscv64-unknown-elf-gcc riscv32-unknown-elf-gcc || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_spike": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v spike || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_verilator": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v verilator || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_yosys_native": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v yosys || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_sby": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v sby || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_smt_solvers": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "command -v z3 boolector bitwuzla yices-smt2 || echo MISSING"
+   ],
+   "exit": 0,
+   "stdout": "MISSING\n",
+   "stderr": ""
+  },
+  "wsl_docker_images": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "docker images --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}'"
+   ],
+   "exit": 0,
+   "stdout": "pi_oj-web:latest sha256:44575ee37273634d15e6ff5d37f6237eb994123bce23c129d220abf027147972\nredis:7-alpine sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0\nnginx:latest sha256:99133eed2307147a04b4ad4a37582c76a9c5c76ae3d9aad90bec0f4b8878d4c0\n",
+   "stderr": ""
+  },
+  "librelane_yosys": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "docker run --rm sha256:62371fe70faeb48f0d9dc142636f9e03729e85e8ad7d72b7a42b4d90a9cb3590 yosys -V 2>&1 | tail -1"
+   ],
+   "exit": 0,
+   "stdout": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)\n",
+   "stderr": ""
+  },
+  "librelane_openroad": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "docker run --rm sha256:62371fe70faeb48f0d9dc142636f9e03729e85e8ad7d72b7a42b4d90a9cb3590 openroad -version 2>&1 | tail -1"
+   ],
+   "exit": 0,
+   "stdout": "dcf36133a369abc8f3c5e5738cd4d82e4903c0e0 \n",
+   "stderr": ""
+  },
+  "librelane_sby": {
+   "cmd": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "-c",
+    "docker run --rm sha256:62371fe70faeb48f0d9dc142636f9e03729e85e8ad7d72b7a42b4d90a9cb3590 bash -lc 'command -v sby yosys-smtbmc z3 bitwuzla boolector yices-smt2 klayout magic netgen sta || true'"
+   ],
+   "exit": 0,
+   "stdout": "/nix/store/vqq4mi8prw8x5rfwz7b3136rqi8v70m7-yosys-with-plugins-0.62-python3-3.13.9-env/bin/sby\n/nix/store/vqq4mi8prw8x5rfwz7b3136rqi8v70m7-yosys-with-plugins-0.62-python3-3.13.9-env/bin/yosys-smtbmc\n/nix/store/7zqpr7slgvjfjcqfabb2fmlpvc8k23ax-python3-3.13.9-env/bin/klayout\n/nix/store/i68lxdmnc7422hvlabbmrhss4sqqkjzq-magic-vlsi-8.3.623/bin/magic\n/nix/store/kw3frc6fbv3zi2m9n0wv93y1nfiyjiy6-netgen-1.5.316/bin/netgen\n/nix/store/g119ksxxjhq190g79gkbqbpbg9zmvp0m-opensta/bin/sta\n",
+   "stderr": ""
+  }
+ }
+}

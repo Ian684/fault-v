@@ -1,0 +1,25 @@
+# Evidence index (G0)
+
+Evidence classes: SIM, THEORETICAL, SYNTH, ROUTED(OOC). Nothing here is BOARD_MEASURED or ASIC.
+
+| Evidence ID | Class | Artifact | SHA256 |
+|---|---|---|---|
+| EV-G0-BASELINE | manifest | `evidence/baseline/fault_v1_baseline_manifest.json` | `0f62403cada4e94843ca14fd847ad1f026676db049081d8bfe4d55e9fd82e49f` |
+| EV-G0-BASELINE | stdout | `evidence/baseline/w26_check_package_20261203.txt` | `5cd17545269426e0dd9dda843a61c3096f3995aa32081cf6b375d4ecf71442a7` |
+| EV-G0-DOCTOR | stdout | `evidence/doctor/doctor_20261203.json` | `ffb019078252c4466cd4c7a544c342f503ee9e60ae433704d7f719fdd486069e` |
+| EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/result.json` | `54ccefca3be56e5dcb5a08e327d97a58da3d6572324c42c2f6d836235105ebe9` |
+| EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/meta.json` | `31ddbf5ff9f31f4fb5a3624773abb502b2c4f03ffaae0541ae2772e880fa627a` |
+| EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/windows.csv` | `7bc3086fdec32c540bb29b90fddb409f6c4b6de3f4006eedb08b75d6f62df3dd` |
+| EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/edge_windows.csv` | `4f98157b7c3dee908a0d31d9fc6f7a4364620c5a257ff60b00a8f42782c05eb8` |
+| EV-G0-MODEL | artifact | `models/cwru_pilot/model_int8.json` | `c52125d100a066091bed44d0b126e9e281ec3b8214beea509260db036c2b649c` |
+| EV-G0-RTL-SIM | SIM | `verify/bounds/vectors.txt` | `f738ad2e7f330942210450aeffdba49156a7b8d0f9918e73c04c01bb90a29006` |
+| EV-G0-RTL-SIM | SIM | `verify/bounds/mutants_result.txt` | `a9a13b911ca0ca853a5b4df1f323a8bb49384efc9685ee4f847a8b183384a8a6` |
+| EV-G0-EXHAUSTIVE | THEORETICAL+SIM | `verify/bounds/exhaustive_reduced_result.json` | `18eb8e1926194a51489e48b3b254dc323ba82eb3a259d2e03698e2dd8c153dd7` |
+| EV-G0-OOC | SYNTH/ROUTED-OOC | `fpga/g0_ooc/util_routed_ooc.rpt` | `f4d0abd42211e637ae653f650db87b0ce63ae4cbe74f6acbe30dff5229340ab5` |
+| EV-G0-OOC | SYNTH/ROUTED-OOC | `fpga/g0_ooc/timing_routed_ooc.rpt` | `8853bee8265176061882234e6b662644383d50f06ca78fa12cb98ff59fe8bd64` |
+| EV-G0-OOC | log | `fpga/g0_ooc/vivado.log` | `0d44622fac6a6b5ceeaa2cff7c9837f93692c3274e6a5b8dbc0a6d27e378feb8` |
+| EV-G0-LIT | doc | `docs/research/novelty_matrix.csv` | `07129af3e64db0266e5b7d97a5c75c3d0d9b821d38619f2eca12b1128bbd53fa` |
+| EV-G0-DATA | data | `data/cwru/SHA256SUMS` | `fc6b4421f592c94fb4252692b3d934ce7bac07e8d4fb2457ef432306b546731e` |
+
+Earlier pilot runs are kept and superseded, not deleted: g0_pilot_20261203T073841Z_e4221ab9 (frame-major only, hop 512 smoke), g0_pilot_20261203T074047Z_fedc7430 (hidden-major smoke, hop 512).
+Data files live outside the repo in data/cwru (not redistributed); see SHA256SUMS.
