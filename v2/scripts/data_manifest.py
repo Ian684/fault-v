@@ -79,10 +79,39 @@ def speech_manifest():
                              "evaluation streams are concatenations of one speaker's clips (synthetic stream)"])
 
 
+def paderborn_manifest():
+    spec2 = importlib.util.spec_from_file_location("pu", os.path.join(V2, "models", "paderborn", "data.py"))
+    pu = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(pu)
+    root = os.path.dirname(pu.DATA_DIR)
+    sums = dict(reversed(l.split()) for l in open(os.path.join(root, "SHA256SUMS")) if l.strip())
+    sums = {k.lstrip("*"): v for k, v in sums.items()}
+    groups = {k: set(v) for k, v in pu.SPLIT.items()}
+    files = {}
+    for split, bs in pu.SPLIT.items():
+        for b in bs:   # names only, no signal is read (test stays sealed)
+            names = sorted(f for f in os.listdir(os.path.join(pu.DATA_DIR, b)) if f.endswith(".mat"))
+            files[b] = dict(split=split, label=pu.CLASSES[pu.LABEL[b[:2]]], archive=b + ".rar",
+                            archive_sha256=sums.get(b + ".rar"), n_files=len(names),
+                            conditions=sorted({"_".join(n.split("_")[:3]) for n in names}))
+    return dict(dataset="Paderborn KAt-DataCenter bearing data (real damages + healthy), vibration_1",
+                source="https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter",
+                license="CC BY-NC 4.0; non-commercial academic use permitted; citation required "
+                        "(Lessmeier et al., PHME 2016). Human decision 2026-12-03: competition use acceptable.",
+                sampling="64 kHz (Lessmeier et al., PHME 2016, p.7) -> 16 kHz resample_poly 1:4",
+                grouping="bearing; split fixed before training (models/paderborn/data.py)",
+                split={k: sorted(v) for k, v in groups.items()}, bearings=files,
+                group_overlap={f"{a}-{b}": len(groups[a] & groups[b])
+                               for a, b in [("train", "tune"), ("train", "test"), ("tune", "test")]},
+                counts={k: len(v) for k, v in groups.items()},
+                limitations=["file durations vary 4.00-4.10 s", "3 classes; artificial damages excluded"])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     ok = True
-    for name, fn in [("cwru_fault9", cwru_manifest), ("speech_kws10", speech_manifest)]:
+    for name, fn in [("cwru_fault9", cwru_manifest), ("speech_kws10", speech_manifest),
+                     ("paderborn_pu3", paderborn_manifest)]:
         m = fn()
         json.dump(m, open(os.path.join(OUT, name + ".json"), "w"), indent=1)
         ov = m.get("group_overlap") or m.get("speaker_overlap")

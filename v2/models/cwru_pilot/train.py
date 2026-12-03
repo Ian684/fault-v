@@ -110,7 +110,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--epochs", type=int, default=12)
-    ap.add_argument("--dataset", default="cwru", choices=["cwru", "speech"])
+    ap.add_argument("--dataset", default="cwru", choices=["cwru", "speech", "paderborn"])
     ap.add_argument("--classset", default="cwru4")
     ap.add_argument("--cap-per-class", type=int, default=2000)
     ap.add_argument("--qat-epochs", type=int, default=0)
@@ -122,6 +122,10 @@ def main():
     ap.add_argument("--hidden", type=int, default=None)
     ap.add_argument("--aug-shift", type=int, default=0, help="train-only random time shift (samples), zero fill")
     ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--train-stride", type=int, default=128)
+    ap.add_argument("--aug-gain", type=float, default=0.0, help="train-only random gain in [1/g, g] (0 = off)")
+    ap.add_argument("--early-stop", action="store_true", help="keep the epoch with the best tune accuracy")
+    ap.add_argument("--train-cap", type=int, default=900)
     a = ap.parse_args()
     global data
     if a.dataset == "speech":
@@ -138,6 +142,12 @@ def main():
         }
         ARCH["convs"] = presets[a.arch or "speech_a"]
         ARCH["arch_preset"] = a.arch or "speech_a"
+    if a.dataset == "paderborn":  # ADR-0012: formal secondary domain; CWRU-style conv stack at 16 kHz
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "pu_data", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paderborn", "data.py"))
+        data = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(data)
     if a.hidden:
         ARCH["hidden"] = a.hidden
     ARCH["dataset"] = a.dataset
@@ -154,7 +164,7 @@ def main():
         tune = data.recordings("tune", a.classset)
     off = data.HIST if a.dataset == "speech" else 0
     scale = float(np.percentile(np.concatenate([np.abs(r["signal"][off:]) for r in train]), a.input_pct) / 127.0)
-    Xtr, Ytr = make_windows(train, scale, 128, 900)
+    Xtr, Ytr = make_windows(train, scale, a.train_stride, a.train_cap)
     Xtu, Ytu = make_windows(tune, scale, 512, 10**9)
     net = Net()
     if a.init_from:
@@ -165,6 +175,9 @@ def main():
     print(f"model int8 weight bytes {n_bytes} (+ int32 biases)", flush=True)
 
     def augment(xb):
+        if a.aug_gain:
+            lg = np.log(a.aug_gain)
+            xb = xb * torch.exp(torch.empty(xb.shape[0], 1, 1).uniform_(-lg, lg))
         if not a.aug_shift:
             return xb
         out = torch.zeros_like(xb)
@@ -187,6 +200,13 @@ def main():
         with torch.no_grad():
             acc = (net(Xtu)[0].argmax(1) == Ytu).float().mean().item()
         print(f"epoch {ep} loss {loss.item():.4f} tune_fp32_acc {acc:.4f}", flush=True)
+        if a.early_stop and (ep == 0 or acc > best_acc):
+            best_acc, best_ep = acc, ep
+            best_state = {k_: v_.clone() for k_, v_ in net.state_dict().items()}
+    if a.early_stop and a.epochs:
+        net.load_state_dict(best_state)
+        acc = best_acc
+        print(f"early-stop: restored epoch {best_ep} tune_fp32_acc {best_acc:.4f}", flush=True)
 
     # ---- calibration (train windows only) ----
     net.eval()
@@ -245,7 +265,7 @@ def main():
                 bias=np.round(b2 / (s2 * s_in)).astype(int).tolist())
     model = dict(format="faultv2-int8-causal-conv1d-v0", arch=ARCH, input_scale=scale,
                  convs=layers[:3], fc1=layers[3], fc2=head, classes=data.CLASSSETS[a.classset][0],
-                 training=dict(seed=a.seed, epochs=a.epochs, qat_epochs=a.qat_epochs, input_pct=a.input_pct,
+                 training=dict(seed=a.seed, epochs=a.epochs, aug_gain=a.aug_gain, early_stop=a.early_stop, qat_epochs=a.qat_epochs, input_pct=a.input_pct,
                                init_from=os.path.basename(a.init_from) if a.init_from else None,
                                exporter="v1-taps-reversed (ADR-0009)",
                                train_groups=sorted({r["group"] for r in train}),

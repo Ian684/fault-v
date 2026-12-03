@@ -25,6 +25,12 @@ def load_data(model):
         spec.loader.exec_module(sd)
         recs = sd.recordings("tune")[::400][:6]
         return [sd.quantize_signal(r["signal"], model["input_scale"]) for r in recs]
+    if model["arch"].get("dataset") == "paderborn":
+        spec = importlib.util.spec_from_file_location("pu", os.path.join(V2, "models", "paderborn", "data.py"))
+        pu = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pu)
+        recs = pu.recordings("tune")[::40][:6]
+        return [pu.quantize_signal(r["signal"][:4096 + 128], model["input_scale"]) for r in recs]
     import data as cd
     recs = cd.recordings("tune", model["arch"]["classset"])
     return [cd.quantize_signal(r["signal"][:4096 + 128], model["input_scale"]) for r in recs[:6]]

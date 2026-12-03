@@ -46,8 +46,8 @@ def load_file(path):
         raise KeyError(f"{path}: channels {sorted(ch)}")
     x = ch["vibration_1"].astype(np.float64)
     # 64 kHz for vibration and motor currents: Lessmeier et al., PHME 2016, p. 7 ("sampling rate of 64 kHz").
-    # File durations vary slightly (~4.00-4.10 s); vibration must stay sample-synchronous with phase current 1.
-    if len(x) != len(ch["phase_current_1"]) or not 250000 <= len(x) <= 270000:
+    # File durations vary (survey of all 1,280 files: 3.9-4.7 s); vibration must stay sample-synchronous with phase current 1.
+    if len(x) != len(ch["phase_current_1"]) or not 250000 <= len(x) <= 310000:
         raise ValueError(f"{path}: vibration length {len(x)} vs current {len(ch['phase_current_1'])}")
     return resample_poly(x, 1, 4)
 

@@ -37,6 +37,13 @@ def stream_for(model):
         spec.loader.exec_module(sd)
         s = sd.streams("tune", max_speakers=3)[1]
         return sd.quantize_signal(s["signal"][: 6 * sd.CLIP], model["input_scale"])
+    if model["arch"].get("dataset") == "paderborn":
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pu", os.path.join(V2, "models", "paderborn", "data.py"))
+        pu = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pu)
+        r = pu.recordings("tune")[100]
+        return pu.quantize_signal(r["signal"][:20000], model["input_scale"])
     import data as cd
     r = cd.recordings("tune", model["arch"]["classset"])[2]
     return cd.quantize_signal(r["signal"][:20000], model["input_scale"])
