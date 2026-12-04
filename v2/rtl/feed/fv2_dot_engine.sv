@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Fault-V 2.0 Alt-1 G0 microprototype: descriptor-driven decoupled DOT4 engine.
+// Fault-V 2.0 Alt-1 descriptor-driven decoupled DOT4 engine.
 //
 // One descriptor computes M outputs, each the signed INT8 dot product of G 32-bit words:
 //   out[m] = bias + sum_{i<G} dot4( A[a_base + m*a_stride + i], B[b_base + m*b_stride + i] )
@@ -7,17 +7,26 @@
 // pitch this covers Conv1D (one descriptor per output channel group) and Dense rows.
 //
 // Memory interface (word addresses): stream A on read port RA, stream B on read port RB, results on write port W.
-// Each read returns data exactly one cycle after the request (synchronous SRAM), which lets the engine issue one
-// A/B word pair per cycle with no handshake bubbles. The memory wrapper decides which physical macro port serves
-// each stream (see tb: A -> port0 of its bank, B -> port1 (read-only) of its bank, W -> port0 when free).
+// Each read returns data exactly one cycle after the request (synchronous SRAM). The wrapper maps streams to
+// macro ports (A -> port0, B -> port1 read-only, W -> port0 when free).
 // Accumulation is exact: G <= 1024 groups -> |sum| <= 1024*4*128*128 = 2^26 < 2^31.
+//
+// Descriptor contract (G2, E16): the descriptor is LATCHED at accept; inputs may change afterwards.
+//   cause 1 LENGTH : G or M outside 1..1024
+//   cause 2 RANGE  : any A, B or dst word outside [0, MEM_WORDS) (computed in widened arithmetic, no wrap)
+//   cause 3 OVERLAP: dst range intersects the A or B footprint [base, base + (M-1)*stride + G - 1]
+//   An invalid descriptor issues NO memory access; done fires next cycle with error=1 and the cause.
+// Abort (E15): `abort` while busy stops issue immediately, drops queued results, lets the fixed-latency read
+//   pipeline drain (no orphan responses), then fires done with aborted=1. Writes complete only up to and
+//   including the abort cycle; none afterwards.
 module fv2_dot_engine #(
     parameter int AW = 12,
+    parameter int MEM_WORDS = 1 << AW,
     parameter bit DUAL = 1   // 1: A and B read in the same cycle (two ports, M2); 0: one port, A then B (M1)
 ) (
     input  logic          clk, rst,
     // descriptor
-    input  logic          start,
+    input  logic          start, abort,
     input  logic [AW-1:0] a_base, b_base, dst_base,
     input  logic [AW-1:0] a_stride, b_stride,
     input  logic [10:0]   groups,     // G, 1..1024
@@ -25,6 +34,8 @@ module fv2_dot_engine #(
     input  logic [31:0]   bias,
     output logic          busy, done,
     output logic          accept,     // start accepted this cycle (never while the previous job's done is pending)
+    output logic          error, aborted,
+    output logic [1:0]    cause,
     // memory ports
     output logic          ra_en, rb_en,
     output logic [AW-1:0] ra_addr, rb_addr,
@@ -38,21 +49,34 @@ module fv2_dot_engine #(
     // verification visibility (no functional use)
     output logic [2:0]    dbg_q_count, dbg_inflight
 );
+    localparam int WW = AW + 24;   // wide enough for base + (M-1)*stride + G with M, G <= 1024 (no wrap)
+    // ---------------- descriptor validation (combinational on the inputs, used only at accept) ----------------
+    wire [WW-1:0] a_end = WW'(a_base) + WW'(outputs - 11'd1) * WW'(a_stride) + WW'(groups) - 1;
+    wire [WW-1:0] b_end = WW'(b_base) + WW'(outputs - 11'd1) * WW'(b_stride) + WW'(groups) - 1;
+    wire [WW-1:0] d_end = WW'(dst_base) + WW'(outputs) - 1;
+    wire bad_len = groups == 0 || groups > 11'd1024 || outputs == 0 || outputs > 11'd1024;
+    wire bad_range = a_end >= WW'(MEM_WORDS) || b_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS);
+    wire ov_a = WW'(dst_base) <= a_end && WW'(a_base) <= d_end;
+    wire ov_b = WW'(dst_base) <= b_end && WW'(b_base) <= d_end;
+    wire [1:0] chk = bad_len ? 2'd1 : bad_range ? 2'd2 : (ov_a || ov_b) ? 2'd3 : 2'd0;
+
+    // ---------------- latched descriptor ----------------
+    logic [10:0] g_r, m_r;
+    logic [AW-1:0] dst_r, as_r, bs_r;
+    logic [31:0] bias_r;
     // ---------------- issue stage ----------------
     logic [10:0] m, i;
     logic [AW-1:0] a_row, b_row;
-    logic issuing;
-    // result queue (depth 4) between accumulator and write port
+    logic issuing, aborting, err_pend;
     logic [31:0] q_data [4];
     logic [AW-1:0] q_addr [4];
     logic [2:0] q_count;
     logic [1:0] q_head, q_tail;
-    // in-flight outputs that will still need a queue slot: conservative stall if queue could overflow
     logic [2:0] inflight_outputs;
     wire q_full_soon = (q_count + inflight_outputs) >= 3'd4;
     logic phase;                 // M1 only: 0 = issue A read, 1 = issue B read of the same group
     logic [31:0] a_hold;         // M1 only: A word held until its B word arrives
-    wire grp_issue;              // the group's last read is issued this cycle (counters advance)
+    wire grp_issue;
     generate if (DUAL) begin : g_dual
         assign ra_en = issuing && !q_full_soon;
         assign rb_en = ra_en;
@@ -64,75 +88,87 @@ module fv2_dot_engine #(
     end endgenerate
     assign ra_addr = a_row + AW'(i);
     assign rb_addr = b_row + AW'(i);
-    wire last_i = (i == groups - 1);
-    wire last_m = (m == outputs - 1);
+    wire last_i = (i == g_r - 1);
+    wire last_m = (m == m_r - 1);
 
-    // ---------------- pipeline: s1 = memory data, s2 = products, s3 = pair sums ----------------
-    logic v1, l1; logic [AW-1:0] d1;   // valid, last-of-output, dst address
+    logic v1, l1; logic [AW-1:0] d1;
     logic v2, l2; logic [AW-1:0] d2;
     logic v3, l3; logic [AW-1:0] d3;
     logic signed [15:0] p2 [4];
     logic signed [17:0] s3;
     logic signed [31:0] acc;
     logic busy_q;
+    wire push = v3 && l3 && !aborting;
+    wire do_abort = abort && busy && !aborting;
 
     always_ff @(posedge clk) begin
         if (rst) begin
-            issuing <= 0; m <= 0; i <= 0; a_row <= 0; b_row <= 0; done <= 0;
+            issuing <= 0; aborting <= 0; err_pend <= 0; m <= 0; i <= 0; a_row <= 0; b_row <= 0; done <= 0;
             v1 <= 0; v2 <= 0; v3 <= 0; l1 <= 0; l2 <= 0; l3 <= 0; acc <= 0;
             q_count <= 0; q_head <= 0; q_tail <= 0; inflight_outputs <= 0; busy_q <= 0; phase <= 0; a_hold <= 0;
-            cnt_busy <= 0; cnt_issue <= 0; cnt_stall_wq <= 0;
+            cnt_busy <= 0; cnt_issue <= 0; cnt_stall_wq <= 0; error <= 0; aborted <= 0; cause <= 0;
+            g_r <= 1; m_r <= 1; dst_r <= 0; as_r <= 0; bs_r <= 0; bias_r <= 0;
         end else begin
             done <= 0;
             if (accept) begin
-                issuing <= 1; m <= 0; i <= 0; a_row <= a_base; b_row <= b_base; acc <= $signed(bias);
+                error <= chk != 0; cause <= chk; aborted <= 0;
                 cnt_busy <= 0; cnt_issue <= 0; cnt_stall_wq <= 0;
+                if (chk != 0) err_pend <= 1;               // no access at all; done next cycle
+                else begin
+                    issuing <= 1; m <= 0; i <= 0; a_row <= a_base; b_row <= b_base; acc <= $signed(bias);
+                    g_r <= groups; m_r <= outputs; dst_r <= dst_base; as_r <= a_stride; bs_r <= b_stride;
+                    bias_r <= bias;
+                end
+            end
+            if (err_pend) begin err_pend <= 0; done <= 1; end
+            if (do_abort) begin
+                issuing <= 0; aborting <= 1; aborted <= 1;
             end
             if (busy) cnt_busy <= cnt_busy + 1;
             if (issuing && q_full_soon) cnt_stall_wq <= cnt_stall_wq + 1;
-            // issue
-            v1 <= grp_issue; l1 <= grp_issue && last_i; d1 <= dst_base + AW'(m);
+            v1 <= grp_issue && !do_abort; l1 <= grp_issue && last_i; d1 <= dst_r + AW'(m);
             if (!DUAL) begin
                 if (ra_en) phase <= 1'b1;
-                if (rb_en) begin phase <= 1'b0; a_hold <= ra_data; end   // A data (read last cycle) is valid now
+                if (rb_en) begin phase <= 1'b0; a_hold <= ra_data; end
+                if (do_abort) phase <= 1'b0;
             end
-            if (grp_issue) begin
+            if (grp_issue && !do_abort) begin
                 cnt_issue <= cnt_issue + 1;
                 if (last_i) begin
                     i <= 0; m <= m + 1;
-                    a_row <= a_row + a_stride; b_row <= b_row + b_stride;
+                    a_row <= a_row + as_r; b_row <= b_row + bs_r;
                     if (last_m) issuing <= 0;
                 end else i <= i + 1;
             end
-            // s2: products of the word pair that arrived this cycle
             v2 <= v1; l2 <= l1; d2 <= d1;
             for (int k = 0; k < 4; k++)
                 p2[k] <= $signed(DUAL ? ra_data[k*8+:8] : a_hold[k*8+:8]) * $signed(rb_data[k*8+:8]);
-            // s3: reduce
             v3 <= v2; l3 <= l2; d3 <= d2;
             s3 <= p2[0] + p2[1] + p2[2] + p2[3];
-            // accumulate, emit on last
             if (v3) begin
                 if (l3) begin
-                    q_data[q_tail] <= acc + s3; q_addr[q_tail] <= d3; q_tail <= q_tail + 1;
-                    acc <= $signed(bias);
+                    if (push) begin q_data[q_tail] <= acc + s3; q_addr[q_tail] <= d3; q_tail <= q_tail + 1; end
+                    acc <= $signed(bias_r);
                 end else acc <= acc + s3;
             end
-            // queue occupancy and in-flight bookkeeping
-            q_count <= q_count + (v3 && l3) - (w_valid && w_ready);
-            inflight_outputs <= inflight_outputs + (grp_issue && last_i) - (v3 && l3);
-            if (w_valid && w_ready) q_head <= q_head + 1;
+            if (do_abort || aborting) begin
+                q_count <= 0; q_head <= q_tail; inflight_outputs <= 0;   // drop queued and future results
+            end else begin
+                q_count <= q_count + push - (w_valid && w_ready);
+                inflight_outputs <= inflight_outputs + (grp_issue && last_i) - (v3 && l3);
+                if (w_valid && w_ready) q_head <= q_head + 1;
+            end
+            if (aborting && !v1 && !v2 && !v3) aborting <= 0;        // read pipeline drained
             busy_q <= busy;
             if (busy_q && !busy) done <= 1;
         end
     end
-    assign w_valid = q_count != 0;
+    assign w_valid = q_count != 0 && !aborting;
     assign w_addr = q_addr[q_head];
     assign w_data = q_data[q_head];
-    // Found by BMC (G2): accepting start in the cycle busy falls let the previous job's done pulse (registered one
-    // cycle later) land inside the new job (stale completion). Start is now accepted only after done has fired.
-    assign accept = start && !busy && !busy_q;
+    // BMC (G2): start is accepted only after the previous job's done has fired (no stale completion).
+    assign accept = start && !busy && !busy_q && !err_pend && !done;
     assign dbg_q_count = q_count;
     assign dbg_inflight = inflight_outputs;
-    assign busy = issuing || v1 || v2 || v3 || q_count != 0 || inflight_outputs != 0;
+    assign busy = issuing || aborting || v1 || v2 || v3 || q_count != 0 || inflight_outputs != 0;
 endmodule

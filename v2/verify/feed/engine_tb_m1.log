@@ -2,8 +2,8 @@
 # xsim v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Thu Dec  3 21:45:37 2026
-# Process ID: 17100
+# Start of session at: Fri Dec  4 17:23:33 2026
+# Process ID: 11924
 # Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/sim
 # Command line: xsim.exe -log ..\engine_tb_m1.log -mode tcl -source {xsim.dir/tb_m1/xsim_script.tcl}
 # Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/sim/../engine_tb_m1.log
@@ -20,7 +20,21 @@ RESULT dual=0 case=conv_slide_A0_B1 G=8 M=64 groups_total=512 cycles=1030 cyc_pe
 RESULT dual=0 case=same_bank_A_B_bank0 G=16 M=16 groups_total=256 cycles=518 cyc_per_group=2.023 mac_per_cycle=1.977 issue=256 stall_wq=0 busy=516
 RESULT dual=0 case=dst_in_A_bank_conflict G=2 M=64 groups_total=128 cycles=262 cyc_per_group=2.047 mac_per_cycle=1.954 issue=128 stall_wq=0 busy=260
 RESULT dual=0 case=tiny_G1 G=1 M=64 groups_total=64 cycles=134 cyc_per_group=2.094 mac_per_cycle=1.910 issue=64 stall_wq=0 busy=132
+RESULT dual=0 case=boundary_end_exact G=4 M=8 groups_total=32 cycles=70 cyc_per_group=2.188 mac_per_cycle=1.829 issue=32 stall_wq=0 busy=68
+ERRCASE PASS len_G0 cause=1
+ERRCASE PASS len_M0 cause=1
+ERRCASE PASS len_G1025 cause=1
+ERRCASE PASS range_A_past_end cause=2
+ERRCASE PASS range_B_stride_wrap cause=2
+ERRCASE PASS range_dst_past_end cause=2
+ERRCASE PASS overlap_dst_in_A cause=3
+ERRCASE PASS overlap_dst_in_B cause=3
+LATCH checked
+ABORT PASS after=5 drain_cycles=4 writes_before=241
+ABORT PASS after=40 drain_cycles=5 writes_before=241
+ABORT PASS after=1 drain_cycles=3 writes_before=241
+RESULT dual=0 case=after_abort_reuse G=32 M=16 groups_total=512 cycles=1030 cyc_per_group=2.012 mac_per_cycle=1.988 issue=512 stall_wq=0 busy=1028
 DONE errors=0 PASS
-$finish called at time : 55795 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/tb_dot_engine.sv" Line 100
+$finish called at time : 69275 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed/tb_dot_engine.sv" Line 159
 exit
-INFO: [Common 17-206] Exiting xsim at Thu Dec  3 21:45:39 2026...
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 17:23:35 2026...
