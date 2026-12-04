@@ -24,11 +24,13 @@ CPU_PER_DESC = 90
 PIPE = 4          # engine fill/drain per descriptor (issue -> push)
 RQ_LAT = 4        # D1/D2 requant pipeline stages (latency only, fully pipelined)
 
+# (path, hop): speech uses the frozen primary hop 256 (ADR-0011; G4 first draft wrongly used 128, corrected in G5),
+# fault9 pilot 128 (as the 1.0 firmware measurements), Paderborn 128 (inside its frozen sweep 32..256)
 MODELS = {
-    "speech_flat_s1 (primary)": "models/speech_pilot/kws10_c/model_flat_s1.json",
-    "speech_gap_s2": "models/speech_pilot/kws10_c_qat/model_gap_s2.json",
-    "fault9_v1_gap_s2": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
-    "pu3_flat_s1": "models/paderborn/pu3_r1/model_flat_s1.json",
+    "speech_flat_s1 (primary)": ("models/speech_pilot/kws10_c/model_flat_s1.json", 256),
+    "speech_gap_s2": ("models/speech_pilot/kws10_c_qat/model_gap_s2.json", 256),
+    "fault9_v1_gap_s2": ("models/cwru_pilot/fault9_v1/model_gap_s2.json", 128),
+    "pu3_flat_s1": ("models/paderborn/pu3_r1/model_flat_s1.json", 128),
 }
 HOP = 128
 
@@ -70,7 +72,8 @@ def cost(L, cand):
 
 def main():
     res = {}
-    for name, p in MODELS.items():
+    global HOP
+    for name, (p, HOP) in MODELS.items():
         m = json.load(open(p))
         L = layers(m)
         res[name] = {c: cost(L, c) for c in ("D0", "D1", "D2")}
@@ -78,8 +81,8 @@ def main():
         for c, r in res[name].items():
             print(f"  {c}: MAC={r['macs']:.0f} engine={r['engine_cycles']:.0f} cyc ({r['mac_per_engine_cycle']:.2f} MAC/cyc) "
                   f"cpu={r['cpu_cycles']:.0f} cyc writes={r['writes']:.0f} desc={r['descriptors']:.1f}")
-    print(f"\nassumptions: CPU_PER_OUT={CPU_PER_OUT} CPU_PER_DESC={CPU_PER_DESC} PIPE={PIPE} RQ_LAT={RQ_LAT} HOP={HOP}")
-    json.dump(dict(assumptions=dict(CPU_PER_OUT=CPU_PER_OUT, CPU_PER_DESC=CPU_PER_DESC, PIPE=PIPE, RQ_LAT=RQ_LAT, HOP=HOP),
+    print(f"\nassumptions: CPU_PER_OUT={CPU_PER_OUT} CPU_PER_DESC={CPU_PER_DESC} PIPE={PIPE} RQ_LAT={RQ_LAT} hops per model in MODELS")
+    json.dump(dict(assumptions=dict(CPU_PER_OUT=CPU_PER_OUT, CPU_PER_DESC=CPU_PER_DESC, PIPE=PIPE, RQ_LAT=RQ_LAT, hops={k: v[1] for k, v in MODELS.items()}),
                    results=res), open(sys.argv[1] if len(sys.argv) > 1 else "g4_dataflow_model.json", "w"), indent=1)
 
 

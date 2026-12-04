@@ -9,6 +9,7 @@ module tb_engine2 #(parameter int P = 1);
     logic clk = 0; always #5 clk = ~clk;
     logic rst = 1, start = 0, abort = 0;
     logic [AW-1:0] a_base, b_base, dst_base, a_stride, b_stride, bias_base;
+    logic [AW:0] b_lim = 0, b_wrap = 0;   // linear B (ring mode is exercised through fv2_seq, G5)
     logic [10:0] groups, outputs; logic [31:0] bias; logic bias_tbl, rq, relu; logic [15:0] rq_m; logic [4:0] rq_sh;
     wire busy, done, accept, error, aborted; wire [2:0] cause;
     wire [P-1:0] ra_en; wire [P*AW-1:0] ra_addr; logic [P*32-1:0] ra_data;

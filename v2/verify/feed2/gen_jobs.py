@@ -24,7 +24,7 @@ from oracle import Oracle, relu_rqnt8, rqnt8  # noqa: E402
 
 AW = 14
 MEM_WORDS = 1 << AW
-HOP = 128
+HOP = 128   # overridden by --hop; frozen hops: speech primary 256 (ADR-0011), fault9 pilot 128
 
 
 def pack(vals):
@@ -217,7 +217,11 @@ def main():
     out, P, mpath, spath = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
     os.makedirs(out, exist_ok=True)
     mem = Mem(P)
-    meta = dict(P=P, model=mpath, stream=spath)
+    global HOP
+    for a in sys.argv:
+        if a.startswith("--hop="):
+            HOP = int(a.split("=")[1])
+    meta = dict(P=P, model=mpath, stream=spath, hop=HOP)
     if mpath != "none":
         model = json.load(open(mpath))
         W = model["arch"]["window"]

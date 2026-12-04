@@ -7,6 +7,8 @@
 //     P = 1: W(c,i) = A[a_base + c*a_stride + i],                         X(c,i) = B[b_base + c*b_stride + i]
 //     P = 4: W(c,i) = A[a_base + (c/4)*a_stride + 4*i + (c%4)] (lane-interleaved weights: the 4 lane reads of one
 //            cycle hit 4 different banks addr%4), X(c,i) = B[b_base + (c/4)*b_stride + i] (one input word broadcast)
+//   Ring mode for B (G5, ADR-0020): if b_wrap != 0, B is a ring occupying [b_lim - b_wrap, b_lim); a B address that
+//     reaches b_lim wraps to the ring start. Requires b_stride = 0, G <= b_wrap, b_base inside the ring (else RANGE).
 //   rq = 0: raw int32 acc[c] written to dst_base + c.
 //   rq = 1: y = rqnt8(acc, rq_m, rq_sh) (exact acc*M, round half away from zero, clamp int8), ReLU if relu = 1;
 //           four consecutive outputs packed little-endian into one word written to dst_base + c/4 (unused bytes 0).
@@ -25,6 +27,7 @@ module fv2_dot_engine2 #(
     input  logic            clk, rst,
     input  logic            start, abort,
     input  logic [AW-1:0]   a_base, b_base, dst_base, a_stride, b_stride, bias_base,
+    input  logic [AW:0]     b_lim, b_wrap,          // B ring end (exclusive) and size in words; b_wrap = 0: linear
     input  logic [10:0]     groups, outputs,
     input  logic [31:0]     bias,
     input  logic            bias_tbl, rq, relu,
@@ -56,9 +59,15 @@ module fv2_dot_engine2 #(
     wire [WW-1:0] t_end = WW'(bias_base) + WW'(outputs) - 1;
     wire [WW-1:0] d_end = WW'(dst_base) + (rq ? WW'((outputs + 11'd3) >> 2) : WW'(outputs)) - 1;
     wire bad_len   = groups == 0 || groups > 11'd1024 || outputs == 0 || outputs > 11'd1024;
-    wire bad_range = a_end >= WW'(MEM_WORDS) || b_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS) ||
+    wire ring = b_wrap != 0;
+    wire [AW:0] ring_lo = b_lim - b_wrap;
+    wire bad_ring = ring && (b_lim > (AW+1)'(MEM_WORDS) || b_wrap > b_lim || (AW+1)'(b_base) < ring_lo ||
+                             (AW+1)'(b_base) >= b_lim || (AW+1)'(groups) > b_wrap || groups > 11'd1024 || b_stride != 0);
+    wire [WW-1:0] bf_lo = ring ? WW'(ring_lo) : WW'(b_base);            // B footprint
+    wire [WW-1:0] bf_hi = ring ? WW'(b_lim) - 1 : b_end;
+    wire bad_range = (!ring && b_end >= WW'(MEM_WORDS)) || bad_ring || a_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS) ||
                      (bias_tbl && t_end >= WW'(MEM_WORDS));
-    wire ov = (WW'(dst_base) <= a_end && WW'(a_base) <= d_end) || (WW'(dst_base) <= b_end && WW'(b_base) <= d_end) ||
+    wire ov = (WW'(dst_base) <= a_end && WW'(a_base) <= d_end) || (WW'(dst_base) <= bf_hi && bf_lo <= d_end) ||
               (bias_tbl && WW'(dst_base) <= t_end && WW'(bias_base) <= d_end);
     wire bad_align = (P == 4) && (a_base[1:0] != 0 || a_stride[1:0] != 0 || (bias_tbl && bias_base[1:0] != 0));
     wire [2:0] chk = bad_len ? 3'd1 : bad_range ? 3'd2 : ov ? 3'd3 : bad_align ? 3'd4 : 3'd0;
@@ -75,6 +84,7 @@ module fv2_dot_engine2 #(
     logic issuing, aborting, err_pend, busy_q, ph_bias;
     logic [10:0] mg, i;
     logic [AW-1:0] a_row, b_row;
+    logic [AW:0] blim_r, bwrap_r;
     logic [3:0] q_count, inflight;
     wire [4:0] pushw = rq_r ? 5'd1 : 5'(P);
     // stall unless the queue can hold the pushes of every in-flight group plus the one being issued
@@ -92,7 +102,8 @@ module fv2_dot_engine2 #(
         else ra_addr[k*AW +: AW] = a_row + AW'(i);
     end
     assign rb_en = step && !is_bias;
-    assign rb_addr = b_row + AW'(i);
+    wire [AW:0] b_sum = (AW+1)'(b_row) + (AW+1)'(i);
+    assign rb_addr = (bwrap_r != 0 && b_sum >= blim_r) ? AW'(b_sum - bwrap_r) : AW'(b_sum);
     wire do_abort = abort && busy && !aborting;
     wire data_last = step && !is_bias && last_i;         // last data cycle of a channel group
 
@@ -164,7 +175,7 @@ module fv2_dot_engine2 #(
     always_ff @(posedge clk) begin
         if (rst) begin
             issuing <= 0; aborting <= 0; err_pend <= 0; busy_q <= 0; done <= 0; error <= 0; aborted <= 0; cause <= 0;
-            ph_bias <= 0; mg <= 0; i <= 0; a_row <= 0; b_row <= 0; q_count <= 0; inflight <= 0; q_head <= 0; q_tail <= 0;
+            ph_bias <= 0; mg <= 0; i <= 0; a_row <= 0; b_row <= 0; blim_r <= 0; bwrap_r <= 0; q_count <= 0; inflight <= 0; q_head <= 0; q_tail <= 0;
             v1 <= 0; v2 <= 0; v3 <= 0; r1 <= 0; r2 <= 0; r3 <= 0; r4 <= 0; pk <= 0;
             cnt_busy <= 0; cnt_issue <= 0; cnt_bias <= 0; cnt_stall_wq <= 0;
             g_r <= 1; m_r <= 1; dst_r <= 0; as_r <= 0; bs_r <= 0; bb_r <= 0; bias_r <= 0; tbl_r <= 0; rq_r <= 0;
@@ -178,6 +189,7 @@ module fv2_dot_engine2 #(
                 if (chk != 0) err_pend <= 1;
                 else begin
                     issuing <= 1; mg <= 0; i <= 0; a_row <= a_base; b_row <= b_base; ph_bias <= bias_tbl; pk <= 0;
+                    blim_r <= b_lim; bwrap_r <= b_wrap;
                     g_r <= groups; m_r <= outputs; dst_r <= dst_base; as_r <= a_stride; bs_r <= b_stride;
                     bb_r <= bias_base; bias_r <= bias_tbl ? 32'd0 : bias; tbl_r <= bias_tbl; rq_r <= rq; relu_r <= relu;
                     rqm_r <= $signed(rq_m); rqsh_r <= rq_sh;

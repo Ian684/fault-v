@@ -21,7 +21,7 @@ All PASS rows are self-assessed and await independent review.
 - **Host CPU pipelined:** `rtl/v1_zmmul_p`, ~56 -> ~90 MHz OOC, at +1.6% B1 cycles. It now beats PicoRV32 per window at each core's own clock: 3.11 vs 4.10 ms GAP, 4.04 vs 6.25 ms flat. All differential tests, regressions and mutants pass.
 - **New engine `fv2_dot_engine2`:** bias table + RQNT8 + ReLU + int8 pack fused in; P=1 is D1, P=4 is D2.
   - Bit-exact on 2 frozen models plus a 1,174-word extreme set; 7/7 mutants killed.
-  - Primary model, per hop: 8.6k cycles (D1) / 2.3k cycles (D2).
+  - Primary model, per frozen hop of 256: 14.3k cycles (D1) / 3.9k cycles (D2) (first draft used hop 128; corrected in G5).
   - D1 chosen; P stays a G7 design-space knob.
   - One RTL bug found and fixed (P=4 queue index did not wrap).
 

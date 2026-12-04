@@ -1,6 +1,7 @@
 # ADR-0019: G4 — CPU pipelining and dataflow candidates (D0 / D1 / D2)
 
 - **Date:** 2026-12-04
+- **Correction (2026-12-04, G5):** the first version of this ADR used hop 128 for the speech model. The frozen primary hop is **256 samples = 32 ms at 8 kHz** (ADR-0011, `freeze_g1.json`). The speech numbers below are re-measured at hop 256, and the real-time budget is restated. The decision does not change.
 - **Status:** ACCEPTED. The engine default is D1. D2 is kept as a parameter (`P=4`) for the G7 SoC design-space exploration.
 
 ## 1. CPU: removing the single-cycle multiply paths (follow-up required by ADR-0018)
@@ -35,9 +36,9 @@ This reverses the G3 negative finding. At its own clock, the 2.0 host core is no
 
 ## 2. Dataflow candidates (E21)
 
-The analytic model (`scripts/g4_dataflow_model.py`, THEORETICAL, assumptions printed) gives the per-hop work of the frozen models. On the primary speech model:
-- One hop is about 30k MACs, which D0 does in about 7.9k engine cycles.
-- The CPU work around the MACs dominates: requant, ReLU and int8 store of every output, about 33.7k cycles under the stated CPU assumptions.
+The analytic model (`scripts/g4_dataflow_model.py`, THEORETICAL, assumptions printed) gives the per-hop work of the frozen models. On the primary speech model at hop 256:
+- One hop is about 52k MACs, which D0 does in about 13.4k engine cycles.
+- The CPU work around the MACs dominates: requant, ReLU and int8 store of every output, about 58.9k cycles under the stated CPU assumptions.
 
 So the candidates attack the work **around** the MACs as well as the MACs themselves:
 
@@ -63,10 +64,10 @@ So the candidates attack the work **around** the MACs as well as the MACs themse
 
 | Model | D1 engine cycles | D1 MAC/cycle (util) | D2 engine cycles | D2 MAC/cycle (util) | Writes |
 |---|---|---|---|---|---|
-| speech flat s1 (primary) | 8,608 | 3.71 (92.7%) | 2,333 | 13.68 (85.5%) | 106 |
+| speech flat s1 (primary), hop 256 | 14,282 | 3.67 (91.7%) | 3,904 | 13.42 (83.9%) | 194 |
 | fault9_v1 GAP s2 | 3,521 | 2.95 (73.7%) | 1,236 | 8.40 (52.5%) | 121 |
 
-The analytic model predicted 8,158 / 2,174 cycles for speech, within 5.5% / 7% of the measurement. Utilization while issuing is 99.5–100%. All losses are per-descriptor fill, drain and requant latency plus bias cycles, so they concentrate in small-G layers (fault9 conv1, G = 2: 47% for D1, 24% for D2). Write-queue stalls: 0 (D1), 2–4 cycles (D2).
+The analytic model predicted 14,186 / 3,804 cycles for speech, within 0.7% / 2.6% of the measurement. Utilization while issuing is 99.5–100%. All losses are per-descriptor fill, drain and requant latency plus bias cycles, so they concentrate in small-G layers (fault9 conv1, G = 2: 47% for D1, 24% for D2). Write-queue stalls: 0 (D1), 2–4 cycles (D2).
 
 ## 3. Pareto and decision
 
@@ -77,14 +78,14 @@ Per hop on the primary model:
 
 | | engine + CPU cycles | engine LUT | (core + engine) LUT × cycles |
 |---|---|---|---|
-| D0 | ~7.9k + ~33.7k = ~41.6k | 725 | 141 M |
-| D1 | 8.6k + ~2.0k = ~10.6k | 1,272 | 42 M |
-| D2 | 2.3k + ~2.0k = ~4.4k | 4,601 | 32 M |
+| D0 | ~13.4k + ~58.9k = ~72.3k | 725 | 246 M |
+| D1 | 14.3k + ~3.9k = ~18.2k | 1,272 | 72 M |
+| D2 | 3.9k + ~3.9k = ~7.8k | 4,601 | 57 M |
 
 - D0 is dominated by D1.
 - D1 and D2 are both Pareto points.
 - D2 needs a 4-bank interleaved weight memory, which is a change to the SoC memory system. D1 needs nothing beyond the existing dual-port feed.
-- Every candidate uses far less than the real-time budget: a 16 kHz, hop-128 frame is 8 ms, about 720k cycles at 90 MHz. So the gain shows up as active duty cycle (energy), not feasibility.
+- Every candidate uses far less than the real-time budget: a hop is 32 ms at 8 kHz, about 2.9M cycles at 90 MHz. So the gain shows up as active duty cycle (energy), not feasibility.
 
 **Decision:**
 - Integrate **D1** in G5/G7.
@@ -96,6 +97,6 @@ Per hop on the primary model:
 - **Testbench bug (fixed):** one RANGE error case used a valid footprint (G=1, `a_stride` 0).
 - **Limit — GAP fc1:** it stays on the CPU in this architecture, because the frame sum does not fit int8.
 - **Limit — CPU costs:** the CPU-side costs of D1/D2 are modelled, not measured. G7 measures them in the SoC.
-- **Limit — speech input:** the speech job set uses a seeded pseudo-random int8 stream. Numerics do not depend on the data, and the CWRU set uses the real stream.
+- **Limit — speech input:** the speech job set (one hop of 256 samples: 32 + 8 + 1 conv positions, fc1, fc2) uses a seeded pseudo-random int8 stream. Numerics do not depend on the data, and the CWRU set uses the real stream.
 - **Limit — formal:** the engine2 formal harness (P1–P8 style) has not been written yet. It is tracked for G5.
 - **Next optimisation:** a multi-position descriptor or descriptor FIFO to amortise per-descriptor fill/drain in small-G layers.
