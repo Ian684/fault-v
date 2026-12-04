@@ -14,7 +14,7 @@ module tb_fw;
         .halt_cause(halt_cause), .fault_pc(fault_pc), .fault_addr(fault_addr), .pc(), .state(), .retire_valid(),
         .retire_rd_we(), .retire_pc(), .retire_instruction(), .retire_rd_data(), .retire_rd_addr());
     logic [31:0] imem [0:4095], dmem [0:4095];
-    string fi, fd; integer nwin, gout, nimem;
+    string fi, fd; integer nwin, gout, nimem; longint maxcyc;
     longint cycle = 0, last_ts = 0; integer retired = 0;
     always @(posedge clk) if (!rst) begin cycle <= cycle + 1; if (dut.retire_valid) retired <= retired + 1; end
     logic [31:0] prev_status = 0;
@@ -39,8 +39,9 @@ module tb_fw;
             integer af, n;
             af = $fopen("fw_args.txt", "r");
             if (af == 0) $fatal(1, "fw_args.txt missing");
-            n = $fscanf(af, "%s %s %d %d %d", fi, fd, nwin, gout, nimem);
-            if (n != 5) $fatal(1, "fw_args.txt format");
+            n = $fscanf(af, "%s %s %d %d %d %d", fi, fd, nwin, gout, nimem, maxcyc);
+            if (n == 5) maxcyc = 60000000;   // optional 6th field: cycle cap (default unchanged)
+            else if (n != 6) $fatal(1, "fw_args.txt format");
             $fclose(af);
         end
         for (int k = 0; k < 4096; k++) begin imem[k] = 32'h00100073; dmem[k] = 0; end  // unused IMEM = EBREAK
@@ -54,7 +55,7 @@ module tb_fw;
         boot_valid = 0; repeat (3) @(posedge clk); @(negedge clk); rst = 0;
         fork
             begin wait (halted); end
-            begin repeat (60000000) @(posedge clk); $display("TIMEOUT"); end
+            begin repeat (maxcyc) @(posedge clk); $display("TIMEOUT"); end
         join_any
         #1;
         $display("HALT cause=%0d status=%0d cycles=%0d retired=%0d fault_pc=%h fault_addr=%h", halt_cause, program_status,

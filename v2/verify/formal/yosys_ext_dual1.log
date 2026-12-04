@@ -1,0 +1,811 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv -formal ../../rtl/feed/fv2_dot_engine.sv fv2_dot_engine_formal.sv; chparam -set DUAL 1 fv2_dot_engine_formal; prep -top fv2_dot_engine_formal; async2sync; dffunmap; write_smt2 -wires ext_dual1.smt2' --
+
+1. Executing Verilog-2005 frontend: ../../rtl/feed/fv2_dot_engine.sv
+Parsing formal SystemVerilog input from `../../rtl/feed/fv2_dot_engine.sv' to AST representation.
+Generating RTLIL representation for module `\fv2_dot_engine'.
+Warning: Replacing memory \p2 with list of registers. See ../../rtl/feed/fv2_dot_engine.sv:150
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fv2_dot_engine_formal.sv
+Parsing formal SystemVerilog input from `fv2_dot_engine_formal.sv' to AST representation.
+Generating RTLIL representation for module `\fv2_dot_engine_formal'.
+Successfully finished Verilog frontend.
+Parameter \DUAL = 1
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\fv2_dot_engine_formal'.
+Parameter \DUAL = 1
+Generating RTLIL representation for module `$paramod\fv2_dot_engine_formal\DUAL=32'00000000000000000000000000000001'.
+
+4. Executing PREP pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \fv2_dot_engine_formal
+Used module:     \fv2_dot_engine
+Parameter \AW = 6
+Parameter \DUAL = 1'1
+
+4.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fv2_dot_engine'.
+Parameter \AW = 6
+Parameter \DUAL = 1'1
+Generating RTLIL representation for module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+Warning: Replacing memory \p2 with list of registers. See ../../rtl/feed/fv2_dot_engine.sv:150
+
+4.1.3. Analyzing design hierarchy..
+Top module:  \fv2_dot_engine_formal
+Used module:     $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1
+
+4.1.4. Analyzing design hierarchy..
+Top module:  \fv2_dot_engine_formal
+Used module:     $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1
+Removing unused module `\fv2_dot_engine'.
+Removed 1 unused modules.
+Module fv2_dot_engine_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+Cleaned up 1 empty switch.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$fv2_dot_engine_formal.sv:40$312 in module fv2_dot_engine_formal.
+Marked 7 switch rules as full_case in process $proc$../../rtl/feed/fv2_dot_engine.sv:109$457 in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 20 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:33$400'.
+  Set init value: \init = 1'1
+Found init rule in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$401'.
+  Set init value: $formal$fv2_dot_engine_formal.sv:68$288_EN = 1'0
+Found init rule in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$403'.
+  Set init value: $formal$fv2_dot_engine_formal.sv:69$289_EN = 1'0
+Found init rule in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$405'.
+  Set init value: $formal$fv2_dot_engine_formal.sv:70$290_EN = 1'0
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~30 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:34$311'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+     1/8: $0\took_abort[0:0]
+     2/8: $0\job[0:0]
+     3/8: $0\m_job[10:0]
+     4/8: $0\g_job[10:0]
+     5/8: $0\dones[7:0]
+     6/8: $0\accepts[7:0]
+     7/8: $0\issued_groups[7:0]
+     8/8: $0\writes[7:0]
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+     1/12: $0$formal$fv2_dot_engine_formal.sv:59$282_EN[0:0]$333
+     2/12: $0$formal$fv2_dot_engine_formal.sv:59$282_CHECK[0:0]$332
+     3/12: $0$formal$fv2_dot_engine_formal.sv:60$283_EN[0:0]$335
+     4/12: $0$formal$fv2_dot_engine_formal.sv:60$283_CHECK[0:0]$334
+     5/12: $0$formal$fv2_dot_engine_formal.sv:62$284_EN[0:0]$337
+     6/12: $0$formal$fv2_dot_engine_formal.sv:62$284_CHECK[0:0]$336
+     7/12: $0$formal$fv2_dot_engine_formal.sv:63$285_EN[0:0]$339
+     8/12: $0$formal$fv2_dot_engine_formal.sv:63$285_CHECK[0:0]$338
+     9/12: $0$formal$fv2_dot_engine_formal.sv:64$286_EN[0:0]$341
+    10/12: $0$formal$fv2_dot_engine_formal.sv:64$286_CHECK[0:0]$340
+    11/12: $0$formal$fv2_dot_engine_formal.sv:64$287_EN[0:0]$343
+    12/12: $0$formal$fv2_dot_engine_formal.sv:64$287_CHECK[0:0]$342
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+     1/6: $0$formal$fv2_dot_engine_formal.sv:68$288_EN[0:0]$367
+     2/6: $0$formal$fv2_dot_engine_formal.sv:68$288_CHECK[0:0]$366
+     3/6: $0$formal$fv2_dot_engine_formal.sv:69$289_EN[0:0]$369
+     4/6: $0$formal$fv2_dot_engine_formal.sv:69$289_CHECK[0:0]$368
+     5/6: $0$formal$fv2_dot_engine_formal.sv:70$290_EN[0:0]$371
+     6/6: $0$formal$fv2_dot_engine_formal.sv:70$290_CHECK[0:0]$370
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:33$400'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$401'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$403'.
+Creating decoders for process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$405'.
+Creating decoders for process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+     1/67: $4$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$507
+     2/67: $4$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_DATA[5:0]$508
+     3/67: $4$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_ADDR[1:0]$509
+     4/67: $4$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$510
+     5/67: $4$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_DATA[31:0]$511
+     6/67: $4$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_ADDR[1:0]$512
+     7/67: $3$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_ADDR[1:0]$506
+     8/67: $3$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_DATA[31:0]$505
+     9/67: $3$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$504
+    10/67: $3$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_ADDR[1:0]$503
+    11/67: $3$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_DATA[5:0]$502
+    12/67: $3$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$501
+    13/67: $2$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_ADDR[1:0]$500
+    14/67: $2$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_DATA[31:0]$499
+    15/67: $2$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$498
+    16/67: $2$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_ADDR[1:0]$497
+    17/67: $2$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_DATA[5:0]$496
+    18/67: $2$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$495
+    19/67: $0\busy_q[0:0]
+    20/67: $0\inflight_outputs[2:0]
+    21/67: $0\q_count[2:0]
+    22/67: $0\l3[0:0]
+    23/67: $0\l2[0:0]
+    24/67: $0\l1[0:0]
+    25/67: $0\v3[0:0]
+    26/67: $0\v2[0:0]
+    27/67: $0\v1[0:0]
+    28/67: $0\done[0:0]
+    29/67: $1$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_ADDR[1:0]$471
+    30/67: $1$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_DATA[31:0]$470
+    31/67: $1$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$469
+    32/67: $1$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_ADDR[1:0]$468
+    33/67: $1$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_DATA[5:0]$467
+    34/67: $1$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$466
+    35/67: $1$fordecl_block$1.k[31:0]$465
+    36/67: $0\p2[3][15:0]
+    37/67: $0\p2[2][15:0]
+    38/67: $0\p2[1][15:0]
+    39/67: $0\p2[0][15:0]
+    40/67: $0\acc[31:0]
+    41/67: $0\s3[17:0]
+    42/67: $0\d3[5:0]
+    43/67: $0\d2[5:0]
+    44/67: $0\d1[5:0]
+    45/67: $0\a_hold[31:0]
+    46/67: $0\phase[0:0]
+    47/67: $0\q_tail[1:0]
+    48/67: $0\q_head[1:0]
+    49/67: $0\err_pend[0:0]
+    50/67: $0\aborting[0:0]
+    51/67: $0\issuing[0:0]
+    52/67: $0\b_row[5:0]
+    53/67: $0\a_row[5:0]
+    54/67: $0\i[10:0]
+    55/67: $0\m[10:0]
+    56/67: $0\bias_r[31:0]
+    57/67: $0\bs_r[5:0]
+    58/67: $0\as_r[5:0]
+    59/67: $0\dst_r[5:0]
+    60/67: $0\m_r[10:0]
+    61/67: $0\g_r[10:0]
+    62/67: $0\cnt_stall_wq[31:0]
+    63/67: $0\cnt_issue[31:0]
+    64/67: $0\cnt_busy[31:0]
+    65/67: $0\cause[1:0]
+    66/67: $0\aborted[0:0]
+    67/67: $0\error[0:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:29$280_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:29$280_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:30$281_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:30$281_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:59$282_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:59$282_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:60$283_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:60$283_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:62$284_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:62$284_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:63$285_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:63$285_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:64$286_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:64$286_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:64$287_CHECK' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+No latch inferred for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:64$287_EN' from process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fv2_dot_engine_formal.\init' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:34$311'.
+  created $dff cell `$procdff$1129' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\writes' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1130' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\issued_groups' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1131' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\accepts' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1132' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\dones' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1133' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\g_job' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1134' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\m_job' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1135' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\job' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1136' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\took_abort' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+  created $dff cell `$procdff$1137' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\last_wdata' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+  created $dff cell `$procdff$1138' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\last_waddr' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+  created $dff cell `$procdff$1139' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\last_stall' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+  created $dff cell `$procdff$1140' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.\abort_seen' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+  created $dff cell `$procdff$1141' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:68$288_CHECK' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1142' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:68$288_EN' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1143' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:69$289_CHECK' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1144' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:69$289_EN' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1145' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:70$290_CHECK' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1146' with positive edge clock.
+Creating register for signal `\fv2_dot_engine_formal.$formal$fv2_dot_engine_formal.sv:70$290_EN' using process `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+  created $dff cell `$procdff$1147' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\done' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1148' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\error' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1149' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\aborted' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1150' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\cause' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1151' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\cnt_busy' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1152' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\cnt_issue' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1153' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\cnt_stall_wq' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1154' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\g_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1155' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\m_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1156' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\dst_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1157' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\as_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1158' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\bs_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1159' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\bias_r' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1160' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\m' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1161' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\i' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1162' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\a_row' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1163' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\b_row' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1164' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\issuing' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1165' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\aborting' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1166' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\err_pend' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1167' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\q_count' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1168' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\q_head' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1169' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\q_tail' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1170' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\inflight_outputs' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1171' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\phase' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1172' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\a_hold' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1173' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\v1' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1174' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\l1' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1175' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\d1' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1176' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\v2' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1177' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\l2' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1178' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\d2' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1179' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\v3' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1180' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\l3' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1181' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\d3' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1182' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\s3' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1183' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\acc' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1184' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\busy_q' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1185' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$fordecl_block$1.k' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1186' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\p2[0]' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1187' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\p2[1]' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1188' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\p2[2]' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1189' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.\p2[3]' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1190' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1191' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_DATA' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1192' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_ADDR' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1193' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1194' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_DATA' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1195' with positive edge clock.
+Creating register for signal `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_ADDR' using process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+  created $dff cell `$procdff$1196' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$304'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:34$311'.
+Found and cleaned up 6 empty switches in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:40$312'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:54$319'.
+Found and cleaned up 4 empty switches in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$331'.
+Found and cleaned up 3 empty switches in `\fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:67$365'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:33$400'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$401'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$403'.
+Removing empty process `fv2_dot_engine_formal.$proc$fv2_dot_engine_formal.sv:0$405'.
+Found and cleaned up 17 empty switches in `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+Removing empty process `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$proc$../../rtl/feed/fv2_dot_engine.sv:109$457'.
+Cleaned up 30 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv2_dot_engine_formal.
+<suppressed ~14 debug messages>
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+<suppressed ~7 debug messages>
+
+4.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fv2_dot_engine_formal.
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+
+4.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Removed 14 unused cells and 388 unused wires.
+<suppressed ~18 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1...
+Checking module fv2_dot_engine_formal...
+Found and reported 0 problems.
+
+4.6. Executing OPT pass (performing simple optimizations).
+
+4.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Optimizing module fv2_dot_engine_formal.
+
+4.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\fv2_dot_engine_formal'.
+<suppressed ~36 debug messages>
+Removed a total of 21 cells.
+
+4.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$960: \err_pend -> 1'0
+      Replacing known input bits on port A of cell $procmux$958: \err_pend -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$675.
+    dead port 2/2 on $mux $procmux$677.
+    dead port 1/2 on $mux $procmux$680.
+    dead port 2/2 on $mux $procmux$687.
+    dead port 2/2 on $mux $procmux$689.
+    dead port 1/2 on $mux $procmux$692.
+    dead port 2/2 on $mux $procmux$699.
+    dead port 2/2 on $mux $procmux$701.
+    dead port 1/2 on $mux $procmux$704.
+    dead port 2/2 on $mux $procmux$711.
+    dead port 2/2 on $mux $procmux$713.
+    dead port 1/2 on $mux $procmux$716.
+    dead port 2/2 on $mux $procmux$723.
+    dead port 2/2 on $mux $procmux$725.
+    dead port 1/2 on $mux $procmux$728.
+    dead port 2/2 on $mux $procmux$735.
+    dead port 2/2 on $mux $procmux$737.
+    dead port 1/2 on $mux $procmux$740.
+    dead port 2/2 on $mux $procmux$746.
+    dead port 1/2 on $mux $procmux$749.
+    dead port 2/2 on $mux $procmux$755.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 2/2 on $mux $procmux$764.
+    dead port 1/2 on $mux $procmux$767.
+    dead port 2/2 on $mux $procmux$773.
+    dead port 1/2 on $mux $procmux$776.
+    dead port 2/2 on $mux $procmux$782.
+    dead port 1/2 on $mux $procmux$785.
+    dead port 2/2 on $mux $procmux$791.
+    dead port 1/2 on $mux $procmux$794.
+    dead port 1/2 on $mux $procmux$800.
+    dead port 1/2 on $mux $procmux$806.
+    dead port 1/2 on $mux $procmux$812.
+    dead port 1/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$824.
+    dead port 1/2 on $mux $procmux$830.
+Running muxtree optimizer on module \fv2_dot_engine_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 36 multiplexer ports.
+<suppressed ~78 debug messages>
+
+4.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+    Consolidated identical input bits for $mux cell $procmux$673:
+      Old ports: A=6'000000, B=6'111111, Y=$procmux$673_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$673_Y [0]
+      New connections: $procmux$673_Y [5:1] = { $procmux$673_Y [0] $procmux$673_Y [0] $procmux$673_Y [0] $procmux$673_Y [0] $procmux$673_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$709:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$709_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$709_Y [0]
+      New connections: $procmux$709_Y [31:1] = { $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] $procmux$709_Y [0] }
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+    Consolidated identical input bits for $mux cell $procmux$762:
+      Old ports: A=0, B=$4$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$510, Y=$procmux$762_Y
+      New ports: A=1'0, B=$procmux$709_Y [0], Y=$procmux$762_Y [0]
+      New connections: $procmux$762_Y [31:1] = { $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$789:
+      Old ports: A=6'000000, B=$4$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$507, Y=$procmux$789_Y
+      New ports: A=1'0, B=$procmux$673_Y [0], Y=$procmux$789_Y [0]
+      New connections: $procmux$789_Y [5:1] = { $procmux$789_Y [0] $procmux$789_Y [0] $procmux$789_Y [0] $procmux$789_Y [0] $procmux$789_Y [0] }
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+    Consolidated identical input bits for $mux cell $procmux$809:
+      Old ports: A=0, B=$3$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$504, Y=$procmux$809_Y
+      New ports: A=1'0, B=$procmux$762_Y [0], Y=$procmux$809_Y [0]
+      New connections: $procmux$809_Y [31:1] = { $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] $procmux$809_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$827:
+      Old ports: A=6'000000, B=$3$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$501, Y=$procmux$827_Y
+      New ports: A=1'0, B=$procmux$789_Y [0], Y=$procmux$827_Y [0]
+      New connections: $procmux$827_Y [5:1] = { $procmux$827_Y [0] $procmux$827_Y [0] $procmux$827_Y [0] $procmux$827_Y [0] $procmux$827_Y [0] }
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+    Consolidated identical input bits for $mux cell $procmux$879:
+      Old ports: A=$2$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$498, B=0, Y=$0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462
+      New ports: A=$procmux$809_Y [0], B=1'0, Y=$0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0]
+      New connections: $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [31:1] = { $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] $0$memwr$\q_data$../../rtl/feed/fv2_dot_engine.sv:155$407_EN[31:0]$462 [0] }
+    Consolidated identical input bits for $mux cell $procmux$888:
+      Old ports: A=$2$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$495, B=6'000000, Y=$0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459
+      New ports: A=$procmux$827_Y [0], B=1'0, Y=$0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0]
+      New connections: $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [5:1] = { $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0] $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0] $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0] $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0] $0$memwr$\q_addr$../../rtl/feed/fv2_dot_engine.sv:155$408_EN[5:0]$459 [0] }
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+  Optimizing cells in module \fv2_dot_engine_formal.
+Performed a total of 8 changes.
+
+4.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\fv2_dot_engine_formal'.
+<suppressed ~15 debug messages>
+Removed a total of 13 cells.
+
+4.6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+Removed 0 unused cells and 70 unused wires.
+<suppressed ~2 debug messages>
+
+4.6.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Optimizing module fv2_dot_engine_formal.
+<suppressed ~6 debug messages>
+
+4.6.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv2_dot_engine_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~73 debug messages>
+
+4.6.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+  Optimizing cells in module \fv2_dot_engine_formal.
+Performed a total of 0 changes.
+
+4.6.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+Finding identical cells in module `\fv2_dot_engine_formal'.
+Removed a total of 0 cells.
+
+4.6.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.6.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Optimizing module fv2_dot_engine_formal.
+
+4.6.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.6.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fv2_dot_engine_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~73 debug messages>
+
+4.6.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+  Optimizing cells in module \fv2_dot_engine_formal.
+Performed a total of 0 changes.
+
+4.6.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+Finding identical cells in module `\fv2_dot_engine_formal'.
+Removed a total of 0 cells.
+
+4.6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+
+4.6.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Optimizing module fv2_dot_engine_formal.
+
+4.6.20. Finished OPT passes. (There is nothing left to do.)
+
+4.7. Executing WREDUCE pass (reducing word size of cells).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:155$514 ($add).
+Removed top 30 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:155$514 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:97$449 ($sub).
+Removed top 20 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:97$449 ($sub).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:96$447 ($sub).
+Removed top 20 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:96$447 ($sub).
+Removed top 5 bits (of 11) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:95$446 ($add).
+Removed top 5 bits (of 11) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:94$445 ($add).
+Removed top 2 bits (of 3) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:163$521 ($add).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$le$../../rtl/feed/fv2_dot_engine.sv:65$437 ($le).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$le$../../rtl/feed/fv2_dot_engine.sv:65$436 ($le).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$le$../../rtl/feed/fv2_dot_engine.sv:64$434 ($le).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$le$../../rtl/feed/fv2_dot_engine.sv:64$433 ($le).
+Removed top 12 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$ge$../../rtl/feed/fv2_dot_engine.sv:63$431 ($ge).
+Removed top 1 bits (of 18) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:152$492 ($add).
+Removed top 12 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$ge$../../rtl/feed/fv2_dot_engine.sv:63$429 ($ge).
+Removed top 8 bits (of 16) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$491 ($mul).
+Removed top 8 bits (of 16) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$491 ($mul).
+Removed top 12 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$ge$../../rtl/feed/fv2_dot_engine.sv:63$428 ($ge).
+Removed top 8 bits (of 16) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$490 ($mul).
+Removed top 8 bits (of 16) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$490 ($mul).
+Removed top 8 bits (of 16) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$489 ($mul).
+Removed top 8 bits (of 16) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$489 ($mul).
+Removed top 8 bits (of 16) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$488 ($mul).
+Removed top 8 bits (of 16) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$mul$../../rtl/feed/fv2_dot_engine.sv:150$488 ($mul).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:146$487 ($add).
+Removed top 21 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:146$487 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:143$484 ($add).
+Removed top 21 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:143$484 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:141$483 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:61$420 ($sub).
+Removed top 13 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:61$420 ($sub).
+Removed top 13 bits (of 32) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:61$420 ($sub).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:61$419 ($add).
+Removed top 8 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:61$419 ($add).
+Removed top 20 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:61$419 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:60$418 ($sub).
+Removed top 13 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:60$418 ($sub).
+Removed top 13 bits (of 32) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:60$418 ($sub).
+Removed top 8 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$417 ($add).
+Removed top 13 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$417 ($add).
+Removed top 13 bits (of 32) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$417 ($add).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$416 ($add).
+Removed top 2 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$416 ($add).
+Removed top 14 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:60$416 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:59$415 ($sub).
+Removed top 13 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:59$415 ($sub).
+Removed top 13 bits (of 32) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:59$415 ($sub).
+Removed top 5 bits (of 11) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:134$480 ($add).
+Removed top 8 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$414 ($add).
+Removed top 13 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$414 ($add).
+Removed top 13 bits (of 32) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$414 ($add).
+Removed top 13 bits (of 19) from port A of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$413 ($add).
+Removed top 2 bits (of 19) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$413 ($add).
+Removed top 14 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:59$413 ($add).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:133$476 ($add).
+Removed top 10 bits (of 11) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:57$409 ($sub).
+Removed top 5 bits (of 17) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:57$409 ($sub).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:132$474 ($add).
+Removed top 2 bits (of 3) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:162$519 ($sub).
+Removed top 2 bits (of 3) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$sub$../../rtl/feed/fv2_dot_engine.sv:163$523 ($sub).
+Removed top 31 bits (of 32) from port B of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:164$525 ($add).
+Removed top 30 bits (of 32) from port Y of cell $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:164$525 ($add).
+Removed top 5 bits (of 11) from wire $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:134$480_Y.
+Removed top 21 bits (of 32) from wire $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:143$484_Y.
+Removed top 21 bits (of 32) from wire $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:146$487_Y.
+Removed top 30 bits (of 32) from wire $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:155$514_Y.
+Removed top 30 bits (of 32) from wire $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.$add$../../rtl/feed/fv2_dot_engine.sv:164$525_Y.
+Removed top 30 bits (of 32) from port B of cell fv2_dot_engine_formal.$le$fv2_dot_engine_formal.sv:30$309 ($le).
+Removed top 30 bits (of 32) from port B of cell fv2_dot_engine_formal.$le$fv2_dot_engine_formal.sv:31$310 ($le).
+Removed top 31 bits (of 32) from port B of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:44$313 ($add).
+Removed top 24 bits (of 32) from port Y of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:44$313 ($add).
+Removed top 31 bits (of 32) from port B of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:46$315 ($add).
+Removed top 24 bits (of 32) from port Y of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:46$315 ($add).
+Removed top 31 bits (of 32) from port B of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:47$316 ($add).
+Removed top 24 bits (of 32) from port Y of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:47$316 ($add).
+Removed top 31 bits (of 32) from port B of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:50$318 ($add).
+Removed top 24 bits (of 32) from port Y of cell fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:50$318 ($add).
+Removed top 29 bits (of 32) from port B of cell fv2_dot_engine_formal.$le$fv2_dot_engine_formal.sv:60$345 ($le).
+Removed top 29 bits (of 32) from port B of cell fv2_dot_engine_formal.$le$fv2_dot_engine_formal.sv:61$346 ($le).
+Removed top 23 bits (of 32) from port Y of cell fv2_dot_engine_formal.$sub$fv2_dot_engine_formal.sv:65$362 ($sub).
+Removed top 31 bits (of 32) from port B of cell fv2_dot_engine_formal.$le$fv2_dot_engine_formal.sv:65$363 ($le).
+Removed top 24 bits (of 32) from wire fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:44$313_Y.
+Removed top 24 bits (of 32) from wire fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:46$315_Y.
+Removed top 24 bits (of 32) from wire fv2_dot_engine_formal.$add$fv2_dot_engine_formal.sv:50$318_Y.
+
+4.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~2 debug messages>
+
+4.9. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Optimizing module fv2_dot_engine_formal.
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1'.
+<suppressed ~9 debug messages>
+Finding identical cells in module `\fv2_dot_engine_formal'.
+Removed a total of 3 cells.
+
+4.10.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1..
+Finding unused cells or wires in module \fv2_dot_engine_formal..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.10.4. Finished fast OPT passes.
+
+4.11. Printing statistics.
+
+=== $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1 ===
+
+   Number of wires:                280
+   Number of wire bits:           2452
+   Number of public wires:          82
+   Number of public wire bits:     676
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                261
+     $add                           24
+     $dff                           40
+     $eq                             2
+     $ge                             4
+     $gt                             2
+     $le                             4
+     $logic_and                     20
+     $logic_not                     12
+     $logic_or                      13
+     $mem_v2                         2
+     $mul                            6
+     $mux                          121
+     $reduce_bool                    3
+     $sub                            8
+
+=== fv2_dot_engine_formal ===
+
+   Number of wires:                138
+   Number of wire bits:            704
+   Number of public wires:          46
+   Number of public wire bits:     412
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                130
+     $add                            4
+     $anyseq                        13
+     $assert                         9
+     $assume                         2
+     $dff                           18
+     $eq                             4
+     $le                             6
+     $logic_and                     15
+     $logic_not                     10
+     $mul                            1
+     $mux                           46
+     $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1      1
+     $sub                            1
+
+=== design hierarchy ===
+
+   fv2_dot_engine_formal             1
+     $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1      1
+
+   Number of wires:                418
+   Number of wire bits:           3156
+   Number of public wires:         128
+   Number of public wire bits:    1088
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                390
+     $add                           28
+     $anyseq                        13
+     $assert                         9
+     $assume                         2
+     $dff                           58
+     $eq                             6
+     $ge                             4
+     $gt                             2
+     $le                            10
+     $logic_and                     35
+     $logic_not                     22
+     $logic_or                      13
+     $mem_v2                         2
+     $mul                            7
+     $mux                          167
+     $reduce_bool                    3
+     $sub                            9
+
+4.12. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1...
+Checking module fv2_dot_engine_formal...
+Found and reported 0 problems.
+
+5. Executing ASYNC2SYNC pass.
+
+6. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+7. Executing SMT2 backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module $paramod\fv2_dot_engine\AW=s32'00000000000000000000000000000110\DUAL=1'1.
+Creating SMT-LIBv2 representation of module fv2_dot_engine_formal.
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 4df9cd88e4, CPU: user 0.13s system 0.02s, MEM: 15.86 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 22% 6x opt_clean (0 sec), 16% 7x opt_expr (0 sec), ...

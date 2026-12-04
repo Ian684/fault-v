@@ -1,19 +1,39 @@
 # Fault-V 2.0 STATUS
 
-- **Updated:** 2026-12-03
-- **Current gate:** G2 batch 1 done (G02_REPORT.md): counters PASS, 1.0 profile, M2 feed chosen, BMC found+fixed stale completion. Next: descriptor validation, reset/abort, SoC integration of engine + state rings.
+- **Updated:** 2026-12-04
+- **Current gate:** G2 and G3 both PASS WITH DOCUMENTED SHORTFALLS (ADR-0017, ADR-0018; G02_REPORT §6-8, G03_REPORT). Next: G4 (pipeline or move `custom_exec` multiply/round, MAC/dataflow candidates) and G5 (state-ring RTL with tag/epoch).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
-- **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. The data (`../data/cwru`) and venv (`../venv`) are outside the repo.
+- **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
+- **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
 
 ## Acceptance matrix (`docs/acceptance/ACCEPTANCE.csv`, 64 rows)
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 2 (E06, E12) | 12 | 0 | 0 | 42 |
+| E (56) | 7 (E06, E12, E14, E16, E17, E18, E19) | 13 | 0 | 0 | 36 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
-## Latest data
+All PASS rows are self-assessed and await independent review.
+
+## Latest (2026-12-04)
+
+- **Engine formal (G2):** P1–P8 (incl. error, abort, latching, one done per accept) PASS at BMC depth 40 in both feed modes (SymbiYosys + ABC); 3/3 new mutants fail exactly their target property. z3 ran out of memory, which is why the engine changed. PDR found a counter-wrap bug in the harness (fixed); the unbounded proof is inconclusive, so no unbounded claim is made.
+- **CPU (G3):** Zmmul core vs independent ISS: 0 mismatches (10,174 retired), 10/10 directed cases; 1.0 regression suite on Zmmul all PASS, with stream CSVs byte-identical to 1.0.
+- **CPU comparison (ADR-0018):**
+  - B1 (custom ISA) is 2.9–3.3× faster than B3 (Zmmul plain C).
+  - PicoRV32 at its own OOC Fmax (~148 MHz vs ~56 MHz) matches the 1.0 core per window. This negative finding means the 2.0 claim must rest on the state engine and feed.
+- **Known gaps:**
+  - E20: no RVFI/formal for the CPU.
+  - E13: no SoC roofline doc.
+  - E15: tag wrap waits for G5.
+  - Speech primary INT8 drop 3.5 pp, which misses the target (G1).
+  - Paderborn generalization is weak.
+  - B2 not measured.
+
+## History (older entries below are kept as written at the time)
+
+## G0 data (2026-12-03)
 
 All results are SIM / op-count estimates on the CWRU tune split. Evidence: g0_pilot_20261203T074141Z_33948b0c.
 

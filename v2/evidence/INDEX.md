@@ -72,3 +72,24 @@ a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/
 | EV-G2-PROF | SIM (1.0 RTL) | `verify/fw_v1/profile_fv2_fw_b1_MODE_STREAM.json`, `profile_regions_b1_stream.json`, `fpga/fw_v1/build/gap/prof_*.log` |
 | EV-G2-FEED | SIM + ROUTED-OOC | `verify/feed/engine_tb_m1.log`, `engine_tb_m2.log`, `mutants_result.txt`; `fpga/alt1_ooc/util_engine_dual*.rpt` |
 | EV-G2-FORMAL | FORMAL_BOUNDED (depth 30) | `verify/formal/bmc_dual0.log`, `bmc_dual1.log`, `bmc_mut_e5.log` (negative control FAILED as required) |
+
+## G2 batch 2 / G3 (2026-12-04)
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G2-FORMAL (ext) | FORMAL_BOUNDED (depth 40, AW=6, G,M<=3) | `verify/formal/g2_formal_result.txt`, `sby_*.log`, `*.sby`, `fv2_dot_engine_formal.sv`; mutants `verify/feed/mutants/f6..f8`; z3 OOM logs `bmc_ext_dual*_d12.log` kept (ADR-0017) |
+| EV-G3-ISA | SIM vs independent ISS | `evidence/g3/isa/*.json` (random differential, negative controls, `directed_zmmul.json`) |
+| EV-G3-REGRESS | SIM (Zmmul RTL) | `evidence/g3/regress_zmmul/` (1.0 suite on Zmmul core; SHA256SUMS; stream CSVs identical to 1.0) |
+| EV-G3-CPU | SIM + ROUTED-OOC | `evidence/g3/b3/*.json`, `fpga/fw_v1/build/*/rv32im/result_b4_*.json`, `fpga/g3_cpu_ooc/util_*.rpt`, `timing_*.rpt` (ADR-0018) |
+ce1e74707ede9a26063e6372998a83f7d6bc59e843ad9ed063589187c10f3a5c *evidence/g3/isa/directed_zmmul.json
+0ff1508c62116db87893a2c8e18ae8ee36d2dbd81e040ad27325f6b30c3dda7b *evidence/g3/isa/work_rtl.json
+a1d286115982840e9644b77f8a49c05bd9a0b7f5df74eb2ed789436259fc8547 *evidence/g3/isa/work_rtl_mut_mulhsu.json
+744b571c09f9d49d7db291f0460efd3504e3e3e4e79315edc9980cfdfe432e50 *evidence/g3/isa/work_rtl_nomul.json
+f20fd2b86141c2234ccb6bca8086e367fc0914d057b07fd955aba7c7bcdb4089 *evidence/g3/isa/work_v1_zmmul.json
+f5c245408e0b982abeee7a29d110ef1298e19aa63add7fcec5e04b3a278026e9 *evidence/g3/b3/flat_result_fv2_fw_b1_plain_MODE_DENSE.json
+e2036f0e6ab00c928a1f55aa36c28e08911ca09a2bd600e965f063397f60c379 *evidence/g3/b3/flat_result_fv2_fw_b1_plain_MODE_STREAM.json
+bddd6f2b65a3bd8aa911d4442c13b2fc80bad61377ba721432518266a41ae396 *evidence/g3/b3/gap_result_fv2_fw_b1_plain_MODE_DENSE.json
+f7e7481e48761011ab222c6a4037fc5f5ec714a2123d76d2518687c3556b58c1 *evidence/g3/b3/gap_result_fv2_fw_b1_plain_MODE_STREAM.json
+aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/g2_formal_result.txt
+20c1bb9c8db7c99d49efb405f92aa9175b65b9f822a2175b296b83c5293cd9ad *fpga/g3_cpu_ooc/util_pico.rpt
+0f9904c028756fe27042b5800985e0d88e445c02cfcc12d9760ca182fe5636a8 *fpga/g3_cpu_ooc/util_v1.rpt
+44365a20777049499deb91ab2043b77b4357a27634b0a6ae3eea21168c061e15 *fpga/g3_cpu_ooc/util_zmmul.rpt

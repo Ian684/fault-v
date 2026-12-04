@@ -6,7 +6,7 @@
 //   P1 queue <= 4; P2 in-flight counter never wraps; P3 write payload stable while stalled;
 //   P4 a job that completes normally wrote exactly M results and issued exactly G*M groups (latched G, M);
 //   P5 no read while idle; P6 a rejected (error) job performs no memory access;
-//   P7 after an abort is taken, no read or write until done; P8 exactly one done per accepted job.
+//   P7 after an abort is taken, no read or write until done; P8 exactly one done per accepted job (accept only when no job is open; done only for an open job).
 module fv2_dot_engine_formal #(parameter bit DUAL = 1) (input logic clk);
     localparam int AW = 6;
     logic rst, start, abort;
@@ -36,9 +36,10 @@ module fv2_dot_engine_formal #(parameter bit DUAL = 1) (input logic clk);
 
     logic [7:0] writes, issued_groups, accepts, dones;
     logic [10:0] g_job, m_job;
-    logic job, took_abort;
+    logic job, took_abort, outstanding;   // P8 uses a 1-bit flag: 8-bit accept/done counters wrapped after
+                                          // 256 jobs and gave a spurious PDR counterexample at step 770 (G2 note)
     always_ff @(posedge clk) begin
-        if (rst) begin writes <= 0; issued_groups <= 0; job <= 0; took_abort <= 0; accepts <= 0; dones <= 0; end
+        if (rst) begin writes <= 0; issued_groups <= 0; job <= 0; took_abort <= 0; accepts <= 0; dones <= 0; outstanding <= 0; end
         else begin
             if (accept) begin job <= 1; writes <= 0; issued_groups <= 0; took_abort <= 0; g_job <= groups; m_job <= outputs;
                               accepts <= accepts + 1; end
@@ -48,6 +49,7 @@ module fv2_dot_engine_formal #(parameter bit DUAL = 1) (input logic clk);
                 if (abort && busy) took_abort <= 1;
             end
             if (done) dones <= dones + 1;
+            if (accept) outstanding <= 1; else if (done) outstanding <= 0;
         end
     end
     logic [31:0] last_wdata; logic [AW-1:0] last_waddr; logic last_stall, abort_seen;
@@ -62,7 +64,8 @@ module fv2_dot_engine_formal #(parameter bit DUAL = 1) (input logic clk);
         if (!busy) assert (!ra_en && !rb_en);                                // P5
         if (error) assert (!ra_en && !rb_en && !w_valid);                    // P6
         if (abort_seen) assert (!ra_en && !rb_en && !w_valid);               // P7 (cycles after the abort cycle)
-        assert (dones <= accepts && accepts - dones <= 1);                   // P8
+        if (accept) assert (!outstanding);                                   // P8a no accept while a job is open
+        if (done) assert (outstanding);                                      // P8b every done closes an accepted job
     end
     always_ff @(posedge clk) if (!rst && !init) begin
         if (last_stall && w_valid) assert (w_data == last_wdata && w_addr == last_waddr);           // P3

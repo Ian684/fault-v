@@ -71,3 +71,53 @@ BMC 找到一個 stale completion 的 bug（HIGH），已修正。修正後的�
 - descriptor 驗證，以及 reset／abort 的處理。
 - 在 SoC 層級整合「M2 引擎 + 狀態 ring」。
 - 硬體狀態引擎 RTL：tag／epoch、invalidation。
+
+---
+
+# G2 第二批與 Gate 判定（2026-12-04）
+
+詳細內容見 ADR-0017。
+
+## 6. descriptor 驗證與 abort（E15、E16）
+
+引擎在 accept 時鎖存整份 descriptor，之後輸入改變不影響執行中的 job。
+
+| 錯誤類別 | cause |
+|---|---|
+| G 或 M 不在 1..1024 | 1 LENGTH |
+| A、B 或 dst 任一位址超出記憶體（用加寬運算，不會溢位繞回） | 2 RANGE |
+| dst 範圍與 A 或 B 的範圍重疊 | 3 OVERLAP |
+
+錯誤的 job 完全不碰記憶體，下一個 cycle 就以 error=1 結束。abort 會立刻停止發出讀取，丟掉已排隊的結果，等固定延遲的讀取管線排空後才結束，不會留下孤兒回應。模擬（ERRCASE、LATCH、ABORT）在 M1 和 M2 都是 0 錯誤。
+
+## 7. 擴充後的形式驗證
+
+harness 在**每個 cycle** 都讓所有 descriptor 欄位、start、abort、讀取資料和 w_ready 任意變化，只假設 G、M ≤ 3，不假設 descriptor 合法。性質 P1–P8 涵蓋：
+- 佇列上限與計數器不溢位；
+- 寫入停頓時資料穩定；
+- 寫出數與發出組數正確；
+- 錯誤 job 不碰記憶體（P6）；
+- abort 之後不再存取（P7）；
+- 每個 accept 恰好對應一個 done（P8）。
+
+過程中的三件事，照實記錄：
+1. **z3 跑不動。** 不設記憶體上限時，z3 兩次把整個 WSL 拖垮（使用者核准重啟兩次）。設 8 GB 上限後，兩種模式都在 step 0 回報 out of memory。之後改用 LibreLane 映像中的 SymbiYosys 加 ABC（bit-level），深度 28 只用到 34 MB。
+2. **PDR 抓到 harness 的 bug。** 舊的 P8 用 8 位元計數器，跑超過 256 個 job 後會繞回，在第 770 步產生假的反例。這個反例用 yosys sim 重播確認過。P8 已改成 1 位元「job 進行中」旗標，引擎 RTL 沒有改。
+3. **無界證明沒有完成。** M2 的 PDR 跑滿 3,000 秒上限仍無結論（沒有反例，也沒有不變式），因此不宣稱無界證明。
+
+| 項目 | 結果 |
+|---|---|
+| BMC 深度 40，M2 | **PASS** P1–P8 |
+| BMC 深度 40，M1 | **PASS** P1–P8 |
+| mutant f6（還原 stale completion） | 被抓到（P8a 失敗） |
+| mutant f7（錯誤 job 仍發讀取） | 被抓到（P6 失敗） |
+| mutant f8（abort 不停止發出） | 被抓到（P7 失敗） |
+| PDR（無界） | M2 無結論（INCONCLUSIVE）；M1 在 M2 無結論後手動中止，不算結果 |
+
+## 8. G2 Gate 判定：**PASS WITH DOCUMENTED SHORTFALLS**
+
+- **E12、E14、E16：PASS。**
+- **E13：PARTIAL。** 還缺 SoC 層級的 roofline／bytes-per-MAC 文件。
+- **E15：PARTIAL。** tag wrap 屬於狀態 ring，要到 G5 才有 RTL；無界證明也還沒完成。
+
+只依賴引擎介面的工作（G3 CPU、G4 MAC／dataflow）可以繼續。驗收標準沒有放寬。

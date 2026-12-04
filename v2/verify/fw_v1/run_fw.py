@@ -67,7 +67,7 @@ def main(build, model_path, stream_npy, modes):
         ni = to_hex(os.path.join(build, f"{mode}.imem.bin"), os.path.join(build, f"{mode}.imem.hex"))
         to_hex(os.path.join(build, f"{mode}.dmem.bin"), os.path.join(build, f"{mode}.dmem.hex"))
         log = os.path.abspath(os.path.join(build, f"xsim_{mode}.log"))
-        open(os.path.join(work, "fw_args.txt"), "w").write(f"../{mode}.imem.hex ../{mode}.dmem.hex {nwin} {gout} {ni}\n")
+        open(os.path.join(work, "fw_args.txt"), "w").write(f"../{mode}.imem.hex ../{mode}.dmem.hex {nwin} {gout} {ni} {os.environ.get('FAULTV2_MAXCYC', '60000000')}\n")
         r = subprocess.run([os.path.join(VIV, "xsim.bat"), "tb_fw", "-runall", "-log", log], cwd=work,
                            capture_output=True, text=True)
         txt = open(log).read()
