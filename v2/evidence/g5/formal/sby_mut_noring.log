@@ -1,0 +1,48 @@
+SBY 14:23:10 [mut_noring] Removing directory '/w/v2/verify/formal/engine2/mut_noring'.
+SBY 14:23:10 [mut_noring] Copy '/w/v2/verify/formal/engine2/mut_noring.sv' to '/w/v2/verify/formal/engine2/mut_noring/src/mut_noring.sv'.
+SBY 14:23:10 [mut_noring] Copy '/w/v2/verify/formal/engine2/engine2_formal.sv' to '/w/v2/verify/formal/engine2/mut_noring/src/engine2_formal.sv'.
+SBY 14:23:12 [mut_noring] engine_0: abc bmc3
+SBY 14:23:12 [mut_noring] base: starting process "cd mut_noring/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \y4 with list of registers. See mut_noring.sv:277
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \rmag3 with list of registers. See mut_noring.sv:275
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \neg3 with list of registers. See mut_noring.sv:275
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \mag2 with list of registers. See mut_noring.sv:272
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \neg2 with list of registers. See mut_noring.sv:272
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \prod1 with list of registers. See mut_noring.sv:269
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \s3 with list of registers. See mut_noring.sv:265
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \p2 with list of registers. See mut_noring.sv:261
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \bq2 with list of registers. See mut_noring.sv:259
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \acc with list of registers. See mut_noring.sv:225
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \pusha with list of registers. See mut_noring.sv:192
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \pushd with list of registers. See mut_noring.sv:192
+SBY 14:23:12 [mut_noring] base: Warning: Replacing memory \res with list of registers. See mut_noring.sv:160
+SBY 14:23:13 [mut_noring] base: finished (returncode=0)
+SBY 14:23:13 [mut_noring] prep: starting process "cd mut_noring/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:23:13 [mut_noring] prep: finished (returncode=0)
+SBY 14:23:13 [mut_noring] aig: starting process "cd mut_noring/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:23:15 [mut_noring] aig: Warning: Treating undriven bit engine2_formal.\clk like $anyseq.
+SBY 14:23:15 [mut_noring] aig: Warning: Treating a total of 1 undriven bits in engine2_formal like $anyseq.
+SBY 14:23:15 [mut_noring] aig: finished (returncode=0)
+SBY 14:23:15 [mut_noring] engine_0: starting process "cd mut_noring; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:23:16 [mut_noring] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:23:16 [mut_noring] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 14:23:16 [mut_noring] engine_0: Running "bmc3". PI/PO/Reg = 1835/11/1455. And =  26636. Lev =    64. ObjNums = 14387.
+SBY 14:23:16 [mut_noring] engine_0: Params: FramesMax = 20. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:23:16 [mut_noring] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 5 + : Var =    2172. Cla =     6179. Conf =    307. Learn =    306.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: 6 + : Var =    4040. Cla =    12421. Conf =    961. Learn =    958.    0 MB   4 MB     0.04 sec
+SBY 14:23:16 [mut_noring] engine_0: Runtime:  CNF = 0.0 sec (5.2 %)  UNSAT = 0.0 sec (2.9 %)  SAT = 0.0 sec (7.9 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:23:16 [mut_noring] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 4040  Used = 4040 (100.00 %)
+SBY 14:23:16 [mut_noring] engine_0: Buffs = 1001. Dups = 0.   Hash hits = 24.  Hash misses = 2925.  UniProps = 0.
+SBY 14:23:16 [mut_noring] engine_0: Output 7 of miter "model/design_aiger" was asserted in frame 6. Time =     0.05 sec
+SBY 14:23:16 [mut_noring] engine_0: finished (returncode=0)
+SBY 14:23:16 [mut_noring] engine_0: Status returned by engine: FAIL
+SBY 14:23:16 [mut_noring] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 14:23:16 [mut_noring] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 14:23:16 [mut_noring] summary: engine_0 (abc bmc3) returned FAIL
+SBY 14:23:16 [mut_noring] summary: engine_0 did not produce any traces
+SBY 14:23:16 [mut_noring] DONE (FAIL, rc=2)

@@ -1,0 +1,27 @@
+SBY 13:36:47 [mut_nowrap] Removing directory '/w/v2/verify/formal/ring_chk/mut_nowrap'.
+SBY 13:36:47 [mut_nowrap] Copy '/w/v2/verify/formal/ring_chk/mut_nowrap.sv' to '/w/v2/verify/formal/ring_chk/mut_nowrap/src/mut_nowrap.sv'.
+SBY 13:36:47 [mut_nowrap] Copy '/w/v2/verify/formal/ring_chk/ring_chk_formal.sv' to '/w/v2/verify/formal/ring_chk/mut_nowrap/src/ring_chk_formal.sv'.
+SBY 13:36:47 [mut_nowrap] engine_0: abc bmc3
+SBY 13:36:47 [mut_nowrap] base: starting process "cd mut_nowrap/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:36:47 [mut_nowrap] base: finished (returncode=0)
+SBY 13:36:47 [mut_nowrap] prep: starting process "cd mut_nowrap/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:36:47 [mut_nowrap] prep: finished (returncode=0)
+SBY 13:36:47 [mut_nowrap] aig: starting process "cd mut_nowrap/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:36:51 [mut_nowrap] aig: finished (returncode=0)
+SBY 13:36:51 [mut_nowrap] engine_0: starting process "cd mut_nowrap; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw'"
+SBY 13:36:52 [mut_nowrap] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw"
+SBY 13:36:52 [mut_nowrap] engine_0: Warning: The last 5 outputs are interpreted as constraints.
+SBY 13:36:52 [mut_nowrap] engine_0: Running "bmc3". PI/PO/Reg = 91/5/80. And =  12697. Lev =   483. ObjNums =  4674.
+SBY 13:36:52 [mut_nowrap] engine_0: Params: FramesMax = 1. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 13:36:52 [mut_nowrap] engine_0: 0 + : Var =    4005. Cla =    16623. Conf =   8694. Learn =   8691.    0 MB   6 MB     0.23 sec
+SBY 13:36:52 [mut_nowrap] engine_0: Runtime:  CNF = 0.0 sec (0.7 %)  UNSAT = 0.2 sec (88.6 %)  SAT = 0.0 sec (0.4 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 13:36:52 [mut_nowrap] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 4005  Used = 4005 (100.00 %)
+SBY 13:36:52 [mut_nowrap] engine_0: Buffs = 317. Dups = 0.   Hash hits = 154.  Hash misses = 3930.  UniProps = 0.
+SBY 13:36:52 [mut_nowrap] engine_0: Output 3 of miter "model/design_aiger" was asserted in frame 0. Time =     0.23 sec
+SBY 13:36:52 [mut_nowrap] engine_0: finished (returncode=0)
+SBY 13:36:52 [mut_nowrap] engine_0: Status returned by engine: FAIL
+SBY 13:36:52 [mut_nowrap] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 13:36:52 [mut_nowrap] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 13:36:52 [mut_nowrap] summary: engine_0 (abc bmc3) returned FAIL
+SBY 13:36:52 [mut_nowrap] summary: engine_0 did not produce any traces
+SBY 13:36:52 [mut_nowrap] DONE (FAIL, rc=2)

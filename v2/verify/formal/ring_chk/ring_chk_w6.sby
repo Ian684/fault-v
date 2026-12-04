@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 1
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv -formal fv2_ring_chk.sv
+read_verilog -sv -formal ring_chk_formal.sv
+chparam -set W 6 ring_chk_formal
+prep -top ring_chk_formal
+
+[files]
+../../../rtl/state/fv2_ring_chk.sv
+ring_chk_formal.sv

@@ -1,0 +1,50 @@
+{
+ "P": 1,
+ "model": "../../models/speech_pilot/kws10_c/model_flat_s1.json",
+ "stream": "random",
+ "hop": 256,
+ "W": 10,
+ "hops": 44,
+ "S": 256,
+ "T": 32,
+ "rings": [
+  {
+   "C": 280,
+   "fb": 1,
+   "base": 1720
+  },
+  {
+   "C": 36,
+   "fb": 16,
+   "base": 1792
+  },
+  {
+   "C": 8,
+   "fb": 24,
+   "base": 1936
+  },
+  {
+   "C": 32,
+   "fb": 16,
+   "base": 1984
+  },
+  {
+   "C": 4,
+   "fb": 4,
+   "base": 2112
+  }
+ ],
+ "flat": true,
+ "epoch_at": 36,
+ "reset_at": 4,
+ "script_lines": 11290,
+ "hops_checked": 51,
+ "frames_words": 6528,
+ "logit_words": 510,
+ "epochs": 4,
+ "resets": 1,
+ "small_ring_error": {
+  "hop": 0,
+  "cause": 2
+ }
+}

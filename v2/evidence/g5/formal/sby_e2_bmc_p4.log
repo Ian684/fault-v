@@ -1,0 +1,78 @@
+SBY 14:15:53 [e2_bmc_p4] Removing directory '/w/v2/verify/formal/engine2/e2_bmc_p4'.
+SBY 14:15:53 [e2_bmc_p4] Copy '/w/v2/verify/formal/engine2/../../../rtl/feed/fv2_dot_engine2.sv' to '/w/v2/verify/formal/engine2/e2_bmc_p4/src/fv2_dot_engine2.sv'.
+SBY 14:15:53 [e2_bmc_p4] Copy '/w/v2/verify/formal/engine2/engine2_formal.sv' to '/w/v2/verify/formal/engine2/e2_bmc_p4/src/engine2_formal.sv'.
+SBY 14:15:53 [e2_bmc_p4] engine_0: abc bmc3
+SBY 14:15:53 [e2_bmc_p4] base: starting process "cd e2_bmc_p4/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \y4 with list of registers. See fv2_dot_engine2.sv:277
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \rmag3 with list of registers. See fv2_dot_engine2.sv:275
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \neg3 with list of registers. See fv2_dot_engine2.sv:275
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \mag2 with list of registers. See fv2_dot_engine2.sv:272
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \neg2 with list of registers. See fv2_dot_engine2.sv:272
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \prod1 with list of registers. See fv2_dot_engine2.sv:269
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \s3 with list of registers. See fv2_dot_engine2.sv:265
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \p2 with list of registers. See fv2_dot_engine2.sv:261
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \bq2 with list of registers. See fv2_dot_engine2.sv:259
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \acc with list of registers. See fv2_dot_engine2.sv:225
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \pusha with list of registers. See fv2_dot_engine2.sv:192
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \pushd with list of registers. See fv2_dot_engine2.sv:192
+SBY 14:15:53 [e2_bmc_p4] base: Warning: Replacing memory \res with list of registers. See fv2_dot_engine2.sv:160
+SBY 14:15:53 [e2_bmc_p4] base: finished (returncode=0)
+SBY 14:15:53 [e2_bmc_p4] prep: starting process "cd e2_bmc_p4/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:15:54 [e2_bmc_p4] prep: finished (returncode=0)
+SBY 14:15:54 [e2_bmc_p4] aig: starting process "cd e2_bmc_p4/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:16:03 [e2_bmc_p4] aig: Warning: Treating undriven bit engine2_formal.\clk like $anyseq.
+SBY 14:16:03 [e2_bmc_p4] aig: Warning: Treating a total of 1 undriven bits in engine2_formal like $anyseq.
+SBY 14:16:03 [e2_bmc_p4] aig: finished (returncode=0)
+SBY 14:16:03 [e2_bmc_p4] engine_0: starting process "cd e2_bmc_p4; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 36 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:16:03 [e2_bmc_p4] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 36 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:16:03 [e2_bmc_p4] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 14:16:03 [e2_bmc_p4] engine_0: Running "bmc3". PI/PO/Reg = 3230/11/2405. And =  72237. Lev =    64. ObjNums = 34837.
+SBY 14:16:03 [e2_bmc_p4] engine_0: Params: FramesMax = 36. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:16:03 [e2_bmc_p4] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.09 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.09 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 5 + : Var =    2227. Cla =     6290. Conf =    477. Learn =    476.    1 MB   4 MB     0.10 sec
+SBY 14:16:03 [e2_bmc_p4] engine_0: 6 + : Var =    4165. Cla =    12725. Conf =   1994. Learn =   1990.    1 MB   4 MB     0.11 sec
+SBY 14:16:04 [e2_bmc_p4] engine_0: 7 + : Var =    6753. Cla =    20077. Conf =   4798. Learn =   4789.    1 MB   5 MB     0.14 sec
+SBY 14:16:04 [e2_bmc_p4] engine_0: 8 + : Var =    9015. Cla =    27501. Conf =   9270. Learn =   9254.    1 MB   6 MB     0.22 sec
+SBY 14:16:04 [e2_bmc_p4] engine_0: 9 + : Var =   11361. Cla =    35151. Conf =  16847. Learn =  12447.    1 MB   7 MB     0.37 sec
+SBY 14:16:04 [e2_bmc_p4] engine_0: 10 + : Var =   13750. Cla =    42977. Conf =  28322. Learn =  17823.    1 MB   9 MB     0.67 sec
+SBY 14:16:05 [e2_bmc_p4] engine_0: 11 + : Var =   92198. Cla =   300467. Conf =  39913. Learn =  21294.    2 MB  22 MB     1.16 sec
+SBY 14:16:05 [e2_bmc_p4] engine_0: 12 + : Var =  108855. Cla =   359476. Conf =  55960. Learn =  21115.    2 MB  30 MB     2.02 sec
+SBY 14:16:06 [e2_bmc_p4] engine_0: 13 + : Var =  125573. Cla =   418803. Conf =  66200. Learn =  22775.    2 MB  32 MB     2.53 sec
+SBY 14:16:07 [e2_bmc_p4] engine_0: 14 + : Var =  181244. Cla =   634326. Conf =  77412. Learn =  25828.    2 MB  42 MB     3.21 sec
+SBY 14:16:07 [e2_bmc_p4] engine_0: 15 + : Var =  207721. Cla =   732989. Conf =  92452. Learn =  32325.    2 MB  58 MB     4.08 sec
+SBY 14:16:09 [e2_bmc_p4] engine_0: 16 + : Var =  234212. Cla =   831693. Conf = 112717. Learn =  35733.    2 MB  62 MB     5.48 sec
+SBY 14:16:10 [e2_bmc_p4] engine_0: 17 + : Var =  260719. Cla =   930447. Conf = 125158. Learn =  38948.    2 MB  68 MB     6.56 sec
+SBY 14:16:11 [e2_bmc_p4] engine_0: 18 + : Var =  287236. Cla =  1029244. Conf = 139520. Learn =  36581.    3 MB  71 MB     7.90 sec
+SBY 14:16:13 [e2_bmc_p4] engine_0: 19 + : Var =  313761. Cla =  1128059. Conf = 153961. Learn =  42201.    3 MB  76 MB     9.42 sec
+SBY 14:16:15 [e2_bmc_p4] engine_0: 20 + : Var =  340294. Cla =  1226876. Conf = 170432. Learn =  39802.    3 MB  79 MB    11.49 sec
+SBY 14:16:17 [e2_bmc_p4] engine_0: 21 + : Var =  366827. Cla =  1325695. Conf = 191543. Learn =  51000.    3 MB  86 MB    13.84 sec
+SBY 14:16:22 [e2_bmc_p4] engine_0: 22 + : Var =  393360. Cla =  1424514. Conf = 213083. Learn =  51694.    3 MB  88 MB    18.68 sec
+SBY 14:16:28 [e2_bmc_p4] engine_0: 23 + : Var =  419893. Cla =  1523333. Conf = 243206. Learn =  52072.    3 MB 115 MB    24.73 sec
+SBY 14:16:48 [e2_bmc_p4] engine_0: 24 + : Var =  446426. Cla =  1622152. Conf = 348929. Learn =  59014.    3 MB 119 MB    44.98 sec
+SBY 14:16:59 [e2_bmc_p4] engine_0: 25 + : Var =  472959. Cla =  1720971. Conf = 399131. Learn =  68614.    3 MB 125 MB    55.84 sec
+SBY 14:17:11 [e2_bmc_p4] engine_0: 26 + : Var =  499492. Cla =  1819790. Conf = 449221. Learn =  69576.    4 MB 133 MB    67.13 sec
+SBY 14:17:25 [e2_bmc_p4] engine_0: 27 + : Var =  526025. Cla =  1918609. Conf = 515303. Learn =  79847.    4 MB 137 MB    81.68 sec
+SBY 14:17:39 [e2_bmc_p4] engine_0: 28 + : Var =  552558. Cla =  2017428. Conf = 573700. Learn =  87769.    4 MB 143 MB    95.52 sec
+SBY 14:17:55 [e2_bmc_p4] engine_0: 29 + : Var =  579091. Cla =  2116247. Conf = 639738. Learn =  89559.    4 MB 147 MB   111.60 sec
+SBY 14:18:25 [e2_bmc_p4] engine_0: 30 + : Var =  605624. Cla =  2215066. Conf = 755008. Learn = 104090.    4 MB 156 MB   142.11 sec
+SBY 14:18:51 [e2_bmc_p4] engine_0: 31 + : Var =  632157. Cla =  2313885. Conf = 847694. Learn = 107735.    4 MB 163 MB   167.28 sec
+SBY 14:19:39 [e2_bmc_p4] engine_0: 32 + : Var =  658690. Cla =  2412704. Conf =1014506. Learn = 116589.    4 MB 167 MB   215.63 sec
+SBY 14:21:43 [e2_bmc_p4] engine_0: 33 + : Var =  685223. Cla =  2511523. Conf =1618438. Learn = 167911.    5 MB 183 MB   339.58 sec
+SBY 14:22:14 [e2_bmc_p4] engine_0: 34 + : Var =  711756. Cla =  2610342. Conf =1735565. Learn = 166584.    5 MB 188 MB   370.31 sec
+SBY 14:23:09 [e2_bmc_p4] engine_0: 35 + : Var =  738289. Cla =  2709161. Conf =1900251. Learn = 181238.    5 MB 195 MB   425.19 sec
+SBY 14:23:09 [e2_bmc_p4] engine_0: Runtime:  CNF = 0.7 sec (0.2 %)  UNSAT = 424.3 sec (99.8 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:23:09 [e2_bmc_p4] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 93  Vars = 738289  Used = 736965 (99.82 %)
+SBY 14:23:09 [e2_bmc_p4] engine_0: Buffs = 113407. Dups = 0.   Hash hits = 4112.  Hash misses = 641312.  UniProps = 0.
+SBY 14:23:09 [e2_bmc_p4] engine_0: No output asserted in 36 frames. Resource limit reached (conf limit 0). Time =   425.27 sec
+SBY 14:23:09 [e2_bmc_p4] engine_0: Counter-example is not available.
+SBY 14:23:09 [e2_bmc_p4] engine_0: finished (returncode=0)
+SBY 14:23:09 [e2_bmc_p4] engine_0: Status returned by engine: PASS
+SBY 14:23:09 [e2_bmc_p4] summary: Elapsed clock time [H:MM:SS (secs)]: 0:07:16 (436)
+SBY 14:23:09 [e2_bmc_p4] summary: Elapsed process time [H:MM:SS (secs)]: 0:07:15 (435)
+SBY 14:23:09 [e2_bmc_p4] summary: engine_0 (abc bmc3) returned PASS
+SBY 14:23:09 [e2_bmc_p4] summary: engine_0 did not produce any traces
+SBY 14:23:10 [e2_bmc_p4] DONE (PASS, rc=0)

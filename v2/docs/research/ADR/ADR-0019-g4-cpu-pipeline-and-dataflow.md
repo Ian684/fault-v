@@ -57,8 +57,10 @@ So the candidates attack the work **around** the MACs as well as the MACs themse
 | | LUT | FF | DSP | WNS |
 |---|---|---|---|---|
 | D0 | 725 | 423 | 2 | +3.112 ns |
-| D1 | 1,272 | 670 | 4 | +0.992 ns |
-| D2 | 4,601 | 1,873 | 10 | +0.555 ns |
+| D1 | 1,272 | 670 | 4 | +0.992 ns (see correction below) |
+| D2 | 4,601 | 1,873 | 10 | +0.555 ns (see correction below) |
+
+**Timing correction (G5, ADR-0020).** The D1/D2 figures above timed the descriptor validation only from unconstrained input ports, which OOC does not constrain. With registered descriptor inputs the validation path fails: D1 −3.007 ns, D2 −3.702 ns. The G5 engine samples the descriptor, registers the span multiplies and registers the check (`accept` needs `start` held for 4 cycles). The final OOC results are D1 1,404 LUT / 1,230 FF / 4 DSP, **+1.028 ns**, and D2 4,552 / 2,444 / 10, **+0.570 ns**. D0 is unchanged (725 / 423 / 2, +3.112 ns). The Pareto ranking and the decision do not change.
 
 **Measured on real models** (SIM; one hop of the streaming schedule; every word checked against the contract re-derivation, whose class equals `Oracle.window`):
 

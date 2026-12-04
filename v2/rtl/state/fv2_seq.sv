@@ -56,7 +56,7 @@ module fv2_seq #(
     output logic [AW-1:0]   w_addr,
     output logic [31:0]     w_data
 );
-    typedef enum logic [3:0] {S_IDLE, S_FILL, S_POS1, S_POS2, S_START, S_WAIT, S_DENSE, S_ERR} st_t;
+    typedef enum logic [3:0] {S_IDLE, S_FILL, S_POS1, S_POS2, S_START, S_WAIT, S_DENSE, S_ERR, S_CHK} st_t;
     localparam logic [1:0] K_CONV = 0, K_DRING = 1, K_DBUF = 2;
     st_t st;
     // ---------------- configuration ----------------
@@ -84,8 +84,8 @@ module fv2_seq #(
                     2: r_fb[cfg_addr[5:2]]   <= cfg_wdata[7:0];
                     default: ;
                 endcase
-            end else if (cfg_addr[6:3] < NL) begin
-                automatic int e = cfg_addr[6:3];
+            end else if (cfg_addr[7:6] == 2'b01 && cfg_addr[5:3] < NL) begin   // 0x40 + e*8 + f (NL <= 8)
+                automatic int e = cfg_addr[5:3];
                 case (cfg_addr[2:0])
                     0: begin l_kind[e] <= cfg_wdata[1:0]; l_in[e] <= cfg_wdata[4:2]; l_out[e] <= cfg_wdata[7:5];
                              l_relu[e] <= cfg_wdata[8]; l_rq[e] <= cfg_wdata[9]; end
@@ -110,8 +110,11 @@ module fv2_seq #(
     logic [15:0] epoch_id;
     logic [31:0] cnt_jobs, cnt_busy;
     // ring geometry helpers
+    // ring size in words, registered (updated every cycle from the config; commands come later)
+    logic [AW:0] r_words [NR];
+    always_ff @(posedge clk) for (int r = 0; r < NR; r++) r_words[r] <= (AW+1)'((32'(r_cap[r]) * 32'(r_fb[r])) >> 2);
     function automatic logic [AW:0] rwords(input int r);
-        return (AW+1)'((32'(r_cap[r]) * 32'(r_fb[r])) >> 2);
+        return r_words[r];
     endfunction
 
     // ---------------- current command ----------------
@@ -119,14 +122,31 @@ module fv2_seq #(
     logic [2:0] ri, ro;                  // input / output ring of the current entry
     logic [W-1:0] n, n_end;
     logic [W-1:0] a_r;                   // window start (index)
-    logic [W-2:0] slot_a, slot_n;
-    logic [AW-1:0] b_base_r, dst_r;
-    logic [AW:0] b_lim_r, b_wrap_r;
-    logic linear_b;
-    // POS1 arithmetic (registered into POS2)
-    wire [W-1:0] a_c    = W'(n * W'(l_s[e_cur])) + W'(l_s[e_cur]) - W'(l_k[e_cur]);
-    wire [W-1:0] last_c = a_c + W'(l_k[e_cur]) - 1;
-    logic [W-1:0] last_r, dlo_r, dhi_r, dov_r;
+    logic [W-2:0] slot_n;
+    // POS1: window start of position n (registered into POS2)
+    wire [W-1:0] a_c = W'(n * W'(l_s[e_cur])) + W'(l_s[e_cur]) - W'(l_k[e_cur]);
+    // all ring index checks go through fv2_ring_chk (proven, verify/formal/ring_chk)
+    // timing (G5): the checks see only registered inputs (a_r, n, ring state); their outputs are registered in S_CHK
+    wire [W-1:0] a_sel = a_r;
+    logic dense_r;
+    // ring-table operands of the current entry, registered in POS1 / DENSE (the ring check then sees only flops)
+    logic [W-1:0] hi_ir, rd_or; logic [W-2:0] cap_ir, slh_ir, cap_or, slh_or; logic [7:0] fb_ir, fb_or; logic [15:0] k_r;
+    logic ckr_stale, ckr_over; logic [W-2:0] ckr_sa, ckr_sn;
+    // POS2: byte offsets and the ALIGN test from the registered slots (same expressions as fv2_ring_chk.boff/doff/misalign)
+    wire [31:0] p2_boff = 32'(ckr_sa) * 32'(fb_ir);
+    wire [31:0] p2_doff = 32'(ckr_sn) * 32'(fb_or);
+    wire p2_mis = p2_boff[1:0] != 2'd0 || p2_doff[1:0] != 2'd0;
+    wire ck_stale, ck_over, ck_mis; wire [W-2:0] ck_sa, ck_sn; wire [31:0] ck_boff, ck_doff;
+    fv2_ring_chk #(.W(W)) u_chk(.hi_i(hi_ir), .a(a_sel), .n(n), .rd_o(rd_or), .cap_i(cap_ir),
+        .slot_hi_i(slh_ir), .cap_o(cap_or), .slot_hi_o(slh_or), .k(k_r), .fb_i(fb_ir),
+        .fb_o(fb_or), .stale(ck_stale), .over(ck_over), .misalign(ck_mis),
+        .slot_a(ck_sa), .slot_n(ck_sn), .boff(ck_boff), .doff(ck_doff));
+    // INPUT: frames hi+1 .. hi+count are written; the last one must not overwrite an unreleased frame
+    wire [2:0] ri_in = cmd_id[2:0];
+    wire ckin_over; wire ckin_u0, ckin_u1; wire [W-2:0] ckin_u2, ckin_u3; wire [31:0] ckin_u4, ckin_u5;
+    fv2_ring_chk #(.W(W)) u_chk_in(.hi_i('0), .a('0), .n(hi[ri_in] + cmd_arg), .rd_o(rd_lo[ri_in]), .cap_i('1),
+        .slot_hi_i('0), .cap_o(r_cap[ri_in]), .slot_hi_o('0), .k(16'd1), .fb_i(8'd4), .fb_o(8'd4), .stale(ckin_u0),
+        .over(ckin_over), .misalign(ckin_u1), .slot_a(ckin_u2), .slot_n(ckin_u3), .boff(ckin_u4), .doff(ckin_u5));
     // ---------------- engine ----------------
     logic e_start; wire e_busy, e_done, e_accept, e_error, e_aborted; wire [2:0] e_cause;
     logic [10:0] e_g, e_m; logic [AW-1:0] e_a, e_as, e_b, e_dst, e_bias; logic [AW:0] e_blim, e_bwrap;
@@ -151,7 +171,7 @@ module fv2_seq #(
     always_comb begin
         stat_rdata = 0;
         case (stat_addr) inside
-            8'h00: stat_rdata = {16'(epoch_id), 8'(eng_cause_r), 1'b0, cause, err_r, busy, inited};
+            8'h00: stat_rdata = {epoch_id, 5'd0, eng_cause_r, 1'b0, cause, 1'b0, err_r, busy, inited};  // [0] inited [1] busy [2] err [6:4] cause [10:8] engine cause [31:16] epoch
             8'h01: stat_rdata = cnt_jobs;
             8'h02: stat_rdata = cnt_busy;
             [8'h10:8'h17]: if (stat_addr[2:0] < NR) stat_rdata = 32'(hi[stat_addr[2:0]]);
@@ -160,16 +180,6 @@ module fv2_seq #(
             default: ;
         endcase
     end
-    // slot arithmetic: slot of index hi - d (0 <= d < C) given slot_hi; slot after slot_hi
-    function automatic logic [W-2:0] slot_back(input logic [W-2:0] sh, input logic [W-1:0] d, input logic [W-2:0] c);
-        return (W'(sh) >= d) ? (W-1)'(W'(sh) - d) : (W-1)'(W'(sh) + W'(c) - d);
-    endfunction
-    function automatic logic [W-2:0] slot_next(input logic [W-2:0] sh, input logic [W-2:0] c);
-        return (sh + 1 == c) ? '0 : sh + 1;
-    endfunction
-    function automatic logic signed [W-1:0] sd(input logic [W-1:0] x);   // signed view of a W-bit difference
-        return $signed(x);
-    endfunction
 
     task automatic fail(input logic [2:0] c);
         err_r <= 1; cause <= c; st <= S_ERR;
@@ -192,7 +202,7 @@ module fv2_seq #(
                         automatic logic [2:0] r = cmd_id[2:0];
                         automatic logic [W-1:0] nh = hi[r] + cmd_arg;
                         if (cmd_id >= NR || r_cap[r] == 0) fail(5);
-                        else if (cmd_arg > W'(r_cap[r]) || !(sd(nh - rd_lo[r]) < $signed(W'(r_cap[r])))) fail(2);
+                        else if ({1'b0, cmd_arg} > {2'b00, r_cap[r]} || ckin_over) fail(2);
                         else begin
                             hi[r] <= nh;
                             // count <= C, so one conditional subtract replaces the modulo
@@ -203,9 +213,10 @@ module fv2_seq #(
                         e_cur <= cmd_id; ri <= l_in[cmd_id]; ro <= l_out[cmd_id]; n_end <= cmd_arg;
                         if (cmd_id >= NL || l_kind[cmd_id] == 3) fail(5);
                         else if (l_kind[cmd_id] == K_CONV) begin
+                            automatic logic [W-1:0] dd = cmd_arg - (hi[l_out[cmd_id]] + 1'b1);
                             n <= hi[l_out[cmd_id]] + 1;
-                            if (sd(cmd_arg - (hi[l_out[cmd_id]] + 1)) < 0) fail(5);
-                            else if (cmd_arg != hi[l_out[cmd_id]] + 1) st <= S_POS1;   // else: nothing to do
+                            if (dd[W-1]) fail(5);
+                            else if (cmd_arg != W'(hi[l_out[cmd_id]] + 1)) st <= S_POS1;   // else: nothing to do (W-bit compare)
                         end else st <= S_DENSE;
                     end else begin                              // RELEASE r, idx (consumer outside the engine)
                         if (cmd_id >= NR) fail(5); else rd_lo[cmd_id[2:0]] <= cmd_arg;
@@ -221,44 +232,37 @@ module fv2_seq #(
                     end else begin fr <= fr + 1; fw <= 0; end
                 end
                 S_POS1: begin                                   // window of position n
-                    a_r <= a_c; last_r <= last_c;
-                    dhi_r <= hi[ri] - last_c;                   // >= 0: last frame already produced
-                    dlo_r <= hi[ri] - a_c;                      // < C_in: first frame not yet overwritten
-                    dov_r <= n - rd_lo[ro];                     // < C_out: frame n overwrites only released frames
-                    slot_n <= (r_cap[ro] == 0) ? '0 : slot_next(slot_hi[ro], r_cap[ro]);
+                    a_r <= a_c; dense_r <= 0;
+                    hi_ir <= hi[ri]; cap_ir <= r_cap[ri]; slh_ir <= slot_hi[ri]; fb_ir <= r_fb[ri]; k_r <= l_k[e_cur];
+                    rd_or <= rd_lo[ro]; cap_or <= r_cap[ro]; slh_or <= slot_hi[ro]; fb_or <= r_fb[ro];
+                    st <= S_CHK;
+                end
+                S_CHK: begin                                    // register the ring checks (u_chk on a_r)
+                    ckr_stale <= ck_stale; ckr_over <= ck_over && !dense_r; ckr_sa <= ck_sa; ckr_sn <= ck_sn;
                     st <= S_POS2;
                 end
-                S_POS2: begin
-                    automatic logic [W-2:0] sa = slot_back(slot_hi[ri], dlo_r, r_cap[ri]);
-                    automatic logic [31:0] boff = 32'(sa) * 32'(r_fb[ri]);
-                    automatic logic [31:0] doff = 32'(slot_n) * 32'(r_fb[ro]);
-                    if (sd(dhi_r) < 0 || !(dlo_r < W'(r_cap[ri]))) fail(1);
-                    else if (!(sd(dov_r) < $signed(W'(r_cap[ro])))) fail(2);
-                    else if (boff[1:0] != 0 || doff[1:0] != 0) fail(3);
+                S_POS2: begin                                   // decide on the registered checks
+                    if (ckr_stale) fail(1);
+                    else if (ckr_over) fail(2);
+                    else if (p2_mis) fail(3);
                     else begin
                         e_a <= l_w[e_cur]; e_as <= l_as[e_cur]; e_bias <= l_bias[e_cur]; e_g <= l_g[e_cur];
-                        e_m <= l_cout[e_cur]; e_rq <= 1; e_relu <= l_relu[e_cur]; e_rqm <= l_m[e_cur]; e_rqsh <= l_sh[e_cur];
-                        e_b <= r_base[ri] + AW'(boff >> 2); e_blim <= (AW+1)'(r_base[ri]) + rwords(ri); e_bwrap <= rwords(ri);
-                        e_dst <= r_base[ro] + AW'(doff >> 2);
+                        e_m <= l_cout[e_cur]; e_relu <= l_relu[e_cur]; e_rqm <= l_m[e_cur]; e_rqsh <= l_sh[e_cur];
+                        e_b <= r_base[ri] + AW'(p2_boff >> 2); e_blim <= (AW+1)'(r_base[ri]) + rwords(ri); e_bwrap <= rwords(ri);
+                        if (dense_r) begin e_rq <= l_rq[e_cur]; e_dst <= l_outbuf[e_cur]; end
+                        else begin e_rq <= 1; e_dst <= r_base[ro] + AW'(p2_doff >> 2); slot_n <= ckr_sn; end
                         e_start <= 1; st <= S_START;
                     end
                 end
-                S_DENSE: begin
-                    automatic logic [W-1:0] dl = W'(l_k[e_cur]) - 1;
-                    automatic logic [W-2:0] sa = slot_back(slot_hi[ri], dl, r_cap[ri]);
-                    automatic logic [31:0] boff = 32'(sa) * 32'(r_fb[ri]);
-                    e_a <= l_w[e_cur]; e_as <= l_as[e_cur]; e_bias <= l_bias[e_cur]; e_g <= l_g[e_cur];
-                    e_m <= l_cout[e_cur]; e_rq <= l_rq[e_cur]; e_relu <= l_relu[e_cur]; e_rqm <= l_m[e_cur];
-                    e_rqsh <= l_sh[e_cur]; e_dst <= l_outbuf[e_cur];
-                    a_r <= hi[ri] - dl;
+                S_DENSE: begin                                  // DENSE_RING: window = last k frames; DENSE_BUF: buffers
                     if (l_kind[e_cur] == K_DRING) begin
-                        if (!(dl < W'(r_cap[ri]))) fail(1);
-                        else if (boff[1:0] != 0) fail(3);
-                        else begin
-                            e_b <= r_base[ri] + AW'(boff >> 2); e_blim <= (AW+1)'(r_base[ri]) + rwords(ri);
-                            e_bwrap <= rwords(ri); e_start <= 1; st <= S_START;
-                        end
+                        a_r <= hi[ri] - (W'(l_k[e_cur]) - W'(1)); dense_r <= 1; st <= S_CHK;
+                        hi_ir <= hi[ri]; cap_ir <= r_cap[ri]; slh_ir <= slot_hi[ri]; fb_ir <= r_fb[ri]; k_r <= l_k[e_cur];
+                        rd_or <= rd_lo[ro]; cap_or <= r_cap[ro]; slh_or <= slot_hi[ro]; fb_or <= 8'd4;
                     end else begin
+                        e_a <= l_w[e_cur]; e_as <= l_as[e_cur]; e_bias <= l_bias[e_cur]; e_g <= l_g[e_cur];
+                        e_m <= l_cout[e_cur]; e_rq <= l_rq[e_cur]; e_relu <= l_relu[e_cur]; e_rqm <= l_m[e_cur];
+                        e_rqsh <= l_sh[e_cur]; e_dst <= l_outbuf[e_cur];
                         e_b <= l_inbuf[e_cur]; e_blim <= 0; e_bwrap <= 0; e_start <= 1; st <= S_START;
                     end
                 end
@@ -269,7 +273,7 @@ module fv2_seq #(
                     else if (l_kind[e_cur] == K_CONV) begin
                         hi[ro] <= n; slot_hi[ro] <= slot_n; rd_lo[ri] <= a_r + W'(l_s[e_cur]);
                         n <= n + 1;
-                        st <= (n + 1 == n_end) ? S_IDLE : S_POS1;
+                        st <= (W'(n + 1) == n_end) ? S_IDLE : S_POS1;   // W-bit compare (wraps; G5 bug found at W=9)
                     end else begin
                         if (l_kind[e_cur] == K_DRING) rd_lo[ri] <= a_r + W'(l_s[e_cur]);
                         st <= S_IDLE;

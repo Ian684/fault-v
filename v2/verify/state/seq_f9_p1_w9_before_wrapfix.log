@@ -1,0 +1,117 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Dec  4 21:27:36 2026
+# Process ID: 248
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim
+# Command line: xsim.exe -log ..\seq_f9_p1_w9.log -mode tcl -source {xsim.dir/tb_seq_p1_w9/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim/../seq_f9_p1_w9.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_seq_p1_w9/xsim_script.tcl
+# xsim {tb_seq_p1_w9} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+MARK A_in0 cycles=482
+MARK A_hop0 cycles=3600
+MARK A_in1 cycles=2
+MARK A_hop1 cycles=3604
+MARK A_in2 cycles=2
+MARK A_hop2 cycles=3599
+MARK A_in3 cycles=2
+MARK A_hop3 cycles=3598
+MARK A_in4 cycles=2
+MARK A_hop4 cycles=3597
+MARK A_in5 cycles=2
+MARK A_hop5 cycles=3605
+MARK A_in6 cycles=2
+MARK A_hop6 cycles=3598
+MARK A_in7 cycles=2
+MARK A_hop7 cycles=3600
+MARK A_in8 cycles=2
+MARK A_hop8 cycles=3600
+MARK A_in9 cycles=2
+MARK A_hop9 cycles=3599
+MARK A_in10 cycles=2
+MARK A_hop10 cycles=3599
+MARK A_in11 cycles=2
+MARK A_hop11 cycles=3601
+MARK A_in12 cycles=2
+MARK A_hop12 cycles=3599
+MARK A_in13 cycles=2
+MARK A_hop13 cycles=3601
+MARK A_in14 cycles=2
+MARK A_hop14 cycles=3594
+MARK A_in15 cycles=2
+  dbg inited=1 kind=0 out=1 hi_out=511 st=7
+ERROR line 2605: cmd 2 id 0 arg 0 cause 1 expected 0 (eng cause 0)
+  dbg inited=1 kind=0 out=2 hi_out=119 st=7
+ERROR line 2606: cmd 2 id 1 arg 128 cause 1 expected 0 (eng cause 0)
+ERROR line 2607: cmd 2 id 2 arg 64 cause 1 expected 0 (eng cause 0)
+MARK A_hop15 cycles=1203
+ERROR line 2722: mem[693] = 00000200 expected 01000200
+ERROR line 2723: mem[694] = 0e090006 expected 0d0a0006
+ERROR line 2724: mem[695] = 10000000 expected 10000001
+ERROR line 2726: mem[697] = 00000200 expected 00000100
+ERROR line 2727: mem[698] = 0f080005 expected 0e080006
+ERROR line 2730: mem[701] = 00000200 expected 01000200
+MARK A_in16 cycles=2
+MARK A_hop16 cycles=8
+MARK A_in17 cycles=2
+MARK A_hop17 cycles=8
+MARK A_in18 cycles=2
+MARK A_hop18 cycles=8
+MARK A_in19 cycles=2
+MARK A_hop19 cycles=8
+MARK A_in20 cycles=2
+MARK A_hop20 cycles=8
+MARK A_in21 cycles=2
+MARK A_hop21 cycles=8
+MARK A_in22 cycles=2
+MARK A_hop22 cycles=8
+MARK A_in23 cycles=2
+MARK A_hop23 cycles=8
+MARK B_in0 cycles=346
+MARK B_hop0 cycles=3599
+MARK B_in1 cycles=2
+MARK B_hop1 cycles=3598
+MARK B_in2 cycles=2
+MARK B_hop2 cycles=3599
+MARK B_in3 cycles=2
+MARK B_hop3 cycles=3593
+MARK B_in4 cycles=2
+MARK B_hop4 cycles=3607
+MARK B_in5 cycles=2
+MARK B_hop5 cycles=3600
+MARK B_in6 cycles=2
+MARK B_hop6 cycles=3598
+MARK B_in7 cycles=2
+MARK B_hop7 cycles=3592
+MARK B_in8 cycles=2
+MARK B_hop8 cycles=3596
+MARK B_in9 cycles=2
+MARK B_hop9 cycles=3596
+MARK B_in10 cycles=2
+MARK B_hop10 cycles=3607
+MARK B_in11 cycles=2
+MARK B_hop11 cycles=3594
+MARK B_in12 cycles=2
+MARK B_hop12 cycles=3597
+MARK B_in13 cycles=2
+MARK B_hop13 cycles=3600
+MARK B_in14 cycles=2
+MARK B_hop14 cycles=3595
+MARK B_in15 cycles=2
+MARK B_hop15 cycles=1198
+MARK Z_in0 cycles=3801
+MARK Z_hop0 cycles=3597
+MARK Z_in1 cycles=2
+MARK Z_hop1 cycles=3600
+MARK Z_in2 cycles=2
+MARK Z_hop2 cycles=3598
+FAILED errors=626 commands=237 checks=5504
+$finish called at time : 1259356 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/tb_seq.sv" Line 75
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 21:27:38 2026...

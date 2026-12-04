@@ -1,0 +1,28 @@
+SBY 13:36:11 [ring_chk_w6] Removing directory '/w/v2/verify/formal/ring_chk/ring_chk_w6'.
+SBY 13:36:11 [ring_chk_w6] Copy '/w/v2/verify/formal/ring_chk/../../../rtl/state/fv2_ring_chk.sv' to '/w/v2/verify/formal/ring_chk/ring_chk_w6/src/fv2_ring_chk.sv'.
+SBY 13:36:11 [ring_chk_w6] Copy '/w/v2/verify/formal/ring_chk/ring_chk_formal.sv' to '/w/v2/verify/formal/ring_chk/ring_chk_w6/src/ring_chk_formal.sv'.
+SBY 13:36:11 [ring_chk_w6] engine_0: abc bmc3
+SBY 13:36:11 [ring_chk_w6] base: starting process "cd ring_chk_w6/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:36:11 [ring_chk_w6] base: finished (returncode=0)
+SBY 13:36:11 [ring_chk_w6] prep: starting process "cd ring_chk_w6/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:36:11 [ring_chk_w6] prep: finished (returncode=0)
+SBY 13:36:11 [ring_chk_w6] aig: starting process "cd ring_chk_w6/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:36:16 [ring_chk_w6] aig: finished (returncode=0)
+SBY 13:36:16 [ring_chk_w6] engine_0: starting process "cd ring_chk_w6; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw'"
+SBY 13:36:17 [ring_chk_w6] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw"
+SBY 13:36:17 [ring_chk_w6] engine_0: Warning: The last 5 outputs are interpreted as constraints.
+SBY 13:36:17 [ring_chk_w6] engine_0: Running "bmc3". PI/PO/Reg = 91/5/80. And =  12754. Lev =   483. ObjNums =  4682.
+SBY 13:36:17 [ring_chk_w6] engine_0: Params: FramesMax = 1. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 13:36:17 [ring_chk_w6] engine_0: 0 + : Var =    4027. Cla =    16741. Conf =  31661. Learn =  16701.    0 MB   8 MB     0.59 sec
+SBY 13:36:17 [ring_chk_w6] engine_0: Runtime:  CNF = 0.0 sec (0.3 %)  UNSAT = 0.6 sec (95.6 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 13:36:17 [ring_chk_w6] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 5  Vars = 4027  Used = 4027 (100.00 %)
+SBY 13:36:17 [ring_chk_w6] engine_0: Buffs = 323. Dups = 0.   Hash hits = 154.  Hash misses = 3948.  UniProps = 0.
+SBY 13:36:17 [ring_chk_w6] engine_0: No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.60 sec
+SBY 13:36:17 [ring_chk_w6] engine_0: Counter-example is not available.
+SBY 13:36:17 [ring_chk_w6] engine_0: finished (returncode=0)
+SBY 13:36:17 [ring_chk_w6] engine_0: Status returned by engine: PASS
+SBY 13:36:17 [ring_chk_w6] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 13:36:17 [ring_chk_w6] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 13:36:17 [ring_chk_w6] summary: engine_0 (abc bmc3) returned PASS
+SBY 13:36:17 [ring_chk_w6] summary: engine_0 did not produce any traces
+SBY 13:36:17 [ring_chk_w6] DONE (PASS, rc=0)

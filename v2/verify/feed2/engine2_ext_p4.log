@@ -2,8 +2,8 @@
 # xsim v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Fri Dec  4 21:22:46 2026
-# Process ID: 32248
+# Start of session at: Fri Dec  4 22:07:51 2026
+# Process ID: 7280
 # Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed2/sim
 # Command line: xsim.exe -log ..\engine2_ext_p4.log -mode tcl -source {xsim.dir/tb_e2_p4/xsim_script.tcl}
 # Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed2/sim/../engine2_ext_p4.log
@@ -14,52 +14,52 @@ source xsim.dir/tb_e2_p4/xsim_script.tcl
 # xsim {tb_e2_p4} -autoloadwcfg -runall
 Time resolution is 1 ps
 run -all
-JOB 0 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 1 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 2 cycles=142 busy=140 issue=22 bias=22 stall=89 writes=86 G=1 M=86 rq=0 bad=0 reads=194
-JOB 3 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=80 rq=1 bad=0 reads=180
-JOB 4 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=80 rq=1 bad=0 reads=180
-JOB 5 cycles=115 busy=113 issue=20 bias=20 stall=64 writes=80 G=1 M=80 rq=0 bad=0 reads=180
-JOB 6 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 0 cycles=57 busy=55 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 1 cycles=55 busy=53 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 2 cycles=130 busy=128 issue=22 bias=22 stall=77 writes=86 G=1 M=86 rq=0 bad=0 reads=194
+JOB 3 cycles=53 busy=51 issue=20 bias=20 stall=0 writes=20 G=1 M=80 rq=1 bad=0 reads=180
+JOB 4 cycles=53 busy=51 issue=20 bias=20 stall=0 writes=20 G=1 M=80 rq=1 bad=0 reads=180
+JOB 5 cycles=128 busy=126 issue=20 bias=20 stall=76 writes=80 G=1 M=80 rq=0 bad=0 reads=180
+JOB 6 cycles=55 busy=53 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
 JOB 7 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 8 cycles=130 busy=128 issue=22 bias=22 stall=78 writes=86 G=1 M=86 rq=0 bad=0 reads=194
-JOB 9 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 10 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 11 cycles=129 busy=127 issue=22 bias=22 stall=77 writes=86 G=1 M=86 rq=0 bad=0 reads=194
-JOB 12 cycles=51 busy=49 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 13 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 14 cycles=117 busy=115 issue=20 bias=20 stall=70 writes=77 G=1 M=77 rq=0 bad=0 reads=174
+JOB 8 cycles=135 busy=133 issue=22 bias=22 stall=81 writes=86 G=1 M=86 rq=0 bad=0 reads=194
+JOB 9 cycles=55 busy=53 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 10 cycles=55 busy=53 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 11 cycles=139 busy=137 issue=22 bias=22 stall=87 writes=86 G=1 M=86 rq=0 bad=0 reads=194
+JOB 12 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
+JOB 13 cycles=52 busy=50 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
+JOB 14 cycles=127 busy=125 issue=20 bias=20 stall=78 writes=77 G=1 M=77 rq=0 bad=0 reads=174
 JOB 15 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 16 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 17 cycles=126 busy=124 issue=20 bias=20 stall=75 writes=77 G=1 M=77 rq=0 bad=0 reads=174
-JOB 18 cycles=55 busy=53 issue=20 bias=20 stall=3 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 19 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
-JOB 20 cycles=128 busy=126 issue=20 bias=20 stall=77 writes=77 G=1 M=77 rq=0 bad=0 reads=174
+JOB 16 cycles=51 busy=49 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
+JOB 17 cycles=125 busy=123 issue=20 bias=20 stall=77 writes=77 G=1 M=77 rq=0 bad=0 reads=174
+JOB 18 cycles=51 busy=49 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
+JOB 19 cycles=52 busy=50 issue=20 bias=20 stall=0 writes=20 G=1 M=77 rq=1 bad=0 reads=174
+JOB 20 cycles=115 busy=113 issue=20 bias=20 stall=66 writes=77 G=1 M=77 rq=0 bad=0 reads=174
 JOB 21 cycles=51 busy=49 issue=20 bias=20 stall=0 writes=20 G=1 M=78 rq=1 bad=0 reads=176
-JOB 22 cycles=50 busy=48 issue=20 bias=20 stall=0 writes=20 G=1 M=78 rq=1 bad=0 reads=176
-JOB 23 cycles=125 busy=123 issue=20 bias=20 stall=76 writes=78 G=1 M=78 rq=0 bad=0 reads=176
-JOB 24 cycles=56 busy=54 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 25 cycles=56 busy=54 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
-JOB 26 cycles=136 busy=134 issue=22 bias=22 stall=84 writes=86 G=1 M=86 rq=0 bad=0 reads=194
-JOB 27 cycles=2062 busy=2060 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
-JOB 28 cycles=2060 busy=2058 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
-JOB 29 cycles=2062 busy=2060 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
+JOB 22 cycles=51 busy=49 issue=20 bias=20 stall=0 writes=20 G=1 M=78 rq=1 bad=0 reads=176
+JOB 23 cycles=129 busy=127 issue=20 bias=20 stall=81 writes=78 G=1 M=78 rq=0 bad=0 reads=176
+JOB 24 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 25 cycles=54 busy=52 issue=22 bias=22 stall=0 writes=22 G=1 M=86 rq=1 bad=0 reads=194
+JOB 26 cycles=144 busy=142 issue=22 bias=22 stall=88 writes=86 G=1 M=86 rq=0 bad=0 reads=194
+JOB 27 cycles=2059 busy=2057 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
+JOB 28 cycles=2062 busy=2060 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
+JOB 29 cycles=2060 busy=2058 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
 JOB 30 cycles=2060 busy=2058 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
-JOB 31 cycles=2059 busy=2057 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
+JOB 31 cycles=2065 busy=2063 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
 JOB 32 cycles=2060 busy=2058 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
-JOB 33 cycles=2062 busy=2060 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
-JOB 34 cycles=2060 busy=2058 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
-JOB 35 cycles=11 busy=9 issue=3 bias=0 stall=0 writes=1 G=3 M=1 rq=0 bad=0 reads=6
-JOB 36 cycles=13 busy=11 issue=3 bias=0 stall=0 writes=1 G=3 M=1 rq=1 bad=0 reads=6
+JOB 33 cycles=2061 busy=2059 issue=2048 bias=2 stall=0 writes=8 G=1024 M=8 rq=0 bad=0 reads=10248
+JOB 34 cycles=2061 busy=2059 issue=2048 bias=2 stall=0 writes=2 G=1024 M=8 rq=1 bad=0 reads=10248
+JOB 35 cycles=10 busy=8 issue=3 bias=0 stall=0 writes=1 G=3 M=1 rq=0 bad=0 reads=6
+JOB 36 cycles=14 busy=12 issue=3 bias=0 stall=0 writes=1 G=3 M=1 rq=1 bad=0 reads=6
 JOB 37 cycles=10 busy=8 issue=3 bias=0 stall=0 writes=2 G=3 M=2 rq=0 bad=0 reads=9
 JOB 38 cycles=13 busy=11 issue=3 bias=0 stall=0 writes=1 G=3 M=2 rq=1 bad=0 reads=9
 JOB 39 cycles=11 busy=9 issue=3 bias=0 stall=0 writes=3 G=3 M=3 rq=0 bad=0 reads=12
-JOB 40 cycles=13 busy=11 issue=3 bias=0 stall=0 writes=1 G=3 M=3 rq=1 bad=0 reads=12
-JOB 41 cycles=16 busy=14 issue=6 bias=0 stall=0 writes=5 G=3 M=5 rq=0 bad=0 reads=21
-JOB 42 cycles=16 busy=14 issue=6 bias=0 stall=0 writes=2 G=3 M=5 rq=1 bad=0 reads=21
-JOB 43 cycles=20 busy=18 issue=6 bias=0 stall=0 writes=7 G=3 M=7 rq=0 bad=0 reads=27
+JOB 40 cycles=14 busy=12 issue=3 bias=0 stall=0 writes=1 G=3 M=3 rq=1 bad=0 reads=12
+JOB 41 cycles=13 busy=11 issue=6 bias=0 stall=0 writes=5 G=3 M=5 rq=0 bad=0 reads=21
+JOB 42 cycles=17 busy=15 issue=6 bias=0 stall=0 writes=2 G=3 M=5 rq=1 bad=0 reads=21
+JOB 43 cycles=17 busy=15 issue=6 bias=0 stall=0 writes=7 G=3 M=7 rq=0 bad=0 reads=27
 JOB 44 cycles=17 busy=15 issue=6 bias=0 stall=0 writes=2 G=3 M=7 rq=1 bad=0 reads=27
 ALL 45 JOBS PASS words=1174 P=4
-$finish called at time : 188475 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed2/tb_engine2.sv" Line 106
+$finish called at time : 190375 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/feed2/tb_engine2.sv" Line 106
 exit
-INFO: [Common 17-206] Exiting xsim at Fri Dec  4 21:22:48 2026...
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 22:07:56 2026...

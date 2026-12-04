@@ -1,0 +1,46 @@
+{
+ "P": 1,
+ "model": "../../models/cwru_pilot/fault9_v1/model_gap_s2.json",
+ "stream": "../../fpga/fw_v1/build/stream_gap.npy",
+ "hop": 128,
+ "W": 9,
+ "hops": 40,
+ "S": 32,
+ "T": 32,
+ "rings": [
+  {
+   "C": 132,
+   "fb": 1,
+   "base": 440
+  },
+  {
+   "C": 32,
+   "fb": 8,
+   "base": 476
+  },
+  {
+   "C": 10,
+   "fb": 16,
+   "base": 540
+  },
+  {
+   "C": 32,
+   "fb": 16,
+   "base": 580
+  },
+  {
+   "C": 4,
+   "fb": 4,
+   "base": 708
+  }
+ ],
+ "flat": false,
+ "epoch_at": 24,
+ "reset_at": -1,
+ "script_lines": 7266,
+ "hops_checked": 43,
+ "frames_words": 5504,
+ "logit_words": 0,
+ "epochs": 3,
+ "resets": 0
+}

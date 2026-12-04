@@ -100,3 +100,11 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G4-CPU | SIM + ROUTED-OOC | `evidence/g4/cpu/` (custom_exec differential, fw results, util/timing of `rtl/v1_zmmul_p`), `evidence/g4/isa/`, `evidence/g4/regress_zmmul_p/` |
 | EV-G4-ENGINE2 | SIM + ROUTED-OOC | `evidence/g4/engine2/` (job logs P=1/4 x speech/fault9/extremes, meta, mutants_result.txt, util/timing d0/d1/d2), `evidence/g4/engine2_utilization.json` |
 | EV-G4-MODEL | THEORETICAL | `evidence/g4/dataflow_model.json` (`scripts/g4_dataflow_model.py`) |
+
+## G5 (2026-12-04) — hashes in `evidence/g5/SHA256SUMS`
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G5-THEOREM | THEORETICAL + FORMAL | `spec/theorem_R.md`; Lemma W proof `evidence/g5/formal/ring_chk_result.txt`, `sby_ring_chk_w{6,8}.log`, mutants `sby_mut_*.log` |
+| EV-G5-STREAM | SIM | `evidence/g5/stream/` (6 full-stream logs vs full-recompute oracle, meta, pre-fix W=9 failure log, `mutants_seq_result.txt`) |
+| EV-G5-FORMAL | FORMAL_BOUNDED (depth 36) | `evidence/g5/formal/result_p{1,4}.txt`, `result_mut.txt` (replays: P9, P6), `sby_e2_*.log` |
+| EV-G5-SYNTH | ROUTED-OOC | `evidence/g5/synth/` (fv2_seq P=1/4), re-timed engines in `evidence/g4/engine2/util_d*.rpt` |

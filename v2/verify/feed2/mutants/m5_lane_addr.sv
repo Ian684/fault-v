@@ -7,6 +7,8 @@
 //     P = 1: W(c,i) = A[a_base + c*a_stride + i],                         X(c,i) = B[b_base + c*b_stride + i]
 //     P = 4: W(c,i) = A[a_base + (c/4)*a_stride + 4*i + (c%4)] (lane-interleaved weights: the 4 lane reads of one
 //            cycle hit 4 different banks addr%4), X(c,i) = B[b_base + (c/4)*b_stride + i] (one input word broadcast)
+//   Ring mode for B (G5, ADR-0020): if b_wrap != 0, B is a ring occupying [b_lim - b_wrap, b_lim); a B address that
+//     reaches b_lim wraps to the ring start. Requires b_stride = 0, G <= b_wrap, b_base inside the ring (else RANGE).
 //   rq = 0: raw int32 acc[c] written to dst_base + c.
 //   rq = 1: y = rqnt8(acc, rq_m, rq_sh) (exact acc*M, round half away from zero, clamp int8), ReLU if relu = 1;
 //           four consecutive outputs packed little-endian into one word written to dst_base + c/4 (unused bytes 0).
@@ -25,6 +27,7 @@ module fv2_dot_engine2 #(
     input  logic            clk, rst,
     input  logic            start, abort,
     input  logic [AW-1:0]   a_base, b_base, dst_base, a_stride, b_stride, bias_base,
+    input  logic [AW:0]     b_lim, b_wrap,          // B ring end (exclusive) and size in words; b_wrap = 0: linear
     input  logic [10:0]     groups, outputs,
     input  logic [31:0]     bias,
     input  logic            bias_tbl, rq, relu,
@@ -47,21 +50,67 @@ module fv2_dot_engine2 #(
 );
     localparam int WW = AW + 13;
     localparam int QIW = $clog2(QD);          // queue index width
+    logic [AW-1:0] v_a_base, v_b_base, v_dst_base, v_a_stride, v_b_stride, v_bias_base;
+    logic [AW-1:0] j_a_base, j_b_base, j_dst_base, j_a_stride, j_b_stride, j_bias_base;
+    logic [AW-1:0] u_a_base, u_b_base, u_dst_base, u_a_stride, u_b_stride, u_bias_base;
+    logic [AW:0] u_b_lim, u_b_wrap;
+    logic [10:0] u_groups, u_outputs;
+    logic [31:0] u_bias;
+    logic u_bias_tbl, u_rq, u_relu;
+    logic [15:0] u_rq_m;
+    logic [4:0] u_rq_sh;
+    logic [AW+10:0] a_span_q, b_span_q;
+    logic [AW:0] v_b_lim, v_b_wrap, j_b_lim, j_b_wrap;
+    logic [10:0] v_groups, v_outputs, j_groups, j_outputs;
+    logic [31:0] v_bias, j_bias;
+    logic v_bias_tbl, v_rq, v_relu, j_bias_tbl, j_rq, j_relu;
+    logic [15:0] v_rq_m, j_rq_m;
+    logic [4:0] v_rq_sh, j_rq_sh;
     // ---------------- validation ----------------
-    wire [10:0] ng   = (P == 4) ? ((outputs + 11'd3) >> 2) : outputs;          // channel groups
-    wire [AW+10:0] a_span = (ng - 11'd1) * a_stride;
-    wire [AW+10:0] b_span = (ng - 11'd1) * b_stride;
-    wire [WW-1:0] a_end = WW'(a_base) + WW'(a_span) + ((P == 4) ? (WW'(groups) << 2) : WW'(groups)) - 1;
-    wire [WW-1:0] b_end = WW'(b_base) + WW'(b_span) + WW'(groups) - 1;
-    wire [WW-1:0] t_end = WW'(bias_base) + WW'(outputs) - 1;
-    wire [WW-1:0] d_end = WW'(dst_base) + (rq ? WW'((outputs + 11'd3) >> 2) : WW'(outputs)) - 1;
-    wire bad_len   = groups == 0 || groups > 11'd1024 || outputs == 0 || outputs > 11'd1024;
-    wire bad_range = a_end >= WW'(MEM_WORDS) || b_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS) ||
-                     (bias_tbl && t_end >= WW'(MEM_WORDS));
-    wire ov = (WW'(dst_base) <= a_end && WW'(a_base) <= d_end) || (WW'(dst_base) <= b_end && WW'(b_base) <= d_end) ||
-              (bias_tbl && WW'(dst_base) <= t_end && WW'(bias_base) <= d_end);
-    wire bad_align = (P == 4) && (a_base[1:0] != 0 || a_stride[1:0] != 0 || (bias_tbl && bias_base[1:0] != 0));
+    wire [10:0] ng   = (P == 4) ? ((v_outputs + 11'd3) >> 2) : v_outputs;          // channel groups
+    wire [AW+10:0] a_span = (ng - 11'd1) * v_a_stride;
+    wire [AW+10:0] b_span = (ng - 11'd1) * v_b_stride;
+    // stage 2 of validation works on registered spans and the second descriptor copy u_*
+    wire [WW-1:0] a_end = WW'(u_a_base) + WW'(a_span_q) + ((P == 4) ? (WW'(u_groups) << 2) : WW'(u_groups)) - 1;
+    wire [WW-1:0] b_end = WW'(u_b_base) + WW'(b_span_q) + WW'(u_groups) - 1;
+    wire [WW-1:0] t_end = WW'(u_bias_base) + WW'(u_outputs) - 1;
+    wire [WW-1:0] d_end = WW'(u_dst_base) + (u_rq ? WW'((u_outputs + 11'd3) >> 2) : WW'(u_outputs)) - 1;
+    wire bad_len   = u_groups == 0 || u_groups > 11'd1024 || u_outputs == 0 || u_outputs > 11'd1024;
+    wire ring = u_b_wrap != 0;
+    wire [AW:0] ring_lo = u_b_lim - u_b_wrap;
+    wire bad_ring = ring && (u_b_lim > (AW+1)'(MEM_WORDS) || u_b_wrap > u_b_lim || (AW+1)'(u_b_base) < ring_lo ||
+                             (AW+1)'(u_b_base) >= u_b_lim || (AW+1)'(u_groups) > u_b_wrap || u_groups > 11'd1024 || u_b_stride != 0);
+    wire [WW-1:0] bf_lo = ring ? WW'(ring_lo) : WW'(u_b_base);            // B footprint
+    wire [WW-1:0] bf_hi = ring ? WW'(u_b_lim) - 1 : b_end;
+    wire bad_range = (!ring && b_end >= WW'(MEM_WORDS)) || bad_ring || a_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS) ||
+                     (u_bias_tbl && t_end >= WW'(MEM_WORDS));
+    wire ov = (WW'(u_dst_base) <= a_end && WW'(u_a_base) <= d_end) || (WW'(u_dst_base) <= bf_hi && bf_lo <= d_end) ||
+              (u_bias_tbl && WW'(u_dst_base) <= t_end && WW'(u_bias_base) <= d_end);
+    wire bad_align = (P == 4) && (u_a_base[1:0] != 0 || u_a_stride[1:0] != 0 || (u_bias_tbl && u_bias_base[1:0] != 0));
     wire [2:0] chk = bad_len ? 3'd1 : bad_range ? 3'd2 : ov ? 3'd3 : bad_align ? 3'd4 : 3'd0;
+
+    // ---------------- descriptor staging (G5 timing, ADR-0020) ----------------
+    // The descriptor is sampled (v_*), validated from the samples, and the check result is registered (chk_q) together
+    // with the validated descriptor (j_*); the span multiplies get their own stage (u_*, *_span_q). accept therefore
+    // needs start held for 4 cycles; the job always runs exactly
+    // the descriptor that was validated, even if the inputs change in between.
+    logic st1, st2, st3;                 // start held for 1, 2, 3 cycles
+    logic [2:0] chk_q;
+    always_ff @(posedge clk) begin
+        v_a_base <= a_base; v_b_base <= b_base; v_dst_base <= dst_base; v_a_stride <= a_stride; v_b_stride <= b_stride;
+        v_bias_base <= bias_base; v_b_lim <= b_lim; v_b_wrap <= b_wrap; v_groups <= groups; v_outputs <= outputs;
+        v_bias_tbl <= bias_tbl; v_rq <= rq; v_bias <= bias; v_relu <= relu; v_rq_m <= rq_m; v_rq_sh <= rq_sh;
+        u_a_base <= v_a_base; u_b_base <= v_b_base; u_dst_base <= v_dst_base; u_a_stride <= v_a_stride;
+        u_b_stride <= v_b_stride; u_bias_base <= v_bias_base; u_b_lim <= v_b_lim; u_b_wrap <= v_b_wrap;
+        u_groups <= v_groups; u_outputs <= v_outputs; u_bias_tbl <= v_bias_tbl; u_rq <= v_rq; u_bias <= v_bias;
+        u_relu <= v_relu; u_rq_m <= v_rq_m; u_rq_sh <= v_rq_sh; a_span_q <= a_span; b_span_q <= b_span;
+        j_a_base <= u_a_base; j_b_base <= u_b_base; j_dst_base <= u_dst_base; j_a_stride <= u_a_stride;
+        j_b_stride <= u_b_stride; j_bias_base <= u_bias_base; j_b_lim <= u_b_lim; j_b_wrap <= u_b_wrap;
+        j_groups <= u_groups; j_outputs <= u_outputs; j_bias_tbl <= u_bias_tbl; j_rq <= u_rq; j_bias <= u_bias;
+        j_relu <= u_relu; j_rq_m <= u_rq_m; j_rq_sh <= u_rq_sh;
+        chk_q <= chk;
+        st1 <= start && !rst; st2 <= st1 && start && !rst; st3 <= st2 && start && !rst;
+    end
 
     // ---------------- latched descriptor ----------------
     logic [10:0] g_r, m_r;
@@ -75,6 +124,7 @@ module fv2_dot_engine2 #(
     logic issuing, aborting, err_pend, busy_q, ph_bias;
     logic [10:0] mg, i;
     logic [AW-1:0] a_row, b_row;
+    logic [AW:0] blim_r, bwrap_r;
     logic [3:0] q_count, inflight;
     wire [4:0] pushw = rq_r ? 5'd1 : 5'(P);
     // stall unless the queue can hold the pushes of every in-flight group plus the one being issued
@@ -88,11 +138,12 @@ module fv2_dot_engine2 #(
     always_comb for (int k = 0; k < P; k++) begin
         ra_en[k] = step && act[k];
         if (is_bias) ra_addr[k*AW +: AW] = bb_r + AW'(mg) + AW'(k);
-        else if (P == 4) ra_addr[k*AW +: AW] = a_row + AW'(i) + AW'(k);  // MUTANT
+        else if (P == 4) ra_addr[k*AW +: AW] = a_row + AW'(i) + AW'(k);  /* MUTANT */
         else ra_addr[k*AW +: AW] = a_row + AW'(i);
     end
     assign rb_en = step && !is_bias;
-    assign rb_addr = b_row + AW'(i);
+    wire [AW:0] b_sum = (AW+1)'(b_row) + (AW+1)'(i);
+    assign rb_addr = (bwrap_r != 0 && b_sum >= blim_r) ? AW'(b_sum - bwrap_r) : AW'(b_sum);
     wire do_abort = abort && busy && !aborting;
     wire data_last = step && !is_bias && last_i;         // last data cycle of a channel group
 
@@ -119,11 +170,13 @@ module fv2_dot_engine2 #(
     wire [47:0] rbias = (rqsh_r == 0) ? 48'd0 : (48'd1 << (rqsh_r - 5'd1));
     function automatic logic [7:0] clamp_relu(input logic [47:0] m, input logic n, input logic rl);
         logic signed [48:0] v;
+        logic [7:0] y;
         v = n ? -$signed({1'b0, m}) : $signed({1'b0, m});
-        if (v > 49'sd127) return 8'd127;
-        if (v < -49'sd128) return rl ? 8'd0 : 8'h80;
-        if (rl && v < 0) return 8'd0;
-        return v[7:0];
+        if (v > 49'sd127) y = 8'd127;
+        else if (v < -49'sd128) begin if (rl) y = 8'd0; else y = 8'h80; end
+        else if (rl && v < 0) y = 8'd0;
+        else y = v[7:0];
+        clamp_relu = y;                   // single exit (yosys-compatible)
     endfunction
 
     // ---------------- write queue ----------------
@@ -156,7 +209,7 @@ module fv2_dot_engine2 #(
     assign w_addr = q_addr[q_head];
     assign w_data = q_data[q_head];
     wire pop = w_valid && w_ready;
-    assign accept = start && !busy && !busy_q && !err_pend && !done;
+    assign accept = start && st1 && st2 && st3 && !busy && !busy_q && !err_pend && !done;   // start held >= 4 cycles
     assign busy = issuing || aborting || v1 || v2 || v3 || r1 || r2 || r3 || r4 || q_count != 0 || inflight != 0;
     assign dbg_q_count = q_count;
     assign dbg_inflight = inflight;
@@ -164,7 +217,7 @@ module fv2_dot_engine2 #(
     always_ff @(posedge clk) begin
         if (rst) begin
             issuing <= 0; aborting <= 0; err_pend <= 0; busy_q <= 0; done <= 0; error <= 0; aborted <= 0; cause <= 0;
-            ph_bias <= 0; mg <= 0; i <= 0; a_row <= 0; b_row <= 0; q_count <= 0; inflight <= 0; q_head <= 0; q_tail <= 0;
+            ph_bias <= 0; mg <= 0; i <= 0; a_row <= 0; b_row <= 0; blim_r <= 0; bwrap_r <= 0; q_count <= 0; inflight <= 0; q_head <= 0; q_tail <= 0;
             v1 <= 0; v2 <= 0; v3 <= 0; r1 <= 0; r2 <= 0; r3 <= 0; r4 <= 0; pk <= 0;
             cnt_busy <= 0; cnt_issue <= 0; cnt_bias <= 0; cnt_stall_wq <= 0;
             g_r <= 1; m_r <= 1; dst_r <= 0; as_r <= 0; bs_r <= 0; bb_r <= 0; bias_r <= 0; tbl_r <= 0; rq_r <= 0;
@@ -173,15 +226,16 @@ module fv2_dot_engine2 #(
         end else begin
             done <= 0;
             if (accept) begin
-                error <= chk != 0; cause <= chk; aborted <= 0;
+                error <= chk_q != 0; cause <= chk_q; aborted <= 0;
                 cnt_busy <= 0; cnt_issue <= 0; cnt_bias <= 0; cnt_stall_wq <= 0;
-                if (chk != 0) err_pend <= 1;
+                if (chk_q != 0) err_pend <= 1;
                 else begin
-                    issuing <= 1; mg <= 0; i <= 0; a_row <= a_base; b_row <= b_base; ph_bias <= bias_tbl; pk <= 0;
-                    g_r <= groups; m_r <= outputs; dst_r <= dst_base; as_r <= a_stride; bs_r <= b_stride;
-                    bb_r <= bias_base; bias_r <= bias_tbl ? 32'd0 : bias; tbl_r <= bias_tbl; rq_r <= rq; relu_r <= relu;
-                    rqm_r <= $signed(rq_m); rqsh_r <= rq_sh;
-                    for (int k = 0; k < P; k++) acc[k] <= bias_tbl ? 32'sd0 : $signed(bias);
+                    issuing <= 1; mg <= 0; i <= 0; a_row <= j_a_base; b_row <= j_b_base; ph_bias <= j_bias_tbl; pk <= 0;
+                    blim_r <= j_b_lim; bwrap_r <= j_b_wrap;
+                    g_r <= j_groups; m_r <= j_outputs; dst_r <= j_dst_base; as_r <= j_a_stride; bs_r <= j_b_stride;
+                    bb_r <= j_bias_base; bias_r <= j_bias_tbl ? 32'd0 : j_bias; tbl_r <= j_bias_tbl; rq_r <= j_rq; relu_r <= j_relu;
+                    rqm_r <= $signed(j_rq_m); rqsh_r <= j_rq_sh;
+                    for (int k = 0; k < P; k++) acc[k] <= j_bias_tbl ? 32'sd0 : $signed(j_bias);
                 end
             end
             if (err_pend) begin err_pend <= 0; done <= 1; end

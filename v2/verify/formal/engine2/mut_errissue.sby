@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 20
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv -formal mut_errissue.sv
+read_verilog -sv -formal engine2_formal.sv
+chparam -set P 1 engine2_formal
+prep -top engine2_formal
+
+[files]
+mut_errissue.sv
+engine2_formal.sv

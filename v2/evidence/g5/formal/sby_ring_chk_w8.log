@@ -1,0 +1,28 @@
+SBY 13:36:17 [ring_chk_w8] Removing directory '/w/v2/verify/formal/ring_chk/ring_chk_w8'.
+SBY 13:36:17 [ring_chk_w8] Copy '/w/v2/verify/formal/ring_chk/../../../rtl/state/fv2_ring_chk.sv' to '/w/v2/verify/formal/ring_chk/ring_chk_w8/src/fv2_ring_chk.sv'.
+SBY 13:36:17 [ring_chk_w8] Copy '/w/v2/verify/formal/ring_chk/ring_chk_formal.sv' to '/w/v2/verify/formal/ring_chk/ring_chk_w8/src/ring_chk_formal.sv'.
+SBY 13:36:17 [ring_chk_w8] engine_0: abc bmc3
+SBY 13:36:17 [ring_chk_w8] base: starting process "cd ring_chk_w8/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:36:17 [ring_chk_w8] base: finished (returncode=0)
+SBY 13:36:17 [ring_chk_w8] prep: starting process "cd ring_chk_w8/model; yosys -ql design_prep.log design_prep.ys"
+SBY 13:36:17 [ring_chk_w8] prep: finished (returncode=0)
+SBY 13:36:17 [ring_chk_w8] aig: starting process "cd ring_chk_w8/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 13:36:22 [ring_chk_w8] aig: finished (returncode=0)
+SBY 13:36:22 [ring_chk_w8] engine_0: starting process "cd ring_chk_w8; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw'"
+SBY 13:36:46 [ring_chk_w8] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 1 -v; write_cex -a engine_0/trace.aiw"
+SBY 13:36:46 [ring_chk_w8] engine_0: Warning: The last 5 outputs are interpreted as constraints.
+SBY 13:36:46 [ring_chk_w8] engine_0: Running "bmc3". PI/PO/Reg = 103/5/92. And =  15015. Lev =   488. ObjNums =  5551.
+SBY 13:36:46 [ring_chk_w8] engine_0: Params: FramesMax = 1. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 13:36:46 [ring_chk_w8] engine_0: 0 + : Var =    4821. Cla =    20132. Conf = 790716. Learn =  46722.    0 MB  14 MB    24.25 sec
+SBY 13:36:46 [ring_chk_w8] engine_0: Runtime:  CNF = 0.0 sec (0.0 %)  UNSAT = 24.2 sec (99.9 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 13:36:46 [ring_chk_w8] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 35  Vars = 4821  Used = 4821 (100.00 %)
+SBY 13:36:46 [ring_chk_w8] engine_0: Buffs = 376. Dups = 0.   Hash hits = 151.  Hash misses = 4730.  UniProps = 0.
+SBY 13:36:47 [ring_chk_w8] engine_0: No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =    24.25 sec
+SBY 13:36:47 [ring_chk_w8] engine_0: Counter-example is not available.
+SBY 13:36:47 [ring_chk_w8] engine_0: finished (returncode=0)
+SBY 13:36:47 [ring_chk_w8] engine_0: Status returned by engine: PASS
+SBY 13:36:47 [ring_chk_w8] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:29 (29)
+SBY 13:36:47 [ring_chk_w8] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:29 (29)
+SBY 13:36:47 [ring_chk_w8] summary: engine_0 (abc bmc3) returned PASS
+SBY 13:36:47 [ring_chk_w8] summary: engine_0 did not produce any traces
+SBY 13:36:47 [ring_chk_w8] DONE (PASS, rc=0)

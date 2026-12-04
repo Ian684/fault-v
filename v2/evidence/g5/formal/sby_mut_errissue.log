@@ -1,0 +1,47 @@
+SBY 14:23:16 [mut_errissue] Removing directory '/w/v2/verify/formal/engine2/mut_errissue'.
+SBY 14:23:16 [mut_errissue] Copy '/w/v2/verify/formal/engine2/mut_errissue.sv' to '/w/v2/verify/formal/engine2/mut_errissue/src/mut_errissue.sv'.
+SBY 14:23:16 [mut_errissue] Copy '/w/v2/verify/formal/engine2/engine2_formal.sv' to '/w/v2/verify/formal/engine2/mut_errissue/src/engine2_formal.sv'.
+SBY 14:23:16 [mut_errissue] engine_0: abc bmc3
+SBY 14:23:16 [mut_errissue] base: starting process "cd mut_errissue/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \y4 with list of registers. See mut_errissue.sv:277
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \rmag3 with list of registers. See mut_errissue.sv:275
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \neg3 with list of registers. See mut_errissue.sv:275
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \mag2 with list of registers. See mut_errissue.sv:272
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \neg2 with list of registers. See mut_errissue.sv:272
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \prod1 with list of registers. See mut_errissue.sv:269
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \s3 with list of registers. See mut_errissue.sv:265
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \p2 with list of registers. See mut_errissue.sv:261
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \bq2 with list of registers. See mut_errissue.sv:259
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \acc with list of registers. See mut_errissue.sv:225
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \pusha with list of registers. See mut_errissue.sv:192
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \pushd with list of registers. See mut_errissue.sv:192
+SBY 14:23:16 [mut_errissue] base: Warning: Replacing memory \res with list of registers. See mut_errissue.sv:160
+SBY 14:23:16 [mut_errissue] base: finished (returncode=0)
+SBY 14:23:16 [mut_errissue] prep: starting process "cd mut_errissue/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:23:16 [mut_errissue] prep: finished (returncode=0)
+SBY 14:23:16 [mut_errissue] aig: starting process "cd mut_errissue/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:23:19 [mut_errissue] aig: Warning: Treating undriven bit engine2_formal.\clk like $anyseq.
+SBY 14:23:19 [mut_errissue] aig: Warning: Treating a total of 1 undriven bits in engine2_formal like $anyseq.
+SBY 14:23:19 [mut_errissue] aig: finished (returncode=0)
+SBY 14:23:19 [mut_errissue] engine_0: starting process "cd mut_errissue; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:23:19 [mut_errissue] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:23:19 [mut_errissue] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 14:23:19 [mut_errissue] engine_0: Running "bmc3". PI/PO/Reg = 1863/11/1483. And =  26945. Lev =    64. ObjNums = 14566.
+SBY 14:23:19 [mut_errissue] engine_0: Params: FramesMax = 20. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:23:19 [mut_errissue] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: 5 + : Var =    1779. Cla =     5793. Conf =      0. Learn =      0.    0 MB   4 MB     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: Runtime:  CNF = 0.0 sec (3.0 %)  UNSAT = 0.0 sec (0.0 %)  SAT = 0.0 sec (0.3 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:23:19 [mut_errissue] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 1779  Used = 1779 (100.00 %)
+SBY 14:23:19 [mut_errissue] engine_0: Buffs = 245. Dups = 0.   Hash hits = 9.  Hash misses = 1372.  UniProps = 0.
+SBY 14:23:19 [mut_errissue] engine_0: Output 3 of miter "model/design_aiger" was asserted in frame 5. Time =     0.04 sec
+SBY 14:23:19 [mut_errissue] engine_0: finished (returncode=0)
+SBY 14:23:19 [mut_errissue] engine_0: Status returned by engine: FAIL
+SBY 14:23:19 [mut_errissue] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+SBY 14:23:19 [mut_errissue] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 14:23:19 [mut_errissue] summary: engine_0 (abc bmc3) returned FAIL
+SBY 14:23:19 [mut_errissue] summary: engine_0 did not produce any traces
+SBY 14:23:19 [mut_errissue] DONE (FAIL, rc=2)
