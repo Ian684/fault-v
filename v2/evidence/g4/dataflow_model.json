@@ -1,0 +1,115 @@
+{
+ "assumptions": {
+  "CPU_PER_OUT": 70,
+  "CPU_PER_DESC": 90,
+  "PIPE": 4,
+  "RQ_LAT": 4,
+  "HOP": 128
+ },
+ "results": {
+  "speech_flat_s1 (primary)": {
+   "D0": {
+    "macs": 30368.0,
+    "engine_cycles": 7920.0,
+    "cpu_cycles": 33700.0,
+    "writes": 386.0,
+    "descriptors": 82.0,
+    "mac_per_engine_cycle": 3.834343434343434
+   },
+   "D1": {
+    "macs": 30368.0,
+    "engine_cycles": 8158.0,
+    "cpu_cycles": 2025.0,
+    "writes": 104.0,
+    "descriptors": 22.5,
+    "mac_per_engine_cycle": 3.7224810002451583
+   },
+   "D2": {
+    "macs": 30368.0,
+    "engine_cycles": 2174.5,
+    "cpu_cycles": 2025.0,
+    "writes": 104.0,
+    "descriptors": 22.5,
+    "mac_per_engine_cycle": 13.96550931248563
+   }
+  },
+  "speech_gap_s2": {
+   "D0": {
+    "macs": 22432.0,
+    "engine_cycles": 5936.0,
+    "cpu_cycles": 33700.0,
+    "writes": 386.0,
+    "descriptors": 82.0,
+    "mac_per_engine_cycle": 3.778975741239892
+   },
+   "D1": {
+    "macs": 22432.0,
+    "engine_cycles": 6174.0,
+    "cpu_cycles": 2025.0,
+    "writes": 104.0,
+    "descriptors": 22.5,
+    "mac_per_engine_cycle": 3.6333009394233886
+   },
+   "D2": {
+    "macs": 22432.0,
+    "engine_cycles": 1678.5,
+    "cpu_cycles": 2025.0,
+    "writes": 104.0,
+    "descriptors": 22.5,
+    "mac_per_engine_cycle": 13.364313375037236
+   }
+  },
+  "fault9_v1_gap_s2": {
+   "D0": {
+    "macs": 10640.0,
+    "engine_cycles": 2920.0,
+    "cpu_cycles": 38330.0,
+    "writes": 473.0,
+    "descriptors": 65.0,
+    "mac_per_engine_cycle": 3.643835616438356
+   },
+   "D1": {
+    "macs": 10640.0,
+    "engine_cycles": 3501.0,
+    "cpu_cycles": 4140.0,
+    "writes": 125.0,
+    "descriptors": 46.0,
+    "mac_per_engine_cycle": 3.03913167666381
+   },
+   "D2": {
+    "macs": 10640.0,
+    "engine_cycles": 1151.25,
+    "cpu_cycles": 4140.0,
+    "writes": 125.0,
+    "descriptors": 46.0,
+    "mac_per_engine_cycle": 9.24212812160695
+   }
+  },
+  "pu3_flat_s1": {
+   "D0": {
+    "macs": 18480.0,
+    "engine_cycles": 4856.0,
+    "cpu_cycles": 37790.0,
+    "writes": 467.0,
+    "descriptors": 59.0,
+    "mac_per_engine_cycle": 3.8056013179571666
+   },
+   "D1": {
+    "macs": 18480.0,
+    "engine_cycles": 5455.0,
+    "cpu_cycles": 4140.0,
+    "writes": 119.0,
+    "descriptors": 46.0,
+    "mac_per_engine_cycle": 3.387717690192484
+   },
+   "D2": {
+    "macs": 18480.0,
+    "engine_cycles": 1639.75,
+    "cpu_cycles": 4140.0,
+    "writes": 119.0,
+    "descriptors": 46.0,
+    "mac_per_engine_cycle": 11.270010672358591
+   }
+  }
+ }
+}

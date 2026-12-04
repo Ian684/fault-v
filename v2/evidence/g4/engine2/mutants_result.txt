@@ -1,0 +1,7 @@
+m1_no_round killed=True :: P=1 sp : FAILED errors=62 | P=1 f9 : FAILED errors=87 | P=1 ext : FAILED errors=39 | P=4 sp : FAILED errors=62 | P=4 f9 : FAILED errors=87 | P=4 ext : FAILED errors=39
+m2_no_relu killed=True :: P=1 sp : FAILED errors=93 | P=1 f9 : FAILED errors=88 | P=1 ext : FAILED errors=26 | P=4 sp : FAILED errors=93 | P=4 f9 : FAILED errors=88 | P=4 ext : FAILED errors=26
+m3_qwrap killed=True :: P=4 ext : FAILED errors=144
+m4_no_bias_tbl killed=True :: P=1 sp : FAILED errors=8 | P=1 f9 : FAILED errors=39 | P=4 sp : FAILED errors=23 | P=4 f9 : FAILED errors=44 | P=4 ext : FAILED errors=35
+m5_lane_addr killed=True :: P=4 sp : FAILED errors=104 | P=4 f9 : FAILED errors=116 | P=4 ext : FAILED errors=23
+m6_no_clamp killed=True :: P=1 ext : FAILED errors=304 | P=4 ext : FAILED errors=304
+m7_pack_order killed=True :: P=1 sp : FAILED errors=65 | P=1 f9 : FAILED errors=108 | P=1 ext : FAILED errors=317

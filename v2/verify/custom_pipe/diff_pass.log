@@ -1,0 +1,21 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Fri Dec  4 20:43:03 2026
+# Process ID: 3264
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/custom_pipe/work
+# Command line: xsim.exe -log diff.log -mode tcl -source {xsim.dir/tb_custom_diff/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/custom_pipe/work/diff.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/custom_pipe/work\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_custom_diff/xsim_script.tcl
+# xsim {tb_custom_diff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+ALL 200432 CUSTOM OPS MATCH; busy cycles dut=535747 ref=288383
+$finish called at time : 11370460 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/custom_pipe/tb_custom_diff.sv" Line 56
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:06 . Memory (MB): peak = 239.180 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Fri Dec  4 20:43:11 2026...

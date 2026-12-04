@@ -1,0 +1,48 @@
+{
+ "programs": 5,
+ "retired_compared": 1688,
+ "mul_retired": 219,
+ "mismatches": 2,
+ "first_mismatch": {
+  "program": 3,
+  "index": 79,
+  "rtl": [
+   [
+    316,
+    43061683,
+    3,
+    4048902967
+   ],
+   [
+    320,
+    12583279,
+    2,
+    324
+   ]
+  ],
+  "iss": [
+   [
+    316,
+    43061683,
+    3,
+    111904982
+   ],
+   [
+    320,
+    12583279,
+    2,
+    324
+   ]
+  ],
+  "len_rtl": 341,
+  "len_iss": 341,
+  "halt": 9,
+  "iss_halt": "ebreak",
+  "mem_equal": true,
+  "timeout": false
+ },
+ "rtl": "..\\tmp\\rtl_mut_mulh_sb",
+ "seed": 5,
+ "mul": true,
+ "verdict": "FAIL"
+}

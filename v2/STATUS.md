@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-04
-- **Current gate:** G2 and G3 both PASS WITH DOCUMENTED SHORTFALLS (ADR-0017, ADR-0018; G02_REPORT §6-8, G03_REPORT). Next: G4 (pipeline or move `custom_exec` multiply/round, MAC/dataflow candidates) and G5 (state-ring RTL with tag/epoch).
+- **Current gate:** G2, G3 and G4 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017/0018/0019; G02-G04 reports). Next: G5 (hardware state rings with tag/epoch/invalidation, closes E15 tag wrap; engine2 formal harness; multi-position descriptors).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,13 +10,22 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 7 (E06, E12, E14, E16, E17, E18, E19) | 13 | 0 | 0 | 36 |
+| E (56) | 10 (E06, E12, E14, E16-E19, E21-E23) | 13 | 0 | 0 | 33 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
 All PASS rows are self-assessed and await independent review.
 
-## Latest (2026-12-04)
+## Latest (2026-12-04, G4)
+
+- **Host CPU pipelined:** `rtl/v1_zmmul_p`, ~56 -> ~90 MHz OOC, at +1.6% B1 cycles. It now beats PicoRV32 per window at each core's own clock: 3.11 vs 4.10 ms GAP, 4.04 vs 6.25 ms flat. All differential tests, regressions and mutants pass.
+- **New engine `fv2_dot_engine2`:** bias table + RQNT8 + ReLU + int8 pack fused in; P=1 is D1, P=4 is D2.
+  - Bit-exact on 2 frozen models plus a 1,174-word extreme set; 7/7 mutants killed.
+  - Primary model, per hop: 8.6k cycles (D1) / 2.3k cycles (D2).
+  - D1 chosen; P stays a G7 design-space knob.
+  - One RTL bug found and fixed (P=4 queue index did not wrap).
+
+## Earlier (2026-12-04, G2/G3)
 
 - **Engine formal (G2):** P1–P8 (incl. error, abort, latching, one done per accept) PASS at BMC depth 40 in both feed modes (SymbiYosys + ABC); 3/3 new mutants fail exactly their target property. z3 ran out of memory, which is why the engine changed. PDR found a counter-wrap bug in the harness (fixed); the unbounded proof is inconclusive, so no unbounded claim is made.
 - **CPU (G3):** Zmmul core vs independent ISS: 0 mismatches (10,174 retired), 10/10 directed cases; 1.0 regression suite on Zmmul all PASS, with stream CSVs byte-identical to 1.0.

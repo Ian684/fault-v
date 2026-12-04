@@ -93,3 +93,10 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 20c1bb9c8db7c99d49efb405f92aa9175b65b9f822a2175b296b83c5293cd9ad *fpga/g3_cpu_ooc/util_pico.rpt
 0f9904c028756fe27042b5800985e0d88e445c02cfcc12d9760ca182fe5636a8 *fpga/g3_cpu_ooc/util_v1.rpt
 44365a20777049499deb91ab2043b77b4357a27634b0a6ae3eea21168c061e15 *fpga/g3_cpu_ooc/util_zmmul.rpt
+
+## G4 (2026-12-04) — hashes in `evidence/g4/SHA256SUMS`
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G4-CPU | SIM + ROUTED-OOC | `evidence/g4/cpu/` (custom_exec differential, fw results, util/timing of `rtl/v1_zmmul_p`), `evidence/g4/isa/`, `evidence/g4/regress_zmmul_p/` |
+| EV-G4-ENGINE2 | SIM + ROUTED-OOC | `evidence/g4/engine2/` (job logs P=1/4 x speech/fault9/extremes, meta, mutants_result.txt, util/timing d0/d1/d2), `evidence/g4/engine2_utilization.json` |
+| EV-G4-MODEL | THEORETICAL | `evidence/g4/dataflow_model.json` (`scripts/g4_dataflow_model.py`) |

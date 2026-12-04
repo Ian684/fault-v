@@ -1,0 +1,178 @@
+{
+ "speech_flat_s1 (primary) P=1": {
+  "jobs": 23,
+  "cycles": 8608,
+  "issue": 7976,
+  "bias": 394,
+  "stall": 0,
+  "writes": 106,
+  "reads": 16346,
+  "macs": 31904,
+  "mac_per_cycle": 3.706,
+  "peak": 4,
+  "utilization": 0.927,
+  "issue_utilization": 1.0,
+  "per_shape": {
+   "G=8,M=16,rq=1": {
+    "jobs": 16,
+    "cycles": 2470,
+    "macs": 8192,
+    "utilization": 0.829
+   },
+   "G=32,M=24,rq=1": {
+    "jobs": 4,
+    "cycles": 3213,
+    "macs": 12288,
+    "utilization": 0.956
+   },
+   "G=48,M=16,rq=1": {
+    "jobs": 1,
+    "cycles": 794,
+    "macs": 3072,
+    "utilization": 0.967
+   },
+   "G=128,M=16,rq=1": {
+    "jobs": 1,
+    "cycles": 2074,
+    "macs": 8192,
+    "utilization": 0.987
+   },
+   "G=4,M=10,rq=0": {
+    "jobs": 1,
+    "cycles": 57,
+    "macs": 160,
+    "utilization": 0.702
+   }
+  },
+  "bytes_per_mac": 2.063
+ },
+ "speech_flat_s1 (primary) P=4": {
+  "jobs": 23,
+  "cycles": 2333,
+  "issue": 1996,
+  "bias": 99,
+  "stall": 2,
+  "writes": 106,
+  "reads": 10366,
+  "macs": 31904,
+  "mac_per_cycle": 13.675,
+  "peak": 16,
+  "utilization": 0.855,
+  "issue_utilization": 0.999,
+  "per_shape": {
+   "G=8,M=16,rq=1": {
+    "jobs": 16,
+    "cycles": 741,
+    "macs": 8192,
+    "utilization": 0.691
+   },
+   "G=32,M=24,rq=1": {
+    "jobs": 4,
+    "cycles": 833,
+    "macs": 12288,
+    "utilization": 0.922
+   },
+   "G=48,M=16,rq=1": {
+    "jobs": 1,
+    "cycles": 208,
+    "macs": 3072,
+    "utilization": 0.923
+   },
+   "G=128,M=16,rq=1": {
+    "jobs": 1,
+    "cycles": 526,
+    "macs": 8192,
+    "utilization": 0.973
+   },
+   "G=4,M=10,rq=0": {
+    "jobs": 1,
+    "cycles": 25,
+    "macs": 160,
+    "utilization": 0.4
+   }
+  },
+  "bytes_per_mac": 1.313
+ },
+ "fault9_v1_gap_s2 P=1": {
+  "jobs": 45,
+  "cycles": 3521,
+  "issue": 2596,
+  "bias": 457,
+  "stall": 0,
+  "writes": 121,
+  "reads": 5649,
+  "macs": 10384,
+  "mac_per_cycle": 2.949,
+  "peak": 4,
+  "utilization": 0.737,
+  "issue_utilization": 1.0,
+  "per_shape": {
+   "G=2,M=8,rq=1": {
+    "jobs": 32,
+    "cycles": 1099,
+    "macs": 2048,
+    "utilization": 0.466
+   },
+   "G=8,M=16,rq=1": {
+    "jobs": 8,
+    "cycles": 1239,
+    "macs": 4096,
+    "utilization": 0.826
+   },
+   "G=16,M=16,rq=1": {
+    "jobs": 4,
+    "cycles": 1132,
+    "macs": 4096,
+    "utilization": 0.905
+   },
+   "G=4,M=9,rq=0": {
+    "jobs": 1,
+    "cycles": 51,
+    "macs": 144,
+    "utilization": 0.706
+   }
+  },
+  "bytes_per_mac": 2.223
+ },
+ "fault9_v1_gap_s2 P=4": {
+  "jobs": 45,
+  "cycles": 1236,
+  "issue": 652,
+  "bias": 115,
+  "stall": 4,
+  "writes": 121,
+  "reads": 3705,
+  "macs": 10384,
+  "mac_per_cycle": 8.401,
+  "peak": 16,
+  "utilization": 0.525,
+  "issue_utilization": 0.995,
+  "per_shape": {
+   "G=2,M=8,rq=1": {
+    "jobs": 32,
+    "cycles": 524,
+    "macs": 2048,
+    "utilization": 0.244
+   },
+   "G=8,M=16,rq=1": {
+    "jobs": 8,
+    "cycles": 374,
+    "macs": 4096,
+    "utilization": 0.684
+   },
+   "G=16,M=16,rq=1": {
+    "jobs": 4,
+    "cycles": 313,
+    "macs": 4096,
+    "utilization": 0.818
+   },
+   "G=4,M=9,rq=0": {
+    "jobs": 1,
+    "cycles": 25,
+    "macs": 144,
+    "utilization": 0.36
+   }
+  },
+  "bytes_per_mac": 1.474
+ }
+}
