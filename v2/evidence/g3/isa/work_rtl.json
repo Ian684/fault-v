@@ -1,0 +1,35 @@
+{
+ "programs": 2,
+ "retired_compared": 128,
+ "mul_retired": 0,
+ "mismatches": 2,
+ "first_mismatch": {
+  "program": 0,
+  "index": 64,
+  "rtl": [],
+  "iss": [
+   [
+    256,
+    64203059,
+    18,
+    1745028705
+   ],
+   [
+    260,
+    9154739,
+    1,
+    0
+   ]
+  ],
+  "len_rtl": 64,
+  "len_iss": 340,
+  "halt": 1,
+  "iss_halt": "ebreak",
+  "mem_equal": false,
+  "timeout": false
+ },
+ "rtl": "..\\final\\design\\rtl",
+ "seed": 4,
+ "mul": true,
+ "verdict": "FAIL"
+}

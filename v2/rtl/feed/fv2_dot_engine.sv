@@ -49,10 +49,15 @@ module fv2_dot_engine #(
     // verification visibility (no functional use)
     output logic [2:0]    dbg_q_count, dbg_inflight
 );
-    localparam int WW = AW + 24;   // wide enough for base + (M-1)*stride + G with M, G <= 1024 (no wrap)
+    // Widths: (M-1) <= 2047 (11 b) times stride (AW b) fits AW+11 bits; base + span + G <= 2^(AW+11) + 2^(AW+1)
+    // fits AW+13 bits, so no intermediate can wrap. The multiplier is kept at its natural 11 x AW width (a 36x36
+    // product made bounded model checking intractable; G2 note).
+    localparam int WW = AW + 13;
     // ---------------- descriptor validation (combinational on the inputs, used only at accept) ----------------
-    wire [WW-1:0] a_end = WW'(a_base) + WW'(outputs - 11'd1) * WW'(a_stride) + WW'(groups) - 1;
-    wire [WW-1:0] b_end = WW'(b_base) + WW'(outputs - 11'd1) * WW'(b_stride) + WW'(groups) - 1;
+    wire [AW+10:0] a_span = (outputs - 11'd1) * a_stride;
+    wire [AW+10:0] b_span = (outputs - 11'd1) * b_stride;
+    wire [WW-1:0] a_end = WW'(a_base) + WW'(a_span) + WW'(groups) - 1;
+    wire [WW-1:0] b_end = WW'(b_base) + WW'(b_span) + WW'(groups) - 1;
     wire [WW-1:0] d_end = WW'(dst_base) + WW'(outputs) - 1;
     wire bad_len = groups == 0 || groups > 11'd1024 || outputs == 0 || outputs > 11'd1024;
     wire bad_range = a_end >= WW'(MEM_WORDS) || b_end >= WW'(MEM_WORDS) || d_end >= WW'(MEM_WORDS);

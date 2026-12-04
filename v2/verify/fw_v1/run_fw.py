@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(V2, "reference"))
 from oracle import Oracle  # noqa: E402
 
 VIV = r"D:\Xilinx\Vivado\2022.2\bin"
-RTL = os.path.join(REPO, "final", "design", "rtl")
+RTL = os.environ.get("FAULTV2_RTL", os.path.join(REPO, "final", "design", "rtl"))
 
 
 def wsl(cmd):
