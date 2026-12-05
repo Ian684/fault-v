@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>poster</title>
+<style>
+html, body { margin: 0; padding: 0; }
+body { width: 1123px; height: 1587px; overflow: hidden; font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; color: #1b1f24; background: #fbfaf7; }
+.top { background: #1f3b57; color: #fff; padding: 34px 48px 28px; }
+.top h1 { margin: 0; font-size: 60px; letter-spacing: 1px; }
+.top h2 { margin: 8px 0 0; font-size: 30px; font-weight: 500; color: #ffd8a8; }
+.top .en { margin-top: 6px; font-size: 20px; color: #c9d6e3; font-family: "Segoe UI", Arial, sans-serif; }
+.wrap { padding: 22px 40px 0; }
+.row { display: flex; gap: 22px; margin-bottom: 20px; }
+.card { background: #fff; border: 2px solid #d5d0c6; border-radius: 14px; padding: 16px 20px; flex: 1; }
+.card h3 { margin: 0 0 8px; font-size: 26px; color: #1f3b57; }
+.card p, .card li { font-size: 18px; line-height: 1.45; margin: 3px 0; }
+.card ul { margin: 4px 0; padding-left: 24px; }
+.big { display: flex; gap: 16px; }
+.kpi { flex: 1; background: #fff4e6; border: 2px solid #e8a25a; border-radius: 14px; text-align: center; padding: 14px 8px; }
+.kpi .n { font-size: 50px; font-weight: 800; color: #b8561b; line-height: 1.1; }
+.kpi .t { font-size: 18px; margin-top: 4px; }
+.kpi .c { font-size: 14px; color: #666; margin-top: 2px; }
+.photo { border: 3px dashed #aaa; border-radius: 14px; height: 250px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 22px; background: #fff; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+th, td { border: 1px solid #bbb; padding: 4px 8px; text-align: left; }
+th { background: #eef2f6; }
+.foot { position: absolute; bottom: 14px; left: 40px; right: 40px; font-size: 14px; color: #666; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Fault-V 2.0</h1>
+  <h2>逐位元精確的串流邊緣 AI 推論晶片</h2>
+  <div class="en">A Bit-Exact Streaming Edge-AI Inference SoC</div>
+</div>
+<div class="wrap">
+  <div class="row">
+    <div class="card">
+      <h3>問題：串流 AI 一直在重算</h3>
+      <p>軸承監測、語音喚醒要對連續訊號每 16 ms 推論一次，相鄰視窗大部分重疊。從頭重算很浪費；改成重用舊結果，只要讀到一個過期的值，答案就會悄悄出錯。</p>
+    </div>
+    <div class="card">
+      <h3>做法：硬體保證「重用＝重算」</h3>
+      <ul>
+        <li>串流序列器：環形緩衝加標記檢查，讀到過期資料就停止</li>
+        <li>融合內積引擎：乘加、再量化、ReLU 一次完成</li>
+        <li>CPU 每 hop 只下 6 條命令（原本 43 個描述）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h3>系統架構</h3>
+    <svg width="1010" height="225" viewBox="0 0 660 165" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif" font-size="12">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+    <rect x="5" y="58" width="85" height="50" rx="6" fill="#f4f4f4" stroke="#333"/><text x="47" y="80" text-anchor="middle">感測器</text><text x="47" y="96" text-anchor="middle" font-size="11">振動／語音</text>
+    <line x1="90" y1="83" x2="126" y2="83" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="130" y="4" width="400" height="158" rx="8" fill="none" stroke="#333" stroke-dasharray="5,3"/>
+    <rect x="145" y="60" width="80" height="46" rx="5" fill="#fff" stroke="#333"/><text x="185" y="80" text-anchor="middle">串流輸入</text><text x="185" y="96" text-anchor="middle">FIFO</text>
+    <rect x="250" y="10" width="120" height="40" rx="5" fill="#e3edf9" stroke="#333"/><text x="310" y="34" text-anchor="middle">RISC-V CPU</text>
+    <rect x="250" y="62" width="120" height="50" rx="5" fill="#fde9c9" stroke="#333"/><text x="310" y="82" text-anchor="middle" font-weight="bold">串流序列器</text><text x="310" y="100" text-anchor="middle" font-size="11">標記檢查</text>
+    <rect x="395" y="62" width="120" height="50" rx="5" fill="#fde9c9" stroke="#333"/><text x="455" y="82" text-anchor="middle" font-weight="bold">融合內積引擎</text><text x="455" y="100" text-anchor="middle" font-size="11">乘加＋再量化</text>
+    <rect x="250" y="124" width="265" height="32" rx="5" fill="#eee" stroke="#333"/><text x="382" y="145" text-anchor="middle">共用 SRAM 36 KiB</text>
+    <line x1="225" y1="83" x2="246" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="310" y1="50" x2="310" y2="58" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="370" y1="87" x2="391" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="310" y1="112" x2="310" y2="120" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="455" y1="112" x2="455" y2="120" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <line x1="515" y1="87" x2="551" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+    <rect x="555" y="58" width="100" height="58" rx="6" fill="#f4f4f4" stroke="#333"/><text x="605" y="80" text-anchor="middle">分類結果</text><text x="605" y="98" text-anchor="middle" font-size="11">＋硬體收據</text>
+    </svg>
+  </div>
+
+  <div class="big" style="margin-bottom:20px">
+    <div class="kpi"><div class="n">0</div><div class="t">筆不一致</div><div class="c">FPGA 實機 36,000 個語音測試視窗</div></div>
+    <div class="kpi"><div class="n">1/8</div><div class="t">每次更新運算週期</div><div class="c">相對上一版（RTL 模擬）</div></div>
+    <div class="kpi"><div class="n">30 分</div><div class="t">長時間測試 0 錯</div><div class="c">710 次重置、142 萬個視窗</div></div>
+    <div class="kpi"><div class="n">76.9</div><div class="t">MHz（FPGA）</div><div class="c">xc7z020 繞線後時序</div></div>
+  </div>
+
+  <div class="row">
+    <div class="card" style="flex:1.1">
+      <h3>實機展示</h3>
+      <div class="photo">［PYNQ-Z2 開發板實機照片＋即時比對畫面（待拍攝）］</div>
+    </div>
+    <div class="card">
+      <h3>怎麼證明它是對的</h3>
+      <ul>
+        <li>RTL 對完整重算：12,460 個 hop、167 萬次比對，0 不一致</li>
+        <li>植入 10 種錯誤，全部被抓到</li>
+        <li>索引運算形式驗證，引擎有界證明</li>
+        <li>板上每筆輸出附硬體 CRC 收據，PC 用獨立程式逐筆重算</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h3>應用</h3>
+      <ul>
+        <li>工業預知保養：馬達、軸承振動監測，判斷可追溯、可重現</li>
+        <li>低功耗語音喚醒：只算新資料</li>
+        <li>模型編譯器：INT8 模型一鍵轉成晶片格式</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>與上一版的差異</h3>
+      <table>
+        <tr><th></th><th>上一版</th><th>Fault-V 2.0</th></tr>
+        <tr><td>串流狀態</td><td>每次重算</td><td>硬體精確重用</td></tr>
+        <tr><td>引擎使用率</td><td>14%</td><td>98–99%</td></tr>
+        <tr><td>驗證</td><td>模擬</td><td>形式＋實機收據</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="foot">證據類別：FPGA 實測（實機正確性、長時間測試）、繞線後時序（時脈）、RTL 模擬（週期、比對）。板上時間受主機餵資料限制，不作為效能數字。</div>
+</body>
+</html>
