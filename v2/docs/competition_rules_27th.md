@@ -167,3 +167,4 @@
 
 ### 作品名稱（使用者決定，2026-12-06）
 - 三個比賽都用同一個名稱：中文「Fault-V 2.0：逐位元精確的串流邊緣 AI 推論晶片」，英文「Fault-V 2.0: A Bit-Exact Streaming Edge-AI Inference SoC」。
+- 2026-12-06：使用者表示「全國創意與智慧科技競賽」已完成報名，作品名稱填的是 1.0 的名稱。需要寫信給 event@cacet.org 更正為 Fault-V 2.0 的名稱（草稿見 organizer_inquiry_draft.md §3）。作品在 2027-03-12 前寄出 2.0 的內容。
