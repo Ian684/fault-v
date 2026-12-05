@@ -1,0 +1,21 @@
+{
+ "utc": "2026-12-05T17:28:28.264495+00:00",
+ "acceptance": "E01",
+ "evidence_class": "manifest",
+ "git_head": "1119e4e37bba5584194cf3ee6c0111a912f18734",
+ "commands": [
+  "python v2/scripts/tree_manifest.py E:/Codex/Fault_V_W24_Transfer E:/Codex/Fault_V2_Diamond/data/manifests/w24_transfer_tree_20261205",
+  "wsl bash: readlink + sha256sum of the 33 entries Windows cannot open (WSL symlinks, WinError 1920)"
+ ],
+ "full_list": {
+  "path": "E:/Codex/Fault_V2_Diamond/data/manifests/w24_transfer_tree_20261205.jsonl.gz",
+  "sha256": "51f619f7ceb4c9473e1f8cf08efffaaabd8a00d894fff30dc47edb8ee6a8b91b",
+  "note": "90,995 records, kept outside the repo (3.9 MB)"
+ },
+ "files": {
+  "w24_transfer_tree_20261205.summary.json": "c9b32cfce0205f24ee1c3647cd4297a85667cc565c4c3d10922445c39b7db331",
+  "w24_wsl_symlinks.tsv": "6d08c5ab366814c45d30f93f6729e8cf12f6fda11977efada480d684f3ab32b4"
+ },
+ "result": "90,995 entries, 409,178,001,361 bytes; 90,962 hashed directly; 33 WSL symlinks resolved via WSL (32 targets hashed, 1 dangling); 0 unreadable after resolution",
+ "read_only": "opened for reading only; nothing in the W24 tree was modified"
+}

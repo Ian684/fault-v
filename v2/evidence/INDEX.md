@@ -144,3 +144,4 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G1-GOLDENS | SIM | `evidence/g1/goldens_ovf_tie/goldens_result.json` | `f631d912956a78cd599d0e26cd3841fb7bbb56a22e3e716e0c7887c8b9db81d1` |
 | EV-G1-GOLDENS | THEORETICAL | `evidence/g1/goldens_ovf_tie/acc_bound.json` | `536d8a16a4d6a5e795ee79b6744feb4ff63af316a6e6b3aa510c18d40bd8cc6b` |
 | EV-G1-GOLDENS | SIM | `evidence/g1/goldens_ovf_tie/` (meta.json, SHA256SUMS, rqnt8_goldens.txt) | see SHA256SUMS |
+| EV-G0-BASELINE | manifest | `evidence/baseline/w24_tree_meta.json` (+ summary.json, w24_wsl_symlinks.tsv); full list `../data/manifests/w24_transfer_tree_20261205.jsonl.gz` | `51f619f7ceb4c9473e1f8cf08efffaaabd8a00d894fff30dc47edb8ee6a8b91b` (full list) |
