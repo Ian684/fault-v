@@ -3,6 +3,16 @@
   "created_utc": "2026-12-05T09:33:53Z",
   "base_commit": "072a43f3a1f33f589c3a7bce1f5848f851a5d9bb",
   "dirty": true,
-  "note": "Assembled from runs on the working tree that is committed together with this directory; see G08_REPORT.md and ADR-0023. Hashes in SHA256SUMS. Bitstreams are outside git and identified by sha256 in builds/<tag>/build.json and bundles/<tag>.json. 11 pre-DEC build tags carry SOURCES_SHA256_INVALID.txt. No BOARD_MEASURED evidence yet.",
-  "commands": ["fpga/g8_board/queue.sh <queue> (build.tcl via run_build.sh), fpga/g8_board/collect.py", "verify/soc/run_soc.py g8b_*/g8r_*/g8d_* (--tb=board|soc)", "baseline_repro/run_g8_regress.ps1 soc2|soc2r|soc2rd; design_soc2rm_copy, design_soc2rdm_copy run_xsim/run_regression (mutants g11, g12)", "verify/board/make_bundle.py K2_50_speech_test|K3_50_speech_test|K4_75_speech_test", "verify/board/test_verify_receipts.py; verify/board/test_host_dryrun.py (SIM self-tests)"]
+  "note": "Assembled from runs on the working tree that is committed together with this directory; see G08_REPORT.md and ADR-0023. Hashes in SHA256SUMS. Bitstreams are outside git and identified by sha256 in builds/<tag>/build.json and bundles/<tag>.json. 11 pre-DEC build tags carry SOURCES_SHA256_INVALID.txt. BOARD_MEASURED evidence in board/ (2026-12-05, PYNQ-Z2 192.168.2.99; the board has no RTC, PC UTC stamps are authoritative). The 30-min stress receipts (323 MB) are outside git; their sha256 is in board/K4_75_speech_test/receipts_20261205T131457Z.EXTERNAL.txt.",
+  "commands": [
+    "fpga/g8_board/queue.sh <queue> (build.tcl via run_build.sh), fpga/g8_board/collect.py",
+    "verify/soc/run_soc.py g8b_*/g8r_*/g8d_* (--tb=board|soc)",
+    "baseline_repro/run_g8_regress.ps1 soc2|soc2r|soc2rd; design_soc2rm_copy, design_soc2rdm_copy run_xsim/run_regression (mutants g11, g12)",
+    "verify/board/make_bundle.py K2_50_speech_test|K3_50_speech_test|K4_75_speech_test",
+    "verify/board/test_verify_receipts.py; verify/board/test_host_dryrun.py (SIM self-tests)",
+    "verify/board/make_bundle.py (remade after the host MMIO fix; old bundles kept as *_host1_struct_mmio)",
+    "verify/board/board_run.ps1 -Bundle <K4_75|K2_50|K3_50>_speech_test -Key <dedicated key> [-HostArgs \"--repeat=1000 --max-seconds=1800\"]",
+    "demo/fault-v-cnn-demo-v1.0 (git archive, LF) + demo_v10_g8key.patch: FV2_DEMO_KEY=<key> python demo.py --live --stress-rounds 5 --repo <fault-v>"
+  ],
+  "board_updated_utc": "2026-12-05T14:10:00Z"
 }

@@ -1,0 +1,13 @@
+93c93
+<                 client.connect(self.host,username=self.user,password=self.password,timeout=8,banner_timeout=8,auth_timeout=8,look_for_keys=False,allow_agent=False)
+---
+>                 client.connect(self.host,username=self.user,**({'key_filename':os.environ['FV2_DEMO_KEY']} if os.environ.get('FV2_DEMO_KEY') else {'password':self.password}),timeout=8,banner_timeout=8,auth_timeout=8,look_for_keys=False,allow_agent=False)
+167c167
+<     if not demo.password: raise ValueError('Live mode required')
+---
+>     if demo.password is None: raise ValueError('Live mode required')
+209c209,210
+<         password=getpass.getpass('Z2 SSH password: '); sudo=getpass.getpass('Z2 sudo password (Enter = SSH password): ') or password
+---
+>         if os.environ.get('FV2_DEMO_KEY'): password=sudo=''  # G8 harness: key login + passwordless sudo python3
+>         else: password=getpass.getpass('Z2 SSH password: '); sudo=getpass.getpass('Z2 sudo password (Enter = SSH password): ') or password

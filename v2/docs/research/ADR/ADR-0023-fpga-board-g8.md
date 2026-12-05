@@ -1,7 +1,7 @@
 # ADR-0023: FPGA board boundary, CPU request slice and frequency sweep (G8: E36–E40)
 
 - **Date:** 2026-12-05
-- **Status:** ACCEPTED (build side). Board evidence (E38–E40) is BLOCKED_BOARD until a human runs the board.
+- **Status:** ACCEPTED. Board evidence (E36, E38–E40) measured on the PYNQ-Z2 on 2026-12-05 (§7, §8).
 
 ## 1. Fixed build identity
 
@@ -122,11 +122,13 @@ The pass rule is: WNS ≥ 0, WHS ≥ 0, TNS = THS = 0, DRC errors = 0, unconstra
 - checks the identities, clock and candidate;
 - counts replays separately from distinct windows.
 
-**Who runs it.** `verify/board/board_run.ps1` is run by the human, who types the SSH and sudo passwords. The agent does not enter passwords or operate the board.
+**Who runs it.** `verify/board/board_run.ps1` can be run by the human, who types the SSH and sudo passwords. For the G8 runs the user instead installed a dedicated SSH key and a temporary `NOPASSWD: /usr/bin/python3` sudo rule on the board, and the agent ran `board_run.ps1 -Key` non-interactively. The agent never entered a password. The two board settings are to be removed after G8.
+
+**Register access.** The host accesses registers only through a numpy uint32 view of `/dev/mem` (the pynq.MMIO mechanism), and each run starts with an MMIO self-check (one write must be exactly one FIFO push). See §8.
 
 **Self-tests (SIM, not evidence).**
 - `test_verify_receipts.py`: faithful receipts PASS; a changed logit, a changed class, a changed hardware CRC, a dropped hop, a wrong bit identity and a missing end record each FAIL.
-- `test_host_dryrun.py` (behavioural register model): the clean run PASSes and an injected output overflow FAILs.
+- `test_host_dryrun.py` (behavioural register model): the clean run PASSes, an injected output overflow FAILs, `--repeat=2` counts replays correctly, and an injected 5-push write FAILs the MMIO self-check.
 
 **Held-out data.**
 - Stream: `data/derived/board/speech_test_12000.npy`, the G1 test split unsealed under ADR-0014 for exactness only. 12,000 hops of 256 samples from 376 clips and 27 speakers, played in file order with no repeats.
@@ -146,6 +148,21 @@ The fix is to run builds strictly one after another (`fpga/g8_board/queue.sh`) a
 
 ## 7. Consequences
 
-- E37 is decided by the sweep table above.
-- E36 needs at least two candidates validated on the same physical board. Builds alone cannot satisfy it.
-- E38–E40 are BLOCKED_BOARD. No simulation or dry run is counted toward them.
+- E37 is decided by the sweep table above (75 MHz met by K4 only; 100 MHz not met).
+- E36: K2_50, K3_50 and K4_75 were validated on the same PYNQ-Z2, 12,000 held-out windows each, with 0 logit and 0 class mismatches.
+- E38/E40: every passing run is checked window by window against the oracle on the PC, with CRC/count/consumed/identity receipts. No simulation is counted.
+- E39: a 30-minute K4_75 stress run (1,801.8 s, 710 reset-boot-stream segments, 1,420,000 windows of which 12,000 distinct and 1,408,000 replays, 0 mismatches) and the v1.0 demo live stress (20/20 passed).
+- Board-side cycles per hop (~59.8k at 50 MHz, ~91.2k at 76.9 MHz, both ~1.2 ms) are bounded by the Python host feeding the FIFO. They are not accelerator throughput and are not reported as performance.
+- The board has no RTC; receipt `time` fields are wrong (2026-09) and the PC-side UTC stamps in the file names are authoritative.
+
+## 8. Board bring-up failure: multi-beat MMIO writes
+
+The first K4_75 run (20261205T121152Z) FAILED: 27 of 12,000 windows correct, and every segment showed hop 2000 plus CRC/count/consumed mismatches. The cause was in the host program, not the RTL:
+
+- `fv2_host.py` wrote registers with `struct.pack_into` on the `/dev/mem` mmap. On the Zynq this is a memcpy, and one 4-byte store became 5 AXI writes. Measured on the board with `mmio_diag_20261205.py`: one struct write gave IN_PUSHED 5, one numpy uint32 write gave +1.
+- The wrapper ignores WSTRB, so every partial write was taken as a full FIFO push. The receipts show it: the host sent 25,664 words and the hardware pushed 128,320 (5x).
+- Neither the dry run (it replaces the whole `PL` class) nor the simulations (they start at the AXI port) exercise the Python-to-`/dev/mem` path, so the self-tests could not catch it.
+
+Fix: numpy uint32 register access, an MMIO self-check in the host, the verifier rejecting receipts without a passing self-check, and an injected 5-push case in both self-tests. The three bundles were remade; only the `fv2_host.py` hash changed (bit, hwh, images and stream are byte-identical). The old bundles are kept as `*_host1_struct_mmio`, and the failed receipts and summary are kept in the evidence.
+
+Open hardware point: the wrapper should either honour WSTRB or flag partial writes on push/boot registers as a sticky error. That change needs a rebuild and is left for a later gate; it does not affect the G8 results, where every access is a full 32-bit write and the self-check proves it.

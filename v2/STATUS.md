@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-05
-- **Current gate:** G8 BLOCKED_BOARD: build side done (ADR-0023, G08_REPORT); E38–E40 need a human to run the physical PYNQ-Z2. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022).
+- **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). Next: G9.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,7 +10,7 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 24 (E06, E12, E14-E19, E21-E35, E37) | 12 | 0 | 3 (E38-E40, BLOCKED_BOARD) | 17 |
+| E (56) | 28 (E06, E12, E14-E19, E21-E40) | 11 | 0 | 0 | 17 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
@@ -32,8 +32,11 @@ All PASS rows are self-assessed and await independent review.
 - 100 MHz: none passes (K4 −1.588 ns); the advanced challenge is not met.
 
 **Board:**
-- Ready: bundles K2_50, K3_50, K4_75, each with 12,000 held-out speech hops, plus an independent-oracle receipt verifier (self-tests PASS, SIM only).
-- Not yet run: E36 is PARTIAL (no same-board validation); E38–E40 are BLOCKED_BOARD.
+- BOARD_MEASURED on one PYNQ-Z2: K2_50, K3_50 and K4_75 each 12,000 held-out windows, 0 logit / 0 class mismatches against the PC-side oracle → **E36, E38, E40 PASS**.
+- 30-min K4_75 stress: 1,801.8 s, 710 reset-boot-stream segments, 1,420,000 windows (12,000 distinct, 1,408,000 replays), 0 mismatches; v1.0 demo live stress 20/20 → **E39 PASS**.
+- The first board run FAILED: the host wrote registers with `struct.pack_into`, which became 5 AXI writes per store (wrapper ignores WSTRB). Fixed with numpy MMIO + a self-check; failed receipts kept (ADR-0023 §8).
+- Board cycles per hop are host-bound (~1.2 ms/hop) and not reported as performance. The board has no RTC.
+- **Open on the board (user):** remove `/etc/sudoers.d/fv2` and the `fv2board` key from `~/.ssh/authorized_keys`.
 
 **Mistakes found and recorded (G08_REPORT §6):**
 - Vivado block-design start failures, including one caused by my own overlapping xsim and a stray scratch xsim.

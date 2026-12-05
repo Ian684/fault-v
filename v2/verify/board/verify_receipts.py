@@ -52,8 +52,27 @@ def main():
     model = json.load(open(os.path.join(V2, man["model"])))
     x = np.frombuffer(open(os.path.join(bdir, job["stream"]), "rb").read(), dtype=np.int8).astype(np.int64)
     hop, K = job["hop"], job["K"]
-    lines = [json.loads(l) for l in open(rpath) if l.strip()]
-    begin = [l for l in lines if l["t"] == "begin"]
+    seg_n = {s0: n for s0, n in job["segments"]}
+
+    def records():  # streamed: a 30-minute stress run is ~2M hop lines; never hold them all
+        with open(rpath) as f:
+            for ln in f:
+                if ln.strip():
+                    yield json.loads(ln)
+
+    # pass 1: everything except hop lines, and the distinct windows to recompute
+    begin, mm, end, keys = [], [], [], set()
+    for l in records():
+        if l["t"] == "hop":
+            w0 = int(l["words"][0], 16) if l.get("words") else 0
+            if w0 >> 24 == 0xF2 and (w0 & 0xFFFFFF) < seg_n.get(l["start_hop"], 0):
+                keys.add((l["start_hop"], w0 & 0xFFFFFF))
+        elif l["t"] == "begin":
+            begin.append(l)
+        elif l["t"] == "mmio_check":
+            mm.append(l)
+        elif l["t"] == "end":
+            end.append(l)
     res = dict(bundle=man["tag"], receipts=os.path.basename(rpath), errors=[], windows=0, windows_ok=0,
                class_mismatch=0, logit_mismatch=0, segments=0, segments_ok=0, replays=0)
     if not begin:
@@ -71,17 +90,8 @@ def main():
             res["errors"].append(f"PL clock {res['fclk0_mhz']} MHz differs from the build's {want} MHz")
         if b["regs"].get("cand") != man.get("build_result", {}).get("cand_id", b["regs"].get("cand")):
             res["errors"].append("candidate ID register differs from the bundle")
-    hops_by_seg, cyc = {}, []
-    for l in lines:
-        if l["t"] == "hop":
-            hops_by_seg.setdefault((l["rep"], l["seg"]), []).append(l)
-    seen = set()
-    keys = set()
-    for l in [l for l in lines if l["t"] == "seg_end"]:
-        for i, h in enumerate(hops_by_seg.get((l["rep"], l["seg"]), [])):
-            w0 = int(h["words"][0], 16) if h.get("words") else 0
-            if w0 >> 24 == 0xF2 and w0 & 0xFFFFFF == i and i < l["hops"]:
-                keys.add((l["start_hop"], i))
+    if not mm or not all(l["ok"] for l in mm):
+        res["errors"].append("MMIO self-check missing or failed (one register write must be exactly one push)")
     procs = int(os.environ.get("FV2_VERIFY_PROCS", max(1, (os.cpu_count() or 2) - 2)))
     if keys:
         with multiprocessing.Pool(min(procs, len(keys)), _init, (model, x, hop)) as pool:
@@ -89,15 +99,21 @@ def main():
     else:
         refs = {}
     res["oracle_windows_computed"] = len(refs)
-    for l in [l for l in lines if l["t"] == "seg_end"]:
+    # pass 2: hop lines grouped by (rep, seg) until that segment's seg_end
+    pending, seen, cyc = {}, set(), []
+    for l in records():
+        if l["t"] == "hop":
+            pending.setdefault((l["rep"], l["seg"]), []).append((l["stamp"], [int(v, 16) for v in l["words"]]))
+            continue
+        if l["t"] != "seg_end":
+            continue
         key = (l["rep"], l["seg"])
         res["segments"] += 1
-        hs = hops_by_seg.get(key, [])
+        hs = pending.pop(key, [])
         s0, n = l["start_hop"], l["hops"]
         ok = l["error"] is None and l["boot_ok"] and len(hs) == n and not l["partial"]
         crc = 0
-        for i, h in enumerate(hs):
-            w = [int(v, 16) for v in h["words"]]
+        for i, (stamp, w) in enumerate(hs):
             for v in w:
                 crc = zlib.crc32(v.to_bytes(4, "little"), crc)
             hid = w[0] & 0xFFFFFF
@@ -105,7 +121,7 @@ def main():
                 res["errors"].append(f"rep{key[0]} seg{key[1]}: bad header {w[0]:08x} at {i}")
                 ok = False
                 continue
-            if (s0, hid) not in refs:
+            if hid >= n or (s0, hid) not in refs:
                 res["errors"].append(f"rep{key[0]} seg{key[1]}: hop {hid} beyond the segment's {n} hops")
                 ok = False
                 continue
@@ -123,7 +139,7 @@ def main():
             res["windows_ok"] += good
             ok &= good
             if i:
-                cyc.append((h["stamp"] - hs[i - 1]["stamp"]) & 0xFFFFFFFF)
+                cyc.append((stamp - hs[i - 1][0]) & 0xFFFFFFFF)
         rc = dict(host_crc=l["host_crc"] == "%08x" % crc, hw_crc=l["hw_crc"] == l["host_crc"],
                   hw_count=l["hw_count"] == l["drained_words"] == n * (K + 2),
                   consumed=l["hw_consumed"] == l["sent_words"] == n * hop // 4,
@@ -135,7 +151,8 @@ def main():
         if l["error"]:
             res["errors"].append(f"rep{key[0]} seg{key[1]}: {l['error']}")
         res["segments_ok"] += ok
-    end = [l for l in lines if l["t"] == "end"]
+    for key, hs in pending.items():
+        res["errors"].append(f"rep{key[0]} seg{key[1]}: {len(hs)} hop lines without a seg_end")
     res["end"] = end[-1] if end else None
     if not end:
         res["errors"].append("no end record (run interrupted)")

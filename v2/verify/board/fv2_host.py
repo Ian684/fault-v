@@ -38,17 +38,21 @@ def sha256(p):
 
 
 class PL:
-    """32-bit register access through /dev/mem (same mechanism as pynq.MMIO)."""
+    """32-bit register access through /dev/mem via a numpy uint32 view (the pynq.MMIO mechanism): one AXI access per
+    call. struct.pack_into/unpack_from on the mmap must NOT be used: on the Zynq it is a memcpy that issued 5 AXI
+    writes for one 4-byte store (measured on the board, G8 run 20261205T121152Z), and the wrapper ignores WSTRB."""
 
     def __init__(self):
+        import numpy as np
         self.fd = os.open("/dev/mem", os.O_RDWR | os.O_SYNC)
         self.m = mmap.mmap(self.fd, SPAN, mmap.MAP_SHARED, mmap.PROT_READ | mmap.PROT_WRITE, offset=BASE)
+        self.a = np.frombuffer(self.m, np.uint32)
 
     def rd(self, a):
-        return struct.unpack_from("<I", self.m, a)[0]
+        return int(self.a[a >> 2])
 
     def wr(self, a, v):
-        struct.pack_into("<I", self.m, a, v & 0xFFFFFFFF)
+        self.a[a >> 2] = v & 0xFFFFFFFF
 
 
 def hexwords(p):
@@ -85,6 +89,13 @@ def main():
               job_sha256=sha256(job_path), overlay_s=round(t_ovl, 3), fclk0_mhz=fclk0, regs=regs, repeat=repeat, max_seconds=max_s))
     if regs["id"] != 0xF2B00100:
         emit(dict(t="end", ok=False, error="wrong PL ID %08x" % regs["id"]))
+        return 1
+    pl.wr(CTRL, 2); pl.wr(CTRL, 0); pl.wr(IN_DATA, 0)     # MMIO self-check: one write must be exactly one push
+    mmio = dict(in_pushed=pl.rd(IN_PUSHED), in_level=pl.rd(IN_LEVEL))
+    pl.wr(CTRL, 2)
+    emit(dict(t="mmio_check", ok=mmio == dict(in_pushed=1, in_level=1), **mmio))
+    if mmio != dict(in_pushed=1, in_level=1):
+        emit(dict(t="end", ok=False, error="MMIO self-check failed: %r" % mmio))
         return 1
     t_start = time.time()
     stop, failed = False, False

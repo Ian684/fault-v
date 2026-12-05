@@ -5,7 +5,7 @@
 證據類別：
 - SIM：功能與 cycle。
 - ROUTED：Vivado 實作後時序、DRC、使用率。
-- BOARD_MEASURED：**本 gate 尚無**。實板需要人操作，未取得前 E38–E40 為 BLOCKED_BOARD；模擬和 dry run 一律不算。
+- BOARD_MEASURED：2026-12-05 在實體 PYNQ-Z2（192.168.2.99，主機名稱 `pynq`）上取得，見 §5.1。模擬和 dry run 一律不算。
 
 ## 1. 做了什麼
 
@@ -147,7 +147,7 @@ board testbench 的內容：
   - 本 gate 不做，記錄為未達成。
 - **使用率：** 最高 21.4%（LUT），遠低於 90%。
 
-## 5. 板上流程（E38–E40，已準備好、尚未執行）
+## 5. 板上流程與實板結果（E36、E38–E40）
 
 **PC 端打包（`verify/board/make_bundle.py`）：**
 - 內容：bit、hwh、imem/dmem/scratch 映像、int8 串流、主機程式、job。
@@ -168,7 +168,8 @@ board testbench 的內容：
 
 **自我測試（SIM，不是證據）：**
 - `test_verify_receipts.py`：忠實收據 PASS；改一個 logit、改類別、改硬體 CRC、丟一個 hop、錯的 bit 身分、缺 end 紀錄，全部 FAIL。
-- `test_host_dryrun.py`：行為模型，乾淨執行 PASS、注入輸出溢位 FAIL。
+- `test_host_dryrun.py`：行為模型，乾淨執行 PASS、注入輸出溢位 FAIL、`--repeat=2` 的 replay 計數正確、注入「一次寫入推 5 個字」FAIL。
+- 注意：dry run 以行為模型取代 `PL` 類別，所以抓不到 §6 的 MMIO 寫入錯誤；現在改由板上的 MMIO 自我檢查擋下。
 
 **保留測試資料：**
 - `data/derived/board/speech_test_12000.npy`（在 repo 外）：G1 測試切分依 ADR-0014 解封，只用於逐位元正確性。
@@ -183,19 +184,35 @@ board testbench 的內容：
 | K3_50_speech_test | K3_50 | 50.000 | `ceb87b59eb3e27e1` | 12,000 | 6 × 2000 |
 | K4_75_speech_test | K4_75 | 76.923 | `c7637854ee5887e1` | 12,000 | 6 × 2000 |
 
-**需要人執行（需要你核准並輸入密碼）：**
+**執行方式：** 使用者在板上加入一把專用 SSH 金鑰，並暫時允許 `xilinx` 免密碼執行 `sudo /usr/bin/python3`（其他 sudo 仍要密碼，已驗證）。之後由 `board_run.ps1 -Key` 非互動執行；我沒有輸入任何密碼。跑完後應移除這兩項設定（見 §7 後的待辦）。
 
-1. 每個 bundle 各跑一次 12,000 hop（E38、E40；K2 與 K4 → E36 的同板驗證）：
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File verify\board\board_run.ps1 -Bundle E:\Codex\Fault_V2_Diamond\data\derived\board\bundles\K4_75_speech_test
-   ```
-2. 30 分鐘壓力測試（E39）。重複播放會計為 replay，不算獨立樣本：
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File verify\board\board_run.ps1 -Bundle <bundle> -HostArgs "--repeat=100 --max-seconds=1800"
-   ```
-3. 舊 demo（E39）：在板上執行 `demo/fault-v-cnn-demo-v1.0` 的 `python demo.py --live --stress-rounds 1`。
+### 5.1 實板結果（BOARD_MEASURED）
+
+板上時鐘沒有 RTC，收據裡的 `time` 是 2026-09-19，不可信；以下時間一律用 PC 的 UTC 戳記（檔名）。三個 bitstream 依序載入同一塊板。
+
+| 執行（UTC） | Bundle | fclk0 | 視窗 | 獨立 | replay | logit 不符 | 類別不符 | 段 OK | 判定 |
+|---|---|---|---|---|---|---|---|---|---|
+| 121152Z | K4_75（主機 v1） | 76.923 | 12,000 | 12,000 | 0 | 11,973 | 10,948 | 0/6 | **FAIL**（主機 MMIO 錯誤，§6） |
+| 122925Z | K4_75 | 76.923 | 12,000 | 12,000 | 0 | 0 | 0 | 6/6 | **PASS** |
+| 124429Z | K2_50 | 50.000 | 12,000 | 12,000 | 0 | 0 | 0 | 6/6 | **PASS** |
+| 125917Z | K3_50 | 50.000 | 12,000 | 12,000 | 0 | 0 | 0 | 6/6 | **PASS** |
+| 131457Z | K4_75 壓力 30 分鐘 | 76.923 | 1,420,000 | 12,000 | 1,408,000 | 0 | 0 | 710/710 | **PASS** |
+
+- 每段都比對了主機 CRC = 硬體 CRC、硬體輸出計數 = 24,000 字、消耗 = 推入 = 128,000 字、sticky 錯誤為 0，以及 bit/hwh/映像/串流 sha256、PL ID、CAND、時脈。
+- 壓力測試：1,801.8 秒、710 段，每段都是 reset → 開機 → 串流，所以也涵蓋 710 次 reset/串流轉換。1,420,000 個視窗中只有 12,000 個是獨立樣本，其餘 1,408,000 個是 replay，分開計數。原始收據 323 MB 放在 repo 外（`data/board_runs/g8_stress/`），repo 內有 sha256 與摘要。
+- 「每 hop cycle 中位數」在板上是 K2/K3 約 59,800（50 MHz）、K4 約 91,200（76.9 MHz），兩者都約 1.2 ms/hop。這是 Python 主機逐字餵資料的速度上限，**不是**加速器的運算 cycle（模擬中 K4 為每 hop 22,433 cycle），不能拿來當效能數字。
+- 舊 demo（`demo/fault-v-cnn-demo-v1.0`，從 commit 14f0b9d 以 LF 原樣取出）：`demo.py --live --stress-rounds 5`，20/20 PASS，每次約 5.8 秒。只改了登入方式（金鑰），patch 存在 `evidence/g8/board/demo_v10/demo_v10_g8key.patch`；demo 自己的原始碼/映像 sha256 檢查照常通過。
 
 ## 6. 工具問題與疏失
+
+- **第一次上板失敗：主機程式的暫存器寫入錯誤（我的錯）。**
+  - `fv2_host.py` 用 `struct.pack_into` 寫 `/dev/mem` 的 mmap。在 Zynq 上那是一段 memcpy，一次 4-byte 寫入變成 5 次 AXI 寫入；wrapper 不看 WSTRB，所以每個輸入字被推進 FIFO 5 次（收據：主機送 25,664 字、硬體推入 128,320 字，剛好 5 倍），輸出全錯。
+  - 在板上用 `mmio_diag_20261205.py` 直接量到：一次 struct 寫入 → pushed 5；一次 numpy uint32 寫入 → pushed +1。
+  - 修正：所有暫存器存取改用 numpy uint32 view（與 pynq.MMIO 相同）；主機開頭加 MMIO 自我檢查（寫一字必須剛好推一字，否則不跑），驗證器缺少或未通過這項檢查就判 FAIL，兩個自我測試都加了對應的注入案例。
+  - 重新打包三個 bundle：只有 `fv2_host.py` 的 hash 改變，bit/hwh/映像/串流完全相同。舊 bundle 保留為 `*_host1_struct_mmio`，失敗的收據與摘要保留在 `evidence/g8/board/K4_75_speech_test/`。
+  - 為何沒在事前抓到：dry run 用行為模型取代整個 `PL` 類別，模擬只到 AXI 介面，兩者都不經過 Python→/dev/mem 這段。
+  - 硬體面的教訓：wrapper 忽略 WSTRB，部分寫入會被當成完整的推入。這不影響本次結果（現在每次都是完整 32 位元寫入），但記在 ADR-0023 的後果中。
+- **舊 demo 複本的 CRLF：** 第一次從工作樹複製 demo，git 的 autocrlf 把檔案轉成 CRLF，demo 自己的 sha256 檢查拒絕執行（沒有碰到板子）。改用 `git -c core.autocrlf=false archive` 從 commit 原樣取出後通過。
 
 - **Vivado IP integrator 啟動失敗：** 錯誤是 `Failed to load feature 'ipintegrator'`、xgui `init.tcl`、`Illegal byte sequence`。
   - 都發生在 BD 建置啟動時剛好有 xsim 在跑，或剛砍掉另一個 Vivado。
@@ -214,10 +231,19 @@ board testbench 的內容：
 
 | 項目 | 狀態 | 理由 |
 |---|---|---|
-| E36 | **PARTIAL** | ≥3 個整合候選已繞線且身分對齊（K2_50、K3_50、K4_50、K4_75，加上 K1 基準），但「≥2 個在同一塊板上驗證」需要實板 |
+| E36 | **PASS** | ≥3 個整合候選已繞線且身分對齊（K2_50、K3_50、K4_50、K4_75，加上 K1 基準）；K2_50、K3_50、K4_75 三個在同一塊板上各 12,000 視窗 0 不符 |
 | E37 | **PASS** | 50 MHz 時序/DRC/約束全部乾淨、資源 ≤ 21.4%；75/100 MHz 掃描結果完整記錄（75 MHz 由 K4 達成，100 MHz 未達成） |
-| E38 | **BLOCKED_BOARD** | bundle 已備妥，尚未上板 |
-| E39 | **BLOCKED_BOARD** | 同上 |
-| E40 | **BLOCKED_BOARD** | 同上 |
+| E38 | **PASS** | 每個候選 12,000 個保留測試視窗（全部獨立、無 replay），原始收據在 `evidence/g8/board/`；壓力測試的 replay 另外計數 |
+| E39 | **PASS** | 30 分鐘（1,801.8 秒）壓力、710 次 reset/串流轉換、1,420,000 視窗 0 不符；舊 v1.0 demo 實板 20/20 PASS |
+| E40 | **PASS** | 所有通過的執行類別不符 0、logit 不符 0；PC 端 oracle 獨立重算、CRC/計數/身分檢查；沒有用模擬代替。第一次失敗的執行保留並說明（§6） |
 
-**G8 Gate：BLOCKED_BOARD。** 建置端完成；實板證據要等你操作板子後才能判定。
+**G8 Gate：PASS WITH DOCUMENTED SHORTFALLS。**
+- 100 MHz 進階挑戰未達成（最佳 K4 −1.588 ns）。
+- 板上吞吐量受 Python 主機限制（約 1.2 ms/hop），本 gate 不宣稱任何板上效能數字。
+- 第一次上板因主機程式錯誤失敗，已修正並保留紀錄。
+- 板子沒有 RTC，收據時間以 PC 端為準。
+
+**待辦（使用者）：** 板子上暫時開放的兩項設定，用完應移除：
+```powershell
+ssh -t xilinx@192.168.2.99 "sudo rm /etc/sudoers.d/fv2 && sed -i '/fv2board/d' ~/.ssh/authorized_keys"
+```

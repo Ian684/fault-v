@@ -39,7 +39,8 @@ def main():
     crc = 0
     for _, v in outs:
         crc = zlib.crc32(v.to_bytes(4, "little"), crc)
-    good = [dict(t="begin", time="sim", host="SIMULATION-SELFTEST", job=job, sha256=sha, regs=dict(id=0xF2B00100, cand=2, params=0))]
+    good = [dict(t="begin", time="sim", host="SIMULATION-SELFTEST", job=job, sha256=sha, regs=dict(id=0xF2B00100, cand=2, params=0)),
+            dict(t="mmio_check", ok=True, in_pushed=1, in_level=1)]
     for i in range(n):
         ch = outs[i * (K + 2):(i + 1) * (K + 2)]
         good.append(dict(t="hop", rep=0, seg=0, start_hop=0, stamp=ch[0][0], words=["%08x" % v for _, v in ch]))
@@ -52,13 +53,14 @@ def main():
         r = copy.deepcopy(good); f(r); return r
 
     def bump(r, hi, wi):
-        w = r[1 + hi]["words"]; w[wi] = "%08x" % ((int(w[wi], 16) + 1) & 0xFFFFFFFF)
+        w = r[2 + hi]["words"]; w[wi] = "%08x" % ((int(w[wi], 16) + 1) & 0xFFFFFFFF)
 
     cases = [("faithful", good, "PASS"),
              ("logit+1", tamper(lambda r: bump(r, 2, 3)), "FAIL"),
              ("class+1", tamper(lambda r: bump(r, 1, K + 1)), "FAIL"),
              ("hw_crc", tamper(lambda r: r[-2].update(hw_crc="00000000")), "FAIL"),
-             ("hop_dropped", tamper(lambda r: r.pop(3)), "FAIL"),
+             ("hop_dropped", tamper(lambda r: r.pop(4)), "FAIL"),
+             ("mmio_check", tamper(lambda r: r[1].update(ok=False, in_pushed=5, in_level=5)), "FAIL"),
              ("bit_identity", tamper(lambda r: r[0]["sha256"].update(bit="f" * 64)), "FAIL"),
              ("no_end", tamper(lambda r: r.pop()), "FAIL")]
     allok = True

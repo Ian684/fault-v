@@ -52,7 +52,8 @@ class FakePL:
             if len(self.inq) >= 512:
                 self.sticky |= 0x20
             else:
-                self.inq.append(v); self.pushed += 1
+                for _ in range(5 if self.inject == "mmio5" else 1):  # mmio5: the board's struct-memcpy fault
+                    self.inq.append(v); self.pushed += 1
 
     def _step(self):
         hw = self.hop // 4
@@ -99,11 +100,14 @@ def main():
     a = run(bdir, "clean")
     b = run(bdir, "overflow", "overflow")
     c = run(bdir, "repeat", extra=["--repeat=2"])
-    ok = (a["verdict"] == "PASS" and b["verdict"] == "FAIL" and c["verdict"] == "PASS"
+    d = run(bdir, "mmio5", "mmio5")
+    ok = (a["verdict"] == "PASS" and b["verdict"] == "FAIL" and c["verdict"] == "PASS" and d["verdict"] == "FAIL"
+          and d["windows"] == 0
           and c["windows"] == 2 * a["windows"] and c["replays"] == a["windows"] and c["distinct_windows"] == a["windows"])
     print("clean:", a["verdict"], a["windows"], "windows", a["segments_ok"], "/", a["segments"], "segments")
     print("injected out-overflow:", b["verdict"], b["errors"][:2])
     print("repeat=2:", c["verdict"], c["windows"], "windows,", c["distinct_windows"], "distinct,", c["replays"], "replays")
+    print("injected 5-push MMIO:", d["verdict"], d["errors"][:2])
     print("ALL PASS" if ok else "FAILED")
     return 0 if ok else 1
 
