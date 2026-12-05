@@ -29,14 +29,14 @@ figcaption { font-size: 10.5pt; color: #333; margin-top: 2pt; }
 <table class="meta">
 <tr><td>參賽編號(ID)</td><td>［報名後填入］</td></tr>
 <tr><td>隊伍名稱</td><td>［待定］</td></tr>
-<tr><td>作品名稱（中文）</td><td>串流精算：逐位元精確的邊緣 AI 串流推論晶片</td></tr>
-<tr><td>作品名稱（英文）</td><td>ExactStream: A Bit-Exact Streaming Edge-AI Inference SoC</td></tr>
+<tr><td>作品名稱（中文）</td><td>Fault-V 2.0：逐位元精確的串流邊緣 AI 推論晶片</td></tr>
+<tr><td>作品名稱（英文）</td><td>Fault-V 2.0: A Bit-Exact Streaming Edge-AI Inference SoC</td></tr>
 </table>
 
 <h2>一、作品說明介紹</h2>
 <p>工廠的軸承監測和裝置的語音喚醒，都要對連續不斷的感測訊號反覆做 AI 判斷：每來一小段新資料，就要對最近一整段視窗重新推論，但相鄰視窗大部分內容其實相同。從頭重算浪費能量；只算新的部分、沿用舊的中間結果，又可能因為狀態管理出錯而算錯，而且錯了很難發現。</p>
 <p>本作品是一顆自行設計的 RISC-V 邊緣 AI 晶片。我們用硬體管理串流狀態，只計算新進的資料，並保證結果和完整重算「逐位元相同」。晶片已在 FPGA 開發板上實機運作，36,000 個語音測試視窗全部與獨立參考程式逐位元一致；每次更新所需的運算週期只有上一版晶片的 1/8。</p>
-<p class="en">Edge devices that watch machines or listen for keywords must re-run a neural network every few milliseconds on a sliding window of sensor data. Reusing earlier results saves work but is risky: one stale value silently changes the answer. ExactStream is our RISC-V system-on-chip that keeps the streaming state in hardware, computes only new data, and guarantees results bit-identical to full recomputation. On an FPGA board it classified 36,000 held-out speech windows with zero mismatches against an independent reference, using 8× fewer cycles per update than our previous chip.</p>
+<p class="en">Edge devices that watch machines or listen for keywords must re-run a neural network every few milliseconds on a sliding window of sensor data. Reusing earlier results saves work but is risky: one stale value silently changes the answer. Fault-V 2.0 is our RISC-V system-on-chip that keeps the streaming state in hardware, computes only new data, and guarantees results bit-identical to full recomputation. On an FPGA board it classified 36,000 held-out speech windows with zero mismatches against an independent reference, using 8× fewer cycles per update than our previous chip.</p>
 
 <h2>二、創新構想</h2>
 <h3>2.1 要解決的問題</h3>

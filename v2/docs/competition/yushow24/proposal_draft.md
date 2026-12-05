@@ -8,8 +8,8 @@
 |---|---|
 | 參賽編號(ID) | ［報名後由系統產生］ |
 | 隊伍名稱 | ［待使用者決定；不可含學校或個人姓名］ |
-| 作品名稱（中文） | 串流精算：逐位元精確的邊緣 AI 串流推論晶片（暫名） |
-| 作品名稱（英文） | ExactStream: A Bit-Exact Streaming Edge-AI Inference SoC (working title) |
+| 作品名稱（中文） | Fault-V 2.0：逐位元精確的串流邊緣 AI 推論晶片 |
+| 作品名稱（英文） | Fault-V 2.0: A Bit-Exact Streaming Edge-AI Inference SoC |
 
 ---
 
@@ -23,7 +23,7 @@
 
 **English (about 120 words)**
 
-Edge devices that watch machines or listen for keywords must re-run a neural network every few milliseconds on a sliding window of sensor data. Most of each window was already processed, but reusing old results is risky: one stale value silently changes the answer. ExactStream is our RISC-V system-on-chip that keeps the streaming state in hardware, computes only the new data, and guarantees results bit-identical to full recomputation. On an FPGA board it classified 36,000 held-out speech windows with zero mismatches against an independent reference, and it needs 8× fewer cycles per update than our previous chip.
+Edge devices that watch machines or listen for keywords must re-run a neural network every few milliseconds on a sliding window of sensor data. Most of each window was already processed, but reusing old results is risky: one stale value silently changes the answer. Fault-V 2.0 is our RISC-V system-on-chip that keeps the streaming state in hardware, computes only the new data, and guarantees results bit-identical to full recomputation. On an FPGA board it classified 36,000 held-out speech windows with zero mismatches against an independent reference, and it needs 8× fewer cycles per update than our previous chip.
 
 〔字數：送出前用官方算法實際計數〕
 
