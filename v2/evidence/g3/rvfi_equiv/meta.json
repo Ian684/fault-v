@@ -1,0 +1,6 @@
+{"evidence_id":"EV-G3-RVFI-EQUIV","class":"FORMAL_PROVEN (structural equivalence, equiv_simple+equiv_induct)","date_utc":"2026-12-05T18:36:19Z","commit":"b2433237733641b55dfc23b3ef4ac2b145c9841e","dirty":true,
+ "command":"wsl -d Ubuntu-D -- bash v2/verify/rvfi/run_equiv.sh ; run_equiv_mut.sh",
+ "tool":"yosys 0.62 + slang plugin, LibreLane image sha256:02d50f25...",
+ "source_rtl_sha256":"1cf6acfbf9d06f79083574ec47efb051ce1d25e4c7135bccea2a1be952726b51",
+ "result":"5094/5094 equiv cells proven; mutant PC+8: 60 unproven, assert fails (exit 1)",
+ "scope":"tap copy == frozen fault_v_cpu on all original outputs; RVFI checks themselves NOT yet run"}

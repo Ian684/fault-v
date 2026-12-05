@@ -145,3 +145,9 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G1-GOLDENS | THEORETICAL | `evidence/g1/goldens_ovf_tie/acc_bound.json` | `536d8a16a4d6a5e795ee79b6744feb4ff63af316a6e6b3aa510c18d40bd8cc6b` |
 | EV-G1-GOLDENS | SIM | `evidence/g1/goldens_ovf_tie/` (meta.json, SHA256SUMS, rqnt8_goldens.txt) | see SHA256SUMS |
 | EV-G0-BASELINE | manifest | `evidence/baseline/w24_tree_meta.json` (+ summary.json, w24_wsl_symlinks.tsv); full list `../data/manifests/w24_transfer_tree_20261205.jsonl.gz` | `51f619f7ceb4c9473e1f8cf08efffaaabd8a00d894fff30dc47edb8ee6a8b91b` (full list) |
+
+## E20 RVFI groundwork (2026-12-06)
+
+| ID | Class | Artifacts |
+|---|---|---|
+| EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha 1cf6acfb…): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal checks not yet run (framework not downloaded). |

@@ -1,0 +1,19 @@
+# Proves fault_v_cpu_tap (formal copy with extra tap outputs) == frozen fault_v_cpu on every original output.
+plugin -i slang
+read_slang /v2/rtl/v1_zmmul_p/fault_v_pkg.sv /v2/rtl/v1_zmmul_p/alu.sv /v2/rtl/v1_zmmul_p/branch_compare.sv /v2/rtl/v1_zmmul_p/control_fsm.sv /v2/rtl/v1_zmmul_p/custom_exec.sv /v2/rtl/v1_zmmul_p/decoder.sv /v2/rtl/v1_zmmul_p/imm_gen.sv /v2/rtl/v1_zmmul_p/load_extract.sv /v2/rtl/v1_zmmul_p/pc_reg.sv /v2/rtl/v1_zmmul_p/regfile.sv /v2/rtl/v1_zmmul_p/store_align.sv /v2/rtl/v1_zmmul_p/fault_v_cpu.sv --top fault_v_cpu
+proc; flatten; memory -nomap; memory_map; opt_clean
+rename fault_v_cpu gold
+design -stash gold_design
+read_slang /v2/rtl/v1_zmmul_p/fault_v_pkg.sv /v2/rtl/v1_zmmul_p/alu.sv /v2/rtl/v1_zmmul_p/branch_compare.sv /v2/rtl/v1_zmmul_p/control_fsm.sv /v2/rtl/v1_zmmul_p/custom_exec.sv /v2/rtl/v1_zmmul_p/decoder.sv /v2/rtl/v1_zmmul_p/imm_gen.sv /v2/rtl/v1_zmmul_p/load_extract.sv /v2/rtl/v1_zmmul_p/pc_reg.sv /v2/rtl/v1_zmmul_p/regfile.sv /v2/rtl/v1_zmmul_p/store_align.sv /v2/verify/rvfi/fault_v_cpu_tap_mut.sv --top fault_v_cpu_tap
+proc; flatten; memory -nomap; memory_map; opt_clean
+# drop the tap outputs from the copy so both sides have the same interface
+delete fault_v_cpu_tap/tap_*
+rename fault_v_cpu_tap gate
+design -copy-from gold_design gold
+ls
+equiv_make gold gate equiv
+hierarchy -top equiv
+async2sync
+equiv_simple -seq 3
+equiv_induct -seq 3
+equiv_status -assert
