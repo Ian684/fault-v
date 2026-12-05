@@ -151,3 +151,9 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | ID | Class | Artifacts |
 |---|---|---|
 | EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha 1cf6acfb…): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal checks not yet run (framework not downloaded). |
+
+## E04 full-text pass 2 (2026-12-06)
+
+| ID | Class | Artifacts |
+|---|---|---|
+| EV-G0-LIT2 | LITERATURE (full text) | `docs/research/RELATED_WORK.md` §"E04 full-text pass 2", `docs/research/novelty_matrix.csv` P17–P26. PDFs outside git: `E:\Codex\Fault_V2_Diamond\data\papers\` with SHA256SUMS (psb 81843b44…, giraldo 09394963…, ultratrail 663341c5…, vocell affe66b5…, fagin e5170655…, wand 8ca7bb3d…). |

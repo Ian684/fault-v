@@ -94,3 +94,36 @@ These were read in full from arXiv HTML. Section and figure numbers refer to tho
 - **D-A1, bit-exact integer streaming in hardware with checked state validity.** Every ring slot carries a global-index/epoch tag, reads must match the tag, and resets or gaps invalidate the state. Theorem R is proved for the whole pipeline. None of the six sources read states integer bit-exactness, gap/reset invalidation and a hardware realization together.
 - **D-A2, feed co-design under a fixed macro budget.** Dual-port 1rw1r macros serve two operand streams per cycle (measured at 98–99% utilization) while state rings and write-back are placed in separate banks. The feed concept itself is prior art (SSR); only the co-design with the streaming state layout is candidate novelty.
 - **D-A3, the second Amdahl shift.** After exact reuse, per-hop compute becomes small enough that state and control management dominate. A hardware state engine then gives 1.23–1.42× (theoretical) over a software-managed baseline at small hops. This is not yet measured.
+
+---
+
+## E04 full-text pass 2 (2026-12-06): paywalled papers, patents, top-k precedents
+
+The user downloaded the six paywalled papers from IEEE Xplore and the ACM DL. They are stored **outside git** in `E:\Codex\Fault_V2_Diamond\data\papers\` (hashes in `SHA256SUMS` there), and text was extracted with pypdf. Section, equation and table references below point into those PDFs. The two patents and TCN-CUTIE were read from Google Patents and arXiv HTML. Matrix rows: P17–P26 in `novelty_matrix.csv`.
+
+| Work | What the full text shows | Effect on Fault-V claims |
+|---|---|---|
+| **Partial-Sum-Bound ET** (Lyu, Liu, Xu; EITCE 2026, DOI 10.1109/EITCE70137.2026.11634515). This was the spec lead that was NOT FOUND before. | Per output activation, after each input channel it checks P_k + U_k ≤ 0, where U_c = Xmax·Σmax(0,w) (eq. 3–5). Thresholds are precomputed offline (Sec. III-B). The design is a ZCU106 FPGA, 1×128 PE, 85 MHz, 0 DSP (Table II). The "effective throughput" **assumes** an average of 1.5 channels per output (eq. 7). It is not a measured skip rate. | Exact *sign-of-ReLU* termination, the same family as SnaPEA. The bound on the remaining positive contribution is **prior art**. It does not certify an argmax across classes, and it uses a global Xmax rather than per-frame bounds. |
+| **SOMA** (Giraldo, Jain, Verhelst; TVLSI 2021) | In streaming mode, each time step's TCN outputs are written to activation memory with a **FIFO policy and hardware read/write counters** (Sec. III-B2). Reuse costs control complexity and prevents deep sleep, because the state would be lost (Sec. II-B). The modes are called "functionally equivalent" (abstract). The design is synthesized in TSMC65 with cycle-accurate simulation. | **Closest hardware prior art for C1.** Hardware-managed streaming state reuse for causal convolution already exists, so Fault-V must not claim it. |
+| **TCN-CUTIE** (IEEE Micro 2023; arXiv 2212.00688) | A 576 B TCN memory (24 time steps) holds past CNN feature vectors (Sec. 4–5). Measured on GF22 silicon (Sec. 6–7). | Silicon prior art for hardware time-history memory. History is kept at one boundary only. No validity or invalidation mechanism is stated. |
+| **UltraTrail** (TCAD 2020) | Early-exit branches with a cross-entropy confidence threshold T (eq. 5–6). 22FDX layout. No window reuse. | Contrast: approximate exit and no reuse. |
+| **Vocell** (JSSC 2020) | 65 nm silicon. Only the sound detector reuses half-window energy across 50%-overlapping windows. The LSTM runs once per frame. | Context only. |
+| **Threshold Algorithm** (Fagin, Lotem, Naor; PODS 2001 / JCSS 2003) | Halts when k objects have a grade at least the threshold built from the last-seen values. Instance optimal. | **Prior art for the core of D2:** certify the top answer once the best seen score beats an upper bound on all unseen contributions. |
+| **WAND** (Broder et al.; CIKM 2003) | Sums per-term upper bounds and skips documents whose bound is below the dynamic heap threshold θ. The safe mode is exact. | Same as TA: skipping candidates by upper bound is prior art. |
+| **US11176427B2** (IBM; priority 2018; expired 2025) | Caches the CNN result of overlap regions and reuses it. Claims 3/5/6 cover streams and time-frequency sound images. Software. No exactness or invalidation is claimed. | Patent prior art for overlap caching (with US 11,200,889). |
+| **TWI634436B** (Kneron; priority 2016) | Keeps the last K of W **input** words for the next convolution round. | Input-side line buffering only. |
+
+### Revised novelty position (replaces D-A1 and D2 wording where they conflict)
+
+Prior art, which Fault-V must cite and must **not** claim:
+- hardware streaming state reuse for causal/TCN models (SOMA, TCN-CUTIE, plus the overlap-caching patents);
+- exact early termination from a bound on the remaining positive contribution (SnaPEA, Partial-Sum-Bound ET);
+- stopping a top-k / argmax search once the best score beats the upper bounds of all others (TA, WAND).
+
+What is left to claim. It is narrower, and each point can be falsified:
+1. **Checked state validity in a streaming engine.** Every ring slot carries a global-index/epoch tag that is checked on each read, and resets or gaps invalidate state, so a stale read stops the engine instead of corrupting the result. None of SOMA, TCN-CUTIE, US11176427B2 or StreamingDPD describes per-read validity checking or gap invalidation.
+2. **Evidence of integer bit-exactness against full recomputation.** This is Theorem R with formal lemmas, an RTL comparison across 12,460 hops, and 36,000 board windows. The sources say "functionally equivalent" (SOMA) or "fully equivalent mapping" (TCN-CUTIE) but give no comparison against recomputation.
+3. **D2 restated as an engineering application, not a new algorithm.** It realizes the TA/WAND-style bound for a classifier head in hardware: hidden-major partial dot products, pairwise incremental margins, and an input-contract guard. The pilot measured this only as an interaction (B9/B7 = 1.10×), and the claim stays that small.
+4. **D-A2, the feed co-design**, is unchanged: SSR is prior art for the feed concept, and only the co-design with the state layout is claimed.
+
+Searches added on 2026-12-06: Google Patents (streaming overlap cache; bound-based class early exit), IEEE Xplore and ACM DL (user downloads), and a combined web query for bit-exact streaming + validity + certified argmax, which found no work combining them. OpenAlex or Scholar were not queried directly. That is a stated limitation, not a pass condition.

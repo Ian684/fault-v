@@ -56,7 +56,7 @@ Edge devices that watch machines or listen for keywords must re-run a neural net
 | 正確性證據 | — | 測試 | 與完整重算逐位元比對、形式驗證、實機收據 |
 | CPU 負擔 | 高 | 高（要管理緩衝區） | 低（6 條命令） |
 
-學術界已經有不少「重用串流中間結果」的研究（例如 StreamiNNC、TinyDéjàVu），它們多半在軟體或一般加速器上實作。我們的重點是把這件事做成硬體保證，並且在晶片設計流程中完成驗證。〔完整比較與文獻見 RELATED_WORK.md；正式版引用前要查證〕
+「重用串流中間結果」本身不是新概念。軟體方面有 StreamiNNC、TinyDéjàVu；硬體方面，KU Leuven 的 SOMA 加速器（2021）用 FIFO 保存 TCN 每一步的輸出，ETH 的 TCN-CUTIE 晶片（2023）也有存放過去時間步的記憶體。這些作品都沒有描述「讀到過期資料時怎麼辦」，也沒有拿重用結果和完整重算逐位元比對。我們的差別就在這裡：每一格狀態都帶有時間標記，每次讀取都會檢查，重置或資料中斷時，舊狀態會被作廢；正確性則用形式驗證、RTL 比對和實機收據三種方式證明。〔完整比較見 RELATED_WORK.md「E04 full-text pass 2」〕
 
 ---
 
