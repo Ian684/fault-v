@@ -8,11 +8,11 @@
 
 ## Acceptance matrix (`docs/acceptance/ACCEPTANCE.csv`, 64 rows)
 
-| | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
-|---|---|---|---|---|---|
-| E (56) | 33 (E01, E02, E03 human decision, E05, E06, E08, E12, E14-E19, E21-E40) | 6 | 0 | 0 | 17 |
-| R (6) | 0 | 0 | 0 | 0 | 6 |
-| O (2) | 0 | 0 | 0 | 0 | 2 |
+| | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_RUN |
+|---|---|---|---|---|---|---|
+| E (56) | 33 (E01, E02, E03 human decision, E05, E06, E08, E12, E14-E19, E21-E40) | 5 | 1 (E07, human) | 0 | 0 | 17 |
+| R (6) | 0 | 0 | 0 | 0 | 0 | 6 |
+| O (2) | 0 | 0 | 0 | 0 | 0 | 2 |
 
 All PASS rows are self-assessed and await independent review.
 
@@ -23,7 +23,7 @@ All PASS rows are self-assessed and await independent review.
 - **E08 PASS:** overflow/tie goldens (`evidence/g1/goldens_ovf_tie/`): 2,830 RQNT8 vectors, 0 mismatches across oracle.py / stream_sim.py / fv2_ref.c, 3 negative controls detected, argmax ties 11/11, worst-case |acc| <= 2.62M (>= 9.68 bits int32 headroom).
 - **E03 PASS (human decision 2026-12-06):** rules of 金矽獎 27, 育秀盃 24 and 創意與智慧科技 2027 cross-checked (`docs/competition_rules_27th.md`). 1.0 placed 2nd + 最佳創新實作 at ICQI 2026. Human decision: 2.0 enters all three; organizer inquiries drafted (`docs/organizer_inquiry_draft.md`) for the human to send.
 - **E01 PASS:** per-file SHA256 of the whole W24/W25/W26 workspace (90,995 entries, 409.2 GB); 33 WSL symlinks resolved via WSL (1 dangling, recorded).
-- **Not done by decision:** E04, E07, E20 (costly); E09, E10, E13 moved to G10.
+- **E07 WAIVED** by the user (2026-12-06): INT8 drop 3.5 pp stays a reported negative result. **E04** (papers via the user) and **E20** (riscv-formal) are being done now; E09, E10, E13 moved to G10.
 - **育秀盃 package:** draft in `docs/competition/yushow24/` (proposal HTML/PDF), deadline 2026-12-31 23:59.
 - **G9:** H2 synthesized (s1), floorplan sweep picked p860x590 (smallest zero-overflow GRT; 840x570 and smaller fail GRT-0116); full route running.
 
