@@ -1,0 +1,4 @@
+pair : ALL PASS scheme=0 cases=708588 checks=2125764 certified=949776 | DOMAIN w_sum=0 b_sum=0 (expect 0 0: every value of the symmetric domain hit equally)
+class : ALL PASS scheme=1 cases=708588 checks=2125764 certified=812592 | DOMAIN w_sum=0 b_sum=0 (expect 0 0: every value of the symmetric domain hit equally)
+mut_nonstrict : FAILED scheme=0 errors=821022 cases=708588 checks=2125764 | DOMAIN w_sum=0 b_sum=0 (expect 0 0: every value of the symmetric domain hit equally)
+mut_norelease : FAILED scheme=0 errors=174171 cases=708588 checks=2125764 | DOMAIN w_sum=0 b_sum=0 (expect 0 0: every value of the symmetric domain hit equally)

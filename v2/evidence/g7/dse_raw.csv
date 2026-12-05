@@ -1,0 +1,15 @@
+desc,id,valid,bram,dsp,f9_cycles_per_hop,f9_latency_us,ff,fmax_mhz,lut,note,sim_f9,sim_sp,sp_cycles_per_hop,sp_latency_us,synth,synth_shared_with,wns_ns
+"baseline: P=1, QD=8, W=16, no cert, zmmul_p core, default firmware",C01,True,14.0,25,75330,1134.3,5082,66.41,9745,,PASS,PASS,21412,322.4,ROUTED,,-5.058
+FAST_GAP firmware (rolling frame sum + RQNT8 instruction for the GAP FC1),C02,True,14.0,25,34567,520.5,5082,66.41,9745,,PASS,PASS,21412,322.4,ROUTED,C01,-5.058
+engine write queue QD=4,C03,True,14.0,25,34588,538.9,5088,64.18,9738,,PASS,PASS,21412,333.6,ROUTED,,-5.581
+engine write queue QD=16,C04,True,14.0,25,34567,553.2,5084,62.49,9779,,PASS,PASS,21412,342.6,ROUTED,,-6.003
+index width W=10 (speech ring 0 C=280 needs W>=11: expected compile rejection),C05,False,14.0,18,34567,560.4,4980,61.68,9866,compile: REJECTED: ring 0: capacity 280 violates the index-width bound 2^(W-2) (Lemma W),PASS,FAIL,,,ROUTED,,-6.214
+index width W=12,C06,True,14.0,25,34567,535.9,4944,64.5,9456,,PASS,PASS,21412,332.0,ROUTED,,-5.503
+"certified-head hardware present (pair scheme), firmware ALWAYS_FULL (ADR-0021)",C07,True,14.0,28,34567,554.8,8840,62.3,13032,,PASS,PASS,21412,343.7,ROUTED,,-6.052
+"certified-head hardware present (class scheme), firmware ALWAYS_FULL",C08,True,14.0,28,34567,540.9,6983,63.91,12268,,PASS,PASS,21412,335.0,ROUTED,,-5.646
+"host core v1_zmmul (Zmmul, not pipelined custom unit)",C09,True,14.0,33,33751,589.4,4880,57.26,9850,,PASS,PASS,21412,373.9,ROUTED,,-7.463
+engine P=4 (4 lanes) on the single-A-port memory region,C10,False,14.0,31,129370,1930.6,5819,67.01,11467,hop 0: logits/class mismatch | hop 0: logits/class mismatch,FAIL,FAIL,65130,971.9,ROUTED,,-4.924
+"firmware region 1 KiB (--fw-bytes=1024, more model capacity)",C11,False,14.0,25,,,5082,66.41,9745,"firmware: /usr/lib/gcc/riscv64-unknown-elf/13.2.0/../../../riscv64-unknown-elf/bin/ld: firmware region overflow: need >= 768 B of stack
+collect2: error: ld returned 1 exit status | firmware: /usr/lib/",FAIL,FAIL,,,ROUTED,C01,-5.058
+"1.0 reference SoC (final/design/rtl), B1 firmware; cycles from evidence/g4 (276,487 / fault9 hop)",C12,False,9.0,9,276487,4858.3,2550,56.91,5666,1.0 firmware has no speech flat port | 1.0 B1 measured in evidence/g4,REFERENCE,NOT_RUN,,,ROUTED,,-7.572
+data memory response delay 2 cycles (DMEM_DELAY=2),C13,True,14.0,25,35568,550.0,5082,64.67,9744,,PASS,PASS,21504,332.5,ROUTED,,-5.464

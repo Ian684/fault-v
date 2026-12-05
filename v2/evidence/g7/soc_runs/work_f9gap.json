@@ -1,0 +1,46 @@
+{
+ "name": "f9gap",
+ "model": "../../models/cwru_pilot/fault9_v1/model_gap_s2.json",
+ "hop": 128,
+ "P": 1,
+ "hops_requested": 12,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 3400,
+  "scratch_total": 4096,
+  "model_scratch_used": 0,
+  "model_total": 3400,
+  "model_capacity": 18432,
+  "weights_bytes": 2000,
+  "bias_bytes": 260,
+  "ring_bytes": 1060
+ },
+ "errors": [],
+ "timeout": false,
+ "halt": [],
+ "seq_errors": [],
+ "hops_checked": 12,
+ "hops_ok": 12,
+ "steady_cycles_per_hop": 75330,
+ "cycles_per_hop": [
+  74988,
+  75156,
+  75090,
+  75252,
+  75228,
+  75240,
+  75162,
+  75330,
+  75342,
+  75378,
+  75330
+ ],
+ "end": {
+  "cycles": 905681,
+  "seq_busy": 46086,
+  "retired": 131827,
+  "hops": 12
+ },
+ "verdict": "PASS"
+}

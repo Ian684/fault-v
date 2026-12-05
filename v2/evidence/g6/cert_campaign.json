@@ -1,0 +1,127 @@
+{
+ "sets": [
+  {
+   "set": "work_cs_p1",
+   "certs": 43
+  },
+  {
+   "set": "work_cs_p4",
+   "certs": 43
+  },
+  {
+   "set": "work_cs_p1_c1",
+   "certs": 43
+  },
+  {
+   "set": "work_cr_p1",
+   "certs": 88
+  },
+  {
+   "set": "work_cr_p1_c1",
+   "certs": 88
+  },
+  {
+   "set": "work_cd40000_p1",
+   "certs": 22
+  },
+  {
+   "set": "work_cd20000_p1",
+   "certs": 22
+  },
+  {
+   "set": "work_cd10000_p1",
+   "certs": 22
+  },
+  {
+   "set": "work_cd20000_p4",
+   "certs": 22
+  },
+  {
+   "set": "work_cd20000_p1_c1",
+   "certs": 22
+  },
+  {
+   "set": "work_ctie_p1",
+   "certs": 15
+  }
+ ],
+ "genuine": 430,
+ "genuine_accepted": 430,
+ "attacks": 5043,
+ "attacks_rejected": 5043,
+ "by_attack": {
+  "class+1": {
+   "n": 430,
+   "rejected": 430
+  },
+  "certified_flip": {
+   "n": 328,
+   "rejected": 328
+  },
+  "steps_len_mismatch": {
+   "n": 408,
+   "rejected": 408
+  },
+  "U-1": {
+   "n": 430,
+   "rejected": 430
+  },
+  "U+1": {
+   "n": 430,
+   "rejected": 430
+  },
+  "xmax-1": {
+   "n": 430,
+   "rejected": 430
+  },
+  "h_bitflip": {
+   "n": 408,
+   "rejected": 408
+  },
+  "frames_hash": {
+   "n": 430,
+   "rejected": 430
+  },
+  "model_hash": {
+   "n": 430,
+   "rejected": 430
+  },
+  "format": {
+   "n": 430,
+   "rejected": 430
+  },
+  "fabricated_logits": {
+   "n": 328,
+   "rejected": 328
+  },
+  "other_frames": {
+   "n": 430,
+   "rejected": 430
+  },
+  "logits+1": {
+   "n": 102,
+   "rejected": 102
+  },
+  "wrong_extra_step": {
+   "n": 29,
+   "rejected": 29
+  }
+ },
+ "by_verdict": {
+  "REJECT_TAMPERED": 3775,
+  "REJECT_INVALID": 408,
+  "REJECT_UNKNOWN": 860
+ },
+ "failures": [],
+ "weakenings": {
+  "drop_last_step": {
+   "n": 393,
+   "accepted": 87
+  },
+  "uncertify_with_exact_logits": {
+   "n": 87,
+   "accepted": 87
+  }
+ },
+ "verdict": "PASS"
+}

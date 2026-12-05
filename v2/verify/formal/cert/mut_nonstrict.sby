@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 90
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv -formal mut_nonstrict.sv
+read_verilog -sv -formal cert_formal.sv
+chparam -set SCHEME 0 cert_formal
+prep -top cert_formal
+
+[files]
+mut_nonstrict.sv
+cert_formal.sv

@@ -1,0 +1,77 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec  5 14:01:03 2026
+| Host         : DESKTOP-A7ECHDJ running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 2 -file util_C03_hier.rpt
+| Design       : fault_v_soc
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++---------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|       Instance      |                Module                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++---------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fault_v_soc         |                                (top) |       9738 |       9515 |     186 |   37 | 5088 |     10 |      8 |         25 |
+|   (fault_v_soc)     |                                (top) |         73 |         73 |       0 |    0 |  338 |      0 |      0 |          0 |
+|   u_acc             |                  fault_v_accelerator |       1216 |       1216 |       0 |    0 |  435 |      0 |      0 |          3 |
+|     (u_acc)         |                  fault_v_accelerator |         43 |         43 |       0 |    0 |  154 |      0 |      0 |          0 |
+|     u_pipe          |                 fault_v_dot_pipeline |        262 |        262 |       0 |    0 |  119 |      0 |      0 |          3 |
+|     u_regs          |     fault_v_job_regs__parameterized0 |        911 |        911 |       0 |    0 |  162 |      0 |      0 |          0 |
+|   u_arb             |                  fault_v_mem_arbiter |        350 |        350 |       0 |    0 |    8 |      0 |      0 |          0 |
+|   u_cpu             |                          fault_v_cpu |       3027 |       3027 |       0 |    0 | 1769 |      0 |      0 |         10 |
+|     (u_cpu)         |                          fault_v_cpu |       1009 |       1009 |       0 |    0 |  365 |      0 |      0 |          4 |
+|     u_control       |                          control_fsm |        403 |        403 |       0 |    0 |   74 |      0 |      0 |          0 |
+|     u_custom        |                          custom_exec |        888 |        888 |       0 |    0 |  306 |      0 |      0 |          6 |
+|     u_imm           |                              imm_gen |         20 |         20 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     u_pc            |                               pc_reg |         22 |         22 |       0 |    0 |   32 |      0 |      0 |          0 |
+|     u_regfile       |                              regfile |        688 |        688 |       0 |    0 |  992 |      0 |      0 |          0 |
+|   u_dma             |                          fault_v_dma |        932 |        932 |       0 |    0 |  266 |      0 |      0 |          0 |
+|     (u_dma)         |                          fault_v_dma |         50 |         50 |       0 |    0 |  104 |      0 |      0 |          0 |
+|     u_regs          |                     fault_v_job_regs |        882 |        882 |       0 |    0 |  162 |      0 |      0 |          0 |
+|   u_dmem            |                       fv2_mem_region |        591 |        591 |       0 |    0 |  109 |      8 |      0 |          0 |
+|     (u_dmem)        |                       fv2_mem_region |         79 |         79 |       0 |    0 |  109 |      0 |      0 |          0 |
+|     banks[0].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_9 |         34 |         34 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[1].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_10 |         35 |         35 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[2].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_11 |         33 |         33 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[3].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_12 |        128 |        128 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[4].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_13 |         33 |         33 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[5].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_14 |         34 |         34 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[6].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_15 |         36 |         36 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[7].u_sram | sky130_sram_2kbyte_1rw1r_32x512_8_16 |        180 |        180 |       0 |    0 |    0 |      1 |      0 |          0 |
+|   u_imem            |                       fault_v_memory |        177 |        177 |       0 |    0 |   71 |      0 |      8 |          0 |
+|     (u_imem)        |                       fault_v_memory |        135 |        135 |       0 |    0 |   71 |      0 |      0 |          0 |
+|     banks[0].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_1 |         27 |         27 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[1].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_2 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[2].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_3 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[3].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_4 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[4].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_5 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[5].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_6 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[6].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_7 |          4 |          4 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     banks[7].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_8 |          7 |          7 |       0 |    0 |    0 |      0 |      1 |          0 |
+|   u_io              |                           fault_v_io |         19 |         19 |       0 |    0 |   33 |      0 |      0 |          0 |
+|     (u_io)          |                           fault_v_io |          0 |          0 |       0 |    0 |   10 |      0 |      0 |          0 |
+|     u_tx            |                              uart_tx |         19 |         19 |       0 |    0 |   23 |      0 |      0 |          0 |
+|   u_scratch         |       fv2_mem_region__parameterized0 |        388 |        388 |       0 |    0 |   69 |      2 |      0 |          0 |
+|     (u_scratch)     |       fv2_mem_region__parameterized0 |         83 |         83 |       0 |    0 |   69 |      0 |      0 |          0 |
+|     banks[0].u_sram |    sky130_sram_2kbyte_1rw1r_32x512_8 |         71 |         71 |       0 |    0 |    0 |      1 |      0 |          0 |
+|     banks[1].u_sram |  sky130_sram_2kbyte_1rw1r_32x512_8_0 |        234 |        234 |       0 |    0 |    0 |      1 |      0 |          0 |
+|   u_seq             |                              fv2_seq |       3058 |       2879 |     142 |   37 | 1830 |      0 |      0 |         12 |
+|     (u_seq)         |                              fv2_seq |       1239 |       1129 |     110 |    0 |  984 |      0 |      0 |          8 |
+|     u_eng           |                      fv2_dot_engine2 |       1819 |       1750 |      32 |   37 |  846 |      0 |      0 |          4 |
+|   u_seq_mmio        |                         fv2_seq_mmio |        167 |        167 |       0 |    0 |   73 |      0 |      0 |          0 |
+|   u_sio             |                        fv2_stream_io |        104 |         60 |      44 |    0 |   87 |      0 |      0 |          0 |
++---------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

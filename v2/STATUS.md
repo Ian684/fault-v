@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
-- **Updated:** 2026-12-04
-- **Current gate:** G2-G5 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0020; G02-G05 reports). Next: G6 (certificate: record the C2 NO_GO formally) and G7 (SoC integration of CPU + fv2_seq + memory, DSE).
+- **Updated:** 2026-12-05
+- **Current gate:** G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022; G02–G07 reports). Next: G8 (timing closure of the CPU→memory path, then board work; board operations need human approval).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,13 +10,32 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 14 (E06, E12, E14-E19, E21-E26) | 12 | 0 | 0 | 30 |
+| E (56) | 23 (E06, E12, E14-E19, E21-E35) | 11 | 0 | 0 | 22 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
 All PASS rows are self-assessed and await independent review.
 
-## Latest (2026-12-04, G5)
+## Latest (2026-12-05, G6 + G7)
+
+**G6: certified head** (ADR-0021, G06_REPORT).
+- Built as a verified option, with U computed in hardware. A soundness gap in the C2 tamper claim was found and fixed.
+- Checker: 430/430 genuine certificates accepted and 5,043/5,043 attacks rejected.
+- E31 formal is bounded: the SMALL instance is clean past one complete transaction (pair to frame 83, class to frame 63). The reduced-domain exhaustive RTL oracle passes and matches an independent brute-force count.
+- Built with CERT_EN=0 and the ALWAYS_FULL policy. H-C is NOT_SUPPORTED: even with perfect hindsight the gain is < 0.5%.
+- Found and fixed:
+  - an xsim enumeration-decode bug in the first exhaustive testbench (that run did not cover its domain);
+  - a sequencer mutant (s9) that survived until the tests checked the abort with a sentinel.
+
+**G7: 2.0 SoC** (ADR-0022, G07_REPORT).
+- `fault_v_soc` = 1.0 SoC + fv2_seq + shared memory regions, frozen as ABI v1. Compiler `tools/fv2c.py` with a RAM plan and hard rejections.
+- 1.0 regression: 744 runs PASS with byte-identical CSVs.
+- New campaign: 12,460 cases / 1,670,320 checks, 0 mismatches.
+- Mutants: 10/10 SoC and compiler mutants detected.
+- DSE: 13 configurations registered, 9 valid. The default C02 needs 8.0× fewer cycles per fault9 hop than 1.0 (9.3× less time, OOC estimate). The cost is +4.1k LUT.
+- No configuration meets 10 ns. The limit is the 1.0 CPU→memory path, which is G8 work.
+
+## Earlier (2026-12-04, G5)
 
 - **Hardware streaming state (`rtl/state/fv2_seq.sv`):** ring table + layer table + proven ring checks (`fv2_ring_chk`) + engine2. 6 CPU commands per hop instead of 43 descriptors. Invariant I + EPOCH zero-fill replace per-slot tags (`spec/theorem_R.md`).
 - **Exactness:** 35,988 checks over 270 hops against a full-recompute oracle, 0 mismatches. Covers both models, P=1/4, W=9/10/16, a mid-stream epoch, a reset, every error cause and an undersized ring. Lemma W proven for W=6 and 8. Engine2 formal P1-P9 at depth 36. 8/8 seq, 7/7 engine and 4 formal mutants killed.

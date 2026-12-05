@@ -1,0 +1,12 @@
+control detected=False :: T1:PASS | T2:PASS | T3:PASS
+g1_wport_collide detected=True :: T1:FAIL | T2:FAIL
+g2_scratch_offset detected=True :: T1:FAIL | T2:PASS
+g3_legacy_during_engine detected=True :: T1:FAIL | T2:PASS
+g4_port1_bank detected=True :: T1:FAIL | T2:FAIL
+g5_stat_addr detected=True :: T1:FAIL | T2:FAIL
+g6_cmd_noblock detected=True :: T1:FAIL | T2:FAIL
+g7_pop_empty detected=True :: T1:PASS | T2:FAIL
+g8_fv2c_no_tap_reverse detected=True :: T1:FAIL | T2:FAIL | T3:PASS
+g9_fv2c_ring_short detected=True :: T1:FAIL | T2:FAIL | T3:FAIL
+g10_fv2c_no_capacity detected=True :: T1:FAIL | T2:PASS | T3:FAIL
+{"control_pass": true, "mutants": 10, "detected": 10, "build_errors": 0}

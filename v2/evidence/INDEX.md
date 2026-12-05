@@ -108,3 +108,22 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G5-STREAM | SIM | `evidence/g5/stream/` (6 full-stream logs vs full-recompute oracle, meta, pre-fix W=9 failure log, `mutants_seq_result.txt`) |
 | EV-G5-FORMAL | FORMAL_BOUNDED (depth 36) | `evidence/g5/formal/result_p{1,4}.txt`, `result_mut.txt` (replays: P9, P6), `sby_e2_*.log` |
 | EV-G5-SYNTH | ROUTED-OOC | `evidence/g5/synth/` (fv2_seq P=1/4), re-timed engines in `evidence/g4/engine2/util_d*.rpt` |
+
+## G6 (2026-12-05) — hashes in `evidence/g6/SHA256SUMS`
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G6-THEOREM | THEORETICAL | `spec/cert_theorem.md`; `evidence/g6/widths.json` (`scripts/g6_widths.py`) |
+| EV-G6-CHECKER | SIM | `evidence/g6/cert_campaign.json` (`verify/cert/cert_campaign.py`, checker `reference/cert_checker.py`) |
+| EV-G6-CONTRACT | SIM | `evidence/g6/state/` (directed CERT sets, s9 kill logs, `mutants_seq_result.txt`) |
+| EV-G6-POLICY | SIM + ROUTED-OOC | `evidence/g6/policy.json` (`scripts/g6_policy.py`); area/timing in ADR-0021 §5 |
+| EV-G6-FORMAL | FORMAL_BOUNDED | `evidence/g6/formal/` (`cert_bsmall_result.txt`: pair clean to frame 83, class to 63, depth coverage 79/55; PDR logs, inconclusive; mutants; harness + .sby) |
+| EV-G6-EXH | SIM (exhaustive, reduced domain) | `evidence/g6/exh/` (`exh_result.txt`, per-run logs, `brute_count.py`, superseded `exh_result_bad_decode.txt`) |
+
+## G7 (2026-12-05) — hashes in `evidence/g7/SHA256SUMS`
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G7-COMPILER | SIM | `evidence/g7/test_fv2c_result.txt` (`verify/soc/test_fv2c.py`); ABI in `spec/abi_v1.md` |
+| EV-G7-REGRESS | SIM | `evidence/g7/regression_1p0/` (1.0 suite on the final 2.0 SoC; previous run kept as `*.prev.out`) |
+| EV-G7-E33 | SIM | `evidence/g7/e33_counts.json`, `evidence/g7/e33_logs/` (`verify/state/e33_campaign.py`) |
+| EV-G7-MUTANTS | SIM | `evidence/g7/mutants_g7_result.{json,txt}`, `evidence/g7/soc_runs/` |
+| EV-G7-DSE | SIM + ROUTED-OOC | `evidence/g7/dse_registry.json` (pre-registered), `dse_raw.csv`, `dse_pareto.csv`, `dse_rows/`, `synth/` (util/timing per config) |

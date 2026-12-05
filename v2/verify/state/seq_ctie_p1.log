@@ -1,0 +1,81 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 00:03:13 2026
+# Process ID: 35960
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim
+# Command line: xsim.exe -log ..\seq_ctie_p1.log -mode tcl -source {xsim.dir/tb_seq_p1/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim/../seq_ctie_p1.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/sim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_seq_p1/xsim_script.tcl
+# xsim {tb_seq_p1} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+MARK pre0 cycles=17158
+MARK cls0 cycles=5600
+STAT hop0 00100043
+CERTEV hop0 U 6 1 2 7 14 9 4 1 3 6 6 8 4 7 6 6 H 0 0 0 0 0 2 0 0 0 0 0 0 1 0 0 1
+MARK pre1 cycles=12442
+MARK cls1 cycles=5601
+STAT hop1 00100043
+CERTEV hop1 U 9 2 8 19 19 17 17 1 11 12 14 17 7 15 5 10 H 0 0 0 0 0 4 0 0 0 0 0 0 0 0 0 1
+MARK pre2 cycles=12446
+MARK cls2 cycles=5602
+STAT hop2 00100043
+CERTEV hop2 U 20 3 10 23 35 23 20 2 17 15 21 26 16 16 12 20 H 0 0 0 0 0 5 0 0 0 0 0 2 0 0 0 2
+MARK pre3 cycles=12444
+MARK cls3 cycles=5600
+STAT hop3 00100043
+CERTEV hop3 U 32 6 16 35 42 41 27 4 28 25 32 37 22 26 29 30 H 0 0 0 0 0 8 0 0 0 0 0 0 2 0 0 0
+MARK pre4 cycles=12440
+MARK cls4 cycles=5600
+STAT hop4 00100043
+CERTEV hop4 U 44 7 29 54 65 62 48 7 43 38 48 57 34 42 29 40 H 0 0 0 0 0 10 0 0 0 0 0 9 0 0 0 4
+MARK pre5 cycles=12449
+MARK full5 cycles=5602
+STAT hop5 00100041
+CERTEV hop5 U 49 8 33 61 67 67 57 7 60 39 66 66 41 43 37 50 H 0 0 0 0 0 7 0 0 0 0 0 6 0 0 0 2
+MARK pre6 cycles=12449
+MARK cls6 cycles=5602
+STAT hop6 00100043
+CERTEV hop6 U 65 10 40 69 79 84 58 9 69 48 72 73 53 49 58 60 H 0 0 0 0 0 15 0 0 0 0 0 2 4 0 0 1
+MARK pre7 cycles=12442
+MARK cls7 cycles=5600
+STAT hop7 00100043
+CERTEV hop7 U 71 11 53 86 85 106 72 11 86 60 85 81 57 63 62 63 H 0 0 0 0 0 19 0 0 0 0 0 0 4 0 0 4
+MARK pre8 cycles=12449
+MARK cls8 cycles=5602
+STAT hop8 00100043
+CERTEV hop8 U 79 13 67 107 109 124 85 12 106 66 116 96 74 79 65 74 H 0 0 0 0 0 26 0 0 0 0 0 0 4 0 0 5
+MARK pre9 cycles=12443
+MARK cls9 cycles=5601
+STAT hop9 00100043
+CERTEV hop9 U 87 14 76 117 112 127 91 13 122 71 125 100 83 82 82 83 H 0 0 0 0 0 17 0 0 0 0 0 0 7 0 0 2
+STAT cancel10 00000013
+MARK pre11 cycles=24938
+MARK full11 cycles=5601
+STAT hop11 00100041
+CERTEV hop11 U 108 17 103 127 127 127 98 16 127 90 127 114 106 120 101 99 H 0 0 0 0 0 30 0 0 0 0 0 0 4 0 0 0
+MARK pre12 cycles=12443
+MARK cls12 cycles=5601
+STAT hop12 00100043
+CERTEV hop12 U 117 18 122 127 127 127 119 17 127 99 127 127 124 127 104 104 H 0 0 0 0 0 31 0 0 1 0 0 0 10 0 0 0
+MARK pre13 cycles=12443
+MARK cls13 cycles=5600
+STAT hop13 00100043
+CERTEV hop13 U 127 19 126 127 127 127 121 16 127 103 127 127 127 127 122 115 H 0 0 0 3 0 29 0 0 2 0 0 0 9 0 0 0
+MARK pre14 cycles=12442
+MARK cls14 cycles=5600
+STAT hop14 00100043
+CERTEV hop14 U 127 18 127 127 127 127 119 18 127 110 127 125 127 127 127 127 H 0 0 0 1 0 30 0 0 0 0 0 0 12 0 0 0
+MARK pre15 cycles=12444
+MARK cls15 cycles=5603
+STAT hop15 00100043
+CERTEV hop15 U 127 20 127 127 127 127 127 20 127 119 127 127 127 127 127 127 H 0 0 0 7 0 40 0 0 6 0 0 0 12 0 0 0
+ALL PASS commands=81 checks=2146 reads=426806 writes=3484 cycles=287887 P=1 W=10
+$finish called at time : 2878868 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/state/tb_seq.sv" Line 108
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec  5 00:03:16 2026...

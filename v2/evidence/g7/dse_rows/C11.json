@@ -1,0 +1,22 @@
+{
+ "id": "C11",
+ "desc": "firmware region 1 KiB (--fw-bytes=1024, more model capacity)",
+ "sim_sp": {
+  "verdict": "FAIL",
+  "note": "firmware: /usr/lib/gcc/riscv64-unknown-elf/13.2.0/../../../riscv64-unknown-elf/bin/ld: firmware region overflow: need >= 768 B of stack\ncollect2: error: ld returned 1 exit status"
+ },
+ "sim_f9": {
+  "verdict": "FAIL",
+  "note": "firmware: /usr/lib/gcc/riscv64-unknown-elf/13.2.0/../../../riscv64-unknown-elf/bin/ld: firmware region overflow: need >= 768 B of stack\ncollect2: error: ld returned 1 exit status"
+ },
+ "synth": {
+  "status": "ROUTED",
+  "lut": 9745,
+  "ff": 5082,
+  "bram": 14.0,
+  "dsp": 25,
+  "wns": -5.058,
+  "fmax_mhz": 66.41,
+  "shared_with": "C01"
+ }
+}

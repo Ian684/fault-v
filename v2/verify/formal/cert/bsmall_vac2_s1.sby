@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 90
+
+aigsmt none
+
+[engines]
+abc bmc3
+
+[script]
+read_verilog -sv -formal -DSMALL -DCERT_WL=8 -DVACUITY2 fv2_cert_unit.sv
+read_verilog -sv -formal -DSMALL -DCERT_WL=8 -DVACUITY2 cert_formal.sv
+chparam -set SCHEME 1 cert_formal
+prep -top cert_formal
+
+[files]
+../../../rtl/bounds/fv2_cert_unit.sv
+cert_formal.sv

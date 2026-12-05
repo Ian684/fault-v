@@ -1,0 +1,84 @@
+SBY  6:07:07 [bsmall_s1] Removing directory '/v2/verify/formal/cert/bsmall_s1'.
+SBY  6:07:07 [bsmall_s1] Copy '/v2/verify/formal/cert/../../../rtl/bounds/fv2_cert_unit.sv' to '/v2/verify/formal/cert/bsmall_s1/src/fv2_cert_unit.sv'.
+SBY  6:07:07 [bsmall_s1] Copy '/v2/verify/formal/cert/cert_formal.sv' to '/v2/verify/formal/cert/bsmall_s1/src/cert_formal.sv'.
+SBY  6:07:07 [bsmall_s1] engine_0: abc bmc3
+SBY  6:07:07 [bsmall_s1] base: starting process "cd bsmall_s1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:07:07 [bsmall_s1] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:78, cert_formal.sv:77
+SBY  6:07:08 [bsmall_s1] base: finished (returncode=0)
+SBY  6:07:08 [bsmall_s1] prep: starting process "cd bsmall_s1/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:07:08 [bsmall_s1] prep: finished (returncode=0)
+SBY  6:07:08 [bsmall_s1] aig: starting process "cd bsmall_s1/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  6:07:09 [bsmall_s1] aig: Warning: Treating undriven bit cert_formal.\clk like $anyseq.
+SBY  6:07:09 [bsmall_s1] aig: Warning: Treating a total of 1 undriven bits in cert_formal like $anyseq.
+SBY  6:07:10 [bsmall_s1] aig: finished (returncode=0)
+SBY  6:07:10 [bsmall_s1] engine_0: starting process "cd bsmall_s1; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 90 -v; write_cex -a engine_0/trace.aiw'"
+SBY  6:07:10 [bsmall_s1] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 90 -v; write_cex -a engine_0/trace.aiw"
+SBY  6:07:10 [bsmall_s1] engine_0: Warning: The last 17 outputs are interpreted as constraints.
+SBY  6:07:10 [bsmall_s1] engine_0: Running "bmc3". PI/PO/Reg = 901/4/484. And =  11608. Lev =    85. ObjNums =  5810.
+SBY  6:07:10 [bsmall_s1] engine_0: Params: FramesMax = 90. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY  6:07:10 [bsmall_s1] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 5 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 6 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 7 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 8 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.02 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 9 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 10 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 11 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 12 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 13 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 14 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 15 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 16 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 17 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 18 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 19 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 20 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 21 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 22 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 23 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 24 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 25 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 26 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 27 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 28 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 29 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 30 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 31 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 32 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 33 + : Var =   25014. Cla =    34141. Conf =   6530. Learn =   6528.    1 MB   7 MB     0.28 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 34 + : Var =   25505. Cla =    34781. Conf =  10677. Learn =   7755.    1 MB   8 MB     0.46 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 35 + : Var =   26049. Cla =    35166. Conf =  14263. Learn =  11338.    1 MB   9 MB     0.63 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 36 + : Var =   26510. Cla =    35506. Conf =  14267. Learn =  11341.    1 MB   9 MB     0.63 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 37 + : Var =   26920. Cla =    35762. Conf =  14267. Learn =  11341.    1 MB   9 MB     0.63 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 38 + : Var =   27857. Cla =    37951. Conf =  14289. Learn =  11358.    1 MB   9 MB     0.63 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 39 + : Var =   29106. Cla =    41152. Conf =  14323. Learn =  11386.    1 MB  10 MB     0.64 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 40 + : Var =   30914. Cla =    45204. Conf =  14362. Learn =  11421.    1 MB  10 MB     0.64 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 41 + : Var =   32447. Cla =    49605. Conf =  14397. Learn =  11451.    1 MB  10 MB     0.64 sec
+SBY  6:07:10 [bsmall_s1] engine_0: 42 + : Var =   33990. Cla =    54186. Conf =  14453. Learn =  11501.    1 MB  10 MB     0.64 sec
+SBY  6:07:12 [bsmall_s1] engine_0: 43 + : Var =   35543. Cla =    58783. Conf =  31069. Learn =  16182.    1 MB  13 MB     2.15 sec
+SBY  6:07:15 [bsmall_s1] engine_0: 44 + : Var =   37105. Cla =    63430. Conf =  61572. Learn =  27385.    1 MB  19 MB     5.56 sec
+SBY  6:07:21 [bsmall_s1] engine_0: 45 + : Var =   38673. Cla =    68106. Conf = 106311. Learn =  35865.    1 MB  23 MB    11.34 sec
+SBY  6:07:26 [bsmall_s1] engine_0: 46 + : Var =   40246. Cla =    72813. Conf = 143759. Learn =  37341.    1 MB  25 MB    16.87 sec
+SBY  6:07:32 [bsmall_s1] engine_0: 47 + : Var =   41824. Cla =    77547. Conf = 179405. Learn =  44021.    1 MB  31 MB    22.66 sec
+SBY  6:07:37 [bsmall_s1] engine_0: 48 + : Var =   43402. Cla =    82299. Conf = 214059. Learn =  52654.    1 MB  39 MB    28.77 sec
+SBY  6:07:43 [bsmall_s1] engine_0: 49 + : Var =   44980. Cla =    87054. Conf = 249503. Learn =  50378.    1 MB  34 MB    35.35 sec
+SBY  6:07:50 [bsmall_s1] engine_0: 50 + : Var =   46558. Cla =    91809. Conf = 282509. Learn =  55846.    1 MB  39 MB    41.97 sec
+SBY  6:07:57 [bsmall_s1] engine_0: 51 + : Var =   48136. Cla =    96564. Conf = 316326. Learn =  61745.    1 MB  43 MB    49.36 sec
+SBY  6:08:05 [bsmall_s1] engine_0: 52 + : Var =   49714. Cla =   101319. Conf = 348630. Learn =  64622.    1 MB  44 MB    56.74 sec
+SBY  6:08:21 [bsmall_s1] engine_0: 53 + : Var =   51292. Cla =   106074. Conf = 420096. Learn =  72884.    1 MB  55 MB    75.00 sec
+SBY  6:09:07 [bsmall_s1] engine_0: 54 + : Var =   52870. Cla =   110829. Conf = 570815. Learn =  85093.    1 MB  65 MB   122.23 sec
+SBY  6:10:29 [bsmall_s1] engine_0: 55 + : Var =   54448. Cla =   115584. Conf = 831041. Learn =  92505.    1 MB  70 MB   209.46 sec
+SBY  6:12:34 [bsmall_s1] engine_0: 56 + : Var =   56026. Cla =   120339. Conf =1170858. Learn = 104924.    1 MB  79 MB   340.28 sec
+SBY  6:15:24 [bsmall_s1] engine_0: 57 + : Var =   57604. Cla =   125094. Conf =1611338. Learn = 125052.    1 MB 105 MB   520.15 sec
+SBY  6:19:45 [bsmall_s1] engine_0: 58 + : Var =   59182. Cla =   129849. Conf =2173214. Learn = 123514.    1 MB  95 MB   794.37 sec
+SBY  6:24:51 [bsmall_s1] engine_0: 59 + : Var =   60760. Cla =   134604. Conf =2819929. Learn = 181385.    1 MB 177 MB  1117.47 sec
+SBY  6:31:11 [bsmall_s1] engine_0: 60 + : Var =   62338. Cla =   139359. Conf =3585019. Learn = 199600.    1 MB 197 MB  1516.93 sec
+SBY  6:39:14 [bsmall_s1] engine_0: 61 + : Var =   63916. Cla =   144114. Conf =4483865. Learn = 167483.    1 MB 145 MB  2026.85 sec
+SBY  6:46:28 [bsmall_s1] engine_0: 62 + : Var =   65494. Cla =   148869. Conf =5366150. Learn = 172138.    1 MB 140 MB  2483.35 sec
+SBY  6:54:46 [bsmall_s1] engine_0: 63 + : Var =   67072. Cla =   153624. Conf =6345913. Learn = 203918.    1 MB 182 MB  3007.30 sec
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY  7:04:05 [bsmall_s1] engine_0: terminating process

@@ -1,0 +1,47 @@
+{
+ "name": "dse_C10_sp",
+ "model": "../../models/speech_pilot/kws10_c/model_flat_s1.json",
+ "hop": 256,
+ "P": 4,
+ "fw_flags": "",
+ "rtl_params": {
+  "SEQ_P": "4"
+ },
+ "core": "v1_zmmul_p",
+ "swap": null,
+ "tool": null,
+ "sram": "macro",
+ "hops_requested": 12,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 14336,
+  "scratch_total": 4096,
+  "model_scratch_used": 2672,
+  "model_total": 17008,
+  "model_capacity": 18432,
+  "weights_bytes": 15040,
+  "bias_bytes": 328,
+  "ring_bytes": 1560
+ },
+ "errors": [
+  "hop 0: logits/class mismatch",
+  "hop 6: logits/class mismatch"
+ ],
+ "timeout": false,
+ "halt": [],
+ "seq_errors": [],
+ "hops_checked": 2,
+ "hops_ok": 0,
+ "steady_cycles_per_hop": 65130,
+ "cycles_per_hop": [
+  65130
+ ],
+ "end": {
+  "cycles": 134788,
+  "seq_busy": 50735,
+  "retired": 19922,
+  "hops": 12
+ },
+ "verdict": "FAIL"
+}

@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec  5 00:05:41 2026
+| Host         : DESKTOP-A7ECHDJ running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file util_seq_cert_s1_hier.rpt
+| Design       : fv2_seq
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+|     Instance    |      Module     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++-----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+| fv2_seq         |           (top) |       5302 |       4862 |     402 |   38 | 3724 |      0 |      0 |         15 |
+|   (fv2_seq)     |           (top) |       1479 |       1369 |     110 |    0 | 1702 |      0 |      0 |          8 |
+|   g_cert.u_cert |   fv2_cert_unit |       1595 |       1335 |     260 |    0 | 1146 |      0 |      0 |          3 |
+|   u_eng         | fv2_dot_engine2 |       2232 |       2162 |      32 |   38 |  876 |      0 |      0 |          4 |
++-----------------+-----------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

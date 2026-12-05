@@ -1,0 +1,12 @@
+ACCEPT speech_flat_primary: ok
+ACCEPT speech_gap: ok
+ACCEPT fault9_gap_p4: ok
+ACCEPT pu3_flat: ok
+ACCEPT speech_flat_fw1024: ok
+ACCEPT speech_flat_fw3456_tight: ok
+REJECT over_capacity_16B: ok (over capacity: cannot place 'fc2.bias' (40 B) contiguously; model needs 16976 B of 16960 B)
+REJECT s_greater_than_k: ok (conv0: requires 1 <= s <= k (causal stride), got s=9 k=8)
+REJECT hop_not_multiple_of_S: ok (hop 200 unsupported: must be a positive multiple of the total stride 256 and <= window)
+REJECT index_width_too_small: ok (ring 0: capacity 280 violates the index-width bound 2^(W-2) (Lemma W))
+REJECT more_than_16_classes: ok (more than 16 classes)
+ALL PASS

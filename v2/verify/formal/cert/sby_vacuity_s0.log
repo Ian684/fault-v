@@ -1,0 +1,19 @@
+SBY 15:11:22 [vacuity_s0] Removing directory '/w/v2/verify/formal/cert/vacuity_s0'.
+SBY 15:11:22 [vacuity_s0] Copy '/w/v2/verify/formal/cert/../../../rtl/bounds/fv2_cert_unit.sv' to '/w/v2/verify/formal/cert/vacuity_s0/src/fv2_cert_unit.sv'.
+SBY 15:11:22 [vacuity_s0] Copy '/w/v2/verify/formal/cert/cert_formal.sv' to '/w/v2/verify/formal/cert/vacuity_s0/src/cert_formal.sv'.
+SBY 15:11:22 [vacuity_s0] engine_0: abc bmc3
+SBY 15:11:22 [vacuity_s0] base: starting process "cd vacuity_s0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:11:22 [vacuity_s0] base: Warning: Replacing memory \ok with list of registers. See fv2_cert_unit.sv:137, fv2_cert_unit.sv:126
+SBY 15:11:22 [vacuity_s0] base: Warning: Replacing memory \acc2 with list of registers. See fv2_cert_unit.sv:99
+SBY 15:11:22 [vacuity_s0] base: Warning: Replacing memory \acc with list of registers. See fv2_cert_unit.sv:99
+SBY 15:11:22 [vacuity_s0] base: Warning: Replacing memory \t_ch with list of registers. See fv2_cert_unit.sv:78
+SBY 15:11:22 [vacuity_s0] base: Warning: Replacing memory \t_cu with list of registers. See fv2_cert_unit.sv:77
+SBY 15:11:23 [vacuity_s0] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:60, cert_formal.sv:59
+SBY 15:11:23 [vacuity_s0] base: cert_formal.sv:11: ERROR: Identifier `\W2' does map to an unexpanded memory!
+SBY 15:11:23 [vacuity_s0] base: finished (returncode=1)
+SBY 15:11:23 [vacuity_s0] base: task failed. ERROR.
+SBY 15:11:23 [vacuity_s0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:23 [vacuity_s0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:23 [vacuity_s0] summary: engine_0 (abc bmc3) did not return a status
+SBY 15:11:23 [vacuity_s0] summary: engine_0 did not produce any traces
+SBY 15:11:23 [vacuity_s0] DONE (ERROR, rc=16)

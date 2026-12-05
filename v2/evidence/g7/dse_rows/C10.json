@@ -1,0 +1,25 @@
+{
+ "id": "C10",
+ "desc": "engine P=4 (4 lanes) on the single-A-port memory region",
+ "sim_sp": {
+  "verdict": "FAIL",
+  "cycles_per_hop": 65130,
+  "hops_ok": 0,
+  "note": "hop 0: logits/class mismatch"
+ },
+ "sim_f9": {
+  "verdict": "FAIL",
+  "cycles_per_hop": 129370,
+  "hops_ok": 0,
+  "note": "hop 0: logits/class mismatch"
+ },
+ "synth": {
+  "status": "ROUTED",
+  "lut": 11467,
+  "ff": 5819,
+  "bram": 14.0,
+  "dsp": 31,
+  "wns": -4.924,
+  "fmax_mhz": 67.01
+ }
+}

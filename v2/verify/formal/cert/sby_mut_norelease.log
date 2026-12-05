@@ -1,0 +1,19 @@
+SBY 15:11:22 [mut_norelease] Removing directory '/w/v2/verify/formal/cert/mut_norelease'.
+SBY 15:11:22 [mut_norelease] Copy '/w/v2/verify/formal/cert/mut_norelease.sv' to '/w/v2/verify/formal/cert/mut_norelease/src/mut_norelease.sv'.
+SBY 15:11:22 [mut_norelease] Copy '/w/v2/verify/formal/cert/cert_formal.sv' to '/w/v2/verify/formal/cert/mut_norelease/src/cert_formal.sv'.
+SBY 15:11:22 [mut_norelease] engine_0: abc bmc3
+SBY 15:11:22 [mut_norelease] base: starting process "cd mut_norelease/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \ok with list of registers. See mut_norelease.sv:137, mut_norelease.sv:126
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \acc2 with list of registers. See mut_norelease.sv:99
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \acc with list of registers. See mut_norelease.sv:99
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \t_ch with list of registers. See mut_norelease.sv:78
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \t_cu with list of registers. See mut_norelease.sv:77
+SBY 15:11:22 [mut_norelease] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:60, cert_formal.sv:59
+SBY 15:11:22 [mut_norelease] base: cert_formal.sv:11: ERROR: Identifier `\W2' does map to an unexpanded memory!
+SBY 15:11:22 [mut_norelease] base: finished (returncode=1)
+SBY 15:11:22 [mut_norelease] base: task failed. ERROR.
+SBY 15:11:22 [mut_norelease] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:22 [mut_norelease] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:22 [mut_norelease] summary: engine_0 (abc bmc3) did not return a status
+SBY 15:11:22 [mut_norelease] summary: engine_0 did not produce any traces
+SBY 15:11:22 [mut_norelease] DONE (ERROR, rc=16)

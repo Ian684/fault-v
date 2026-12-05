@@ -1,0 +1,139 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 13:24:49 2026
+# Process ID: 3164
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g7_soc_ooc
+# Command line: vivado.exe -mode batch -nojournal -log vivado_C04.log -source synth_soc.tcl -tclargs C04 v1_zmmul_p SEQ_QD 16
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g7_soc_ooc/vivado_C04.log
+# Journal file: 
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source synth_soc.tcl
+# set part xc7z020clg400-1
+# set tag  [lindex $argv 0]
+# set core [lindex $argv 1]
+# set gens [lrange $argv 2 end]
+# set R ../../rtl
+# set v1 0
+# if {[string match v1:* $core]} { set v1 1; set core [string range $core 3 end] }
+# set files [list $R/$core/fault_v_pkg.sv $R/$core/a_stream_pkg.sv]
+# foreach f [lsort [glob $R/$core/*.sv]] {
+#   set b [file tail $f]
+#   if {$b ni {fault_v_pkg.sv a_stream_pkg.sv fault_v_soc.sv fault_v_asic_top.sv}} { lappend files $f }
+# }
+# if {$v1} {
+#   lappend files $R/$core/fault_v_soc.sv $R/fpga/sky130_sram_fpga.sv
+# } else {
+#   lappend files $R/feed/fv2_dot_engine2.sv $R/state/fv2_ring_chk.sv $R/bounds/fv2_cert_unit.sv $R/state/fv2_seq.sv \
+#     $R/soc/fv2_mem.sv $R/soc/fv2_mmio.sv $R/soc/fv2_soc.sv $R/fpga/sky130_sram_fpga.sv
+# }
+# create_project -in_memory -part $part
+# read_verilog -sv $files
+# set g {}
+# foreach kv $gens { lappend g -generic $kv }
+# synth_design -top fault_v_soc -part $part -mode out_of_context {*}$g
+Command: synth_design -top fault_v_soc -part xc7z020clg400-1 -mode out_of_context -generic SEQ_QD -generic 16
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 4844
+INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [D:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 822.133 ; gain = 416.672
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'fault_v_soc' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_soc.sv:8]
+	Parameter SEQ_QD bound to: 32'sb00000000000000000000000000000000 
+INFO: [Synth 8-6157] synthesizing module 'fault_v_mem_arbiter' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_mem_arbiter.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_mem_arbiter' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_mem_arbiter.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_dma' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dma.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_job_regs' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_job_regs.sv:2]
+	Parameter BASE bound to: 536871680 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_job_regs' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_job_regs.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_dma' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dma.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_accelerator' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_accelerator.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_job_regs__parameterized0' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_job_regs.sv:2]
+	Parameter BASE bound to: 536871936 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_job_regs__parameterized0' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_job_regs.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_dot_pipeline' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dot_pipeline.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_mul16' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/custom_exec.sv:137]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_mul16' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/custom_exec.sv:137]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_dot_pipeline' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dot_pipeline.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_accelerator' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_accelerator.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_cpu' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_cpu.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'decoder' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/decoder.sv:2]
+INFO: [Synth 8-226] default block is never used [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/decoder.sv:82]
+INFO: [Synth 8-6155] done synthesizing module 'decoder' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/decoder.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'control_fsm' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/control_fsm.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'control_fsm' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/control_fsm.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'custom_exec' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/custom_exec.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'custom_exec' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/custom_exec.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'regfile' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/regfile.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'regfile' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/regfile.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'imm_gen' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/imm_gen.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'imm_gen' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/imm_gen.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'alu' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/alu.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'alu' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/alu.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'pc_reg' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/pc_reg.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'pc_reg' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/pc_reg.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'branch_compare' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/branch_compare.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'branch_compare' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/branch_compare.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'load_extract' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/load_extract.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'load_extract' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/load_extract.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'store_align' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/store_align.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'store_align' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/store_align.sv:2]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_cpu' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_cpu.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fault_v_memory' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_memory.sv:2]
+	Parameter BASE_ADDR bound to: 32'b00000000000000000000000000000000 
+	Parameter READ_ONLY bound to: 1'b1 
+	Parameter INIT_FILE bound to: (null) - type: string 
+	Parameter RESPONSE_DELAY bound to: 1 - type: integer 
+INFO: [Synth 8-6157] synthesizing module 'sky130_sram_2kbyte_1rw1r_32x512_8' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/fpga/sky130_sram_fpga.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'sky130_sram_2kbyte_1rw1r_32x512_8' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/fpga/sky130_sram_fpga.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'fault_v_memory' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_memory.sv:2]
+INFO: [Synth 8-6157] synthesizing module 'fv2_mem_region' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mem.sv:9]
+	Parameter BASE_ADDR bound to: 268435456 - type: integer 
+	Parameter WITH_STATUS bound to: 1'b1 
+	Parameter RESPONSE_DELAY bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fv2_mem_region' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mem.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'fv2_mem_region__parameterized0' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mem.sv:9]
+	Parameter BASE_ADDR bound to: 268500992 - type: integer 
+	Parameter WORDS bound to: 1024 - type: integer 
+	Parameter RESPONSE_DELAY bound to: 1 - type: integer 
+INFO: [Synth 8-6155] done synthesizing module 'fv2_mem_region__parameterized0' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mem.sv:9]
+INFO: [Synth 8-6157] synthesizing module 'fv2_seq_mmio' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mmio.sv:14]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6155] done synthesizing module 'fv2_seq_mmio' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mmio.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'fv2_seq' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/state/fv2_seq.sv:33]
+	Parameter AW bound to: 32'sb00000000000000000000000000001101 
+	Parameter P bound to: 32'sb00000000000000000000000000000001 
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+	Parameter NR bound to: 32'sb00000000000000000000000000000101 
+	Parameter NL bound to: 32'sb00000000000000000000000000001000 
+	Parameter CSCHEME bound to: 32'sb00000000000000000000000000000000 
+	Parameter CERT_EN bound to: 1'b0 
+	Parameter QD bound to: 32'sb00000000000000000000000000000000 
+INFO: [Synth 8-6157] synthesizing module 'fv2_ring_chk' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/state/fv2_ring_chk.sv:14]
+	Parameter W bound to: 32'sb00000000000000000000000000010000 
+INFO: [Synth 8-6155] done synthesizing module 'fv2_ring_chk' (0#1) [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/state/fv2_ring_chk.sv:14]
+INFO: [Synth 8-6157] synthesizing module 'fv2_dot_engine2' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/feed/fv2_dot_engine2.sv:21]
+	Parameter AW bound to: 32'sb00000000000000000000000000001101 
+	Parameter P bound to: 32'sb00000000000000000000000000000001 
+	Parameter QD bound to: 32'sb00000000000000000000000000000000 
+ERROR: [Synth 8-2908] range width must be a positive integer [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/feed/fv2_dot_engine2.sv:183]
+ERROR: [Synth 8-6156] failed synthesizing module 'fv2_dot_engine2' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/feed/fv2_dot_engine2.sv:21]
+ERROR: [Synth 8-6156] failed synthesizing module 'fv2_seq' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/state/fv2_seq.sv:33]
+ERROR: [Synth 8-6156] failed synthesizing module 'fault_v_soc' [E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_soc.sv:8]
+WARNING: [Synth 8-3301] Unused top level parameter/generic 16
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 919.016 ; gain = 513.555
+---------------------------------------------------------------------------------
+synthesize failed
+INFO: [Common 17-83] Releasing license: Synthesis
+58 Infos, 1 Warnings, 0 Critical Warnings and 5 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Vivado Synthesis failed
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 13:25:03 2026...

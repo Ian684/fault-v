@@ -1,0 +1,810 @@
+SBY 16:43:43 [prove_s1] Removing directory '/w/v2/verify/formal/cert/prove_s1'.
+SBY 16:43:43 [prove_s1] Copy '/w/v2/verify/formal/cert/../../../rtl/bounds/fv2_cert_unit.sv' to '/w/v2/verify/formal/cert/prove_s1/src/fv2_cert_unit.sv'.
+SBY 16:43:43 [prove_s1] Copy '/w/v2/verify/formal/cert/cert_formal.sv' to '/w/v2/verify/formal/cert/prove_s1/src/cert_formal.sv'.
+SBY 16:43:43 [prove_s1] engine_0: abc pdr
+SBY 16:43:43 [prove_s1] base: starting process "cd prove_s1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:43:43 [prove_s1] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:67, cert_formal.sv:66
+SBY 16:43:43 [prove_s1] base: finished (returncode=0)
+SBY 16:43:43 [prove_s1] prep: starting process "cd prove_s1/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:43:43 [prove_s1] prep: finished (returncode=0)
+SBY 16:43:43 [prove_s1] aig: starting process "cd prove_s1/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 16:43:45 [prove_s1] aig: Warning: Treating undriven bit cert_formal.\clk like $anyseq.
+SBY 16:43:45 [prove_s1] aig: Warning: Treating a total of 1 undriven bits in cert_formal like $anyseq.
+SBY 16:43:45 [prove_s1] aig: finished (returncode=0)
+SBY 16:43:45 [prove_s1] engine_0: starting process "cd prove_s1; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 16:43:45 [prove_s1] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 16:43:45 [prove_s1] engine_0: Warning: The last 6 outputs are interpreted as constraints.
+SBY 16:43:45 [prove_s1] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 179. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 16:43:45 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:43:45 [prove_s1] engine_0: 1 : 0 15                                                                1    16      0.02 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 2 : 0 9 20 ~3                                                            4    26      0.04 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 3 : 0 2 8 14 ~7                                                          3    28      0.06 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 4 : 0 2 4 5 13 ~7                                                        2    28      0.07 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 5 : 0 2 4 3 6 14 ~7                                                      3    28      0.09 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 6 : 0 1 3 1 1 1 14 ~7                                                    0    28      0.10 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 7 : 0 1 2 1 1 1 1 13 ~7                                                  0    28      0.10 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 8 : 0 1 2 1 1 1 1 6 11 ~7                                                2    28      0.11 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 9 : 0 1 2 1 1 1 7 10 9 17 ~7                                            14    41      0.17 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 10 : 0 1 2 1 1 1 6 6 1 1 15 ~7                                            0    41      0.19 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 11 : 0 1 2 1 1 1 6 6 1 1 1 14 ~7                                          0    41      0.19 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 12 : 0 1 2 1 1 1 6 6 1 1 1 7 11 ~7                                        2    41      0.21 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 13 : 0 1 3 3 4 5 11 11 6 4 1 4 7 14 ~7                                   21    46      0.33 sec  T/O =  0  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: Timing out on output 0 in frame 13 (retrying in next anytime pass).
+SBY 16:43:45 [prove_s1] engine_0: 13 : 0 1 3 3 4 5 11 11 6 4 1 4 7 15 ~7                                    1    46      0.33 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 14 : 0 1 2 3 1 1 2 8 2 3 2 1 1 2 19 ~9                                   0    46      0.36 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 15 : 0 1 2 3 1 1 2 8 2 3 2 1 1 2 3 16 ~9                                 0    46      0.37 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 16 : 0 1 2 3 1 1 2 8 2 3 2 1 1 2 3 2 14 ~9                               0    46      0.38 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 17 : 0 1 2 4 4 3 5 10 7 5 7 4 3 4 5 6 8 20 ~9                           27    56      0.52 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 17 : 0 1 2 4 4 3 5 10 7 5 8 5 5 7 9 11 11 39 ~9                         20    56      0.59 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 2 1 4 5 5 2 2 3 6 4 2 3 33 ~18                           8    56      0.63 sec  T/O =  1  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: Timing out on output 3 in frame 18 (retrying in next anytime pass).
+SBY 16:43:45 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 2 1 4 5 5 2 2 3 6 4 2 3 33 ~18                           0    56      0.63 sec  T/O =  2  PRV =  0
+SBY 16:43:45 [prove_s1] engine_0: 19 : 0 1 1 1 1 2 1 2 6 11 10 7 5 6 5 6 10 10 19 47 ~18                   23    69      0.83 sec  T/O =  2  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 1 1 6 3 6 6 2 3 4 3 5 6 1 43 ~24                       0    69      0.86 sec  T/O =  2  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 21 : 0 1 1 1 1 2 1 1 1 6 3 6 6 2 3 4 3 5 6 1 2 41 ~24                     0    69      0.88 sec  T/O =  2  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 4 6 9 1 2 9 35 ~24                  24    73      0.93 sec  T/O =  2  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: Timing out on output 1 in frame 22 (retrying in next anytime pass).
+SBY 16:43:46 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 4 6 9 1 2 10 37 ~24                  2    74      0.93 sec  T/O =  3  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 23 ~47                 0    74      0.96 sec  T/O =  3  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 24 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 3 20 ~47               0    74      0.97 sec  T/O =  3  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 25 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 3 7 14 ~47             1    74      0.99 sec  T/O =  3  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: 26 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 3 7 4 11 ~47           1    74      1.02 sec  T/O =  3  PRV =  0
+SBY 16:43:46 [prove_s1] engine_0: Proved output 2 in frame 26.
+SBY 16:43:46 [prove_s1] engine_0: 27 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 3 7 4 3 7 ~48          0    74      1.04 sec  T/O =  3  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 28 : ... 1 1 1 1 2 1 1 1 7 4 6 6 2 3 4 3 4 3 1 5 1 2 3 7 4 3 3 4 ~48      0    74      1.06 sec  T/O =  3  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: All outputs solved or timed out in frame 28.
+SBY 16:43:46 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:43:46 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:43:46 [prove_s1] engine_0: 1 : 0 84 ~48                                                             0     0      0.05 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 2 : 0 1 83 ~48                                                           0     0      0.05 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 3 : 0 1 1 82 ~48                                                         0     0      0.05 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 4 : 0 1 1 1 81 ~48                                                       0     0      0.05 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 5 : 0 1 1 1 1 80 ~48                                                     0     0      0.05 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 6 : 0 1 1 1 1 2 78 ~48                                                   0     0      0.06 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 7 : 0 1 1 1 1 2 1 77 ~48                                                 0     0      0.06 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 8 : 0 1 1 1 1 2 1 1 76 ~48                                               0     0      0.06 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 9 : 0 1 1 1 1 2 1 1 1 75 ~48                                             0     0      0.06 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 10 : 0 1 1 1 1 2 1 1 1 7 68 ~48                                           0     0      0.06 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 11 : 0 1 1 1 1 2 1 1 1 7 4 64 ~48                                         0     0      0.07 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 12 : 0 1 1 1 1 2 1 1 1 7 4 6 58 ~48                                       0     0      0.07 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 13 : 0 1 1 1 1 2 1 1 1 7 4 6 6 52 ~48                                     0     0      0.08 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 14 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 50 ~48                                   0     0      0.08 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 15 : 0 1 1 1 1 2 1 1 1 7 4 6 6 2 3 47 ~48                                 0     0      0.08 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 1 1 8 6 9 10 5 5 6 73 ~48                             10    31      0.21 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 1 1 8 9 15 13 5 5 6 86 ~48                            15    50      0.29 sec  T/O =  0  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: Timing out on output 0 in frame 16 (retrying in next anytime pass).
+SBY 16:43:46 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 1 1 8 9 15 13 5 5 6 86 ~48                             0    50      0.29 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 17 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 38 ~90                            0    50      0.35 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 4 36 ~90                          2    51      0.36 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 19 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 1 1 36 ~89                        0    51      0.39 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 1 1 1 35 ~89                      0    51      0.40 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 21 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 1 1 1 5 30 ~89                    0    51      0.41 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 1 1 7 7 12 9 2 3 3 6 1 1 1 5 2 26 ~89                  0    51      0.43 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 4 4 13 14 25 18 2 3 3 6 1 1 1 8 6 6 41 ~89            41    85      0.57 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 8 8 21 22 36 27 2 3 3 6 1 1 1 8 6 6 49 ~89            73   117      0.64 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 8 8 21 22 36 27 2 3 3 6 1 1 1 8 6 6 49 ~89            74   117      0.64 sec  T/O =  1  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: Timing out on output 3 in frame 23 (retrying in next anytime pass).
+SBY 16:43:46 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 8 8 21 22 36 27 2 3 3 6 1 1 1 8 6 6 49 ~89             0   117      0.64 sec  T/O =  2  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 24 : 0 1 1 1 1 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 31 ~105          0   117      0.68 sec  T/O =  2  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 25 : ... 1 1 1 1 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 2 29 ~105      0   117      0.70 sec  T/O =  2  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 26 : ... 1 1 1 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 2 3 26 ~105      0   117      0.73 sec  T/O =  2  PRV =  1
+SBY 16:43:46 [prove_s1] engine_0: 27 : ... 1 1 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 2 3 9 44 ~105      2   124      0.77 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 28 : ... 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 2 3 8 32 40 ~105       3   125      0.82 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 29 : ... 2 1 1 1 14 14 35 33 2 3 3 6 1 1 1 1 1 6 1 2 3 8 7 6 35 ~105      0   125      0.85 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 30 : ... 3 16 16 39 35 4 5 4 6 1 1 1 1 1 10 4 2 3 9 11 9 29 13 ~105      37   139      0.95 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 30 : ... 16 16 39 35 4 5 4 6 1 1 1 1 1 10 4 3 4 10 12 13 31 43 ~105      23   139      0.99 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 31 : ... 1 13 14 19 16 2 3 3 6 1 1 1 1 1 24 16 2 3 3 2 2 9 6 48 ~113      0   139      1.04 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 32 : ... 14 19 16 2 3 3 6 1 1 1 1 1 25 18 3 4 3 2 2 10 9 33 22 ~113      32   142      1.10 sec  T/O =  2  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: Timing out on output 1 in frame 32 (retrying in next anytime pass).
+SBY 16:43:47 [prove_s1] engine_0: 32 : ... 14 19 16 2 3 3 6 1 1 1 1 1 25 18 3 4 3 2 2 10 9 33 22 ~113       0   142      1.10 sec  T/O =  3  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 33 : ... 14 19 16 2 3 3 6 1 1 1 1 1 24 16 2 3 3 2 2 11 8 6 5 35 ~121      0   142      1.14 sec  T/O =  3  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: All outputs solved or timed out in frame 33.
+SBY 16:43:47 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:43:47 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:43:47 [prove_s1] engine_0: 1 : 0 208 ~121                                                           0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 2 : 0 1 207 ~121                                                         0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 3 : 0 1 1 206 ~121                                                       0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 4 : 0 1 1 1 205 ~121                                                     0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 5 : 0 1 1 1 1 204 ~121                                                   0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 6 : 0 1 1 1 1 2 202 ~121                                                 0     0      0.09 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 7 : 0 1 1 1 1 2 1 201 ~121                                               0     0      0.10 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 8 : 0 1 1 1 1 2 1 2 199 ~121                                             0     0      0.10 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 9 : 0 1 1 1 1 2 1 2 1 198 ~121                                           0     0      0.10 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 10 : 0 1 1 1 1 2 1 2 1 13 185 ~121                                        0     0      0.10 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 11 : 0 1 1 1 1 2 1 2 1 13 14 171 ~121                                     0     0      0.11 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 12 : 0 1 1 1 1 2 1 2 1 13 14 19 152 ~121                                  0     0      0.11 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 13 : 0 1 1 1 1 2 1 2 1 13 14 19 16 136 ~121                               0     0      0.12 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 14 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 134 ~121                             0     0      0.13 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 15 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 3 131 ~121                           0     0      0.14 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 3 3 128 ~121                         0     0      0.15 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 17 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 3 3 9 126 ~121                       4     7      0.17 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 3 3 3 2 126 ~121                     0     7      0.22 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 19 : 0 1 1 1 1 2 1 2 1 13 14 19 16 2 3 3 3 2 3 123 ~121                   0     7      0.23 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 13 16 19 16 2 3 3 3 4 4 4 158 ~121                15    41      0.38 sec  T/O =  0  PRV =  1
+SBY 16:43:47 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 13 20 29 16 2 3 3 3 4 4 4 198 ~121                19    74      0.53 sec  T/O =  0  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 203 ~121                14    90      0.64 sec  T/O =  0  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: Timing out on output 0 in frame 20 (retrying in next anytime pass).
+SBY 16:43:48 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 203 ~121                 0    90      0.64 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 21 : 0 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 2 108 ~204               0    90      0.75 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 2 1 107 ~204             0    90      0.78 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 2 1 17 90 ~204           0    90      0.81 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 24 : ... 1 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 2 1 17 16 74 ~204      0    90      0.83 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 25 : ... 1 1 1 2 1 2 1 13 20 29 18 4 5 4 3 4 4 5 2 1 17 16 2 72 ~204      0    90      0.86 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 1 1 2 1 7 6 23 30 34 18 4 5 4 3 4 4 5 2 1 17 16 2 3 84 ~204     35   118      0.95 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 1 2 1 13 12 35 42 40 18 4 5 4 3 4 4 5 2 1 18 17 2 3 96 ~204     55   145      1.01 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 2 1 19 18 47 54 46 18 4 5 4 3 4 4 5 2 1 18 17 2 3 109 ~204      76   170      1.06 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 2 1 20 19 49 56 48 36 5 5 4 3 4 4 5 2 1 39 38 2 3 110 ~204      74   178      1.15 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 2 1 20 19 49 56 48 36 5 5 4 3 4 4 5 2 1 44 43 4 5 171 ~204      66   193      1.23 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 2 1 21 20 49 56 48 36 5 5 4 3 4 4 5 2 1 46 45 5 6 204 ~204      22   219      1.28 sec  T/O =  1  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: Timing out on output 3 in frame 26 (retrying in next anytime pass).
+SBY 16:43:48 [prove_s1] engine_0: 26 : ... 2 1 21 20 49 56 48 36 5 5 4 3 4 4 5 2 1 46 45 5 6 204 ~204       0   219      1.28 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 27 : ... 1 2 1 2 1 32 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 117 ~285      0   219      1.38 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 28 : ... 2 1 2 1 32 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 115 ~285      0   219      1.41 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 29 : ... 1 2 1 32 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 113 ~285      0   219      1.44 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 30 : ... 2 1 32 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 60 ~285      0   219      1.49 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 31 : ... 32 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 10 50 ~285       0   219      1.52 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 32 : ... 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 10 8 42 ~285        0   219      1.55 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 33 : ... 39 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 10 8 5 37 ~285      0   219      1.59 sec  T/O =  2  PRV =  1
+SBY 16:43:48 [prove_s1] engine_0: 34 : ... 47 42 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 10 8 5 10 27 ~285      0   219      1.62 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 35 : ... 4 5 4 3 4 4 5 2 1 44 1 2 3 7 2 2 53 11 14 10 20 38 4 ~285       16   224      1.72 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 35 : ... 4 5 4 3 4 4 5 2 1 46 3 3 4 8 3 4 55 12 17 13 25 45 11 ~285      28   224      1.77 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 35 : ... 4 5 4 3 4 4 5 2 1 48 5 4 5 9 4 6 57 13 19 15 28 52 23 ~285      33   229      1.83 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 35 : ... 4 5 4 3 4 4 5 2 1 48 5 4 5 9 4 6 57 13 23 21 40 65 58 ~285      18   237      1.90 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 36 : ... 4 5 4 3 4 4 5 2 1 46 1 2 3 7 2 2 53 13 12 7 7 11 13 62 ~296      0   237      1.98 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 37 : ... 3 4 4 5 2 1 48 3 3 4 8 3 4 55 13 16 11 15 16 22 61 139 ~296     28   243      2.18 sec  T/O =  2  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: Timing out on output 1 in frame 37 (retrying in next anytime pass).
+SBY 16:43:49 [prove_s1] engine_0: 37 : ... 3 4 4 5 2 1 48 3 3 4 8 3 4 55 13 16 11 15 16 22 61 139 ~296      0   243      2.18 sec  T/O =  3  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 38 : ... 3 4 4 5 2 1 47 1 2 3 7 2 2 54 12 12 7 7 6 10 43 17 133 ~298      0   243      2.26 sec  T/O =  3  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: All outputs solved or timed out in frame 38.
+SBY 16:43:49 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:43:49 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:43:49 [prove_s1] engine_0: 1 : 0 569 ~296                                                           0     0      0.21 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 2 : 0 1 568 ~296                                                         0     0      0.21 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 3 : 0 1 1 567 ~296                                                       0     0      0.21 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 4 : 0 1 1 1 566 ~296                                                     0     0      0.21 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 5 : 0 1 1 1 1 565 ~296                                                   0     0      0.22 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 6 : 0 1 1 1 1 2 563 ~296                                                 0     0      0.22 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 7 : 0 1 1 1 1 2 1 562 ~296                                               0     0      0.22 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 8 : 0 1 1 1 1 2 1 2 560 ~296                                             0     0      0.22 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 9 : 0 1 1 1 1 2 1 2 1 559 ~296                                           0     0      0.23 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 10 : 0 1 1 1 1 2 1 2 1 33 526 ~296                                        0     0      0.23 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 11 : 0 1 1 1 1 2 1 2 1 33 40 486 ~296                                     0     0      0.24 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 12 : 0 1 1 1 1 2 1 2 1 33 40 47 439 ~296                                  0     0      0.26 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 13 : 0 1 1 1 1 2 1 2 1 33 40 47 42 397 ~296                               0     0      0.28 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 14 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 393 ~296                             0     0      0.31 sec  T/O =  0  PRV =  1
+SBY 16:43:49 [prove_s1] engine_0: 15 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 5 388 ~296                           0     0      0.33 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 5 4 384 ~296                         0     0      0.37 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 17 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 5 4 3 381 ~296                       0     0      0.39 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 5 4 3 4 377 ~296                     0     0      0.42 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 19 : 0 1 1 1 1 2 1 2 1 33 40 47 42 4 5 4 3 4 4 373 ~296                   0     0      0.45 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 33 40 47 45 4 5 4 3 4 4 6 410 ~296                11    62      0.65 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 33 51 47 45 4 5 4 3 4 4 8 465 ~296                12   103      0.88 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 33 51 49 47 6 6 5 4 4 4 10 504 ~296               15   147      1.28 sec  T/O =  0  PRV =  1
+SBY 16:43:50 [prove_s1] engine_0: Timing out on output 0 in frame 20 (retrying in next anytime pass).
+SBY 16:43:50 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 33 51 49 47 6 6 5 4 4 4 10 504 ~296                0   147      1.28 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 21 : 0 1 1 1 1 2 1 2 1 33 51 48 45 4 5 4 3 4 4 9 6 300 ~425               0   147      1.69 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 2 1 33 51 48 45 4 5 4 3 4 4 9 6 4 296 ~425             0   147      1.74 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 2 1 33 51 48 45 4 5 4 3 4 4 9 6 4 4 292 ~425           0   147      1.77 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 24 : ... 1 1 1 1 2 1 2 1 33 51 48 45 4 5 4 3 4 4 9 6 4 4 2 290 ~425       0   147      1.82 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 25 : ... 1 1 1 2 1 2 1 33 51 48 45 4 5 4 3 4 4 9 6 4 4 2 2 288 ~425       0   147      1.85 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 26 : ... 1 1 2 1 3 2 35 53 50 46 5 5 4 3 4 4 9 6 4 10 8 4 5 309 ~425     30   171      2.01 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 26 : ... 1 2 1 3 2 35 53 50 46 5 5 4 3 4 4 9 6 4 16 14 4 5 324 ~425      40   193      2.06 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 26 : ... 1 2 1 3 2 35 53 50 46 5 5 4 3 4 4 9 6 4 22 19 4 5 342 ~425      52   216      2.11 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 26 : ... 1 2 1 3 2 35 53 50 46 5 5 4 3 4 4 9 6 4 27 25 4 5 357 ~425      64   237      2.15 sec  T/O =  1  PRV =  1
+SBY 16:43:51 [prove_s1] engine_0: 26 : ... 1 2 1 3 2 35 53 50 46 5 5 4 3 4 4 9 6 4 32 30 5 6 394 ~425      70   254      2.24 sec  T/O =  1  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: 26 : ... 2 1 9 8 43 62 61 54 9 9 7 5 5 4 10 6 4 61 59 28 29 558 ~425     23   287      2.66 sec  T/O =  1  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: 27 : ... 2 1 2 1 42 58 53 25 4 5 4 3 4 4 10 6 4 43 2 2 3 27 344 ~559      3   288      2.95 sec  T/O =  1  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: 28 : ... 1 2 1 42 58 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 26 357 ~501      2   306      3.15 sec  T/O =  1  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: Timing out on output 3 in frame 28 (retrying in next anytime pass).
+SBY 16:43:52 [prove_s1] engine_0: 28 : ... 1 2 1 42 58 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 26 357 ~501      0   306      3.15 sec  T/O =  2  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: 29 : ... 2 1 42 58 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 331 ~501      0   306      3.27 sec  T/O =  2  PRV =  1
+SBY 16:43:52 [prove_s1] engine_0: 30 : ... 42 58 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 254 ~501       0   306      3.31 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 31 : ... 58 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 188 ~501       0   306      3.37 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 32 : ... 53 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 27 161 ~501       0   306      3.42 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 33 : ... 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 27 6 155 ~501        0   306      3.47 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 34 : ... 25 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 27 6 6 149 ~501      0   306      3.52 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 35 : ... 4 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 27 6 6 5 144 ~501       0   306      3.57 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 36 : ... 5 4 3 4 4 10 6 4 40 2 2 3 4 24 2 77 66 27 6 6 5 11 133 ~501      0   306      3.61 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 37 : ... 4 4 10 6 4 40 2 2 3 4 24 2 77 67 32 11 11 7 14 45 532 ~501      16   318      3.89 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 38 : ... 4 4 10 6 4 40 2 2 3 4 24 2 76 67 28 8 6 6 12 41 18 510 ~503      0   318      4.06 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 39 : ... 10 6 4 40 2 2 3 4 24 2 76 67 28 8 6 6 12 41 18 17 491 ~503       0   318      4.12 sec  T/O =  2  PRV =  1
+SBY 16:43:53 [prove_s1] engine_0: 40 : ... 6 4 40 2 2 3 4 24 2 76 67 29 9 8 7 15 44 23 20 288 492 ~503     15   318      4.34 sec  T/O =  2  PRV =  1
+SBY 16:43:54 [prove_s1] engine_0: 41 : ... 40 2 2 3 4 24 2 76 65 23 6 6 5 11 42 12 18 15 436 495 ~506      14   318      4.72 sec  T/O =  2  PRV =  1
+SBY 16:43:54 [prove_s1] engine_0: 42 : ... 2 2 3 4 24 2 76 65 23 6 6 6 14 42 12 18 16 19 377 497 ~516      15   318      5.06 sec  T/O =  2  PRV =  1
+SBY 16:43:54 [prove_s1] engine_0: 43 : ... 2 3 4 24 2 76 65 23 7 6 6 13 41 12 16 12 15 11 510 43 ~519      18   318      5.30 sec  T/O =  2  PRV =  1
+SBY 16:43:54 [prove_s1] engine_0: Timing out on output 1 in frame 43 (retrying in next anytime pass).
+SBY 16:43:54 [prove_s1] engine_0: 43 : ... 2 3 4 24 2 76 65 23 7 6 6 13 41 12 16 12 15 11 510 43 ~519       0   318      5.30 sec  T/O =  3  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 44 : ... 2 3 4 24 2 76 64 21 5 5 5 10 38 8 12 9 11 8 193 9 296 ~530       0   318      5.42 sec  T/O =  3  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: All outputs solved or timed out in frame 44.
+SBY 16:43:55 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:43:55 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:43:55 [prove_s1] engine_0: 1 : 0 962 ~564                                                           0     0      0.49 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 2 : 0 1 961 ~564                                                         0     0      0.49 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 3 : 0 1 1 960 ~564                                                       0     0      0.49 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 4 : 0 1 1 1 959 ~564                                                     0     0      0.50 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 5 : 0 1 1 1 1 958 ~564                                                   0     0      0.50 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 6 : 0 1 1 1 1 2 956 ~564                                                 0     0      0.50 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 7 : 0 1 1 1 1 2 1 955 ~564                                               0     0      0.51 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 8 : 0 1 1 1 1 2 1 2 953 ~564                                             0     0      0.51 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 9 : 0 1 1 1 1 2 1 2 1 952 ~564                                           0     0      0.51 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 10 : 0 1 1 1 1 2 1 2 1 36 916 ~564                                        0     0      0.52 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 11 : 0 1 1 1 1 2 1 2 1 36 48 868 ~564                                     0     0      0.53 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 12 : 0 1 1 1 1 2 1 2 1 36 48 43 825 ~564                                  0     0      0.56 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 13 : 0 1 1 1 1 2 1 2 1 36 48 43 18 807 ~564                               0     0      0.58 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 14 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 803 ~564                             0     0      0.61 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 15 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 4 799 ~564                           0     0      0.63 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 16 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 4 4 795 ~564                         0     0      0.66 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 17 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 4 4 3 792 ~564                       0     0      0.69 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 18 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 4 4 3 3 789 ~564                     0     0      0.72 sec  T/O =  0  PRV =  1
+SBY 16:43:55 [prove_s1] engine_0: 19 : 0 1 1 1 1 2 1 2 1 36 48 43 18 4 4 4 3 3 4 785 ~564                   0     0      0.74 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 36 48 43 19 5 4 4 3 3 5 10 812 ~564               13    38      0.91 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 20 : 0 1 1 1 1 2 1 2 1 36 48 43 19 5 6 5 4 3 5 10 835 ~564               16    48      0.97 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 21 : 0 1 1 1 1 2 1 2 1 36 48 42 17 3 4 3 4 3 3 2 1 613 ~628               0    48      1.36 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 22 : 0 1 1 1 1 2 1 2 1 36 48 42 17 3 4 3 4 2 3 2 1 1 612 ~628             0    48      1.40 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 23 : 0 1 1 1 1 2 1 2 1 36 48 42 17 3 4 3 4 2 3 2 1 1 2 608 ~628           0    48      1.44 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 24 : ... 1 1 4 4 4 2 4 4 39 51 43 17 3 7 6 4 2 4 3 1 1 2 3 610 ~628      28    62      1.57 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 24 : ... 1 1 5 5 6 3 6 5 40 51 45 20 7 10 7 5 3 6 5 1 1 2 3 615 ~628     26    66      1.66 sec  T/O =  0  PRV =  1
+SBY 16:43:56 [prove_s1] engine_0: 24 : ... 1 1 6 6 7 5 8 7 42 55 50 21 8 12 9 7 5 9 8 1 1 2 3 618 ~628     30    71      1.77 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 6 7 5 8 7 43 56 53 25 12 16 16 15 10 16 14 3 1 2 3 618 ~628     34    72      1.91 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 9 7 13 12 46 58 55 27 14 20 20 17 12 19 17 4 1 2 3 618 ~628     42    72      2.02 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 8 15 14 50 62 59 31 18 24 24 20 15 23 22 6 2 2 3 619 ~628       46    77      2.14 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 9 15 14 50 63 59 31 18 24 24 20 15 24 38 28 5 2 3 620 ~628      56    82      2.41 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 9 18 16 52 65 61 33 20 26 26 22 17 27 45 35 6 2 3 622 ~628      52    87      2.59 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 9 18 16 52 65 63 37 21 28 27 25 18 28 47 37 9 2 3 624 ~628      62    95      2.70 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 18 16 52 65 63 37 21 28 27 25 18 28 47 39 16 18 18 625 ~628     42    96      2.84 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 18 16 52 65 63 37 22 28 27 25 18 28 47 41 18 18 20 626 ~628     38    97      2.88 sec  T/O =  0  PRV =  1
+SBY 16:43:57 [prove_s1] engine_0: Timing out on output 0 in frame 24 (retrying in next anytime pass).
+SBY 16:43:57 [prove_s1] engine_0: 24 : ... 18 16 52 65 63 37 22 28 27 25 18 28 47 41 18 18 20 626 ~628      0    97      2.88 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 25 : 0 1 1 1 1 1 1 1 1 1 1 1 2 3 2 3 3 3 3 2 1 3 3 3 2 639 ~484           0    97      3.17 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 630 ~484       0    97      3.19 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 605 ~484       0    97      3.20 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 602 ~484       0    97      3.22 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 616 ~484       1   110      3.25 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 30 : ... 1 1 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 96 519 ~506      2   110      3.53 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 31 : ... 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 76 121 470 ~506      2   135      3.74 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 31 : ... 1 1 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 76 162 531 ~506      2   153      3.79 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 32 : ... 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 75 144 139 444 ~506     11   153      3.99 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 32 : ... 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 75 144 197 504 ~506      5   155      4.05 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 33 : ... 1 1 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 6 26 3 94 642 ~541       2   155      4.30 sec  T/O =  1  PRV =  1
+SBY 16:43:58 [prove_s1] engine_0: 34 : ... 1 2 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 6 26 3 93 139 545 ~542       2   155      4.58 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 35 : ... 2 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 6 26 3 93 125 114 432 ~568       5   157      4.84 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 36 : ... 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 6 26 3 93 127 102 37 436 ~572     11   157      5.11 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 36 : ... 2 3 3 3 3 2 1 3 3 2 2 7 2 2 6 6 26 5 95 143 121 87 529 ~572     16   158      5.27 sec  T/O =  1  PRV =  1
+SBY 16:43:59 [prove_s1] engine_0: 37 : ... 3 3 3 3 2 1 3 3 2 2 7 2 2 6 5 25 2 77 97 63 14 47 463 ~675       2   159      5.51 sec  T/O =  1  PRV =  1
+SBY 16:44:00 [prove_s1] engine_0: 38 : ... 3 3 3 2 1 3 3 2 2 7 2 2 6 5 25 2 77 97 63 14 39 13 349 ~773      0   159      5.75 sec  T/O =  1  PRV =  1
+SBY 16:44:00 [prove_s1] engine_0: 39 : ... 3 2 1 3 3 2 2 7 2 2 6 5 25 2 77 97 65 17 43 16 20 337 ~773      17   159      5.80 sec  T/O =  1  PRV =  1
+SBY 16:44:00 [prove_s1] engine_0: 40 : ... 2 1 3 3 2 2 7 2 2 6 5 25 2 77 96 62 13 41 16 17 18 330 ~772     13   159      6.02 sec  T/O =  1  PRV =  1
+SBY 16:44:00 [prove_s1] engine_0: 41 : ... 3 3 2 2 7 2 2 6 5 25 2 77 97 63 13 39 13 18 16 16 313 ~782      17   159      6.23 sec  T/O =  1  PRV =  1
+SBY 16:44:00 [prove_s1] engine_0: 42 : ... 3 2 2 7 2 2 6 5 25 2 77 96 68 18 44 18 17 18 21 22 325 ~784     18   159      6.51 sec  T/O =  1  PRV =  1
+SBY 16:44:01 [prove_s1] engine_0: 43 : ... 1 3 3 2 2 7 2 2 6 5 25 2 77 91 57 6 31 2 3 2 2 3 4 286 ~832      2   159      6.69 sec  T/O =  1  PRV =  1
+SBY 16:44:01 [prove_s1] engine_0: 44 : ... 3 3 2 2 7 2 2 6 5 25 2 77 92 58 6 31 2 4 3 3 4 4 4 52 ~1055     18   159      6.88 sec  T/O =  1  PRV =  1
+SBY 16:44:01 [prove_s1] engine_0: 45 : ... 3 2 2 7 2 2 6 5 25 2 77 90 56 5 30 0 0 0 0 0 0 0 0 45 ~1049      0   159      7.01 sec  T/O =  1  PRV =  1
+SBY 16:44:01 [prove_s1] engine_0: Proved output 1 in frame 4 (converged).
+SBY 16:44:01 [prove_s1] engine_0: Proved output 3 in frame 4 (converged).
+SBY 16:44:01 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:44:01 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:44:01 [prove_s1] engine_0: 1 : 0 104 ~1333                                                          0     0      0.25 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 2 : 0 1 103 ~1333                                                        0     0      0.25 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 3 : 0 1 1 102 ~1333                                                      0     0      0.25 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 4 : 0 1 1 1 101 ~1333                                                    0     0      0.26 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 5 : 0 1 1 1 1 100 ~1333                                                  0     0      0.26 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 99 ~1333                                                 0     0      0.27 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 98 ~1333                                               0     0      0.27 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 97 ~1333                                             0     0      0.27 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 96 ~1333                                           0     0      0.28 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 95 ~1333                                         0     0      0.28 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 94 ~1333                                       0     0      0.29 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 93 ~1333                                     0     0      0.29 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 92 ~1333                                   0     0      0.29 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 91 ~1333                                 0     0      0.30 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 89 ~1333                               0     0      0.30 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 86 ~1333                             0     0      0.31 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 83 ~1333                           0     0      0.31 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 80 ~1333                         0     0      0.32 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 77 ~1333                       0     0      0.33 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 75 ~1333                     0     0      0.33 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 74 ~1333                   0     0      0.34 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 72 ~1333                 0     0      0.35 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 69 ~1333               0     0      0.35 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 2 67 ~1333             0     0      0.36 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 25 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 2 1 66 ~1333           0     0      0.37 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 2 1 7 59 ~1333       0     0      0.37 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 2 1 7 2 57 ~1333       0     0      0.38 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 1 1 2 3 3 3 3 2 1 2 3 2 1 7 2 2 55 ~1333       0     0      0.39 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 3 4 4 3 3 4 4 4 4 3 2 4 5 3 3 14 8 3 6 52 ~1333     30    23      0.51 sec  T/O =  0  PRV =  3
+SBY 16:44:01 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 3 4 4 4 4 4 4 4 4 3 2 4 5 3 3 14 9 3 6 55 ~1333     32    29      0.55 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 3 4 4 4 4 5 5 5 4 3 2 4 5 3 3 14 9 3 6 57 ~1333     31    33      0.59 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 1 1 2 2 2 4 4 4 4 4 5 5 5 5 4 3 9 10 3 3 14 9 3 6 63 ~1333      36    41      0.65 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 1 2 2 2 4 5 5 5 4 5 5 5 5 4 3 10 17 10 3 14 9 3 6 67 ~1333      38    42      0.73 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 1 2 2 2 4 5 5 5 5 5 5 5 5 4 3 10 20 25 17 14 9 3 6 71 ~1333     47    48      0.86 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 1 3 3 3 5 7 6 6 7 8 7 5 5 4 3 10 22 31 23 14 9 3 6 76 ~1333     56    53      0.96 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 3 3 5 7 6 6 7 8 7 5 5 4 3 10 22 31 23 14 13 14 15 89 ~1333      12    63      1.11 sec  T/O =  0  PRV =  3
+SBY 16:44:02 [prove_s1] engine_0: 29 : ... 3 3 5 7 6 6 7 8 7 5 5 4 3 10 22 31 23 14 18 28 33 107 ~1333      9    70      1.38 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 38 28 16 14 18 15 21 60 ~1358     29    81      1.72 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 38 28 16 17 25 22 23 66 ~1358     27    83      1.84 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 38 42 31 18 25 22 23 68 ~1358     27   117      2.04 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 39 44 34 20 25 22 23 70 ~1358     43   119      2.12 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 39 44 37 23 25 22 23 73 ~1358     32   125      2.18 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 1 2 2 2 3 3 1 1 2 39 44 40 26 25 22 23 76 ~1358     35   128      2.24 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 2 3 3 3 4 4 2 2 3 40 47 44 31 32 26 24 79 ~1358     36   128      2.40 sec  T/O =  0  PRV =  3
+SBY 16:44:03 [prove_s1] engine_0: 30 : ... 1 1 1 2 1 1 3 4 4 4 5 5 3 3 4 41 48 45 32 33 29 26 88 ~1358     29   128      2.49 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 31 : ... 1 2 1 1 1 2 2 2 3 3 1 1 2 34 36 34 25 26 24 20 36 32 ~1376       0   128      2.76 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 1 3 2 2 3 5 5 5 5 4 2 2 2 31 39 34 27 28 24 19 35 8 2 ~1376     30   129      2.93 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 1 4 3 3 4 7 7 7 8 8 6 6 6 35 43 41 33 33 25 20 35 8 2 ~1376     36   130      3.05 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 5 4 4 5 9 9 9 10 10 8 8 8 37 45 43 39 39 29 23 41 8 2 ~1376     36   130      3.17 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 6 11 11 11 12 12 10 10 10 39 47 45 41 42 31 25 41 8 3 ~1376     45   130      3.25 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 6 11 11 11 12 12 10 10 10 39 47 45 41 42 31 25 41 8 6 ~1376     41   130      3.31 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 11 11 11 12 12 10 10 10 39 47 45 41 42 34 25 43 14 12 ~1376     41   131      3.41 sec  T/O =  0  PRV =  3
+SBY 16:44:04 [prove_s1] engine_0: 32 : ... 11 11 11 12 12 10 10 10 40 48 45 41 43 39 27 48 22 18 ~1376     30   134      3.56 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 11 11 11 12 12 10 10 10 43 51 45 41 43 39 27 48 22 24 ~1376     32   138      3.64 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 11 11 11 12 12 10 10 10 46 55 45 41 43 39 27 48 22 30 ~1376     35   139      3.71 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 11 11 11 12 12 10 10 10 49 74 69 41 43 39 27 48 22 32 ~1376     41   140      3.91 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 12 12 12 13 13 11 11 11 51 77 72 42 44 39 27 48 22 34 ~1376     57   142      3.98 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 13 13 13 14 14 12 13 11 51 77 72 43 45 40 28 49 22 36 ~1376     35   144      4.05 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 13 13 13 14 14 12 13 12 56 83 77 45 47 40 28 49 22 39 ~1376     37   146      4.16 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 13 13 13 14 14 12 13 12 56 83 77 46 47 40 28 49 22 39 ~1376     21   146      4.17 sec  T/O =  0  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: Timing out on output 0 in frame 32 (retrying in next anytime pass).
+SBY 16:44:05 [prove_s1] engine_0: 32 : ... 13 13 13 14 14 12 13 12 56 83 77 46 47 40 28 49 22 39 ~1376      0   146      4.17 sec  T/O =  1  PRV =  3
+SBY 16:44:05 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 33 67 53 28 18 31 36 41 21 10 -59 ~1402       0   146      4.46 sec  T/O =  1  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: All outputs solved or timed out in frame 33.
+SBY 16:44:06 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:44:06 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:44:06 [prove_s1] engine_0: 1 : 0 187 ~1422                                                          0     0      0.39 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 2 : 0 1 186 ~1422                                                        0     0      0.40 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 3 : 0 1 1 185 ~1422                                                      0     0      0.40 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 4 : 0 1 1 1 184 ~1422                                                    0     0      0.40 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 5 : 0 1 1 1 1 183 ~1422                                                  0     0      0.41 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 182 ~1422                                                0     0      0.41 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 181 ~1422                                              0     0      0.42 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 180 ~1422                                            0     0      0.42 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 179 ~1422                                          0     0      0.43 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 178 ~1422                                        0     0      0.43 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 177 ~1422                                      0     0      0.44 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 176 ~1422                                    0     0      0.44 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 175 ~1422                                  0     0      0.45 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 174 ~1422                                0     0      0.45 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 173 ~1422                              0     0      0.46 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 172 ~1422                            0     0      0.46 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 170 ~1422                          0     0      0.47 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 168 ~1422                        0     0      0.48 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 165 ~1422                      0     0      0.48 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 162 ~1422                    0     0      0.49 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 161 ~1422                  0     0      0.50 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 160 ~1422                0     0      0.50 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 159 ~1422              0     0      0.51 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 147 ~1422           0     0      0.52 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 57 90 ~1422       0     0      0.54 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 57 46 44 ~1422      0     0      0.56 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 57 46 14 30 ~1422       0     0      0.59 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 57 46 14 9 21 ~1422       0     0      0.63 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 57 46 14 9 20 1 ~1422       0     0      0.66 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 30 : ... 1 1 1 1 2 2 3 3 1 1 1 12 57 46 14 9 20 27 -26 ~1422       0     0      0.70 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 31 : ... 1 1 1 2 2 3 3 1 1 1 12 57 46 14 9 20 27 31 -57 ~1422      0     0      0.75 sec  T/O =  0  PRV =  3
+SBY 16:44:06 [prove_s1] engine_0: 32 : ... 1 2 2 3 3 1 1 1 12 57 46 14 9 20 27 31 20 -77 ~1422       0     0      0.81 sec  T/O =  0  PRV =  3
+SBY 16:44:07 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 65 57 34 18 20 27 31 20 11 -85 ~1422      25    75      1.18 sec  T/O =  0  PRV =  3
+SBY 16:44:07 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 67 64 52 48 32 31 31 20 11 -85 ~1422      49    84      1.68 sec  T/O =  0  PRV =  3
+SBY 16:44:07 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 68 69 61 56 56 40 32 20 11 -85 ~1422      55    87      2.09 sec  T/O =  0  PRV =  3
+SBY 16:44:08 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 70 72 72 69 74 53 36 20 11 -85 ~1422      67    94      2.51 sec  T/O =  0  PRV =  3
+SBY 16:44:08 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 72 80 87 80 89 61 38 20 11 -85 ~1422      76    96      2.92 sec  T/O =  0  PRV =  3
+SBY 16:44:09 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 12 72 81 97 98 112 70 39 20 11 -85 ~1422     86    97      3.44 sec  T/O =  0  PRV =  3
+SBY 16:44:09 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 12 72 83 101 105 122 87 54 23 11 -85 ~1422     90   100      3.87 sec  T/O =  0  PRV =  3
+SBY 16:44:10 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 12 72 90 117 121 133 93 59 24 11 -85 ~1422    103   104      4.33 sec  T/O =  0  PRV =  3
+SBY 16:44:10 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 92 125 134 152 110 65 26 11 -85 ~1422     111   108      4.87 sec  T/O =  0  PRV =  3
+SBY 16:44:11 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 93 133 149 166 117 82 30 11 -85 ~1422     125   109      5.43 sec  T/O =  0  PRV =  3
+SBY 16:44:11 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 94 137 157 186 137 95 32 11 -85 ~1422     136   112      6.00 sec  T/O =  0  PRV =  3
+SBY 16:44:12 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 94 137 161 195 146 110 42 11 -85 ~1422    143   112      6.51 sec  T/O =  0  PRV =  3
+SBY 16:44:12 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 99 150 172 201 148 113 53 11 -85 ~1422    143   112      6.93 sec  T/O =  0  PRV =  3
+SBY 16:44:13 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 99 156 180 206 153 120 57 11 -85 ~1422    148   113      7.25 sec  T/O =  0  PRV =  3
+SBY 16:44:13 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:44:13 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 72 99 156 180 206 153 120 57 11 -85 ~1422      0   113      7.25 sec  T/O =  1  PRV =  3
+SBY 16:44:13 [prove_s1] engine_0: 34 : ... 1 1 12 53 59 158 164 202 128 114 73 13 11 -152 ~1411       0   113      7.56 sec  T/O =  1  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:44:14 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:44:14 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:44:14 [prove_s1] engine_0: 1 : 0 858 ~1411                                                          0     0      0.59 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 2 : 0 1 857 ~1411                                                        0     0      0.60 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 3 : 0 1 1 856 ~1411                                                      0     0      0.60 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 4 : 0 1 1 1 855 ~1411                                                    0     0      0.61 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 5 : 0 1 1 1 1 854 ~1411                                                  0     0      0.62 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 853 ~1411                                                0     0      0.63 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 852 ~1411                                              0     0      0.64 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 851 ~1411                                            0     0      0.64 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 850 ~1411                                          0     0      0.65 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 849 ~1411                                        0     0      0.66 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 848 ~1411                                      0     0      0.67 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 847 ~1411                                    0     0      0.68 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 846 ~1411                                  0     0      0.68 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 845 ~1411                                0     0      0.69 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 844 ~1411                              0     0      0.70 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 843 ~1411                            0     0      0.71 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 841 ~1411                          0     0      0.72 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 839 ~1411                        0     0      0.73 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 836 ~1411                      0     0      0.74 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 833 ~1411                    0     0      0.75 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 832 ~1411                  0     0      0.75 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 831 ~1411                0     0      0.76 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 830 ~1411              0     0      0.77 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 818 ~1411           0     0      0.79 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 765 ~1411      0     0      0.81 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 59 706 ~1411       0     0      0.84 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 59 158 548 ~1411       0     0      0.90 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 59 158 161 387 ~1411       0     0      1.01 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 59 158 161 200 187 ~1411       0     0      1.14 sec  T/O =  0  PRV =  3
+SBY 16:44:14 [prove_s1] engine_0: 30 : ... 1 1 1 1 1 1 2 2 3 3 1 1 1 12 53 59 158 161 200 128 59 ~1411      0     0      1.33 sec  T/O =  0  PRV =  3
+SBY 16:44:15 [prove_s1] engine_0: 31 : ... 2 2 3 3 1 1 1 12 53 59 158 161 200 128 114 -55 ~1411      0     0      1.53 sec  T/O =  0  PRV =  3
+SBY 16:44:15 [prove_s1] engine_0: 32 : ... 3 3 1 1 1 12 53 59 158 161 200 128 114 73 -128 ~1411       0     0      1.77 sec  T/O =  0  PRV =  3
+SBY 16:44:15 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 53 60 171 174 201 129 116 73 13 -138 ~1411     29    37      2.32 sec  T/O =  0  PRV =  3
+SBY 16:44:15 [prove_s1] engine_0: 33 : ... 3 1 1 1 12 53 62 180 183 201 129 116 73 13 -136 ~1411     45    43      2.49 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 3 1 1 1 13 56 64 181 183 201 129 116 73 13 -132 ~1411     52    53      2.56 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 4 2 2 2 14 57 65 184 186 202 130 117 73 13 -131 ~1411     27    56      2.66 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 4 2 2 2 14 57 65 188 190 202 130 117 73 13 -127 ~1411     37    63      2.77 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 5 4 3 3 15 58 66 195 197 208 131 117 73 13 -127 ~1411     32    75      2.96 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 6 6 4 4 16 61 69 197 199 209 131 117 73 13 -125 ~1411     39    78      3.07 sec  T/O =  0  PRV =  3
+SBY 16:44:16 [prove_s1] engine_0: 33 : ... 7 8 5 5 17 62 70 201 204 218 133 117 73 13 -125 ~1411     50    80      3.24 sec  T/O =  0  PRV =  3
+SBY 16:44:17 [prove_s1] engine_0: 33 : ... 8 9 6 6 18 63 71 202 208 227 146 131 73 13 -123 ~1411     47    84      3.54 sec  T/O =  0  PRV =  3
+SBY 16:44:17 [prove_s1] engine_0: 33 : ... 8 9 6 6 18 63 71 202 210 230 151 153 99 14 -123 ~1411     43    89      3.91 sec  T/O =  0  PRV =  3
+SBY 16:44:17 [prove_s1] engine_0: 33 : ... 9 6 6 18 64 73 210 216 253 168 153 104 14 -123 ~1411      57   105      4.33 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 9 6 6 18 64 73 210 216 255 170 156 128 39 -121 ~1411      60   121      4.70 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 11 8 8 20 66 75 212 216 255 170 156 129 48 -120 ~1411     65   125      4.83 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 11 8 8 22 68 75 213 218 257 170 156 129 48 -117 ~1411     68   128      4.92 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 13 12 26 73 77 217 221 258 170 156 129 48 -115 ~1411      62   129      5.03 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 16 12 26 73 77 217 221 258 170 156 129 48 -112 ~1411      73   132      5.10 sec  T/O =  0  PRV =  3
+SBY 16:44:18 [prove_s1] engine_0: 33 : ... 16 13 27 74 78 227 227 280 180 160 130 48 -108 ~1411      71   135      5.46 sec  T/O =  0  PRV =  3
+SBY 16:44:19 [prove_s1] engine_0: 33 : ... 16 13 27 74 79 228 228 282 194 168 144 51 -106 ~1411      69   135      5.80 sec  T/O =  0  PRV =  3
+SBY 16:44:19 [prove_s1] engine_0: 33 : ... 16 13 27 74 79 234 233 296 200 176 160 54 -105 ~1411      77   135      6.31 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 16 13 27 74 79 237 235 300 202 177 163 56 -103 ~1411     108   136      6.51 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 16 13 27 74 79 240 236 305 206 179 165 58 -98 ~1411     114   136      6.68 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 16 13 27 75 80 240 236 305 206 179 165 74 -93 ~1411      92   136      6.87 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 18 15 29 78 83 242 237 305 206 179 165 74 -90 ~1411      96   140      6.97 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 22 18 32 81 83 242 237 305 206 179 165 74 -87 ~1411      92   142      7.05 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 22 18 32 87 89 243 237 305 206 179 165 74 -84 ~1411     103   145      7.18 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 23 19 33 89 89 243 237 305 206 179 165 74 -78 ~1411     105   149      7.25 sec  T/O =  0  PRV =  3
+SBY 16:44:20 [prove_s1] engine_0: 33 : ... 24 21 34 93 91 243 237 305 206 179 165 74 -75 ~1411      98   150      7.34 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 25 22 35 94 95 247 247 307 207 179 165 74 -74 ~1411     106   151      7.51 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 24 36 100 101 251 252 319 209 179 165 74 -74 ~1411       97   152      7.70 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 26 38 102 103 252 253 319 209 179 165 74 -73 ~1411      112   154      7.79 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 27 39 103 104 253 255 322 210 179 165 74 -71 ~1411      110   156      7.88 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 27 39 105 106 254 257 325 219 187 168 74 -67 ~1411      114   158      8.10 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 27 39 105 106 254 258 327 223 194 182 90 -57 ~1411       85   158      8.38 sec  T/O =  0  PRV =  3
+SBY 16:44:21 [prove_s1] engine_0: 33 : ... 27 39 105 106 254 258 327 223 195 184 94 -43 ~1411       80   158      8.47 sec  T/O =  0  PRV =  3
+SBY 16:44:22 [prove_s1] engine_0: 33 : ... 27 39 105 106 254 258 327 225 198 186 108 -13 ~1411       8   168      8.74 sec  T/O =  0  PRV =  3
+SBY 16:44:22 [prove_s1] engine_0: 33 : ... 27 39 107 108 254 258 328 226 200 188 109 -5 ~1411      31   169      8.94 sec  T/O =  0  PRV =  3
+SBY 16:44:22 [prove_s1] engine_0: 33 : ... 29 32 31 30 41 112 113 260 265 337 232 206 193 113 5 ~1411      21   169      9.23 sec  T/O =  0  PRV =  3
+SBY 16:44:23 [prove_s1] engine_0: 33 : ... 29 32 31 30 41 112 113 262 266 340 236 211 202 127 27 ~1411     12   170      9.58 sec  T/O =  0  PRV =  3
+SBY 16:44:23 [prove_s1] engine_0: 33 : ... 29 32 31 30 41 115 116 268 269 346 243 219 208 133 35 ~1411     11   173      9.90 sec  T/O =  0  PRV =  3
+SBY 16:44:23 [prove_s1] engine_0: 33 : ... 29 32 31 30 41 115 116 268 269 346 245 221 219 144 62 ~1411      9   179     10.26 sec  T/O =  0  PRV =  3
+SBY 16:44:24 [prove_s1] engine_0: 33 : ... 32 31 30 41 116 119 275 271 352 250 228 229 159 126 ~1411       26   183     11.02 sec  T/O =  0  PRV =  3
+SBY 16:44:24 [prove_s1] engine_0: 33 : ... 32 31 30 41 117 121 277 271 353 251 229 230 162 150 ~1411       29   185     11.25 sec  T/O =  0  PRV =  3
+SBY 16:44:25 [prove_s1] engine_0: 33 : ... 32 31 30 41 117 121 277 271 355 257 241 265 195 241 ~1411       19   188     12.20 sec  T/O =  0  PRV =  3
+SBY 16:44:26 [prove_s1] engine_0: 33 : ... 32 31 30 41 119 123 279 272 357 260 248 282 210 263 ~1411       18   188     12.65 sec  T/O =  0  PRV =  3
+SBY 16:44:26 [prove_s1] engine_0: 33 : ... 32 31 30 41 119 123 281 272 359 261 251 291 225 281 ~1411       29   188     12.93 sec  T/O =  0  PRV =  3
+SBY 16:44:26 [prove_s1] engine_0: 33 : ... 32 31 30 41 127 135 289 283 366 263 252 294 229 282 ~1411       20   188     13.26 sec  T/O =  0  PRV =  3
+SBY 16:44:26 [prove_s1] engine_0: 33 : ... 33 32 31 42 127 135 291 284 373 273 255 300 231 282 ~1411       46   188     13.50 sec  T/O =  0  PRV =  3
+SBY 16:44:27 [prove_s1] engine_0: 33 : ... 33 32 31 42 130 138 295 287 379 279 263 306 237 291 ~1411       32   190     13.77 sec  T/O =  0  PRV =  3
+SBY 16:44:27 [prove_s1] engine_0: 33 : ... 33 32 31 42 131 139 304 293 390 284 269 317 243 294 ~1411       24   190     14.22 sec  T/O =  0  PRV =  3
+SBY 16:44:27 [prove_s1] engine_0: 33 : ... 33 32 31 42 133 140 307 296 397 289 273 322 247 307 ~1411       13   190     14.48 sec  T/O =  0  PRV =  3
+SBY 16:44:28 [prove_s1] engine_0: 33 : ... 33 32 31 42 135 144 311 299 404 296 279 331 252 314 ~1411       21   190     14.78 sec  T/O =  0  PRV =  3
+SBY 16:44:28 [prove_s1] engine_0: 33 : ... 33 32 31 42 135 145 311 300 406 298 279 331 252 314 ~1411       12   190     14.81 sec  T/O =  0  PRV =  3
+SBY 16:44:28 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:44:28 [prove_s1] engine_0: 33 : ... 33 32 31 42 135 145 311 300 406 298 279 331 252 314 ~1411        0   190     14.81 sec  T/O =  1  PRV =  3
+SBY 16:44:29 [prove_s1] engine_0: 34 : ... 3 1 1 1 15 101 100 220 104 279 134 91 220 134 159 150 ~1481      0   190     15.70 sec  T/O =  1  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:44:30 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:44:30 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:44:30 [prove_s1] engine_0: 1 : 0 929 ~1536                                                          0     0      1.37 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 2 : 0 1 928 ~1536                                                        0     0      1.38 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 3 : 0 1 1 927 ~1536                                                      0     0      1.39 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 4 : 0 1 1 1 926 ~1536                                                    0     0      1.40 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 5 : 0 1 1 1 1 925 ~1536                                                  0     0      1.40 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 924 ~1536                                                0     0      1.41 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 923 ~1536                                              0     0      1.42 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 922 ~1536                                            0     0      1.43 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 921 ~1536                                          0     0      1.44 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 920 ~1536                                        0     0      1.44 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 919 ~1536                                      0     0      1.45 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 918 ~1536                                    0     0      1.46 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 917 ~1536                                  0     0      1.47 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 916 ~1536                                0     0      1.48 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 915 ~1536                              0     0      1.49 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 914 ~1536                            0     0      1.50 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 909 ~1536                          0     0      1.50 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 907 ~1536                        0     0      1.51 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 904 ~1536                      0     0      1.52 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 901 ~1536                    0     0      1.53 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 900 ~1536                  0     0      1.54 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 899 ~1536                0     0      1.56 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 898 ~1536              0     0      1.57 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 889 ~1536            0     0      1.58 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 828 ~1536       0     0      1.60 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 764 ~1536      0     0      1.64 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 667 ~1536       0     0      1.69 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 63 604 ~1536      0     0      1.76 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 63 91 513 ~1536       0     0      1.86 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 30 : ... 1 1 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 63 91 92 421 ~1536      0     0      1.98 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 31 : ... 1 1 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 63 91 92 63 358 ~1536       0     0      2.12 sec  T/O =  0  PRV =  3
+SBY 16:44:30 [prove_s1] engine_0: 32 : ... 1 1 1 1 5 2 3 3 1 1 1 9 61 64 97 63 91 92 63 102 256 ~1536       0     0      2.29 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 33 : ... 1 1 5 2 3 3 1 1 1 9 62 65 101 63 93 96 67 111 102 174 ~1536     15    78      2.90 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 33 : ... 1 1 5 2 3 3 1 1 1 9 62 65 101 63 93 96 67 111 102 178 ~1536     36    84      2.98 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 33 : ... 2 7 3 4 4 3 2 2 10 63 66 103 64 95 96 67 111 102 180 ~1536      38    89      3.06 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 33 : ... 3 8 5 6 5 4 3 4 11 64 67 104 65 96 98 69 112 103 183 ~1536      39    92      3.15 sec  T/O =  0  PRV =  3
+SBY 16:44:31 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 110 72 103 100 69 112 104 185 ~1536      51    96      3.42 sec  T/O =  0  PRV =  3
+SBY 16:44:32 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 111 72 104 102 72 115 120 220 ~1536      29   110      3.82 sec  T/O =  0  PRV =  3
+SBY 16:44:32 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 114 75 109 107 78 126 134 227 ~1536      21   120      4.20 sec  T/O =  0  PRV =  3
+SBY 16:44:33 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 115 76 109 107 82 138 152 240 ~1536      37   121      4.50 sec  T/O =  0  PRV =  3
+SBY 16:44:33 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 116 78 109 109 85 143 159 251 ~1536      41   125      4.71 sec  T/O =  0  PRV =  3
+SBY 16:44:33 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 116 78 111 112 92 151 185 295 ~1536      15   133      5.22 sec  T/O =  0  PRV =  3
+SBY 16:44:34 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 121 83 112 113 94 152 200 340 ~1536      12   140      5.72 sec  T/O =  0  PRV =  3
+SBY 16:44:34 [prove_s1] engine_0: 33 : ... 8 5 6 5 4 3 4 12 69 70 123 87 117 117 98 159 216 366 ~1536      15   140      6.19 sec  T/O =  0  PRV =  3
+SBY 16:44:35 [prove_s1] engine_0: 33 : ... 7 9 6 5 3 4 12 69 70 123 88 120 120 103 168 226 387 ~1536       22   148      6.58 sec  T/O =  0  PRV =  3
+SBY 16:44:35 [prove_s1] engine_0: 33 : ... 7 9 6 5 3 4 12 69 70 123 88 120 120 103 170 238 424 ~1536        6   148      6.84 sec  T/O =  0  PRV =  3
+SBY 16:44:35 [prove_s1] engine_0: 33 : ... 7 9 6 5 3 4 12 69 70 123 88 120 120 107 178 250 451 ~1536        9   149      7.11 sec  T/O =  0  PRV =  3
+SBY 16:44:36 [prove_s1] engine_0: 33 : ... 7 9 6 5 3 4 12 71 72 127 91 124 125 111 185 258 468 ~1536       26   151      7.52 sec  T/O =  0  PRV =  3
+SBY 16:44:36 [prove_s1] engine_0: 33 : ... 7 9 6 5 3 4 12 86 87 129 91 125 130 113 190 262 478 ~1536       28   155      7.95 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 9 6 5 3 4 12 107 115 134 106 125 130 113 190 262 478 ~1536      54   155      8.47 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 9 6 5 3 4 12 107 115 137 133 165 130 113 190 262 478 ~1536      57   155      9.02 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 9 6 5 3 4 12 110 118 138 133 167 131 113 191 262 480 ~1536      72   156      9.14 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 10 8 7 4 4 13 112 119 139 133 167 131 114 191 264 487 ~1536     26   158      9.27 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 10 8 5 5 13 112 119 139 133 167 131 114 191 264 490 ~1536       33   164      9.33 sec  T/O =  0  PRV =  3
+SBY 16:44:37 [prove_s1] engine_0: 33 : ... 12 10 7 8 18 117 124 141 133 167 131 114 191 264 490 ~1536      39   164      9.44 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 14 12 9 10 20 119 126 142 133 167 131 114 191 264 490 ~1536     43   166      9.52 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 15 11 12 22 121 128 143 133 167 131 114 191 264 490 ~1536       42   166      9.60 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 18 15 16 26 125 132 145 133 167 131 114 191 264 490 ~1536       49   167      9.69 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 20 17 18 28 127 134 150 138 169 131 114 191 264 491 ~1536       52   168      9.78 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 20 17 18 28 127 134 150 145 178 140 120 198 271 505 ~1536       17   168     10.04 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 20 17 18 28 127 134 150 147 183 149 130 209 278 506 ~1536       25   170     10.25 sec  T/O =  0  PRV =  3
+SBY 16:44:38 [prove_s1] engine_0: 33 : ... 20 17 18 28 127 134 150 148 187 155 135 216 285 519 ~1536       21   170     10.44 sec  T/O =  0  PRV =  3
+SBY 16:44:39 [prove_s1] engine_0: 33 : ... 21 18 18 28 127 135 152 149 190 156 136 217 287 525 ~1536       31   173     10.62 sec  T/O =  0  PRV =  3
+SBY 16:44:39 [prove_s1] engine_0: 33 : ... 21 18 19 29 129 138 155 150 194 158 139 220 291 534 ~1536       29   174     10.81 sec  T/O =  0  PRV =  3
+SBY 16:44:39 [prove_s1] engine_0: 33 : ... 21 18 19 29 131 141 159 153 202 166 147 230 292 535 ~1536       42   178     11.27 sec  T/O =  0  PRV =  3
+SBY 16:44:40 [prove_s1] engine_0: 33 : ... 21 18 19 29 133 144 162 153 204 168 149 231 297 548 ~1536       30   179     11.52 sec  T/O =  0  PRV =  3
+SBY 16:44:40 [prove_s1] engine_0: 33 : ... 24 23 22 31 138 150 166 158 206 169 150 233 298 550 ~1536       27   179     11.74 sec  T/O =  0  PRV =  3
+SBY 16:44:40 [prove_s1] engine_0: 33 : ... 25 24 22 31 138 152 169 166 217 179 153 240 299 553 ~1536       30   179     12.23 sec  T/O =  0  PRV =  3
+SBY 16:44:41 [prove_s1] engine_0: 33 : ... 25 24 22 31 139 154 173 167 220 183 158 246 301 558 ~1536       44   179     12.57 sec  T/O =  0  PRV =  3
+SBY 16:44:41 [prove_s1] engine_0: 33 : ... 25 24 22 31 139 154 174 168 220 183 161 249 310 572 ~1536       27   179     12.74 sec  T/O =  0  PRV =  3
+SBY 16:44:41 [prove_s1] engine_0: 33 : ... 25 24 22 31 139 154 176 170 223 189 169 261 330 597 ~1536       20   180     13.21 sec  T/O =  0  PRV =  3
+SBY 16:44:42 [prove_s1] engine_0: 33 : ... 25 24 22 31 140 155 179 174 225 191 170 270 338 614 ~1536       23   180     13.51 sec  T/O =  0  PRV =  3
+SBY 16:44:42 [prove_s1] engine_0: 33 : ... 25 24 22 31 140 156 181 179 240 204 176 280 346 616 ~1536       29   180     13.91 sec  T/O =  0  PRV =  3
+SBY 16:44:42 [prove_s1] engine_0: 33 : ... 25 24 22 31 142 159 184 183 243 207 181 289 354 627 ~1536       27   180     14.32 sec  T/O =  0  PRV =  3
+SBY 16:44:43 [prove_s1] engine_0: 33 : ... 25 24 22 31 143 160 185 185 245 211 186 297 356 635 ~1536       35   181     14.64 sec  T/O =  0  PRV =  3
+SBY 16:44:43 [prove_s1] engine_0: 33 : ... 25 24 22 32 147 165 192 188 251 216 192 305 365 666 ~1536       27   185     15.17 sec  T/O =  0  PRV =  3
+SBY 16:44:44 [prove_s1] engine_0: 33 : ... 25 24 22 32 149 170 199 191 255 220 196 317 371 672 ~1536       23   185     15.56 sec  T/O =  0  PRV =  3
+SBY 16:44:44 [prove_s1] engine_0: 33 : ... 25 24 22 32 151 174 206 196 260 227 199 325 379 689 ~1536       17   185     16.19 sec  T/O =  0  PRV =  3
+SBY 16:44:45 [prove_s1] engine_0: 33 : ... 25 24 22 32 155 178 213 203 273 235 203 332 381 690 ~1536       29   185     16.79 sec  T/O =  0  PRV =  3
+SBY 16:44:45 [prove_s1] engine_0: 33 : ... 25 24 22 33 158 181 217 208 282 239 205 338 388 702 ~1536       35   188     17.12 sec  T/O =  0  PRV =  3
+SBY 16:44:46 [prove_s1] engine_0: 33 : ... 25 24 22 33 158 181 219 211 289 243 210 341 397 710 ~1536       17   188     17.47 sec  T/O =  0  PRV =  3
+SBY 16:44:46 [prove_s1] engine_0: 33 : ... 26 26 23 34 159 181 219 211 289 243 211 344 399 714 ~1536       38   190     17.62 sec  T/O =  0  PRV =  3
+SBY 16:44:46 [prove_s1] engine_0: 33 : ... 26 26 23 34 159 181 219 211 289 243 211 344 399 719 ~1536       39   192     17.70 sec  T/O =  0  PRV =  3
+SBY 16:44:46 [prove_s1] engine_0: 33 : ... 28 28 26 36 163 186 224 215 294 247 215 351 407 724 ~1536       36   192     17.96 sec  T/O =  0  PRV =  3
+SBY 16:44:46 [prove_s1] engine_0: 33 : ... 28 28 26 36 166 191 230 223 301 253 219 355 414 733 ~1536       22   192     18.33 sec  T/O =  0  PRV =  3
+SBY 16:44:47 [prove_s1] engine_0: 33 : ... 30 30 28 38 168 193 232 226 306 258 230 367 427 767 ~1536       24   193     18.86 sec  T/O =  0  PRV =  3
+SBY 16:44:49 [prove_s1] engine_0: 33 : ... 30 30 28 38 168 193 235 230 323 270 254 389 473 966 ~1536       20   198     21.00 sec  T/O =  0  PRV =  3
+SBY 16:44:51 [prove_s1] engine_0: 33 : ... 30 30 28 38 169 194 238 234 345 287 284 428 522 1103 ~1536      21   198     23.16 sec  T/O =  0  PRV =  3
+SBY 16:44:51 [prove_s1] engine_0: 33 : ... 30 30 28 38 169 194 238 234 347 288 286 429 529 1123 ~1536      12   198     23.35 sec  T/O =  0  PRV =  3
+SBY 16:44:52 [prove_s1] engine_0: 33 : ... 30 30 28 38 171 196 242 238 354 293 291 439 535 1132 ~1536      17   198     23.81 sec  T/O =  0  PRV =  3
+SBY 16:44:52 [prove_s1] engine_0: 33 : ... 30 30 28 38 171 196 242 241 357 298 293 444 546 1158 ~1536      16   198     24.22 sec  T/O =  0  PRV =  3
+SBY 16:44:53 [prove_s1] engine_0: 33 : ... 30 30 28 38 172 197 244 247 367 306 304 458 559 1172 ~1536      16   198     24.86 sec  T/O =  0  PRV =  3
+SBY 16:44:54 [prove_s1] engine_0: 33 : ... 30 31 28 38 174 199 246 249 374 312 313 466 584 1230 ~1536      23   198     25.62 sec  T/O =  0  PRV =  3
+SBY 16:44:54 [prove_s1] engine_0: 33 : ... 31 31 28 38 174 199 246 250 375 314 316 469 590 1329 ~1536      19   199     26.18 sec  T/O =  0  PRV =  3
+SBY 16:44:54 [prove_s1] engine_0: 33 : ... 31 31 28 38 174 199 246 250 375 315 317 470 594 1365 ~1536       9   199     26.40 sec  T/O =  0  PRV =  3
+SBY 16:44:55 [prove_s1] engine_0: 33 : ... 32 35 34 42 180 205 248 251 376 317 320 474 602 1462 ~1536      33   203     27.27 sec  T/O =  0  PRV =  3
+SBY 16:44:56 [prove_s1] engine_0: 33 : ... 33 36 35 44 181 206 249 253 378 319 324 477 612 1571 ~1536      22   204     28.09 sec  T/O =  0  PRV =  3
+SBY 16:44:56 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:44:56 [prove_s1] engine_0: 33 : ... 33 36 35 44 181 206 249 253 378 319 324 477 612 1571 ~1536       0   204     28.09 sec  T/O =  1  PRV =  3
+SBY 16:44:58 [prove_s1] engine_0: 34 : ... 1 1 1 12 143 166 127 136 308 199 189 317 390 697 887 ~1568       0   204     29.96 sec  T/O =  1  PRV =  3
+SBY 16:45:01 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:45:01 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:45:01 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:45:01 [prove_s1] engine_0: 1 : 0 2754 ~1608                                                         0     0      3.00 sec  T/O =  0  PRV =  3
+SBY 16:45:01 [prove_s1] engine_0: 2 : 0 1 2753 ~1608                                                       0     0      3.03 sec  T/O =  0  PRV =  3
+SBY 16:45:01 [prove_s1] engine_0: 3 : 0 1 1 2752 ~1608                                                     0     0      3.05 sec  T/O =  0  PRV =  3
+SBY 16:45:01 [prove_s1] engine_0: 4 : 0 1 1 1 2751 ~1608                                                   0     0      3.08 sec  T/O =  0  PRV =  3
+SBY 16:45:01 [prove_s1] engine_0: 5 : 0 1 1 1 1 2750 ~1608                                                 0     0      3.10 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 2749 ~1608                                               0     0      3.13 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 2748 ~1608                                             0     0      3.16 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 2747 ~1608                                           0     0      3.18 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 2746 ~1608                                         0     0      3.21 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 2745 ~1608                                       0     0      3.24 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 2744 ~1608                                     0     0      3.27 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 2743 ~1608                                   0     0      3.30 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2742 ~1608                                 0     0      3.33 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 2741 ~1608                               0     0      3.35 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2740 ~1608                             0     0      3.38 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2739 ~1608                           0     0      3.41 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2732 ~1608                         0     0      3.43 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 2730 ~1608                       0     0      3.46 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 2727 ~1608                     0     0      3.49 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 2724 ~1608                   0     0      3.52 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 2723 ~1608                 0     0      3.55 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 2722 ~1608               0     0      3.57 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 2721 ~1608             0     0      3.60 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 2713 ~1608           0     0      3.63 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 2628 ~1608      0     0      3.69 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 140 2488 ~1608      0     0      3.76 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 140 81 2407 ~1608       0     0      3.86 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 140 81 73 2334 ~1608      0     0      4.00 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 140 81 73 191 2143 ~1608      0     0      4.18 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 30 : ... 1 1 1 1 1 1 7 2 3 3 1 1 1 8 85 140 81 73 191 150 1993 ~1608      0     0      4.41 sec  T/O =  0  PRV =  3
+SBY 16:45:02 [prove_s1] engine_0: 31 : ... 1 1 1 1 7 2 3 3 1 1 1 8 85 140 81 73 191 150 102 1891 ~1608      0     0      4.65 sec  T/O =  0  PRV =  3
+SBY 16:45:03 [prove_s1] engine_0: 32 : ... 1 1 7 2 3 3 1 1 1 8 85 140 81 73 191 150 102 189 1702 ~1608      0     0      5.00 sec  T/O =  0  PRV =  3
+SBY 16:45:03 [prove_s1] engine_0: 33 : ... 7 2 3 3 1 1 1 8 87 142 85 74 195 152 104 192 291 1448 ~1608     12    69      5.74 sec  T/O =  0  PRV =  3
+SBY 16:45:05 [prove_s1] engine_0: 33 : ... 7 2 3 3 1 1 1 8 91 146 94 79 204 167 118 211 319 1561 ~1608     14   111      7.28 sec  T/O =  0  PRV =  3
+SBY 16:45:08 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 8 95 156 111 96 229 200 148 252 380 1754 ~1608      14   139     10.68 sec  T/O =  0  PRV =  3
+SBY 16:45:09 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 8 95 157 113 101 232 204 154 255 387 1768 ~1608     13   141     11.00 sec  T/O =  0  PRV =  3
+SBY 16:45:10 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 8 96 159 117 105 238 214 166 267 409 1839 ~1608     10   145     11.95 sec  T/O =  0  PRV =  3
+SBY 16:45:10 [prove_s1] engine_0: 33 : ... 2 3 3 1 1 1 8 97 161 120 112 247 227 176 278 416 1881 ~1608     13   146     12.71 sec  T/O =  0  PRV =  3
+SBY 16:45:17 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 8 103 178 146 152 295 288 254 367 556 2359 ~1608      18   158     19.65 sec  T/O =  0  PRV =  3
+SBY 16:45:20 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 8 104 181 153 163 310 307 292 407 622 2591 ~1608      26   159     22.88 sec  T/O =  0  PRV =  3
+SBY 16:45:21 [prove_s1] engine_0: 33 : ... 5 5 4 3 3 11 106 185 156 164 311 309 295 409 631 2609 ~1608     32   160     23.23 sec  T/O =  0  PRV =  3
+SBY 16:45:25 [prove_s1] engine_0: 33 : ... 5 5 4 3 3 11 109 192 178 186 336 342 337 461 701 2821 ~1608     14   160     27.29 sec  T/O =  0  PRV =  3
+SBY 16:45:26 [prove_s1] engine_0: 33 : ... 5 5 4 3 3 11 109 192 181 192 343 351 346 471 725 2872 ~1608     16   160     28.21 sec  T/O =  0  PRV =  3
+SBY 16:45:31 [prove_s1] engine_0: 33 : ... 5 5 4 3 3 11 109 193 189 198 370 392 408 520 817 3349 ~1608     14   160     33.45 sec  T/O =  0  PRV =  3
+SBY 16:45:37 [prove_s1] engine_0: 33 : ... 5 5 4 3 3 11 109 196 207 222 390 444 466 585 938 3928 ~1608     12   163     40.10 sec  T/O =  0  PRV =  3
+SBY 16:45:45 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 214 233 414 489 521 653 1114 4613 ~1608      12   163     48.33 sec  T/O =  0  PRV =  3
+SBY 16:45:46 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 216 234 417 492 525 658 1140 4713 ~1608       9   163     49.43 sec  T/O =  0  PRV =  3
+SBY 16:45:48 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 218 238 425 504 537 681 1185 4812 ~1608      13   163     51.20 sec  T/O =  0  PRV =  3
+SBY 16:45:49 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 224 243 436 515 549 697 1218 4883 ~1608      11   163     52.59 sec  T/O =  0  PRV =  3
+SBY 16:45:50 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 228 246 440 519 558 706 1245 4943 ~1608       9   163     53.53 sec  T/O =  0  PRV =  3
+SBY 16:45:51 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 197 233 250 441 524 571 717 1264 4990 ~1608       9   163     54.44 sec  T/O =  0  PRV =  3
+SBY 16:45:53 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 202 240 257 449 537 587 739 1303 5122 ~1608      14   163     56.60 sec  T/O =  0  PRV =  3
+SBY 16:45:53 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:45:53 [prove_s1] engine_0: 33 : ... 5 4 3 3 11 109 202 240 257 449 537 587 739 1303 5122 ~1608       0   163     56.60 sec  T/O =  1  PRV =  3
+SBY 16:45:58 [prove_s1] engine_0: 34 : ... 1 1 1 8 107 193 194 209 372 430 372 565 987 2525 2446 ~1561      0   163     61.23 sec  T/O =  1  PRV =  3
+SBY 16:46:06 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:46:06 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:46:06 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:46:06 [prove_s1] engine_0: 1 : 0 7450 ~1562                                                         0     0      7.87 sec  T/O =  0  PRV =  3
+SBY 16:46:06 [prove_s1] engine_0: 2 : 0 1 7449 ~1562                                                       0     0      8.02 sec  T/O =  0  PRV =  3
+SBY 16:46:06 [prove_s1] engine_0: 3 : 0 1 1 7448 ~1562                                                     0     0      8.17 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 4 : 0 1 1 1 7447 ~1562                                                   0     0      8.33 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 5 : 0 1 1 1 1 7446 ~1562                                                 0     0      8.49 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 7445 ~1562                                               0     0      8.64 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 7444 ~1562                                             0     0      8.79 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 7443 ~1562                                           0     0      8.93 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 7442 ~1562                                         0     0      9.08 sec  T/O =  0  PRV =  3
+SBY 16:46:07 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 7441 ~1562                                       0     0      9.23 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 7440 ~1562                                     0     0      9.38 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 7439 ~1562                                   0     0      9.53 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 7438 ~1562                                 0     0      9.68 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 7437 ~1562                               0     0      9.84 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7436 ~1562                             0     0     10.00 sec  T/O =  0  PRV =  3
+SBY 16:46:08 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7435 ~1562                           0     0     10.20 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 7428 ~1562                         0     0     10.35 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 7426 ~1562                       0     0     10.54 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 7423 ~1562                     0     0     10.69 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 7420 ~1562                   0     0     10.84 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 7419 ~1562                 0     0     11.03 sec  T/O =  0  PRV =  3
+SBY 16:46:09 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 7418 ~1562               0     0     11.19 sec  T/O =  0  PRV =  3
+SBY 16:46:10 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 7417 ~1562             0     0     11.34 sec  T/O =  0  PRV =  3
+SBY 16:46:10 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 7409 ~1562           0     0     11.50 sec  T/O =  0  PRV =  3
+SBY 16:46:10 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 89 7320 ~1562      0     0     11.69 sec  T/O =  0  PRV =  3
+SBY 16:46:10 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 89 156 7164 ~1562      0     0     11.89 sec  T/O =  0  PRV =  3
+SBY 16:46:10 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 89 156 110 7054 ~1562      0     0     12.14 sec  T/O =  0  PRV =  3
+SBY 16:46:11 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 89 156 110 148 6906 ~1562      0     0     12.43 sec  T/O =  0  PRV =  3
+SBY 16:46:11 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 89 156 110 148 295 6611 ~1562      0     0     12.80 sec  T/O =  0  PRV =  3
+SBY 16:46:12 [prove_s1] engine_0: 30 : ... 1 1 1 1 1 7 2 3 3 1 1 1 8 89 156 110 148 295 383 6228 ~1562      0     0     13.30 sec  T/O =  0  PRV =  3
+SBY 16:46:12 [prove_s1] engine_0: 31 : ... 1 1 1 7 2 3 3 1 1 1 8 89 156 110 148 295 383 282 5946 ~1562      0     0     13.90 sec  T/O =  0  PRV =  3
+SBY 16:46:13 [prove_s1] engine_0: 32 : ... 1 7 2 3 3 1 1 1 8 89 156 110 148 295 383 282 424 5522 ~1562      0     0     14.62 sec  T/O =  0  PRV =  3
+SBY 16:46:40 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 8 100 191 158 198 364 505 490 652 1357 6826 ~1562     21   155     42.41 sec  T/O =  0  PRV =  3
+SBY 16:46:51 [prove_s1] engine_0: 33 : ... 3 3 1 1 1 8 102 200 172 212 393 551 562 733 1543 7853 ~1562     23   158     53.69 sec  T/O =  0  PRV =  3
+SBY 16:47:54 [prove_s1] engine_0: 33 : ... 3 1 1 1 8 128 235 238 276 487 697 832 1074 2584 13137 ~1562     15   159    118.03 sec  T/O =  0  PRV =  3
+SBY 16:47:54 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:47:54 [prove_s1] engine_0: 33 : ... 3 1 1 1 8 128 235 238 276 487 697 832 1074 2584 13137 ~1562      0   159    118.03 sec  T/O =  1  PRV =  3
+SBY 16:48:04 [prove_s1] engine_0: 34 : ... 1 1 8 128 219 176 238 393 568 633 783 2074 7101 5318 ~1561       0   159    128.26 sec  T/O =  1  PRV =  3
+SBY 16:48:21 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:48:21 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:48:21 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:48:21 [prove_s1] engine_0: 1 : 0 17553 ~1561                                                        0     0     16.06 sec  T/O =  0  PRV =  3
+SBY 16:48:22 [prove_s1] engine_0: 2 : 0 1 17552 ~1561                                                      0     0     16.89 sec  T/O =  0  PRV =  3
+SBY 16:48:23 [prove_s1] engine_0: 3 : 0 1 1 17551 ~1561                                                    0     0     17.68 sec  T/O =  0  PRV =  3
+SBY 16:48:24 [prove_s1] engine_0: 4 : 0 1 1 1 17550 ~1561                                                  0     0     18.49 sec  T/O =  0  PRV =  3
+SBY 16:48:25 [prove_s1] engine_0: 5 : 0 1 1 1 1 17549 ~1561                                                0     0     19.33 sec  T/O =  0  PRV =  3
+SBY 16:48:26 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 17548 ~1561                                              0     0     20.13 sec  T/O =  0  PRV =  3
+SBY 16:48:26 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 17547 ~1561                                            0     0     20.89 sec  T/O =  0  PRV =  3
+SBY 16:48:27 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 17546 ~1561                                          0     0     21.66 sec  T/O =  0  PRV =  3
+SBY 16:48:28 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 17545 ~1561                                        0     0     22.44 sec  T/O =  0  PRV =  3
+SBY 16:48:29 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 17544 ~1561                                      0     0     23.20 sec  T/O =  0  PRV =  3
+SBY 16:48:29 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 17543 ~1561                                    0     0     23.97 sec  T/O =  0  PRV =  3
+SBY 16:48:30 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 17542 ~1561                                  0     0     24.75 sec  T/O =  0  PRV =  3
+SBY 16:48:31 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 17541 ~1561                                0     0     25.59 sec  T/O =  0  PRV =  3
+SBY 16:48:32 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 17540 ~1561                              0     0     26.39 sec  T/O =  0  PRV =  3
+SBY 16:48:33 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 17539 ~1561                            0     0     27.15 sec  T/O =  0  PRV =  3
+SBY 16:48:33 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 17538 ~1561                          0     0     27.90 sec  T/O =  0  PRV =  3
+SBY 16:48:34 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 17531 ~1561                        0     0     28.70 sec  T/O =  0  PRV =  3
+SBY 16:48:35 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 17529 ~1561                      0     0     29.51 sec  T/O =  0  PRV =  3
+SBY 16:48:36 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 17526 ~1561                    0     0     30.37 sec  T/O =  0  PRV =  3
+SBY 16:48:37 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 17523 ~1561                  0     0     31.14 sec  T/O =  0  PRV =  3
+SBY 16:48:37 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 17522 ~1561                0     0     31.90 sec  T/O =  0  PRV =  3
+SBY 16:48:38 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 17521 ~1561              0     0     32.67 sec  T/O =  0  PRV =  3
+SBY 16:48:39 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 17520 ~1561            0     0     33.49 sec  T/O =  0  PRV =  3
+SBY 16:48:40 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 17512 ~1561          0     0     34.32 sec  T/O =  0  PRV =  3
+SBY 16:48:41 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 128 17384 ~1561      0     0     35.14 sec  T/O =  0  PRV =  3
+SBY 16:48:41 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 128 219 17165 ~1561      0     0     35.99 sec  T/O =  0  PRV =  3
+SBY 16:48:42 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 128 219 176 16989 ~1561      0     0     36.89 sec  T/O =  0  PRV =  3
+SBY 16:48:43 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 128 219 176 238 16751 ~1561      0     0     37.85 sec  T/O =  0  PRV =  3
+SBY 16:48:44 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 7 2 3 3 1 1 1 8 128 219 176 238 393 16358 ~1561      0     0     38.96 sec  T/O =  0  PRV =  3
+SBY 16:48:45 [prove_s1] engine_0: 30 : ... 1 1 1 1 7 2 3 3 1 1 1 8 128 219 176 238 393 567 15791 ~1561      0     0     40.20 sec  T/O =  0  PRV =  3
+SBY 16:48:46 [prove_s1] engine_0: 31 : ... 1 1 7 2 3 3 1 1 1 8 128 219 176 238 393 567 621 15170 ~1561      0     0     41.61 sec  T/O =  0  PRV =  3
+SBY 16:48:48 [prove_s1] engine_0: 32 : ... 7 2 3 3 1 1 1 8 128 219 176 238 393 567 621 783 14387 ~1561      0     0     43.29 sec  T/O =  0  PRV =  3
+SBY 16:48:52 [prove_s1] engine_0: 33 : ... 3 1 1 1 8 128 220 179 242 399 571 630 794 2065 12464 ~1561      10   117     47.15 sec  T/O =  0  PRV =  3
+SBY 16:49:20 [prove_s1] engine_0: 33 : ... 3 1 1 1 8 137 232 203 261 438 642 744 948 2556 15027 ~1561      14   156     76.46 sec  T/O =  0  PRV =  3
+SBY 16:49:22 [prove_s1] engine_0: 33 : ... 3 1 1 1 8 138 234 207 265 444 650 752 960 2576 15093 ~1561      14   157     77.73 sec  T/O =  0  PRV =  3
+SBY 16:52:10 [prove_s1] engine_0: 33 : ... 1 1 1 8 164 308 314 367 626 937 1316 1590 4455 29877 ~1561      14   158    250.32 sec  T/O =  0  PRV =  3
+SBY 16:52:10 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 16:52:10 [prove_s1] engine_0: 33 : ... 1 1 1 8 164 308 314 367 626 937 1316 1590 4455 29877 ~1561       0   158    250.32 sec  T/O =  1  PRV =  3
+SBY 16:52:35 [prove_s1] engine_0: 34 : ... 8 164 295 238 333 532 789 1102 1206 3596 16196 11032 ~1561       0   158    275.76 sec  T/O =  1  PRV =  3
+SBY 16:53:22 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 16:53:22 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 16:53:22 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:53:22 [prove_s1] engine_0: 1 : 0 35139 ~1561                                                        0     0     43.36 sec  T/O =  0  PRV =  3
+SBY 16:53:25 [prove_s1] engine_0: 2 : 0 1 35138 ~1561                                                      0     0     46.68 sec  T/O =  0  PRV =  3
+SBY 16:53:28 [prove_s1] engine_0: 3 : 0 1 1 35137 ~1561                                                    0     0     49.96 sec  T/O =  0  PRV =  3
+SBY 16:53:31 [prove_s1] engine_0: 4 : 0 1 1 1 35136 ~1561                                                  0     0     53.30 sec  T/O =  0  PRV =  3
+SBY 16:53:34 [prove_s1] engine_0: 5 : 0 1 1 1 1 35135 ~1561                                                0     0     56.62 sec  T/O =  0  PRV =  3
+SBY 16:53:37 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 35134 ~1561                                              0     0     59.73 sec  T/O =  0  PRV =  3
+SBY 16:53:40 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 35133 ~1561                                            0     0     62.89 sec  T/O =  0  PRV =  3
+SBY 16:53:44 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 35132 ~1561                                          0     0     66.15 sec  T/O =  0  PRV =  3
+SBY 16:53:47 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 35131 ~1561                                        0     0     69.38 sec  T/O =  0  PRV =  3
+SBY 16:53:50 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 35130 ~1561                                      0     0     72.58 sec  T/O =  0  PRV =  3
+SBY 16:53:53 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 35129 ~1561                                    0     0     75.78 sec  T/O =  0  PRV =  3
+SBY 16:53:56 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 35128 ~1561                                  0     0     79.06 sec  T/O =  0  PRV =  3
+SBY 16:54:00 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 35127 ~1561                                0     0     82.27 sec  T/O =  0  PRV =  3
+SBY 16:54:02 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 35126 ~1561                              0     0     85.50 sec  T/O =  0  PRV =  3
+SBY 16:54:05 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 35125 ~1561                            0     0     88.65 sec  T/O =  0  PRV =  3
+SBY 16:54:08 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 35124 ~1561                          0     0     91.80 sec  T/O =  0  PRV =  3
+SBY 16:54:12 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 35117 ~1561                        0     0     95.02 sec  T/O =  0  PRV =  3
+SBY 16:54:15 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 35115 ~1561                      0     0     98.18 sec  T/O =  0  PRV =  3
+SBY 16:54:18 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 35112 ~1561                    0     0    101.26 sec  T/O =  0  PRV =  3
+SBY 16:54:21 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 35109 ~1561                  0     0    104.47 sec  T/O =  0  PRV =  3
+SBY 16:54:24 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 35108 ~1561                0     0    107.61 sec  T/O =  0  PRV =  3
+SBY 16:54:27 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 35107 ~1561              0     0    110.70 sec  T/O =  0  PRV =  3
+SBY 16:54:30 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 35106 ~1561            0     0    113.87 sec  T/O =  0  PRV =  3
+SBY 16:54:33 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 35098 ~1561          0     0    117.03 sec  T/O =  0  PRV =  3
+SBY 16:54:36 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 164 34934 ~1561      0     0    120.32 sec  T/O =  0  PRV =  3
+SBY 16:54:39 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 164 295 34639 ~1561      0     0    123.55 sec  T/O =  0  PRV =  3
+SBY 16:54:43 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 164 295 238 34401 ~1561      0     0    126.76 sec  T/O =  0  PRV =  3
+SBY 16:54:46 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 164 295 238 333 34068 ~1561      0     0    130.17 sec  T/O =  0  PRV =  3
+SBY 16:54:50 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 7 2 3 3 1 1 1 8 164 295 238 333 531 33537 ~1561      0     0    133.74 sec  T/O =  0  PRV =  3
+SBY 16:54:53 [prove_s1] engine_0: 30 : ... 1 1 1 1 7 2 3 3 1 1 1 8 164 295 238 333 531 789 32748 ~1561      0     0    137.59 sec  T/O =  0  PRV =  3
+SBY 16:54:58 [prove_s1] engine_0: 31 : ... 1 7 2 3 3 1 1 1 8 164 295 238 333 531 789 1091 31657 ~1561       0     0    141.68 sec  T/O =  0  PRV =  3
+SBY 16:55:02 [prove_s1] engine_0: 32 : ... 2 3 3 1 1 1 8 164 295 238 333 531 789 1091 1206 30451 ~1561      0     0    146.13 sec  T/O =  0  PRV =  3
+SBY 17:01:47 [prove_s1] engine_0: 33 : ... 1 1 1 8 173 331 337 418 710 1133 1807 1993 6694 55649 ~1561     16   151    561.16 sec  T/O =  0  PRV =  3
+SBY 17:01:47 [prove_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY 17:01:47 [prove_s1] engine_0: 33 : ... 1 1 1 8 173 331 337 418 710 1133 1807 1993 6694 55649 ~1561      0   151    561.16 sec  T/O =  1  PRV =  3
+SBY 17:02:44 [prove_s1] engine_0: 34 : ... 8 173 327 318 394 661 1039 1629 1602 5442 32447 18744 ~1561      0   151    620.18 sec  T/O =  1  PRV =  3
+SBY 17:04:28 [prove_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY 17:04:28 [prove_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY 17:04:28 [prove_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 17:04:28 [prove_s1] engine_0: 1 : 0 62508 ~1561                                                        0     0     99.03 sec  T/O =  0  PRV =  3
+SBY 17:04:39 [prove_s1] engine_0: 2 : 0 1 62507 ~1561                                                      0     0    110.09 sec  T/O =  0  PRV =  3
+SBY 17:04:50 [prove_s1] engine_0: 3 : 0 1 1 62506 ~1561                                                    0     0    121.11 sec  T/O =  0  PRV =  3
+SBY 17:05:01 [prove_s1] engine_0: 4 : 0 1 1 1 62505 ~1561                                                  0     0    132.16 sec  T/O =  0  PRV =  3
+SBY 17:05:11 [prove_s1] engine_0: 5 : 0 1 1 1 1 62504 ~1561                                                0     0    143.23 sec  T/O =  0  PRV =  3
+SBY 17:05:22 [prove_s1] engine_0: 6 : 0 1 1 1 1 1 62503 ~1561                                              0     0    153.87 sec  T/O =  0  PRV =  3
+SBY 17:05:32 [prove_s1] engine_0: 7 : 0 1 1 1 1 1 1 62502 ~1561                                            0     0    164.40 sec  T/O =  0  PRV =  3
+SBY 17:05:42 [prove_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 62501 ~1561                                          0     0    174.70 sec  T/O =  0  PRV =  3
+SBY 17:05:52 [prove_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 62500 ~1561                                        0     0    185.34 sec  T/O =  0  PRV =  3
+SBY 17:06:03 [prove_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 62499 ~1561                                      0     0    195.79 sec  T/O =  0  PRV =  3
+SBY 17:06:12 [prove_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 62498 ~1561                                    0     0    206.23 sec  T/O =  0  PRV =  3
+SBY 17:06:23 [prove_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 62497 ~1561                                  0     0    216.77 sec  T/O =  0  PRV =  3
+SBY 17:06:34 [prove_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 62496 ~1561                                0     0    227.51 sec  T/O =  0  PRV =  3
+SBY 17:06:43 [prove_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 62495 ~1561                              0     0    237.95 sec  T/O =  0  PRV =  3
+SBY 17:06:54 [prove_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 62494 ~1561                            0     0    248.37 sec  T/O =  0  PRV =  3
+SBY 17:07:04 [prove_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 62493 ~1561                          0     0    258.87 sec  T/O =  0  PRV =  3
+SBY 17:07:14 [prove_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 62486 ~1561                        0     0    269.34 sec  T/O =  0  PRV =  3
+SBY 17:07:24 [prove_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 62484 ~1561                      0     0    279.58 sec  T/O =  0  PRV =  3
+SBY 17:07:35 [prove_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 62481 ~1561                    0     0    289.98 sec  T/O =  0  PRV =  3
+SBY 17:07:45 [prove_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 62478 ~1561                  0     0    300.50 sec  T/O =  0  PRV =  3
+SBY 17:07:55 [prove_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 62477 ~1561                0     0    311.06 sec  T/O =  0  PRV =  3
+SBY 17:08:05 [prove_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 62476 ~1561              0     0    321.50 sec  T/O =  0  PRV =  3
+SBY 17:08:16 [prove_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 62475 ~1561            0     0    331.94 sec  T/O =  0  PRV =  3
+SBY 17:08:25 [prove_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 62467 ~1561          0     0    342.39 sec  T/O =  0  PRV =  3
+SBY 17:08:36 [prove_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 173 62294 ~1561      0     0    352.89 sec  T/O =  0  PRV =  3
+SBY 17:08:46 [prove_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 173 327 61967 ~1561      0     0    363.34 sec  T/O =  0  PRV =  3
+SBY 17:08:56 [prove_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 173 327 318 61649 ~1561      0     0    373.79 sec  T/O =  0  PRV =  3
+SBY 17:09:07 [prove_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 7 2 3 3 1 1 1 8 173 327 318 394 61255 ~1561      0     0    384.45 sec  T/O =  0  PRV =  3
+SBY 17:09:17 [prove_s1] engine_0: 29 : ... 1 1 1 1 1 1 7 2 3 3 1 1 1 8 173 327 318 394 660 60595 ~1561      0     0    395.22 sec  T/O =  0  PRV =  3
+SBY 17:09:28 [prove_s1] engine_0: 30 : ... 1 1 1 7 2 3 3 1 1 1 8 173 327 318 394 660 1039 59556 ~1561       0     0    406.41 sec  T/O =  0  PRV =  3
+SBY 17:09:39 [prove_s1] engine_0: 31 : ... 1 7 2 3 3 1 1 1 8 173 327 318 394 660 1039 1625 57931 ~1561      0     0    417.83 sec  T/O =  0  PRV =  3
+SBY 17:09:51 [prove_s1] engine_0: 32 : ... 3 3 1 1 1 8 173 327 318 394 660 1039 1625 1600 56331 ~1561       0     0    429.67 sec  T/O =  0  PRV =  3
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY 17:22:44 [prove_s1] engine_0: terminating process

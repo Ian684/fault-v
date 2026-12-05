@@ -1,0 +1,4 @@
+desc,id,valid,bram,dsp,f9_cycles_per_hop,f9_latency_us,ff,fmax_mhz,lut,note,sim_f9,sim_sp,sp_cycles_per_hop,sp_latency_us,synth,synth_shared_with,wns_ns
+index width W=12,C06,True,14.0,25,34567,535.9,4944,64.5,9456,,PASS,PASS,21412,332.0,ROUTED,,-5.503
+"baseline: P=1, QD=8, W=16, no cert, zmmul_p core, default firmware",C01,True,14.0,25,75330,1134.3,5082,66.41,9745,,PASS,PASS,21412,322.4,ROUTED,,-5.058
+FAST_GAP firmware (rolling frame sum + RQNT8 instruction for the GAP FC1),C02,True,14.0,25,34567,520.5,5082,66.41,9745,,PASS,PASS,21412,322.4,ROUTED,C01,-5.058

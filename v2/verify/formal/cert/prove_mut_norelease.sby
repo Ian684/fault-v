@@ -1,0 +1,17 @@
+[options]
+mode prove
+
+aigsmt none
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv -formal mut_norelease.sv
+read_verilog -sv -formal cert_formal.sv
+chparam -set SCHEME 0 cert_formal
+prep -top cert_formal
+
+[files]
+mut_norelease.sv
+cert_formal.sv

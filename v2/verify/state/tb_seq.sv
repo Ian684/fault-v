@@ -3,17 +3,18 @@
 // Memory: P read ports for A + 1 for B (1-cycle), one write port with random backpressure. The tb is the CPU:
 // G (config write), W (memory write), C (command; waits until idle or error; checks the error cause), K (check
 // word), R (reset pulse), M (marker: prints cycles since the previous marker), E (end).
-module tb_seq #(parameter int P = 1, parameter int W = 10);
+module tb_seq #(parameter int P = 1, parameter int W = 10, parameter int CS = 0, parameter bit CE = 1);
     localparam int AW = 14, N = 1 << AW;
     logic clk = 0; always #5 clk = ~clk;
     logic rst = 1;
     logic cfg_we = 0; logic [7:0] cfg_addr; logic [31:0] cfg_wdata;
     logic cmd_valid = 0; wire cmd_ready; logic [1:0] cmd_op; logic [3:0] cmd_id; logic [W-1:0] cmd_arg;
     logic [7:0] stat_addr = 0; wire [31:0] stat_rdata; wire busy, err;
+    logic cancel = 0, cert_we = 0; logic [15:0] cert_addr = 0; logic [31:0] cert_wdata = 0;
     wire [P-1:0] ra_en; wire [P*AW-1:0] ra_addr; logic [P*32-1:0] ra_data;
     wire rb_en; wire [AW-1:0] rb_addr; logic [31:0] rb_data;
     wire w_valid; logic w_ready = 1; wire [AW-1:0] w_addr; wire [31:0] w_data;
-    fv2_seq #(.AW(AW), .P(P), .W(W), .NR(5), .NL(8)) dut(.*);
+    fv2_seq #(.AW(AW), .P(P), .W(W), .NR(5), .NL(8), .CK(10), .CH(16), .CSCHEME(CS), .CERT_EN(CE)) dut(.*);
 
     logic [31:0] mem [N];
     int n_rd = 0, n_wr = 0;
@@ -57,6 +58,38 @@ module tb_seq #(parameter int P = 1, parameter int W = 10);
                                                   lineno, op, id, arg, got, cause, stat_rdata[15:8]);
                     end
                 end
+                "X": begin                                  // certified-head table / U write
+                    r = $sscanf(line, "X %d %d", a, d);
+                    @(negedge clk); cert_we = 1; cert_addr = a; cert_wdata = d; @(negedge clk); cert_we = 0;
+                end
+                "S": begin                                  // S addr mask value : (stat & mask) == value
+                    int msk; r = $sscanf(line, "S %d %d %d", a, msk, d); checks++;
+                    stat_addr = a; #1;
+                    if ((stat_rdata & msk) !== d) begin
+                        errors++;
+                        if (errors < 10) $display("ERROR line %0d: stat[%0d] = %h & %h, expected %h", lineno, a, stat_rdata, msk, d);
+                    end
+                    stat_addr = 0;
+                end
+                "Q": begin                                  // Q op id arg delay : command, cancel `delay` cycles after accept
+                    int dl; r = $sscanf(line, "Q %d %d %d %d", op, id, arg, dl);
+                    @(negedge clk); cmd_valid = 1; cmd_op = op; cmd_id = id; cmd_arg = arg;
+                    @(posedge clk); while (!cmd_ready) @(posedge clk);
+                    @(negedge clk); cmd_valid = 0;
+                    repeat (dl) @(negedge clk);
+                    cancel = 1; @(negedge clk); cancel = 0;
+                    @(posedge clk); while (busy) @(posedge clk);
+                    cmds++;
+                end
+                "P": begin r = $sscanf(line, "P %d %s", a, tag); stat_addr = a; #1; $display("STAT %s %h", tag, stat_rdata); stat_addr = 0; end
+                "V": begin                                  // dump the certified head's evidence (U computed by the unit, h bytes)
+                    string u, hs; r = $sscanf(line, "V %s", tag); u = ""; hs = "";
+                    for (int j = 0; j < 16; j++) begin
+                        u = {u, $sformatf(" %0d", dut.u_dbg[j*8 +: 8])};
+                        hs = {hs, $sformatf(" %0d", dut.h_mem[j])};
+                    end
+                    $display("CERTEV %s U%s H%s", tag, u, hs);
+                end
                 "K": begin
                     r = $sscanf(line, "K %d %d", a, d); checks++;
                     if (mem[a] !== d) begin
@@ -79,3 +112,6 @@ module tb_seq_p1; tb_seq #(.P(1)) t(); endmodule
 module tb_seq_p4; tb_seq #(.P(4)) t(); endmodule
 module tb_seq_p1_w9; tb_seq #(.P(1), .W(9)) t(); endmodule
 module tb_seq_p1_w16; tb_seq #(.P(1), .W(16)) t(); endmodule
+module tb_seq_p1_c1; tb_seq #(.P(1), .CS(1)) t(); endmodule
+module tb_seq_p4_c1; tb_seq #(.P(4), .CS(1)) t(); endmodule
+module tb_seq_p1_nc; tb_seq #(.P(1), .CE(0)) t(); endmodule

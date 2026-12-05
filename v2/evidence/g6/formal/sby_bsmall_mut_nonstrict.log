@@ -1,0 +1,81 @@
+SBY  6:07:07 [bsmall_mut_nonstrict] Removing directory '/v2/verify/formal/cert/bsmall_mut_nonstrict'.
+SBY  6:07:07 [bsmall_mut_nonstrict] Copy '/v2/verify/formal/cert/mut_nonstrict.sv' to '/v2/verify/formal/cert/bsmall_mut_nonstrict/src/mut_nonstrict.sv'.
+SBY  6:07:07 [bsmall_mut_nonstrict] Copy '/v2/verify/formal/cert/cert_formal.sv' to '/v2/verify/formal/cert/bsmall_mut_nonstrict/src/cert_formal.sv'.
+SBY  6:07:07 [bsmall_mut_nonstrict] engine_0: abc bmc3
+SBY  6:07:07 [bsmall_mut_nonstrict] base: starting process "cd bsmall_mut_nonstrict/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  6:07:07 [bsmall_mut_nonstrict] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:78, cert_formal.sv:77
+SBY  6:07:08 [bsmall_mut_nonstrict] base: finished (returncode=0)
+SBY  6:07:08 [bsmall_mut_nonstrict] prep: starting process "cd bsmall_mut_nonstrict/model; yosys -ql design_prep.log design_prep.ys"
+SBY  6:07:08 [bsmall_mut_nonstrict] prep: finished (returncode=0)
+SBY  6:07:08 [bsmall_mut_nonstrict] aig: starting process "cd bsmall_mut_nonstrict/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  6:07:10 [bsmall_mut_nonstrict] aig: Warning: Treating undriven bit cert_formal.\clk like $anyseq.
+SBY  6:07:10 [bsmall_mut_nonstrict] aig: Warning: Treating a total of 1 undriven bits in cert_formal like $anyseq.
+SBY  6:07:10 [bsmall_mut_nonstrict] aig: finished (returncode=0)
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: starting process "cd bsmall_mut_nonstrict; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 90 -v; write_cex -a engine_0/trace.aiw'"
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 90 -v; write_cex -a engine_0/trace.aiw"
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Warning: The last 17 outputs are interpreted as constraints.
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Running "bmc3". PI/PO/Reg = 1071/4/539. And =  12615. Lev =    86. ObjNums =  6387.
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Params: FramesMax = 90. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 5 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 6 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 7 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 8 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 9 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 10 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 11 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 12 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 13 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 14 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 15 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 16 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 17 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 18 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 19 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 20 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 21 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 22 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 23 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 24 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 25 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 26 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 27 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 28 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.03 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 29 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 30 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 31 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 32 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 33 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 34 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 35 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 36 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 37 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 38 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 39 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 40 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 41 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 42 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 43 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 44 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 45 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 46 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 47 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 48 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 49 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 50 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.04 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: 51 + : Var =   39284. Cla =    50049. Conf =    704. Learn =    704.    1 MB   7 MB     0.09 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Runtime:  CNF = 0.0 sec (41.2 %)  UNSAT = 0.0 sec (0.0 %)  SAT = 0.0 sec (24.7 %)  UNDEC = 0.0 sec (0.0 %)
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 39284  Used = 39284 (100.00 %)
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Buffs = 60208. Dups = 0.   Hash hits = 25234.  Hash misses = 11776.  UniProps = 0.
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Output 0 of miter "model/design_aiger" was asserted in frame 51. Time =     0.10 sec
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: finished (returncode=0)
+SBY  6:07:10 [bsmall_mut_nonstrict] engine_0: Status returned by engine: FAIL
+SBY  6:07:10 [bsmall_mut_nonstrict] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  6:07:10 [bsmall_mut_nonstrict] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY  6:07:10 [bsmall_mut_nonstrict] summary: engine_0 (abc bmc3) returned FAIL
+SBY  6:07:10 [bsmall_mut_nonstrict] summary: engine_0 did not produce any traces
+SBY  6:07:10 [bsmall_mut_nonstrict] DONE (FAIL, rc=2)

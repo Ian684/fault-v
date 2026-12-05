@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 13:23:43 2026
+# Process ID: 26008
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g7_soc_ooc
+# Command line: vivado.exe -mode batch -nojournal -log vivado_R10p.log -source synth_soc.tcl -tclargs R10p v1:v1_zmmul_p
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g7_soc_ooc/vivado_R10p.log
+# Journal file: 
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source synth_soc.tcl
+# set part xc7z020clg400-1
+# set tag  [lindex $argv 0]
+# set core [lindex $argv 1]
+# set gens [lrange $argv 2 end]
+# set R ../../rtl
+# set v1 0
+# if {[string match v1:* $core]} { set v1 1; set core [string range $core 3 end] }
+# set files [list $R/$core/fault_v_pkg.sv $R/$core/a_stream_pkg.sv]
+# foreach f [lsort [glob $R/$core/*.sv]] {
+#   set b [file tail $f]
+#   if {$b ni {fault_v_pkg.sv a_stream_pkg.sv fault_v_soc.sv fault_v_asic_top.sv}} { lappend files $f }
+# }
+# lappend files $R/feed/fv2_dot_engine2.sv $R/state/fv2_ring_chk.sv $R/bounds/fv2_cert_unit.sv $R/state/fv2_seq.sv \
+#   $R/soc/fv2_mem.sv $R/soc/fv2_mmio.sv $R/soc/fv2_soc.sv $R/fpga/sky130_sram_fpga.sv
+# create_project -in_memory -part $part
+# read_verilog -sv $files
+# set g {}
+# foreach kv $gens { lappend g -generic $kv }
+# synth_design -top fault_v_soc -part $part -mode out_of_context {*}$g
+Command: synth_design -top fault_v_soc -part xc7z020clg400-1 -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+couldn't read file "E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g7_soc_ooc/.Xil/Vivado-26008-DESKTOP-A7ECHDJ/realtime\fault_v_soc.tcl": No error
+INFO: [Common 17-83] Releasing license: Synthesis
+2 Infos, 0 Warnings, 0 Critical Warnings and 1 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Vivado Synthesis failed
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 13:23:51 2026...

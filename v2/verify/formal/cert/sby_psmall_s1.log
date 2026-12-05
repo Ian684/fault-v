@@ -1,0 +1,1297 @@
+SBY  5:09:09 [psmall_s1] Removing directory '/v2/verify/formal/cert/psmall_s1'.
+SBY  5:09:09 [psmall_s1] Copy '/v2/verify/formal/cert/../../../rtl/bounds/fv2_cert_unit.sv' to '/v2/verify/formal/cert/psmall_s1/src/fv2_cert_unit.sv'.
+SBY  5:09:09 [psmall_s1] Copy '/v2/verify/formal/cert/cert_formal.sv' to '/v2/verify/formal/cert/psmall_s1/src/cert_formal.sv'.
+SBY  5:09:09 [psmall_s1] engine_0: abc pdr
+SBY  5:09:09 [psmall_s1] base: starting process "cd psmall_s1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  5:09:09 [psmall_s1] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:78, cert_formal.sv:77
+SBY  5:09:09 [psmall_s1] base: finished (returncode=0)
+SBY  5:09:09 [psmall_s1] prep: starting process "cd psmall_s1/model; yosys -ql design_prep.log design_prep.ys"
+SBY  5:09:09 [psmall_s1] prep: finished (returncode=0)
+SBY  5:09:09 [psmall_s1] aig: starting process "cd psmall_s1/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY  5:09:11 [psmall_s1] aig: Warning: Treating undriven bit cert_formal.\clk like $anyseq.
+SBY  5:09:11 [psmall_s1] aig: Warning: Treating a total of 1 undriven bits in cert_formal like $anyseq.
+SBY  5:09:11 [psmall_s1] aig: finished (returncode=0)
+SBY  5:09:11 [psmall_s1] engine_0: starting process "cd psmall_s1; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY  5:09:11 [psmall_s1] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY  5:09:11 [psmall_s1] engine_0: Warning: The last 17 outputs are interpreted as constraints.
+SBY  5:09:11 [psmall_s1] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 179. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY  5:09:11 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:11 [psmall_s1] engine_0: 1 : 0 15                                                                1    16      0.02 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 2 : 0 7 15 ~3                                                            2    22      0.04 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 3 : 0 3 7 16 ~5                                                          5    30      0.06 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 4 : 0 1 1 1 16 ~7                                                        0    30      0.07 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 5 : 0 1 1 1 1 15 ~7                                                      0    30      0.08 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 14 ~7                                                    0    30      0.08 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 13 ~7                                                  0    30      0.08 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 6 11 ~7                                                2    30      0.09 sec  T/O =  0  PRV =  0
+SBY  5:09:11 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 6 12 ~7                                              3    30      0.11 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 2 3 14 ~7                                            2    30      0.13 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 2 1 1 13 ~7                                          0    30      0.15 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 2 2 2 7 16 ~7                                        5    30      0.18 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 3 3 5 4 9 24 ~12                                     8    32      0.25 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 2 2 1 17 ~17                                   0    32      0.27 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 2 2 1 1 16 ~17                                 0    32      0.28 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 3 4 1 1 6 37 ~17                               8    60      0.38 sec  T/O =  0  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: Timing out on output 0 in frame 16 (retrying in next anytime pass).
+SBY  5:09:12 [psmall_s1] engine_0: 16 : 0 1 1 1 3 2 5 7 7 9 10 13 13 4 1 8 40 ~17                           25    71      0.49 sec  T/O =  1  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 16 : 0 1 1 1 3 2 5 7 7 9 10 13 13 9 7 12 51 ~17                          20    71      0.53 sec  T/O =  1  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 3 3 3 6 3 3 3 3 23 ~44                             0    71      0.57 sec  T/O =  1  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 2 2 5 5 7 6 4 5 4 3 9 19 ~44                          21    77      0.64 sec  T/O =  1  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: Timing out on output 3 in frame 18 (retrying in next anytime pass).
+SBY  5:09:12 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 2 2 5 5 7 6 4 5 4 3 9 19 ~44                           0    77      0.64 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 4 4 6 4 4 3 3 3 5 3 20 ~44                         0    77      0.67 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 4 4 6 4 4 3 3 3 5 3 4 16 ~44                       0    77      0.68 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 4 4 6 4 4 3 4 4 9 4 5 10 21 ~44                   12    80      0.72 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 4 4 6 4 4 3 3 3 2 2 2 3 6 -3 ~58           0    80      0.76 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 4 4 6 6 7 7 7 7 4 4 3 5 10 12 7 ~58               21    80      0.85 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 24 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 3 4 2 ~52                0    80      0.89 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 25 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 7 11 8 13 15 ~52          11    82      0.96 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 26 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 4 6 -1 ~64             1    82      0.99 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 27 : ... 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 4 6 12 -3 ~62      3    82      1.03 sec  T/O =  2  PRV =  0
+SBY  5:09:12 [psmall_s1] engine_0: 28 : ... 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 4 6 6 8 -5 ~62       3    82      1.06 sec  T/O =  2  PRV =  0
+SBY  5:09:13 [psmall_s1] engine_0: 29 : ... 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 6 9 8 8 11 -3 ~63      7    82      1.12 sec  T/O =  2  PRV =  0
+SBY  5:09:13 [psmall_s1] engine_0: Timing out on output 1 in frame 29 (retrying in next anytime pass).
+SBY  5:09:13 [psmall_s1] engine_0: 29 : ... 1 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 6 9 8 8 11 -3 ~63      0    82      1.12 sec  T/O =  3  PRV =  0
+SBY  5:09:13 [psmall_s1] engine_0: 30 : ... 1 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 4 6 5 5 6 9 -20 ~71       1    82      1.16 sec  T/O =  3  PRV =  0
+SBY  5:09:13 [psmall_s1] engine_0: Proved output 2 in frame 30.
+SBY  5:09:13 [psmall_s1] engine_0: 31 : ... 4 4 4 4 5 4 4 4 3 3 3 5 4 4 5 4 6 5 5 6 9 0 -21 ~67       0    82      1.19 sec  T/O =  3  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:13 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:13 [psmall_s1] engine_0: 1 : 0 82 ~67                                                             0     0      0.06 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 2 : 0 1 81 ~67                                                           0     0      0.06 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 3 : 0 1 1 80 ~67                                                         0     0      0.06 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 4 : 0 1 1 1 79 ~67                                                       0     0      0.06 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 5 : 0 1 1 1 1 78 ~67                                                     0     0      0.07 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 77 ~67                                                   0     0      0.07 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 76 ~67                                                 0     0      0.07 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 75 ~67                                               0     0      0.08 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 74 ~67                                             0     0      0.08 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 4 70 ~67                                           0     0      0.08 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 4 4 66 ~67                                         0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 4 4 4 62 ~67                                       0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 4 4 4 4 58 ~67                                     0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 53 ~67                                   0     0      0.10 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 49 ~67                                 0     0      0.10 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 45 ~67                               0     0      0.11 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 41 ~67                             0     0      0.12 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 38 ~67                           0     0      0.12 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 35 ~67                         0     0      0.13 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 32 ~67                       0     0      0.14 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 4 4 4 3 3 3 5 27 ~67                     0     0      0.15 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 8 8 5 5 5 3 5 4 58 ~67                  15    45      0.34 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 11 10 5 5 5 3 5 4 62 ~67                15    49      0.36 sec  T/O =  0  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: Timing out on output 0 in frame 22 (retrying in next anytime pass).
+SBY  5:09:13 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 11 10 5 5 5 3 5 4 62 ~67                 0    49      0.36 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 4 4 4 4 5 11 10 4 3 3 3 5 4 4 18 ~106              0    49      0.42 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 24 : 0 1 1 1 1 1 1 3 3 6 6 10 6 6 12 11 4 3 3 3 7 9 7 6 26 ~106          24    65      0.53 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 24 : 0 1 1 1 1 1 1 3 3 6 6 10 6 6 13 12 5 4 4 5 8 11 9 9 40 ~106         15    65      0.57 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 25 : 0 1 1 1 1 1 1 1 1 3 3 4 3 5 10 11 4 3 3 3 3 3 7 4 4 17 ~124          0    65      0.62 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 2 2 4 4 7 5 5 11 11 4 3 3 3 3 3 9 6 5 6 24 ~124     22    71      0.71 sec  T/O =  1  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: Timing out on output 3 in frame 26 (retrying in next anytime pass).
+SBY  5:09:13 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 2 2 4 4 7 5 5 11 11 4 3 3 3 3 3 9 6 5 6 24 ~124      0    71      0.71 sec  T/O =  2  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 27 : ... 1 1 3 3 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 14 -34 ~130       0    71      0.76 sec  T/O =  2  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 28 : ... 1 3 3 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 14 7 -41 ~130       0    71      0.78 sec  T/O =  2  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 29 : ... 3 3 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 14 7 8 -50 ~130       0    71      0.81 sec  T/O =  2  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 30 : ... 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 15 11 11 17 -49 ~130     12    81      0.87 sec  T/O =  2  PRV =  1
+SBY  5:09:13 [psmall_s1] engine_0: 31 : ... 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 7 3 3 9 11 -41 ~106       2    81      0.91 sec  T/O =  2  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 32 : ... 4 3 5 11 11 5 4 3 3 3 3 8 4 4 5 7 3 3 9 5 5 -44 ~106      0    81      0.95 sec  T/O =  2  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 33 : ... 3 5 11 11 5 4 3 3 3 3 8 4 4 5 7 3 3 9 5 5 5 -49 ~106      0    81      0.97 sec  T/O =  2  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 34 : ... 13 6 5 3 3 3 3 10 6 5 6 8 4 5 11 8 15 13 20 -40 ~106     28    81      1.14 sec  T/O =  2  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 35 : ... 12 6 5 3 3 3 3 9 4 4 5 7 3 3 9 4 4 6 11 12 -54 ~118      13    81      1.22 sec  T/O =  2  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: Timing out on output 1 in frame 35 (retrying in next anytime pass).
+SBY  5:09:14 [psmall_s1] engine_0: 35 : ... 12 6 5 3 3 3 3 9 4 4 5 7 3 3 9 4 4 6 11 12 -54 ~118       0    81      1.22 sec  T/O =  3  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 36 : ... 12 6 5 3 3 3 3 9 4 4 5 7 3 3 9 4 4 4 5 7 7 -59 ~122       0    81      1.26 sec  T/O =  3  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: All outputs solved or timed out in frame 36.
+SBY  5:09:14 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:14 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:14 [psmall_s1] engine_0: 1 : 0 90 ~120                                                            0     0      0.08 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 2 : 0 1 89 ~120                                                          0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 3 : 0 1 1 88 ~120                                                        0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 4 : 0 1 1 1 87 ~120                                                      0     0      0.09 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 5 : 0 1 1 1 1 86 ~120                                                    0     0      0.10 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 85 ~120                                                  0     0      0.10 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 84 ~120                                                0     0      0.10 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 83 ~120                                              0     0      0.11 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 82 ~120                                            0     0      0.11 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 3 79 ~120                                          0     0      0.11 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 3 3 76 ~120                                        0     0      0.11 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 3 3 4 72 ~120                                      0     0      0.12 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 3 3 4 3 69 ~120                                    0     0      0.12 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 63 ~120                                  0     0      0.12 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 51 ~120                               0     0      0.13 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 39 ~120                            0     0      0.14 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 33 ~120                          0     0      0.15 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 28 ~120                        0     0      0.16 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 3 25 ~120                      0     0      0.17 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 3 3 22 ~120                    0     0      0.18 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 3 3 3 19 ~120                  0     0      0.19 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 3 3 3 3 16 ~120                0     0      0.21 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 3 3 4 3 6 12 12 6 5 3 3 3 3 9 7 ~120               0     0      0.22 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 24 : 0 1 1 1 1 1 1 2 2 4 4 8 8 11 22 20 9 7 6 5 5 3 9 5 8 ~120           27    26      0.38 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 3 3 5 4 8 8 11 23 24 14 12 11 11 10 9 9 5 9 ~120      35    33      0.50 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 24 : ... 1 1 1 1 6 6 8 8 17 20 23 38 30 14 12 11 11 10 9 9 5 12 ~120     56    45      0.64 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: 24 : ... 1 1 1 1 6 6 8 8 17 20 23 38 30 14 12 11 11 10 9 9 5 12 ~120      0    45      0.64 sec  T/O =  0  PRV =  1
+SBY  5:09:14 [psmall_s1] engine_0: Timing out on output 0 in frame 24 (retrying in next anytime pass).
+SBY  5:09:14 [psmall_s1] engine_0: 24 : ... 1 1 1 1 6 6 8 8 17 20 23 38 30 14 12 11 11 10 9 9 5 12 ~120      0    45      0.64 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 4 4 4 3 10 17 17 10 5 3 7 9 3 15 6 6 10 ~127       0    45      0.73 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 1 1 4 4 7 7 13 15 20 29 24 12 8 5 11 11 6 19 9 9 8 17 ~127      36    65      0.97 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 1 1 6 6 9 9 22 27 36 47 30 12 8 5 11 11 6 19 9 9 8 19 ~127      55    78      1.03 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 1 9 9 12 12 31 39 48 63 36 12 8 5 11 11 6 19 9 9 8 22 ~127      78    90      1.10 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 10 10 13 13 34 43 52 69 54 29 8 5 11 11 6 19 9 9 8 23 ~127     118   127      1.15 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 11 11 14 14 35 43 52 69 56 29 8 5 11 11 6 19 9 9 8 24 ~127     125   128      1.16 sec  T/O =  1  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: Timing out on output 3 in frame 26 (retrying in next anytime pass).
+SBY  5:09:15 [psmall_s1] engine_0: 26 : ... 11 11 14 14 35 43 52 69 56 29 8 5 11 11 6 19 9 9 8 24 ~127       0   128      1.16 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 27 : ... 1 1 1 1 3 3 3 3 21 17 33 37 6 3 18 29 3 16 6 6 5 27 20 ~133      0   128      1.26 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 28 : ... 1 1 1 3 3 3 3 21 17 33 37 5 3 18 29 3 16 6 6 5 26 21 -1 ~133       0   128      1.32 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 29 : ... 3 21 17 33 37 5 3 18 29 3 16 6 6 5 26 21 20 -21 ~133      0   128      1.37 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 30 : ... 17 33 37 5 3 18 29 3 16 6 6 5 26 21 20 11 -33 ~133        0   128      1.42 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 31 : ... 17 33 37 5 3 18 29 3 16 6 6 5 26 21 20 11 4 -37 ~133      0   128      1.47 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 32 : ... 33 37 5 3 18 29 3 16 6 6 5 26 21 20 11 4 5 -42 ~133       0   128      1.50 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 33 : ... 37 5 3 18 29 3 16 6 6 5 26 21 20 11 4 5 4 -46 ~133        0   128      1.55 sec  T/O =  2  PRV =  1
+SBY  5:09:15 [psmall_s1] engine_0: 34 : ... 37 5 3 18 29 3 16 6 6 5 26 21 20 11 4 5 4 5 -51 ~133      0   128      1.59 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 35 : ... 3 18 29 3 16 6 6 5 26 21 20 11 5 7 6 11 11 -50 ~133      16   135      1.66 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 36 : ... 29 3 16 6 6 5 26 21 21 13 6 13 11 9 11 16 -56 ~139       21   139      1.80 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 36 : ... 29 3 16 6 6 5 26 21 21 13 6 13 11 9 11 17 -30 ~139        2   141      1.83 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 37 : ... 18 29 3 16 6 6 5 26 20 19 12 4 3 4 4 3 5 15 -40 ~150      1   141      1.91 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 38 : ... 29 3 16 6 6 5 26 20 19 12 4 3 4 3 3 4 13 5 -45 ~150       0   141      1.97 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 39 : ... 3 16 6 6 5 26 20 19 12 4 3 4 3 3 4 13 6 19 -45 ~150       4   141      2.03 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 40 : ... 16 6 6 5 26 20 19 12 4 3 4 3 3 4 14 6 9 17 -44 ~150      12   141      2.13 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 41 : ... 6 6 5 26 20 19 12 5 5 5 4 5 4 12 6 7 9 19 -40 ~151       18   141      2.26 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 42 : ... 6 6 5 26 20 19 12 4 2 3 2 2 3 11 4 5 5 2 3 -59 ~169       0   141      2.31 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 43 : ... 5 26 20 20 13 6 4 6 5 5 5 17 8 12 7 6 8 13 -61 ~169      28   141      2.44 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 43 : ... 26 20 20 13 6 4 6 5 5 5 17 8 12 10 9 12 15 -61 ~169      21   141      2.46 sec  T/O =  2  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: Timing out on output 1 in frame 43 (retrying in next anytime pass).
+SBY  5:09:16 [psmall_s1] engine_0: 43 : ... 26 20 20 13 6 4 6 5 5 5 17 8 12 10 9 12 15 -61 ~169       0   141      2.46 sec  T/O =  3  PRV =  1
+SBY  5:09:16 [psmall_s1] engine_0: 44 : ... 6 5 26 19 18 12 3 1 2 1 1 2 6 4 1 0 0 0 0 0 -45 ~171      0   141      2.51 sec  T/O =  3  PRV =  1
+SBY  5:09:17 [psmall_s1] engine_0: All outputs solved or timed out in frame 44.
+SBY  5:09:17 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:17 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:17 [psmall_s1] engine_0: Proved output 1 in frame 0.
+SBY  5:09:17 [psmall_s1] engine_0: 1 : 0 185 ~193                                                           0     0      0.17 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 2 : 0 1 184 ~193                                                         0     0      0.17 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 3 : 0 1 1 183 ~193                                                       0     0      0.17 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 4 : 0 1 1 1 182 ~193                                                     0     0      0.17 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 5 : 0 1 1 1 1 181 ~193                                                   0     0      0.17 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 180 ~193                                                 0     0      0.18 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 179 ~193                                               0     0      0.18 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 178 ~193                                             0     0      0.18 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 177 ~193                                           0     0      0.18 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 176 ~193                                         0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 175 ~193                                       0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 174 ~193                                     0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 173 ~193                                   0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 168 ~193                                 0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 163 ~193                               0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 131 ~193                            0     0      0.21 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 96 ~193                          0     0      0.23 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 91 ~193                        0     0      0.24 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 3 88 ~193                      0     0      0.26 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 3 16 72 ~193                   0     0      0.28 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 3 16 29 43 ~193                0     0      0.30 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 3 16 29 3 40 ~193              0     0      0.32 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 23 : 0 1 1 1 1 1 1 1 1 1 1 1 1 5 5 32 35 5 3 16 29 3 9 31 ~193            0     0      0.34 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 3 3 2 2 4 5 9 10 37 40 10 8 21 33 6 9 6 27 ~193     28    21      0.50 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 1 1 1 5 5 8 8 11 8 12 13 40 44 12 10 21 33 6 12 7 33 ~193     37    38      0.67 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 1 11 11 20 20 23 8 12 13 40 44 12 10 21 33 6 12 7 40 ~193     64    63      0.78 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 1 18 18 33 32 35 8 12 13 40 44 12 10 21 33 6 12 7 46 ~193     88    88      0.91 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 1 24 24 46 46 48 8 12 13 40 44 12 10 21 33 6 12 7 52 ~193    112   114      1.00 sec  T/O =  0  PRV =  2
+SBY  5:09:17 [psmall_s1] engine_0: 24 : ... 1 27 27 52 52 56 57 13 13 40 44 12 10 21 33 6 12 7 55 ~193     124   126      1.10 sec  T/O =  0  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 24 : ... 1 27 27 52 52 56 57 54 13 40 44 12 10 21 33 6 12 7 55 ~193     122   126      1.16 sec  T/O =  0  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: Timing out on output 0 in frame 24 (retrying in next anytime pass).
+SBY  5:09:18 [psmall_s1] engine_0: 24 : ... 1 27 27 52 52 56 57 54 13 40 44 12 10 21 33 6 12 7 55 ~193       0   126      1.16 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 25 : ... 1 1 1 1 13 13 14 13 33 32 56 39 6 4 18 32 4 14 7 9 23 ~210       0   126      1.31 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 1 4 4 16 16 23 24 40 41 60 39 6 4 18 32 4 13 7 7 5 21 ~210      36   132      1.47 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 1 7 7 19 19 32 37 52 56 66 39 6 4 18 32 4 13 7 7 5 24 ~210      57   135      1.55 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 10 10 22 22 41 49 65 71 72 39 6 4 18 32 4 13 7 7 5 27 ~210      78   138      1.60 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 13 13 25 25 50 61 78 86 78 39 6 4 18 32 4 13 7 7 5 30 ~210      99   141      1.64 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 13 25 25 50 61 80 91 105 99 11 4 18 32 4 13 7 7 5 30 ~210       97   142      1.74 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 13 25 25 50 61 80 91 105 99 55 58 18 32 4 13 7 7 5 30 ~210      96   142      1.84 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 13 25 25 50 61 80 91 105 99 55 64 42 32 6 29 23 7 5 31 ~210    128   176      1.91 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 25 25 50 61 80 91 106 100 57 66 82 60 16 29 23 7 5 31 ~210     142   176      1.99 sec  T/O =  1  PRV =  2
+SBY  5:09:18 [psmall_s1] engine_0: 26 : ... 25 25 50 61 80 91 106 100 57 66 82 94 67 44 23 7 5 31 ~210     140   176      2.05 sec  T/O =  1  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 26 : ... 25 25 50 61 80 91 106 100 57 66 82 94 70 112 42 7 5 31 ~210    148   176      2.13 sec  T/O =  1  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 26 : ... 25 50 61 80 91 106 100 57 66 82 94 79 130 60 16 5 31 ~210      175   176      2.19 sec  T/O =  1  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: Timing out on output 3 in frame 26 (retrying in next anytime pass).
+SBY  5:09:19 [psmall_s1] engine_0: 26 : ... 25 50 61 80 91 106 100 57 66 82 94 79 130 60 16 5 31 ~210        0   176      2.19 sec  T/O =  2  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 27 : ... 1 1 1 1 2 2 3 2 44 40 67 51 7 4 31 8 4 54 65 8 6 62 55 ~222      0   176      2.31 sec  T/O =  2  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: All outputs solved or timed out in frame 27.
+SBY  5:09:19 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:19 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:19 [psmall_s1] engine_0: 1 : 0 494 ~222                                                           0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 2 : 0 1 493 ~222                                                         0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 3 : 0 1 1 492 ~222                                                       0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 4 : 0 1 1 1 491 ~222                                                     0     0      0.19 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 5 : 0 1 1 1 1 490 ~222                                                   0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 489 ~222                                                 0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 488 ~222                                               0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 487 ~222                                             0     0      0.20 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 486 ~222                                           0     0      0.21 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 2 484 ~222                                         0     0      0.21 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 2 2 482 ~222                                       0     0      0.21 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 2 2 3 479 ~222                                     0     0      0.22 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 2 2 3 2 477 ~222                                   0     0      0.22 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 444 ~222                                0     0      0.23 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 413 ~222                             0     0      0.24 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 355 ~222                          0     0      0.26 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 304 ~222                       0     0      0.28 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 297 ~222                     0     0      0.31 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 4 293 ~222                   0     0      0.34 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 4 31 262 ~222                0     0      0.37 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 4 31 8 254 ~222              0     0      0.42 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 4 31 8 4 250 ~222            0     0      0.45 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 2 2 3 2 33 31 58 51 7 4 31 8 4 54 196 ~222       0     0      0.49 sec  T/O =  0  PRV =  2
+SBY  5:09:19 [psmall_s1] engine_0: 24 : ... 1 1 1 1 2 2 3 3 6 6 37 36 63 56 13 9 37 13 7 55 65 132 ~222     21    17      0.68 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 1 1 4 4 6 6 11 10 41 41 68 61 19 14 41 14 7 56 65 134 ~222      41    31      0.82 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 1 1 4 4 6 6 12 14 46 46 75 70 24 18 42 16 9 59 65 137 ~222      44    36      0.97 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 1 6 6 10 10 18 20 52 52 81 78 28 22 42 16 9 62 67 142 ~222      47    45      1.10 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 3 8 8 11 11 18 20 52 52 81 78 28 24 44 16 9 63 67 150 ~222      54    60      1.20 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 3 9 11 15 16 23 24 56 55 84 79 29 27 47 16 9 63 67 153 ~222     54    64      1.34 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 11 13 18 20 29 30 62 61 90 86 34 31 50 17 10 64 67 155 ~222     59    67      1.49 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 14 15 20 22 30 32 64 61 90 86 34 32 50 17 10 65 68 157 ~222     67    71      1.57 sec  T/O =  0  PRV =  2
+SBY  5:09:20 [psmall_s1] engine_0: 24 : ... 14 15 20 22 32 35 66 65 93 89 42 40 53 18 10 65 68 158 ~222     56    77      1.69 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 24 : ... 14 15 20 22 32 36 66 65 93 91 45 43 54 23 15 67 70 160 ~222     60    80      1.79 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 24 : ... 14 15 20 22 32 36 66 65 93 91 45 49 57 26 16 69 78 181 ~222     13    91      1.96 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 24 : ... 14 15 20 22 32 36 66 65 93 91 45 51 58 28 16 69 79 194 ~222     16    94      2.01 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 2 3 3 3 40 39 59 90 24 20 77 66 8 156 ~269       0    94      2.26 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 2 2 2 3 40 39 59 90 24 20 77 66 6 4 147 ~269       0    94      2.36 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 2 2 2 3 40 39 59 90 24 20 77 66 6 4 4 141 ~269       0    94      2.46 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: 28 : ... 1 1 1 1 2 2 2 3 40 39 59 90 24 20 78 66 7 14 13 17 130 ~269     17    94      2.66 sec  T/O =  0  PRV =  2
+SBY  5:09:21 [psmall_s1] engine_0: Timing out on output 0 in frame 28 (retrying in next anytime pass).
+SBY  5:09:21 [psmall_s1] engine_0: 28 : ... 1 1 1 1 2 2 2 3 40 39 59 90 24 20 78 66 7 14 13 17 130 ~269      0    94      2.66 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 29 : ... 1 1 1 2 2 2 3 40 39 59 90 24 20 77 66 6 13 13 4 1 131 ~265       0    94      2.83 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 30 : ... 1 1 2 2 2 3 40 39 59 90 24 20 77 66 6 13 13 4 1 12 118 ~265      0    94      2.90 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 31 : ... 1 2 2 2 3 40 39 59 90 24 20 77 66 6 13 13 4 1 12 9 108 ~265      0    94      2.98 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 32 : ... 2 2 2 3 40 39 59 90 24 20 77 66 6 13 13 4 1 12 9 8 99 ~265       0    94      3.05 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 33 : ... 2 3 40 39 59 90 24 20 77 68 7 13 13 4 1 29 26 8 3 102 ~265      46   132      3.19 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 33 : ... 2 3 40 39 59 90 24 20 77 68 7 13 13 4 1 30 30 9 4 156 ~265      48   167      3.24 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 33 : ... 2 3 41 40 60 91 25 20 77 68 7 13 13 4 1 39 38 9 4 185 ~265      34   180      3.33 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 33 : ... 2 3 41 40 60 91 25 20 77 68 7 13 13 4 1 51 51 9 4 197 ~265      59   195      3.41 sec  T/O =  1  PRV =  2
+SBY  5:09:22 [psmall_s1] engine_0: 33 : ... 3 42 42 63 94 27 21 81 75 16 17 16 5 2 75 77 33 40 362 ~265     66   210      3.76 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 34 : ... 3 42 40 61 92 22 18 75 16 8 7 7 3 1 55 7 12 12 202 180 ~293      3   210      3.97 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 35 : ... 40 61 92 22 18 75 16 8 7 7 3 1 53 7 12 12 163 167 41 ~295        3   210      4.14 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 36 : ... 22 18 75 16 8 7 7 3 1 53 6 9 8 148 158 93 -8 ~295       10   212      4.31 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 36 : ... 40 61 92 22 18 75 16 8 7 7 3 1 53 6 9 8 148 159 118 23 ~295     31   212      4.38 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 36 : ... 61 92 22 18 75 16 8 7 7 3 1 53 6 9 8 148 161 175 104 ~295        7   213      4.47 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 37 : ... 61 92 22 18 75 16 8 7 7 3 1 53 5 8 7 63 61 61 124 70 ~357        0   213      4.62 sec  T/O =  1  PRV =  2
+SBY  5:09:23 [psmall_s1] engine_0: 38 : ... 18 75 16 8 7 7 3 1 53 5 8 7 63 61 61 123 92 -22 ~357      0   213      4.71 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 39 : ... 75 16 8 7 7 3 1 53 5 8 7 63 62 63 128 99 68 -70 ~357     16   214      4.85 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 39 : ... 16 8 7 7 3 1 53 5 8 7 63 62 66 134 111 74 -48 ~357       16   217      4.90 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 16 8 7 7 3 1 53 4 5 3 55 53 55 119 92 58 28 -53 ~338     16   218      5.08 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 8 7 7 3 1 53 4 5 3 55 53 59 123 103 62 32 -41 ~338       16   222      5.13 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 8 7 7 3 1 53 4 5 3 55 53 62 126 112 65 35 -25 ~338       16   225      5.17 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 8 7 7 3 1 53 4 5 3 55 53 66 130 124 68 38 -13 ~338       16   229      5.22 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 18 75 16 8 7 7 3 1 53 4 5 3 55 53 69 133 133 72 42 3 ~338       16   232      5.26 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 18 75 16 8 7 7 3 1 53 4 5 3 55 53 73 137 143 75 45 15 ~338      16   236      5.30 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 40 : ... 18 75 16 8 7 7 3 1 53 4 5 3 55 53 74 138 151 78 52 36 ~338      16   237      5.34 sec  T/O =  1  PRV =  2
+SBY  5:09:24 [psmall_s1] engine_0: 41 : ... 18 75 16 8 7 7 3 1 53 4 5 3 34 32 34 96 60 32 19 17 10 ~441     18   238      5.53 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 42 : ... 7 7 3 1 53 4 5 3 33 30 30 94 68 43 40 32 39 -36 ~553     18   239      5.84 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 43 : ... 8 7 7 3 1 53 4 5 3 31 28 26 81 34 2 1 1 1 2 -71 ~636      0   239      5.97 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 44 : ... 7 7 3 1 53 4 5 3 31 28 26 81 34 2 1 1 1 2 1 -73 ~636      0   239      6.03 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 45 : ... 7 3 1 53 4 5 3 31 28 26 81 34 2 1 1 1 2 1 1 -74 ~636      0   239      6.08 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 46 : ... 3 1 53 4 5 3 31 28 28 83 36 5 4 3 4 5 3 3 4 -61 ~636     18   240      6.19 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: 47 : ... 1 53 4 5 3 30 27 25 79 31 0 0 0 0 0 0 0 0 0 -120 ~696      0   240      6.31 sec  T/O =  1  PRV =  2
+SBY  5:09:25 [psmall_s1] engine_0: Proved output 3 in frame 4 (converged).
+SBY  5:09:25 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:25 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:25 [psmall_s1] engine_0: 1 : 0 385 ~706                                                           0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 2 : 0 1 384 ~706                                                         0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 3 : 0 1 1 383 ~706                                                       0     0      0.36 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 4 : 0 1 1 1 382 ~706                                                     0     0      0.36 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 5 : 0 1 1 1 1 381 ~706                                                   0     0      0.37 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 380 ~706                                                 0     0      0.37 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 379 ~706                                               0     0      0.38 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 378 ~706                                             0     0      0.38 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 377 ~706                                           0     0      0.38 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 376 ~706                                         0     0      0.39 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 375 ~706                                       0     0      0.39 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 374 ~706                                     0     0      0.40 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 373 ~706                                   0     0      0.40 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 371 ~706                                 0     0      0.41 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 369 ~706                               0     0      0.42 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 366 ~706                             0     0      0.42 sec  T/O =  0  PRV =  3
+SBY  5:09:25 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 326 ~706                          0     0      0.44 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 287 ~706                       0     0      0.45 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 249 ~706                    0     0      0.48 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 188 ~706                 0     0      0.51 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 168 ~706              0     0      0.53 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 150 ~706           0     0      0.56 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 105 ~706      0     0      0.60 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 89 ~706      0     0      0.65 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 81 ~706      0     0      0.70 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 4 77 ~706      0     0      0.74 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 4 7 70 ~706      0     0      0.78 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 4 7 3 67 ~706      0     0      0.84 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 29 : ... 1 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 4 7 3 1 66 ~706      0     0      0.89 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 30 : ... 1 1 1 1 1 2 2 3 40 39 38 61 20 18 45 16 8 4 7 3 1 3 63 ~706      0     0      0.93 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 31 : ... 2 2 2 4 4 5 42 41 40 63 22 24 51 18 10 7 10 4 1 3 4 59 ~706     26    19      1.12 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 31 : ... 3 4 3 6 6 7 44 43 41 64 22 24 51 18 10 8 11 4 1 3 4 63 ~706     31    25      1.19 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 31 : ... 6 11 10 11 47 46 43 66 24 26 53 20 12 11 12 4 1 3 4 66 ~706     27    29      1.28 sec  T/O =  0  PRV =  3
+SBY  5:09:26 [psmall_s1] engine_0: 31 : ... 6 11 10 11 47 46 43 66 26 29 56 23 15 15 17 6 1 3 4 68 ~706     35    34      1.40 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 6 11 10 11 47 46 43 66 26 30 57 25 17 15 17 6 1 3 4 72 ~706     39    41      1.47 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 6 11 10 11 47 46 43 66 26 35 66 30 20 15 17 6 1 3 4 76 ~706     47    46      1.60 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 6 11 10 11 47 46 43 66 26 37 72 34 22 15 17 6 1 3 4 82 ~706     53    54      1.70 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 7 12 10 11 47 46 43 66 26 38 76 37 23 15 17 6 1 3 4 84 ~706     58    55      1.76 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 7 12 10 11 47 46 43 66 26 38 76 39 25 15 17 6 1 3 4 87 ~706     30    59      1.82 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 8 13 11 15 49 47 46 69 28 38 76 40 26 15 17 6 1 3 4 91 ~706     33    64      1.94 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 9 14 11 15 49 47 46 69 28 42 79 43 28 17 20 8 1 3 4 94 ~706     31    65      2.06 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 17 14 16 49 47 46 69 28 42 79 43 28 17 20 8 1 3 4 99 ~706       33    70      2.13 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 19 16 18 51 49 48 71 30 44 82 46 30 19 22 9 1 3 4 101 ~706      35    73      2.23 sec  T/O =  0  PRV =  3
+SBY  5:09:27 [psmall_s1] engine_0: 31 : ... 20 19 19 52 52 51 73 32 47 87 51 32 21 24 10 1 3 4 101 ~706     40    74      2.36 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 21 21 53 54 53 75 33 48 87 51 32 21 26 15 12 4 4 104 ~706       39    84      2.53 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 21 21 53 54 53 75 33 49 90 53 33 21 26 16 17 13 19 121 ~706     17    90      2.78 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 23 22 55 56 55 78 35 51 92 55 35 23 30 19 22 15 21 127 ~706     32    92      2.94 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 24 24 57 58 58 81 38 53 93 56 36 24 31 20 23 16 22 128 ~706     30    92      3.04 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 24 25 62 63 61 84 40 55 96 59 38 26 33 22 24 16 22 129 ~706     30    92      3.14 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 26 26 63 65 63 86 43 58 99 64 44 28 35 23 24 16 22 129 ~706     38    92      3.26 sec  T/O =  0  PRV =  3
+SBY  5:09:28 [psmall_s1] engine_0: 31 : ... 27 64 67 65 90 44 59 101 65 44 29 35 23 24 16 22 133 ~706       39    97      3.35 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 27 64 67 65 90 45 61 102 73 51 33 36 23 24 16 22 135 ~706       39    98      3.48 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 27 64 67 65 90 45 61 102 74 57 45 44 24 24 16 22 136 ~706       46   100      3.64 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 27 64 67 65 90 45 61 102 75 60 47 46 25 25 16 22 140 ~706       55   103      3.73 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 29 66 69 67 92 47 63 104 81 67 51 49 26 25 16 22 140 ~706       38   106      3.85 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 31 68 71 69 94 49 65 106 83 69 53 51 27 25 16 22 140 ~706       47   109      3.93 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 33 70 73 71 97 54 71 109 85 70 53 51 27 25 16 22 146 ~706       42   111      4.02 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 34 71 74 72 98 55 72 109 85 71 55 58 36 30 16 22 148 ~706       48   117      4.18 sec  T/O =  0  PRV =  3
+SBY  5:09:29 [psmall_s1] engine_0: Timing out on output 0 in frame 31 (retrying in next anytime pass).
+SBY  5:09:29 [psmall_s1] engine_0: 31 : ... 34 71 74 72 98 55 72 109 85 71 55 58 36 30 16 22 148 ~706        0   117      4.18 sec  T/O =  1  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 32 : ... 1 3 2 5 40 38 45 59 17 45 46 34 28 27 13 12 4 12 9 138 ~774      0   117      4.44 sec  T/O =  1  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: All outputs solved or timed out in frame 32.
+SBY  5:09:30 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:30 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:30 [psmall_s1] engine_0: 1 : 0 451 ~825                                                           0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 2 : 0 1 450 ~825                                                         0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 3 : 0 1 1 449 ~825                                                       0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 4 : 0 1 1 1 448 ~825                                                     0     0      0.35 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 5 : 0 1 1 1 1 447 ~825                                                   0     0      0.36 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 446 ~825                                                 0     0      0.36 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 445 ~825                                               0     0      0.37 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 444 ~825                                             0     0      0.37 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 443 ~825                                           0     0      0.37 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 442 ~825                                         0     0      0.38 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 441 ~825                                       0     0      0.38 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 440 ~825                                     0     0      0.39 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 439 ~825                                   0     0      0.39 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 438 ~825                                 0     0      0.40 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 437 ~825                               0     0      0.40 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 435 ~825                             0     0      0.41 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 431 ~825                           0     0      0.42 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 391 ~825                        0     0      0.43 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 353 ~825                     0     0      0.45 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 308 ~825                  0     0      0.47 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 249 ~825               0     0      0.50 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 232 ~825            0     0      0.53 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 187 ~825       0     0      0.58 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 160 ~825      0     0      0.62 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 141 ~825       0     0      0.68 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 123 ~825      0     0      0.73 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 24 99 ~825      0     0      0.79 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 24 9 90 ~825      0     0      0.85 sec  T/O =  0  PRV =  3
+SBY  5:09:30 [psmall_s1] engine_0: 29 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 24 9 7 83 ~825      0     0      0.91 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 30 : ... 1 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 24 9 7 2 81 ~825      0     0      0.96 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 31 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 27 18 18 24 9 7 2 4 77 ~825      0     0      1.03 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 1 1 1 1 2 4 40 38 45 59 17 45 27 19 21 26 9 8 3 6 8 73 ~825     28    35      1.19 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 1 1 1 1 2 4 40 38 45 59 17 45 27 22 26 28 9 8 3 6 8 76 ~825     32    46      1.27 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 1 2 2 3 4 40 38 45 59 17 45 27 22 28 31 10 11 3 6 8 80 ~825     34    58      1.38 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 2 2 3 6 43 40 45 59 17 45 27 22 29 31 10 12 4 8 10 83 ~825      29    60      1.47 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 2 2 4 7 45 44 50 65 19 46 28 25 30 33 11 12 4 8 10 85 ~825      28    61      1.57 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 3 4 5 8 47 46 52 67 22 50 32 29 34 37 14 14 5 8 10 85 ~825      33    62      1.68 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 4 6 6 9 49 48 54 69 24 52 34 33 38 39 17 18 7 8 10 85 ~825      37    64      1.80 sec  T/O =  0  PRV =  3
+SBY  5:09:31 [psmall_s1] engine_0: 32 : ... 6 8 7 10 51 50 56 71 26 54 36 35 40 41 19 20 8 8 10 85 ~825     43    67      1.89 sec  T/O =  0  PRV =  3
+SBY  5:09:32 [psmall_s1] engine_0: 32 : ... 7 9 8 11 52 51 57 72 27 55 37 36 41 43 21 21 9 8 10 86 ~825     46    73      1.98 sec  T/O =  0  PRV =  3
+SBY  5:09:32 [psmall_s1] engine_0: 32 : ... 11 10 13 54 53 59 74 29 57 39 37 42 45 23 22 9 8 10 88 ~825     49    78      2.09 sec  T/O =  0  PRV =  3
+SBY  5:09:32 [psmall_s1] engine_0: 32 : ... 11 14 56 55 63 76 31 59 40 37 42 45 23 22 10 8 10 89 ~825       52    80      2.19 sec  T/O =  0  PRV =  3
+SBY  5:09:32 [psmall_s1] engine_0: 32 : ... 13 16 58 57 65 78 33 61 42 39 43 47 26 36 17 10 10 92 ~825      46    88      2.37 sec  T/O =  0  PRV =  3
+SBY  5:09:32 [psmall_s1] engine_0: 32 : ... 13 16 58 57 65 78 33 61 42 39 44 51 33 46 25 20 11 92 ~825      40    98      2.64 sec  T/O =  0  PRV =  3
+SBY  5:09:33 [psmall_s1] engine_0: 32 : ... 13 16 58 57 65 78 33 61 42 39 44 54 38 52 35 36 27 98 ~825      41   103      3.09 sec  T/O =  0  PRV =  3
+SBY  5:09:33 [psmall_s1] engine_0: 32 : ... 15 18 60 59 67 80 35 63 44 41 46 58 42 52 35 37 30 102 ~825     52   104      3.23 sec  T/O =  0  PRV =  3
+SBY  5:09:33 [psmall_s1] engine_0: 32 : ... 15 18 60 59 67 80 35 63 44 41 47 62 47 59 39 44 38 117 ~825     34   109      3.54 sec  T/O =  0  PRV =  3
+SBY  5:09:33 [psmall_s1] engine_0: 32 : ... 17 20 62 61 69 82 37 65 46 43 49 65 50 62 42 47 41 121 ~825     36   111      3.69 sec  T/O =  0  PRV =  3
+SBY  5:09:33 [psmall_s1] engine_0: 32 : ... 17 20 62 61 69 82 37 65 46 43 49 67 52 67 42 48 44 138 ~825     10   119      3.89 sec  T/O =  0  PRV =  3
+SBY  5:09:34 [psmall_s1] engine_0: 33 : ... 6 42 40 47 61 19 47 31 28 33 53 38 31 16 17 20 53 122 ~831      32   121      4.37 sec  T/O =  0  PRV =  3
+SBY  5:09:34 [psmall_s1] engine_0: 33 : ... 6 42 40 47 61 19 47 32 29 33 53 38 33 19 19 20 53 125 ~831      35   124      4.48 sec  T/O =  0  PRV =  3
+SBY  5:09:34 [psmall_s1] engine_0: 33 : ... 6 42 40 47 61 19 47 34 36 37 55 38 33 19 19 20 53 131 ~831      41   129      4.58 sec  T/O =  0  PRV =  3
+SBY  5:09:34 [psmall_s1] engine_0: 33 : ... 7 43 40 47 61 19 47 36 41 40 57 38 33 19 19 20 53 135 ~831      47   132      4.67 sec  T/O =  0  PRV =  3
+SBY  5:09:34 [psmall_s1] engine_0: 33 : ... 8 44 41 48 61 19 47 36 41 40 58 40 46 24 27 20 53 137 ~831      42   133      4.90 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 8 44 42 51 64 21 48 37 43 42 59 40 46 24 30 20 53 139 ~831      47   134      5.00 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 8 44 42 51 64 21 48 37 43 42 59 40 47 25 31 30 58 149 ~831      26   137      5.19 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 9 45 43 52 65 22 49 39 47 45 60 40 47 25 31 30 58 151 ~831      32   140      5.29 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 9 45 43 52 65 22 49 39 47 45 61 41 50 27 38 34 72 167 ~831      14   143      5.56 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 9 45 43 52 65 22 49 39 47 45 61 55 75 41 38 34 73 174 ~831      29   143      5.82 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 10 46 44 53 66 23 50 40 48 47 64 60 83 49 38 34 73 174 ~831     50   145      5.96 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 10 46 44 53 66 23 50 40 48 47 66 63 86 52 42 36 79 182 ~831     36   145      6.16 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 12 48 46 55 68 25 52 42 50 49 69 66 89 56 45 38 81 182 ~831     37   146      6.33 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 13 48 46 55 68 25 52 42 50 49 70 67 90 57 45 39 84 201 ~831     30   150      6.51 sec  T/O =  0  PRV =  3
+SBY  5:09:35 [psmall_s1] engine_0: 33 : ... 14 50 48 57 70 27 54 44 52 51 74 72 93 62 48 42 87 202 ~831     36   151      6.68 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 16 52 50 59 72 29 56 46 54 53 78 76 96 68 54 47 96 207 ~831     31   154      6.95 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 53 51 60 73 30 57 47 55 54 79 76 96 68 54 48 102 219 ~831       27   155      7.12 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 53 51 60 73 30 57 47 55 54 81 79 99 71 55 48 102 222 ~831       35   156      7.23 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 56 53 62 75 33 58 48 56 55 81 79 99 71 55 48 102 228 ~831       35   157      7.31 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 57 54 63 76 34 59 49 57 56 82 79 99 71 55 48 102 229 ~831       36   158      7.38 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 59 56 65 78 36 61 50 59 58 82 79 99 71 55 48 102 235 ~831       37   159      7.47 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 61 58 67 80 38 63 52 62 62 94 88 100 71 55 48 102 235 ~831      36   162      7.61 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 61 58 67 80 38 63 52 64 67 108 96 105 73 55 48 102 235 ~831     38   163      7.78 sec  T/O =  0  PRV =  3
+SBY  5:09:36 [psmall_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY  5:09:36 [psmall_s1] engine_0: 33 : ... 61 58 67 80 38 63 52 64 67 108 96 105 73 55 48 102 235 ~831      0   163      7.78 sec  T/O =  1  PRV =  3
+SBY  5:09:37 [psmall_s1] engine_0: 34 : ... 40 38 45 59 17 45 35 45 49 85 57 49 26 34 28 74 79 141 ~903      0   163      8.18 sec  T/O =  1  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY  5:09:38 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:38 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:38 [psmall_s1] engine_0: 1 : 0 721 ~929                                                           0     0      0.65 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 2 : 0 1 720 ~929                                                         0     0      0.66 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 3 : 0 1 1 719 ~929                                                       0     0      0.66 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 4 : 0 1 1 1 718 ~929                                                     0     0      0.66 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 5 : 0 1 1 1 1 717 ~929                                                   0     0      0.67 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 716 ~929                                                 0     0      0.67 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 715 ~929                                               0     0      0.68 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 714 ~929                                             0     0      0.68 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 713 ~929                                           0     0      0.69 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 712 ~929                                         0     0      0.69 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 711 ~929                                       0     0      0.70 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 710 ~929                                     0     0      0.71 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 709 ~929                                   0     0      0.71 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 708 ~929                                 0     0      0.72 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 707 ~929                               0     0      0.72 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 705 ~929                             0     0      0.73 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 701 ~929                           0     0      0.74 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 661 ~929                        0     0      0.75 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 623 ~929                     0     0      0.77 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 578 ~929                  0     0      0.80 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 519 ~929               0     0      0.83 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 502 ~929            0     0      0.85 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 457 ~929       0     0      0.89 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23 434 ~929      0     0      0.93 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23 21 413 ~929       0     0      0.99 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23 21 33 380 ~929      0     0      1.06 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23 21 33 57 323 ~929       0     0      1.12 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23 21 33 57 52 271 ~929      0     0      1.19 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 29 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 23 21 33 57 52 17 254 ~929       0     0      1.28 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 30 : ... 1 1 1 1 2 4 40 38 45 59 17 45 23 21 33 57 52 17 16 238 ~929      0     0      1.35 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 31 : ... 1 1 2 4 40 38 45 59 17 45 23 21 33 57 52 17 16 16 222 ~929       0     0      1.43 sec  T/O =  0  PRV =  3
+SBY  5:09:38 [psmall_s1] engine_0: 32 : ... 1 2 4 40 38 45 59 17 45 23 21 33 57 52 17 16 16 19 203 ~929      0     0      1.52 sec  T/O =  0  PRV =  3
+SBY  5:09:39 [psmall_s1] engine_0: 33 : ... 4 40 38 45 59 17 45 23 21 33 57 52 21 17 18 21 61 163 ~929      26    53      1.88 sec  T/O =  0  PRV =  3
+SBY  5:09:39 [psmall_s1] engine_0: 33 : ... 6 42 40 47 61 19 47 25 23 35 58 53 21 17 18 21 61 165 ~929      33    61      1.99 sec  T/O =  0  PRV =  3
+SBY  5:09:39 [psmall_s1] engine_0: 33 : ... 7 43 41 48 62 20 48 26 24 43 74 65 31 21 18 21 61 165 ~929      28    86      2.33 sec  T/O =  0  PRV =  3
+SBY  5:09:40 [psmall_s1] engine_0: 33 : ... 7 43 41 48 62 20 48 26 28 54 94 79 46 25 18 21 61 165 ~929      50   104      2.73 sec  T/O =  0  PRV =  3
+SBY  5:09:40 [psmall_s1] engine_0: 33 : ... 7 43 41 48 62 20 48 26 28 60 109 96 67 30 18 21 61 165 ~929     72   108      3.13 sec  T/O =  0  PRV =  3
+SBY  5:09:40 [psmall_s1] engine_0: 33 : ... 43 41 48 62 20 48 26 29 65 121 107 82 44 23 21 61 165 ~929      89   108      3.55 sec  T/O =  0  PRV =  3
+SBY  5:09:41 [psmall_s1] engine_0: 33 : ... 43 41 48 62 20 48 26 29 65 121 109 89 59 45 24 61 165 ~929      90   108      3.95 sec  T/O =  0  PRV =  3
+SBY  5:09:41 [psmall_s1] engine_0: 33 : ... 43 41 48 62 20 48 26 29 66 123 111 93 62 55 66 64 165 ~929      53   108      4.44 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 43 41 48 62 20 48 26 29 66 134 123 108 70 59 76 68 165 ~929     76   112      4.80 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 43 41 48 62 20 48 26 29 66 137 128 116 82 64 87 71 167 ~929    106   113      5.12 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 45 43 49 63 21 48 26 29 66 137 128 116 82 64 87 71 176 ~929    108   116      5.20 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 47 46 51 65 24 50 28 32 67 137 128 116 82 64 87 71 176 ~929    108   117      5.29 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 50 48 53 68 26 52 31 35 71 140 129 116 82 64 87 71 176 ~929    112   117      5.39 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 53 50 55 71 28 54 34 38 74 142 129 116 82 64 87 71 176 ~929    121   117      5.50 sec  T/O =  0  PRV =  3
+SBY  5:09:42 [psmall_s1] engine_0: 33 : ... 55 52 57 73 30 55 35 39 75 143 129 116 82 64 87 71 177 ~929    124   117      5.58 sec  T/O =  0  PRV =  3
+SBY  5:09:43 [psmall_s1] engine_0: 33 : ... 58 54 59 76 32 57 38 42 78 148 133 122 87 68 91 72 182 ~929    117   119      5.87 sec  T/O =  0  PRV =  3
+SBY  5:09:43 [psmall_s1] engine_0: 33 : ... 58 54 59 76 32 57 38 42 78 148 133 122 87 68 93 77 191 ~929     85   120      5.98 sec  T/O =  0  PRV =  3
+SBY  5:09:43 [psmall_s1] engine_0: 33 : ... 58 54 59 76 32 57 38 42 78 149 134 123 88 72 98 87 218 ~929      9   128      6.38 sec  T/O =  0  PRV =  3
+SBY  5:09:44 [psmall_s1] engine_0: 33 : ... 54 59 76 32 57 38 42 78 154 138 132 98 79 102 110 271 ~929      19   140      7.18 sec  T/O =  0  PRV =  3
+SBY  5:09:44 [psmall_s1] engine_0: 33 : ... 54 59 76 32 57 38 47 84 161 147 140 101 81 107 113 279 ~929     20   142      7.53 sec  T/O =  0  PRV =  3
+SBY  5:09:45 [psmall_s1] engine_0: 33 : ... 54 59 76 32 57 38 47 84 161 148 148 108 84 121 122 292 ~929     16   142      7.91 sec  T/O =  0  PRV =  3
+SBY  5:09:45 [psmall_s1] engine_0: 33 : ... 56 61 78 34 58 39 49 85 164 149 153 110 87 126 123 296 ~929     30   144      8.19 sec  T/O =  0  PRV =  3
+SBY  5:09:46 [psmall_s1] engine_0: 33 : ... 61 78 34 59 41 53 89 171 156 164 120 101 142 138 316 ~929       21   148      8.86 sec  T/O =  0  PRV =  3
+SBY  5:09:46 [psmall_s1] engine_0: 33 : ... 61 78 34 59 41 53 89 171 157 166 122 105 150 151 322 ~929       47   149      9.17 sec  T/O =  0  PRV =  3
+SBY  5:09:46 [psmall_s1] engine_0: 33 : ... 61 78 34 59 42 55 90 174 160 170 125 109 157 158 335 ~929       32   150      9.50 sec  T/O =  0  PRV =  3
+SBY  5:09:47 [psmall_s1] engine_0: 33 : ... 63 80 36 61 44 57 92 177 162 171 126 110 161 163 350 ~929       30   150      9.85 sec  T/O =  0  PRV =  3
+SBY  5:09:49 [psmall_s1] engine_0: 33 : ... 63 80 36 61 44 60 95 186 172 196 146 128 182 211 518 ~929       28   153     11.99 sec  T/O =  0  PRV =  3
+SBY  5:09:49 [psmall_s1] engine_0: 33 : ... 63 80 36 61 44 61 97 191 178 201 151 134 187 215 524 ~929       26   153     12.30 sec  T/O =  0  PRV =  3
+SBY  5:09:49 [psmall_s1] engine_0: 33 : ... 63 80 36 61 44 62 98 193 179 206 154 137 192 217 530 ~929       39   153     12.51 sec  T/O =  0  PRV =  3
+SBY  5:09:50 [psmall_s1] engine_0: 33 : ... 64 81 37 62 45 63 99 194 181 208 155 139 194 219 541 ~929       29   153     12.68 sec  T/O =  0  PRV =  3
+SBY  5:09:50 [psmall_s1] engine_0: 33 : ... 65 82 38 63 45 63 99 194 181 208 155 139 194 221 545 ~929       31   153     12.79 sec  T/O =  0  PRV =  3
+SBY  5:09:51 [psmall_s1] engine_0: 33 : ... 65 82 38 63 46 64 100 195 186 216 162 149 205 243 611 ~929      16   153     13.68 sec  T/O =  0  PRV =  3
+SBY  5:09:51 [psmall_s1] engine_0: 33 : ... 65 82 38 63 46 64 100 195 187 217 164 151 211 254 641 ~929      10   153     14.09 sec  T/O =  0  PRV =  3
+SBY  5:09:51 [psmall_s1] engine_0: 33 : ... 65 82 38 63 46 64 100 196 188 219 165 152 213 258 680 ~929       8   153     14.43 sec  T/O =  0  PRV =  3
+SBY  5:09:51 [psmall_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY  5:09:51 [psmall_s1] engine_0: 33 : ... 65 82 38 63 46 64 100 196 188 219 165 152 213 258 680 ~929       0   153     14.43 sec  T/O =  1  PRV =  3
+SBY  5:09:52 [psmall_s1] engine_0: 34 : ... 45 59 17 45 25 42 58 118 109 66 41 117 174 182 289 425 ~949      0   153     15.31 sec  T/O =  1  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY  5:09:54 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:09:54 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:09:54 [psmall_s1] engine_0: 1 : 0 1474 ~983                                                          0     0      1.54 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 2 : 0 1 1473 ~983                                                        0     0      1.55 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 3 : 0 1 1 1472 ~983                                                      0     0      1.56 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 4 : 0 1 1 1 1471 ~983                                                    0     0      1.57 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 5 : 0 1 1 1 1 1470 ~983                                                  0     0      1.58 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 1469 ~983                                                0     0      1.59 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 1468 ~983                                              0     0      1.60 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 1467 ~983                                            0     0      1.61 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 1466 ~983                                          0     0      1.62 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 1465 ~983                                        0     0      1.62 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 1464 ~983                                      0     0      1.63 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 1463 ~983                                    0     0      1.64 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1462 ~983                                  0     0      1.65 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1461 ~983                                0     0      1.66 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1460 ~983                              0     0      1.67 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1458 ~983                            0     0      1.69 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 1454 ~983                          0     0      1.70 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 1414 ~983                       0     0      1.71 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 1376 ~983                    0     0      1.73 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 1331 ~983                 0     0      1.76 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 1272 ~983              0     0      1.79 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 1255 ~983           0     0      1.82 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 1210 ~983      0     0      1.86 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 21 1189 ~983       0     0      1.90 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 21 15 1174 ~983      0     0      1.95 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 21 15 28 1146 ~983       0     0      2.01 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 21 15 28 41 1105 ~983      0     0      2.08 sec  T/O =  0  PRV =  3
+SBY  5:09:54 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 1 2 4 40 38 45 59 17 45 21 15 28 41 73 1032 ~983       0     0      2.16 sec  T/O =  0  PRV =  3
+SBY  5:09:55 [psmall_s1] engine_0: 29 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 21 15 28 41 73 38 994 ~983       0     0      2.27 sec  T/O =  0  PRV =  3
+SBY  5:09:55 [psmall_s1] engine_0: 30 : ... 1 1 1 1 2 4 40 38 45 59 17 45 21 15 28 41 73 38 29 965 ~983      0     0      2.36 sec  T/O =  0  PRV =  3
+SBY  5:09:55 [psmall_s1] engine_0: 31 : ... 1 1 2 4 40 38 45 59 17 45 21 15 28 41 73 38 29 39 926 ~983       0     0      2.47 sec  T/O =  0  PRV =  3
+SBY  5:09:55 [psmall_s1] engine_0: 32 : ... 2 4 40 38 45 59 17 45 21 15 28 41 73 38 29 39 123 798 ~983       0     0      2.65 sec  T/O =  0  PRV =  3
+SBY  5:09:56 [psmall_s1] engine_0: 33 : ... 40 38 45 59 17 45 21 20 33 47 78 39 30 44 128 158 646 ~983      21    52      3.20 sec  T/O =  0  PRV =  3
+SBY  5:09:56 [psmall_s1] engine_0: 33 : ... 40 38 45 59 17 45 21 20 34 48 79 43 33 52 136 164 658 ~983      12    71      3.61 sec  T/O =  0  PRV =  3
+SBY  5:09:56 [psmall_s1] engine_0: 33 : ... 41 39 46 59 17 45 21 22 36 48 79 43 33 52 139 166 668 ~983      34    79      3.78 sec  T/O =  0  PRV =  3
+SBY  5:09:56 [psmall_s1] engine_0: 33 : ... 41 39 46 60 18 46 22 24 38 53 83 46 38 58 143 172 685 ~983      19    82      4.13 sec  T/O =  0  PRV =  3
+SBY  5:09:57 [psmall_s1] engine_0: 33 : ... 41 39 46 60 18 46 22 26 40 56 84 48 41 69 153 181 701 ~983      12    86      4.63 sec  T/O =  0  PRV =  3
+SBY  5:09:58 [psmall_s1] engine_0: 33 : ... 41 39 46 60 18 46 22 27 42 61 92 53 43 75 167 208 769 ~983      17   108      5.77 sec  T/O =  0  PRV =  3
+SBY  5:09:59 [psmall_s1] engine_0: 33 : ... 41 39 46 60 18 46 22 28 45 66 97 57 46 82 175 227 891 ~983      25   118      6.88 sec  T/O =  0  PRV =  3
+SBY  5:10:03 [psmall_s1] engine_0: 33 : ... 41 48 61 18 46 22 28 46 72 108 70 58 100 205 273 1278 ~983      32   129     10.88 sec  T/O =  0  PRV =  3
+SBY  5:10:03 [psmall_s1] engine_0: 33 : ... 43 50 62 18 46 22 28 47 74 109 71 59 102 208 274 1284 ~983      32   132     11.08 sec  T/O =  0  PRV =  3
+SBY  5:10:04 [psmall_s1] engine_0: 33 : ... 44 51 63 20 48 23 29 47 74 109 71 59 102 208 274 1289 ~983      33   133     11.18 sec  T/O =  0  PRV =  3
+SBY  5:10:04 [psmall_s1] engine_0: 33 : ... 47 56 66 22 50 24 32 51 78 109 71 59 102 208 274 1294 ~983      34   135     11.35 sec  T/O =  0  PRV =  3
+SBY  5:10:04 [psmall_s1] engine_0: 33 : ... 47 56 66 22 50 24 34 55 81 114 77 63 109 216 277 1296 ~983      35   135     11.79 sec  T/O =  0  PRV =  3
+SBY  5:10:20 [psmall_s1] engine_0: 33 : ... 47 56 66 22 50 24 38 73 96 135 104 94 153 275 449 3404 ~983     22   138     28.46 sec  T/O =  0  PRV =  3
+SBY  5:10:20 [psmall_s1] engine_0: Timing out on output 0 in frame 33 (retrying in next anytime pass).
+SBY  5:10:20 [psmall_s1] engine_0: 33 : ... 47 56 66 22 50 24 38 73 96 135 104 94 153 275 449 3404 ~983      0   138     28.46 sec  T/O =  1  PRV =  3
+SBY  5:10:22 [psmall_s1] engine_0: 34 : ... 59 17 45 21 29 63 81 127 60 54 102 191 315 1230 1818 ~994        0   138     30.74 sec  T/O =  1  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: All outputs solved or timed out in frame 34.
+SBY  5:10:26 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:10:26 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:10:26 [psmall_s1] engine_0: 1 : 0 3900 ~999                                                         0     0      3.61 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 2 : 0 1 3899 ~999                                                       0     0      3.66 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 3 : 0 1 1 3898 ~999                                                     0     0      3.71 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 4 : 0 1 1 1 3897 ~999                                                   0     0      3.74 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 5 : 0 1 1 1 1 3896 ~999                                                 0     0      3.77 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 3895 ~999                                               0     0      3.81 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 3894 ~999                                             0     0      3.84 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 3893 ~999                                           0     0      3.88 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 3892 ~999                                         0     0      3.91 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 3891 ~999                                       0     0      3.94 sec  T/O =  0  PRV =  3
+SBY  5:10:26 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 3890 ~999                                     0     0      3.98 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 3889 ~999                                   0     0      4.01 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 3888 ~999                                 0     0      4.05 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 3887 ~999                               0     0      4.10 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 3886 ~999                             0     0      4.15 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 3884 ~999                           0     0      4.18 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 3880 ~999                         0     0      4.23 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 3840 ~999                      0     0      4.28 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 3802 ~999                   0     0      4.32 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 3757 ~999                0     0      4.38 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 3698 ~999             0     0      4.44 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 3681 ~999          0     0      4.49 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 3636 ~999     0     0      4.56 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 3616 ~999      0     0      4.62 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 16 3600 ~999     0     0      4.69 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 16 37 3563 ~999      0     0      4.78 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 16 37 54 3509 ~999     0     0      4.87 sec  T/O =  0  PRV =  3
+SBY  5:10:27 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 16 37 54 94 3415 ~999      0     0      4.98 sec  T/O =  0  PRV =  3
+SBY  5:10:28 [psmall_s1] engine_0: 29 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 16 37 54 94 51 3364 ~999     0     0      5.11 sec  T/O =  0  PRV =  3
+SBY  5:10:28 [psmall_s1] engine_0: 30 : ... 1 1 1 2 4 40 38 45 59 17 45 20 16 37 54 94 51 45 3319 ~999      0     0      5.26 sec  T/O =  0  PRV =  3
+SBY  5:10:28 [psmall_s1] engine_0: 31 : ... 1 1 2 4 40 38 45 59 17 45 20 16 37 54 94 51 45 56 3263 ~999     0     0      5.42 sec  T/O =  0  PRV =  3
+SBY  5:10:28 [psmall_s1] engine_0: 32 : ... 2 4 40 38 45 59 17 45 20 16 37 54 94 51 45 56 148 3115 ~999     0     0      5.61 sec  T/O =  0  PRV =  3
+SBY  5:10:30 [psmall_s1] engine_0: 33 : ... 40 38 45 59 17 45 20 16 37 54 94 51 46 58 152 288 3055 ~999     7    78      7.21 sec  T/O =  0  PRV =  3
+SBY  5:10:32 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 16 37 54 96 52 47 61 147 254 1192 1876 ~996      12   101      9.04 sec  T/O =  0  PRV =  3
+SBY  5:10:32 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 16 37 54 98 54 48 65 153 265 1215 1921 ~996      12   109      9.71 sec  T/O =  0  PRV =  3
+SBY  5:10:33 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 16 37 54 99 56 51 71 157 269 1223 1934 ~996      13   112     10.02 sec  T/O =  0  PRV =  3
+SBY  5:10:34 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 16 37 54 100 59 54 74 162 289 1251 1993 ~996     20   121     11.02 sec  T/O =  0  PRV =  3
+SBY  5:10:35 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 21 43 60 103 62 57 80 171 305 1273 2036 ~996     29   128     12.02 sec  T/O =  0  PRV =  3
+SBY  5:10:35 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 25 51 67 113 68 59 85 183 321 1285 2049 ~996     40   128     12.86 sec  T/O =  0  PRV =  3
+SBY  5:10:36 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 25 51 68 117 71 59 89 186 327 1306 2093 ~996     19   131     13.55 sec  T/O =  0  PRV =  3
+SBY  5:10:37 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 27 53 69 118 73 59 91 192 333 1316 2117 ~996     37   133     14.03 sec  T/O =  0  PRV =  3
+SBY  5:10:37 [psmall_s1] engine_0: 34 : ... 61 19 47 22 30 56 75 125 78 64 100 204 337 1321 2121 ~996       26   133     14.46 sec  T/O =  0  PRV =  3
+SBY  5:10:37 [psmall_s1] engine_0: 34 : ... 63 19 47 22 30 56 75 126 79 64 101 205 341 1325 2127 ~996       41   136     14.66 sec  T/O =  0  PRV =  3
+SBY  5:10:37 [psmall_s1] engine_0: 34 : ... 65 21 49 24 32 58 76 126 79 64 101 205 341 1325 2127 ~996       52   137     14.76 sec  T/O =  0  PRV =  3
+SBY  5:10:37 [psmall_s1] engine_0: 34 : ... 67 23 51 26 34 60 78 129 83 68 105 210 347 1328 2127 ~996       55   138     14.95 sec  T/O =  0  PRV =  3
+SBY  5:10:38 [psmall_s1] engine_0: 34 : ... 67 23 51 26 34 60 78 131 85 70 111 215 354 1344 2144 ~996       43   138     15.36 sec  T/O =  0  PRV =  3
+SBY  5:10:39 [psmall_s1] engine_0: 34 : ... 67 23 51 26 36 64 82 138 88 71 112 217 362 1359 2185 ~996       18   138     15.99 sec  T/O =  0  PRV =  3
+SBY  5:10:38 [psmall_s1] engine_0: 34 : ... 67 23 51 26 37 65 84 144 92 73 117 225 372 1367 2202 ~996       24   138     16.52 sec  T/O =  0  PRV =  3
+SBY  5:10:39 [psmall_s1] engine_0: 34 : ... 67 23 51 26 39 67 89 153 100 78 127 239 391 1385 2224 ~996      21   138     17.40 sec  T/O =  0  PRV =  3
+SBY  5:10:40 [psmall_s1] engine_0: 34 : ... 67 23 51 26 41 69 93 160 105 81 135 246 398 1397 2251 ~996      21   139     18.13 sec  T/O =  0  PRV =  3
+SBY  5:10:41 [psmall_s1] engine_0: 34 : ... 67 23 51 26 41 70 95 168 113 91 142 263 424 1440 2363 ~996      23   139     19.82 sec  T/O =  0  PRV =  3
+SBY  5:11:07 [psmall_s1] engine_0: 34 : ... 23 51 27 45 76 112 220 172 143 201 335 642 1743 4577 ~996       27   143     45.07 sec  T/O =  0  PRV =  3
+SBY  5:11:11 [psmall_s1] engine_0: 35 : ... 45 21 39 65 83 137 55 50 112 212 460 1182 2750 2179 ~1009       12   145     50.60 sec  T/O =  0  PRV =  3
+SBY  5:11:11 [psmall_s1] engine_0: 35 : ... 45 21 39 65 83 138 60 51 119 213 460 1186 2761 2191 ~1009       14   147     51.01 sec  T/O =  0  PRV =  3
+SBY  5:11:12 [psmall_s1] engine_0: 35 : ... 45 21 39 65 83 138 60 51 122 217 463 1192 2772 2212 ~1009       10   152     51.48 sec  T/O =  0  PRV =  3
+SBY  5:11:13 [psmall_s1] engine_0: 35 : ... 45 21 39 65 83 138 62 53 127 224 467 1210 2803 2293 ~1009       13   152     52.79 sec  T/O =  0  PRV =  3
+SBY  5:11:16 [psmall_s1] engine_0: 35 : ... 45 21 39 66 86 140 66 54 133 230 477 1233 2852 2440 ~1009       29   154     55.23 sec  T/O =  0  PRV =  3
+SBY  5:11:24 [psmall_s1] engine_0: 35 : ... 47 23 41 68 88 143 72 61 144 239 484 1262 2982 3247 ~1009       27   154     63.58 sec  T/O =  0  PRV =  3
+SBY  5:11:24 [psmall_s1] engine_0: Timing out on output 0 in frame 35 (retrying in next anytime pass).
+SBY  5:11:24 [psmall_s1] engine_0: 35 : ... 47 23 41 68 88 143 72 61 144 239 484 1262 2982 3247 ~1009        0   154     63.58 sec  T/O =  1  PRV =  3
+SBY  5:11:28 [psmall_s1] engine_0: 36 : ... 21 38 66 85 139 67 55 127 216 423 1215 2065 1683 2276 ~1031      0   154     67.62 sec  T/O =  1  PRV =  3
+SBY  5:11:39 [psmall_s1] engine_0: All outputs solved or timed out in frame 36.
+SBY  5:11:39 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:11:39 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:11:39 [psmall_s1] engine_0: 1 : 0 7584 ~1025                                                         0     0     10.13 sec  T/O =  0  PRV =  3
+SBY  5:11:39 [psmall_s1] engine_0: 2 : 0 1 7583 ~1025                                                       0     0     10.33 sec  T/O =  0  PRV =  3
+SBY  5:11:39 [psmall_s1] engine_0: 3 : 0 1 1 7582 ~1025                                                     0     0     10.50 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 4 : 0 1 1 1 7581 ~1025                                                   0     0     10.68 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 5 : 0 1 1 1 1 7580 ~1025                                                 0     0     10.86 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 7579 ~1025                                               0     0     11.04 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 7578 ~1025                                             0     0     11.21 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 7577 ~1025                                           0     0     11.40 sec  T/O =  0  PRV =  3
+SBY  5:11:40 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 7576 ~1025                                         0     0     11.59 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 7575 ~1025                                       0     0     11.80 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 7574 ~1025                                     0     0     11.99 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 7573 ~1025                                   0     0     12.19 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 7572 ~1025                                 0     0     12.38 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 7571 ~1025                               0     0     12.63 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 7570 ~1025                             0     0     12.84 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 7568 ~1025                           0     0     13.01 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 7564 ~1025                         0     0     13.19 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 7524 ~1025                      0     0     13.34 sec  T/O =  0  PRV =  3
+SBY  5:11:41 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 7486 ~1025                   0     0     13.49 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 7441 ~1025                0     0     13.67 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 7382 ~1025             0     0     13.87 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 22 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 7365 ~1025          0     0     14.07 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 7320 ~1025       0     0     14.27 sec  T/O =  0  PRV =  3
+SBY  5:11:42 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 7300 ~1025      0     0     14.50 sec  T/O =  0  PRV =  3
+SBY  5:11:43 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 7283 ~1025       0     0     14.73 sec  T/O =  0  PRV =  3
+SBY  5:11:43 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 7255 ~1025      0     0     15.00 sec  T/O =  0  PRV =  3
+SBY  5:11:43 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 7205 ~1025       0     0     15.25 sec  T/O =  0  PRV =  3
+SBY  5:11:43 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 7099 ~1025       0     0     15.53 sec  T/O =  0  PRV =  3
+SBY  5:11:44 [psmall_s1] engine_0: 29 : ... 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 46 7053 ~1025      0     0     15.84 sec  T/O =  0  PRV =  3
+SBY  5:11:44 [psmall_s1] engine_0: 30 : ... 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 46 44 7009 ~1025       0     0     16.16 sec  T/O =  0  PRV =  3
+SBY  5:11:44 [psmall_s1] engine_0: 31 : ... 1 2 4 40 38 45 59 17 45 20 17 28 50 106 46 44 61 6948 ~1025      0     0     16.49 sec  T/O =  0  PRV =  3
+SBY  5:11:45 [psmall_s1] engine_0: 32 : ... 4 40 38 45 59 17 45 20 17 28 50 106 46 44 61 160 6788 ~1025      0     0     16.85 sec  T/O =  0  PRV =  3
+SBY  5:11:45 [psmall_s1] engine_0: 33 : ... 38 45 59 17 45 20 17 28 50 106 46 44 61 160 297 6491 ~1025       0     0     17.42 sec  T/O =  0  PRV =  3
+SBY  5:11:46 [psmall_s1] engine_0: 34 : ... 45 59 17 45 20 17 28 50 106 46 44 61 160 297 917 5574 ~1025      0     0     18.29 sec  T/O =  0  PRV =  3
+SBY  5:12:17 [psmall_s1] engine_0: 35 : ... 17 45 20 17 28 50 106 48 47 67 171 304 994 2061 7154 ~1025      10   106     49.94 sec  T/O =  0  PRV =  3
+SBY  5:13:01 [psmall_s1] engine_0: 36 : ... 20 17 28 50 106 48 47 62 163 298 992 1939 4569 6615 ~1026       11   130     94.63 sec  T/O =  0  PRV =  3
+SBY  5:13:43 [psmall_s1] engine_0: 37 : ... 17 28 50 106 48 44 56 163 283 969 1432 2138 6665 4928 ~1026     10   137    137.79 sec  T/O =  0  PRV =  3
+SBY  5:13:43 [psmall_s1] engine_0: Timing out on output 0 in frame 37 (retrying in next anytime pass).
+SBY  5:13:43 [psmall_s1] engine_0: 37 : ... 17 28 50 106 48 44 56 163 283 969 1432 2138 6665 4928 ~1026      0   137    137.79 sec  T/O =  1  PRV =  3
+SBY  5:13:50 [psmall_s1] engine_0: 38 : ... 50 106 48 44 56 161 276 936 1332 1727 2235 5292 2864 ~1027       0   137    146.23 sec  T/O =  1  PRV =  3
+SBY  5:14:14 [psmall_s1] engine_0: All outputs solved or timed out in frame 38.
+SBY  5:14:14 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:14:14 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:14:14 [psmall_s1] engine_0: 1 : 0 15297 ~1027                                                        0     0     22.95 sec  T/O =  0  PRV =  3
+SBY  5:14:15 [psmall_s1] engine_0: 2 : 0 1 15296 ~1027                                                      0     0     23.79 sec  T/O =  0  PRV =  3
+SBY  5:14:16 [psmall_s1] engine_0: 3 : 0 1 1 15295 ~1027                                                    0     0     24.60 sec  T/O =  0  PRV =  3
+SBY  5:14:16 [psmall_s1] engine_0: 4 : 0 1 1 1 15294 ~1027                                                  0     0     25.39 sec  T/O =  0  PRV =  3
+SBY  5:14:17 [psmall_s1] engine_0: 5 : 0 1 1 1 1 15293 ~1027                                                0     0     26.20 sec  T/O =  0  PRV =  3
+SBY  5:14:18 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 15292 ~1027                                              0     0     27.09 sec  T/O =  0  PRV =  3
+SBY  5:14:18 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 15291 ~1027                                            0     0     27.96 sec  T/O =  0  PRV =  3
+SBY  5:14:19 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 15290 ~1027                                          0     0     28.84 sec  T/O =  0  PRV =  3
+SBY  5:14:20 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 15289 ~1027                                        0     0     29.71 sec  T/O =  0  PRV =  3
+SBY  5:14:21 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 15288 ~1027                                      0     0     30.56 sec  T/O =  0  PRV =  3
+SBY  5:14:21 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 15287 ~1027                                    0     0     31.44 sec  T/O =  0  PRV =  3
+SBY  5:14:22 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 15286 ~1027                                  0     0     32.25 sec  T/O =  0  PRV =  3
+SBY  5:14:23 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 15285 ~1027                                0     0     33.13 sec  T/O =  0  PRV =  3
+SBY  5:14:24 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 15284 ~1027                              0     0     34.00 sec  T/O =  0  PRV =  3
+SBY  5:14:25 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 15283 ~1027                            0     0     34.88 sec  T/O =  0  PRV =  3
+SBY  5:14:26 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 15281 ~1027                          0     0     35.81 sec  T/O =  0  PRV =  3
+SBY  5:14:27 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 15277 ~1027                        0     0     36.71 sec  T/O =  0  PRV =  3
+SBY  5:14:28 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 15237 ~1027                     0     0     37.62 sec  T/O =  0  PRV =  3
+SBY  5:14:29 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 15199 ~1027                  0     0     38.59 sec  T/O =  0  PRV =  3
+SBY  5:14:29 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 15154 ~1027               0     0     39.48 sec  T/O =  0  PRV =  3
+SBY  5:14:30 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 15095 ~1027            0     0     40.32 sec  T/O =  0  PRV =  3
+SBY  5:14:31 [psmall_s1] engine_0: 22 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 15078 ~1027       0     0     41.16 sec  T/O =  0  PRV =  3
+SBY  5:14:32 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 15033 ~1027      0     0     42.02 sec  T/O =  0  PRV =  3
+SBY  5:14:33 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 15013 ~1027       0     0     42.88 sec  T/O =  0  PRV =  3
+SBY  5:14:34 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 14996 ~1027      0     0     43.89 sec  T/O =  0  PRV =  3
+SBY  5:14:35 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 14968 ~1027       0     0     44.96 sec  T/O =  0  PRV =  3
+SBY  5:14:36 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 14918 ~1027      0     0     45.88 sec  T/O =  0  PRV =  3
+SBY  5:14:37 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 14812 ~1027      0     0     46.80 sec  T/O =  0  PRV =  3
+SBY  5:14:38 [psmall_s1] engine_0: 29 : ... 1 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 48 14764 ~1027       0     0     47.67 sec  T/O =  0  PRV =  3
+SBY  5:14:39 [psmall_s1] engine_0: 30 : ... 1 1 2 4 40 38 45 59 17 45 20 17 28 50 106 48 44 14720 ~1027      0     0     48.58 sec  T/O =  0  PRV =  3
+SBY  5:14:40 [psmall_s1] engine_0: 31 : ... 2 4 40 38 45 59 17 45 20 17 28 50 106 48 44 56 14664 ~1027       0     0     49.70 sec  T/O =  0  PRV =  3
+SBY  5:14:41 [psmall_s1] engine_0: 32 : ... 40 38 45 59 17 45 20 17 28 50 106 48 44 56 160 14504 ~1027       0     0     50.64 sec  T/O =  0  PRV =  3
+SBY  5:14:42 [psmall_s1] engine_0: 33 : ... 38 45 59 17 45 20 17 28 50 106 48 44 56 160 276 14228 ~1027      0     0     51.92 sec  T/O =  0  PRV =  3
+SBY  5:14:44 [psmall_s1] engine_0: 34 : ... 59 17 45 20 17 28 50 106 48 44 56 160 276 936 13290 ~1027        0     0     53.66 sec  T/O =  0  PRV =  3
+SBY  5:14:46 [psmall_s1] engine_0: 35 : ... 17 45 20 17 28 50 106 48 44 56 160 276 936 1331 11959 ~1027      0     0     55.93 sec  T/O =  0  PRV =  3
+SBY  5:14:49 [psmall_s1] engine_0: 36 : ... 20 17 28 50 106 48 44 56 160 276 936 1331 1708 10251 ~1027       0     0     58.74 sec  T/O =  0  PRV =  3
+SBY  5:14:57 [psmall_s1] engine_0: 37 : ... 17 28 50 106 48 44 56 160 276 938 1338 1731 2264 8479 ~1027     10   105     67.62 sec  T/O =  0  PRV =  3
+SBY  5:15:32 [psmall_s1] engine_0: 38 : ... 48 106 47 43 55 160 277 914 1246 1554 1874 5754 6059 ~1027      10   131    104.68 sec  T/O =  0  PRV =  3
+SBY  5:15:45 [psmall_s1] engine_0: 39 : ... 47 43 55 160 275 910 1224 1191 1587 1740 7081 2077 ~1027        17   145    117.64 sec  T/O =  0  PRV =  3
+SBY  5:15:46 [psmall_s1] engine_0: 39 : ... 47 43 55 160 275 911 1230 1201 1594 1748 7094 2101 ~1027        19   149    118.76 sec  T/O =  0  PRV =  3
+SBY  5:15:50 [psmall_s1] engine_0: 39 : ... 47 43 55 160 275 912 1232 1209 1620 1772 7150 2208 ~1027        10   153    122.20 sec  T/O =  0  PRV =  3
+SBY  5:15:51 [psmall_s1] engine_0: 39 : ... 49 45 57 166 280 917 1238 1213 1628 1781 7165 2229 ~1027        19   155    123.55 sec  T/O =  0  PRV =  3
+SBY  5:15:53 [psmall_s1] engine_0: 39 : ... 50 45 58 168 282 920 1240 1216 1636 1791 7181 2261 ~1027        18   156    124.99 sec  T/O =  0  PRV =  3
+SBY  5:15:54 [psmall_s1] engine_0: 39 : ... 53 47 60 174 288 933 1253 1225 1648 1804 7197 2325 ~1027        20   157    127.79 sec  T/O =  0  PRV =  3
+SBY  5:15:55 [psmall_s1] engine_0: 39 : ... 53 47 60 176 288 935 1256 1227 1649 1808 7204 2344 ~1027        22   158    128.45 sec  T/O =  0  PRV =  3
+SBY  5:15:56 [psmall_s1] engine_0: 39 : ... 54 48 61 177 290 939 1260 1231 1652 1813 7210 2355 ~1027        17   158    129.24 sec  T/O =  0  PRV =  3
+SBY  5:16:01 [psmall_s1] engine_0: 39 : ... 54 48 61 177 290 942 1264 1242 1677 1847 7282 2612 ~1027        15   158    134.42 sec  T/O =  0  PRV =  3
+SBY  5:16:03 [psmall_s1] engine_0: 39 : ... 57 50 64 179 297 946 1271 1248 1681 1853 7301 2652 ~1027        19   163    136.37 sec  T/O =  0  PRV =  3
+SBY  5:16:04 [psmall_s1] engine_0: 39 : ... 57 51 66 181 304 952 1277 1254 1690 1860 7315 2663 ~1027        19   165    138.02 sec  T/O =  0  PRV =  3
+SBY  5:16:11 [psmall_s1] engine_0: 39 : ... 61 54 69 186 311 962 1288 1261 1704 1881 7372 2947 ~1027        26   167    144.35 sec  T/O =  0  PRV =  3
+SBY  5:16:12 [psmall_s1] engine_0: 39 : ... 61 55 70 189 314 964 1293 1267 1715 1888 7378 2965 ~1027        24   168    145.64 sec  T/O =  0  PRV =  3
+SBY  5:16:13 [psmall_s1] engine_0: 39 : ... 65 57 74 192 314 964 1294 1268 1721 1897 7389 2984 ~1027        23   168    147.03 sec  T/O =  0  PRV =  3
+SBY  5:16:15 [psmall_s1] engine_0: 39 : ... 71 61 79 203 322 968 1302 1272 1728 1899 7389 2985 ~1027        28   168    148.53 sec  T/O =  0  PRV =  3
+SBY  5:16:16 [psmall_s1] engine_0: 39 : ... 72 61 82 204 325 972 1306 1275 1735 1910 7403 2996 ~1027        34   168    150.01 sec  T/O =  0  PRV =  3
+SBY  5:16:18 [psmall_s1] engine_0: 39 : ... 75 63 86 209 330 977 1314 1278 1741 1912 7407 3004 ~1027        28   168    151.41 sec  T/O =  0  PRV =  3
+SBY  5:16:19 [psmall_s1] engine_0: 39 : ... 79 66 90 215 335 982 1319 1282 1746 1922 7421 3015 ~1027        28   168    153.05 sec  T/O =  0  PRV =  3
+SBY  5:16:23 [psmall_s1] engine_0: 39 : ... 79 67 90 218 336 985 1325 1291 1759 1941 7456 3168 ~1027        15   169    156.51 sec  T/O =  0  PRV =  3
+SBY  5:16:30 [psmall_s1] engine_0: 39 : ... 80 67 90 219 340 992 1336 1306 1785 1973 7529 3604 ~1027        24   171    164.68 sec  T/O =  0  PRV =  3
+SBY  5:16:38 [psmall_s1] engine_0: 39 : ... 84 68 93 225 346 995 1339 1316 1806 2007 7615 3981 ~1027        25   172    172.28 sec  T/O =  0  PRV =  3
+SBY  5:16:39 [psmall_s1] engine_0: 39 : ... 92 74 97 238 358 1005 1344 1316 1807 2008 7615 3981 ~1027       29   173    173.62 sec  T/O =  0  PRV =  3
+SBY  5:16:40 [psmall_s1] engine_0: 39 : ... 93 74 99 240 362 1013 1358 1326 1817 2013 7624 3984 ~1027       33   173    175.02 sec  T/O =  0  PRV =  3
+SBY  5:16:42 [psmall_s1] engine_0: 39 : ... 93 74 99 240 365 1020 1366 1331 1819 2015 7634 4010 ~1027       21   173    176.43 sec  T/O =  0  PRV =  3
+SBY  5:16:43 [psmall_s1] engine_0: 39 : ... 95 75 102 243 369 1026 1372 1335 1824 2019 7642 4019 ~1027      20   173    177.66 sec  T/O =  0  PRV =  3
+SBY  5:16:49 [psmall_s1] engine_0: 39 : ... 97 77 103 247 377 1034 1382 1346 1834 2041 7711 4317 ~1027      20   173    183.43 sec  T/O =  0  PRV =  3
+SBY  5:17:18 [psmall_s1] engine_0: 39 : ... 101 79 105 252 381 1035 1386 1357 1873 2100 7892 6558 ~1027     18   173    213.23 sec  T/O =  0  PRV =  3
+SBY  5:17:23 [psmall_s1] engine_0: 39 : ... 101 79 105 252 381 1039 1392 1362 1876 2104 7915 7013 ~1027     16   173    218.58 sec  T/O =  0  PRV =  3
+SBY  5:17:42 [psmall_s1] engine_0: 40 : ... 78 100 248 339 955 1209 1058 1393 1040 2291 9770 1901 ~1074     22   173    239.15 sec  T/O =  0  PRV =  3
+SBY  5:17:43 [psmall_s1] engine_0: 40 : ... 80 105 254 352 967 1216 1060 1396 1041 2291 9770 1907 ~1074     23   173    240.14 sec  T/O =  0  PRV =  3
+SBY  5:17:44 [psmall_s1] engine_0: 40 : ... 85 110 257 361 970 1220 1064 1398 1044 2294 9773 1910 ~1074     27   174    241.24 sec  T/O =  0  PRV =  3
+SBY  5:17:45 [psmall_s1] engine_0: 40 : ... 86 112 260 367 975 1222 1068 1405 1050 2299 9773 1915 ~1074     29   174    242.37 sec  T/O =  0  PRV =  3
+SBY  5:17:47 [psmall_s1] engine_0: 40 : ... 92 115 262 378 983 1229 1076 1408 1052 2299 9774 1918 ~1074     33   174    243.52 sec  T/O =  0  PRV =  3
+SBY  5:17:48 [psmall_s1] engine_0: 40 : ... 92 115 262 379 987 1232 1083 1415 1060 2311 9785 1924 ~1074     32   174    244.68 sec  T/O =  0  PRV =  3
+SBY  5:17:49 [psmall_s1] engine_0: 40 : ... 94 117 267 386 995 1238 1090 1421 1063 2314 9785 1928 ~1074     36   174    245.67 sec  T/O =  0  PRV =  3
+SBY  5:17:50 [psmall_s1] engine_0: 40 : ... 95 120 269 390 999 1244 1094 1425 1070 2318 9793 1944 ~1074     30   174    247.21 sec  T/O =  0  PRV =  3
+SBY  5:17:52 [psmall_s1] engine_0: 40 : ... 123 274 399 1005 1247 1096 1426 1073 2322 9820 1992 ~1074       21   174    248.96 sec  T/O =  0  PRV =  3
+SBY  5:17:54 [psmall_s1] engine_0: 40 : ... 126 276 404 1011 1257 1102 1433 1083 2327 9823 2001 ~1074       23   175    250.54 sec  T/O =  0  PRV =  3
+SBY  5:18:00 [psmall_s1] engine_0: 40 : ... 126 277 404 1013 1262 1118 1450 1100 2356 9928 2285 ~1074       19   175    256.69 sec  T/O =  0  PRV =  3
+SBY  5:18:01 [psmall_s1] engine_0: 40 : ... 126 277 404 1016 1269 1124 1456 1106 2364 9934 2311 ~1074       21   175    257.72 sec  T/O =  0  PRV =  3
+SBY  5:18:02 [psmall_s1] engine_0: 40 : ... 127 279 406 1019 1272 1127 1461 1112 2369 9937 2312 ~1074       29   175    258.46 sec  T/O =  0  PRV =  3
+SBY  5:18:02 [psmall_s1] engine_0: 40 : ... 128 280 407 1022 1277 1130 1464 1119 2375 9942 2315 ~1074       37   175    259.13 sec  T/O =  0  PRV =  3
+SBY  5:18:03 [psmall_s1] engine_0: 40 : ... 128 280 407 1023 1278 1133 1465 1121 2379 9958 2333 ~1074       31   175    259.97 sec  T/O =  0  PRV =  3
+SBY  5:18:05 [psmall_s1] engine_0: 40 : ... 131 282 415 1027 1285 1137 1469 1126 2387 9978 2376 ~1074       18   175    261.99 sec  T/O =  0  PRV =  3
+SBY  5:18:06 [psmall_s1] engine_0: 40 : ... 134 284 422 1032 1291 1142 1474 1131 2391 9985 2390 ~1074       18   175    263.26 sec  T/O =  0  PRV =  3
+SBY  5:18:08 [psmall_s1] engine_0: 40 : ... 134 284 424 1035 1292 1144 1478 1134 2400 10013 2500 ~1074      16   175    265.15 sec  T/O =  0  PRV =  3
+SBY  5:18:11 [psmall_s1] engine_0: 40 : ... 135 286 424 1038 1298 1146 1486 1142 2409 10049 2561 ~1074      18   175    267.51 sec  T/O =  0  PRV =  3
+SBY  5:18:11 [psmall_s1] engine_0: 40 : ... 136 288 425 1041 1301 1150 1488 1145 2415 10053 2572 ~1074      21   175    268.29 sec  T/O =  0  PRV =  3
+SBY  5:18:13 [psmall_s1] engine_0: 40 : ... 136 288 426 1047 1308 1156 1498 1151 2419 10057 2587 ~1074      21   175    270.00 sec  T/O =  0  PRV =  3
+SBY  5:18:16 [psmall_s1] engine_0: 40 : ... 141 291 427 1052 1312 1158 1503 1155 2430 10089 2848 ~1074      21   177    274.43 sec  T/O =  0  PRV =  3
+SBY  5:18:17 [psmall_s1] engine_0: 40 : ... 144 293 429 1057 1316 1163 1509 1156 2437 10097 2851 ~1074      26   177    275.48 sec  T/O =  0  PRV =  3
+SBY  5:18:20 [psmall_s1] engine_0: 40 : ... 147 295 430 1057 1316 1164 1517 1164 2460 10129 2961 ~1074      21   177    278.33 sec  T/O =  0  PRV =  3
+SBY  5:18:27 [psmall_s1] engine_0: 40 : ... 147 295 430 1058 1317 1165 1526 1173 2495 10202 3427 ~1074      14   177    285.36 sec  T/O =  0  PRV =  3
+SBY  5:18:29 [psmall_s1] engine_0: 40 : ... 147 296 430 1059 1318 1165 1526 1173 2500 10220 3538 ~1074      24   177    287.37 sec  T/O =  0  PRV =  3
+SBY  5:18:39 [psmall_s1] engine_0: 40 : ... 151 300 431 1064 1324 1170 1533 1181 2524 10299 4276 ~1074      24   177    297.44 sec  T/O =  0  PRV =  3
+SBY  5:18:47 [psmall_s1] engine_0: 40 : ... 151 300 431 1064 1324 1172 1537 1188 2535 10362 5080 ~1074      11   177    306.90 sec  T/O =  0  PRV =  3
+SBY  5:18:47 [psmall_s1] engine_0: Timing out on output 0 in frame 40 (retrying in next anytime pass).
+SBY  5:18:47 [psmall_s1] engine_0: 40 : ... 151 300 431 1064 1324 1172 1537 1188 2535 10362 5080 ~1074       0   177    306.90 sec  T/O =  1  PRV =  3
+SBY  5:19:03 [psmall_s1] engine_0: 41 : ... 276 431 1015 1211 1052 946 970 2290 6143 7225 1659 ~1085         0   177    323.26 sec  T/O =  1  PRV =  3
+SBY  5:19:54 [psmall_s1] engine_0: All outputs solved or timed out in frame 41.
+SBY  5:19:54 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:19:54 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:19:54 [psmall_s1] engine_0: 1 : 0 23837 ~1085                                                        0     0     52.65 sec  T/O =  0  PRV =  3
+SBY  5:19:57 [psmall_s1] engine_0: 2 : 0 1 23829 ~1085                                                      0     0     54.92 sec  T/O =  0  PRV =  3
+SBY  5:19:59 [psmall_s1] engine_0: 3 : 0 1 1 23828 ~1085                                                    0     0     57.29 sec  T/O =  0  PRV =  3
+SBY  5:20:01 [psmall_s1] engine_0: 4 : 0 1 1 1 23827 ~1085                                                  0     0     59.70 sec  T/O =  0  PRV =  3
+SBY  5:20:04 [psmall_s1] engine_0: 5 : 0 1 1 1 1 23826 ~1085                                                0     0     61.97 sec  T/O =  0  PRV =  3
+SBY  5:20:06 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 23825 ~1085                                              0     0     64.04 sec  T/O =  0  PRV =  3
+SBY  5:20:08 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 23824 ~1085                                            0     0     66.17 sec  T/O =  0  PRV =  3
+SBY  5:20:10 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 23823 ~1085                                          0     0     68.36 sec  T/O =  0  PRV =  3
+SBY  5:20:12 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 23822 ~1085                                        0     0     70.47 sec  T/O =  0  PRV =  3
+SBY  5:20:14 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 23821 ~1085                                      0     0     72.62 sec  T/O =  0  PRV =  3
+SBY  5:20:17 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 23820 ~1085                                    0     0     74.95 sec  T/O =  0  PRV =  3
+SBY  5:20:18 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 23819 ~1085                                  0     0     77.14 sec  T/O =  0  PRV =  3
+SBY  5:20:20 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 23818 ~1085                                0     0     79.19 sec  T/O =  0  PRV =  3
+SBY  5:20:22 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 23817 ~1085                              0     0     81.33 sec  T/O =  0  PRV =  3
+SBY  5:20:24 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 23816 ~1085                            0     0     83.33 sec  T/O =  0  PRV =  3
+SBY  5:20:26 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 23814 ~1085                          0     0     85.27 sec  T/O =  0  PRV =  3
+SBY  5:20:28 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 23810 ~1085                        0     0     87.25 sec  T/O =  0  PRV =  3
+SBY  5:20:30 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 23770 ~1085                     0     0     89.23 sec  T/O =  0  PRV =  3
+SBY  5:20:32 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 23732 ~1085                  0     0     91.49 sec  T/O =  0  PRV =  3
+SBY  5:20:34 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 23687 ~1085               0     0     93.38 sec  T/O =  0  PRV =  3
+SBY  5:20:36 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 23628 ~1085            0     0     95.57 sec  T/O =  0  PRV =  3
+SBY  5:20:38 [psmall_s1] engine_0: 22 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 23611 ~1085       0     0     97.81 sec  T/O =  0  PRV =  3
+SBY  5:20:41 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 23566 ~1085      0     0    100.02 sec  T/O =  0  PRV =  3
+SBY  5:20:43 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 23546 ~1085       0     0    102.14 sec  T/O =  0  PRV =  3
+SBY  5:20:45 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 23529 ~1085      0     0    104.30 sec  T/O =  0  PRV =  3
+SBY  5:20:47 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 41 23488 ~1085       0     0    106.45 sec  T/O =  0  PRV =  3
+SBY  5:20:49 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 41 69 23419 ~1085      0     0    108.68 sec  T/O =  0  PRV =  3
+SBY  5:20:50 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 17 41 69 84 23335 ~1085       0     0    110.95 sec  T/O =  0  PRV =  3
+SBY  5:20:53 [psmall_s1] engine_0: 29 : ... 1 1 1 2 4 40 38 45 59 17 45 20 17 41 69 84 109 23226 ~1085       0     0    113.25 sec  T/O =  0  PRV =  3
+SBY  5:20:55 [psmall_s1] engine_0: 30 : ... 1 2 4 40 38 45 59 17 45 20 17 41 69 84 109 147 23079 ~1085       0     0    115.66 sec  T/O =  0  PRV =  3
+SBY  5:20:57 [psmall_s1] engine_0: 31 : ... 4 40 38 45 59 17 45 20 17 41 69 84 109 147 159 22920 ~1085       0     0    118.06 sec  T/O =  0  PRV =  3
+SBY  5:21:00 [psmall_s1] engine_0: 32 : ... 38 45 59 17 45 20 17 41 69 84 109 147 159 275 22645 ~1085        0     0    120.65 sec  T/O =  0  PRV =  3
+SBY  5:21:03 [psmall_s1] engine_0: 33 : ... 45 59 17 45 20 17 41 69 84 109 147 159 275 431 22214 ~1085       0     0    123.59 sec  T/O =  0  PRV =  3
+SBY  5:21:06 [psmall_s1] engine_0: 34 : ... 17 45 20 17 41 69 84 109 147 159 275 431 1012 21202 ~1085        0     0    127.04 sec  T/O =  0  PRV =  3
+SBY  5:21:10 [psmall_s1] engine_0: 35 : ... 45 20 17 41 69 84 109 147 159 275 431 1012 1200 20002 ~1085      0     0    131.02 sec  T/O =  0  PRV =  3
+SBY  5:21:15 [psmall_s1] engine_0: 36 : ... 17 41 69 84 109 147 159 275 431 1012 1200 1051 18951 ~1085       0     0    135.20 sec  T/O =  0  PRV =  3
+SBY  5:21:19 [psmall_s1] engine_0: 37 : ... 41 69 84 109 147 159 275 431 1012 1200 1051 930 18021 ~1085      0     0    140.04 sec  T/O =  0  PRV =  3
+SBY  5:21:23 [psmall_s1] engine_0: 38 : ... 84 109 147 159 275 431 1012 1200 1051 930 958 17063 ~1085        0     0    144.88 sec  T/O =  0  PRV =  3
+SBY  5:21:30 [psmall_s1] engine_0: 39 : ... 109 147 159 275 431 1012 1200 1051 930 958 2241 14822 ~1085      0     0    151.34 sec  T/O =  0  PRV =  3
+SBY  5:21:45 [psmall_s1] engine_0: 40 : ... 147 159 275 431 1013 1200 1051 934 958 2243 6052 9390 ~1085     10   100    167.12 sec  T/O =  0  PRV =  3
+SBY  5:22:04 [psmall_s1] engine_0: 41 : ... 277 434 1015 1202 1055 932 961 2253 5808 7878 1775 ~1085        22   124    186.94 sec  T/O =  0  PRV =  3
+SBY  5:22:05 [psmall_s1] engine_0: 41 : ... 279 439 1020 1206 1061 936 963 2257 5812 7882 1784 ~1085        20   133    188.12 sec  T/O =  0  PRV =  3
+SBY  5:22:07 [psmall_s1] engine_0: 41 : ... 280 441 1023 1210 1065 947 973 2265 5819 7885 1784 ~1085        28   135    189.57 sec  T/O =  0  PRV =  3
+SBY  5:22:08 [psmall_s1] engine_0: 41 : ... 282 444 1029 1215 1070 956 980 2271 5824 7889 1787 ~1085        38   137    191.23 sec  T/O =  0  PRV =  3
+SBY  5:22:10 [psmall_s1] engine_0: 41 : ... 282 444 1030 1217 1071 958 982 2277 5832 7905 1807 ~1085        39   140    192.57 sec  T/O =  0  PRV =  3
+SBY  5:22:12 [psmall_s1] engine_0: 41 : ... 284 449 1035 1223 1076 968 992 2285 5845 7927 1831 ~1085        24   141    195.22 sec  T/O =  0  PRV =  3
+SBY  5:22:14 [psmall_s1] engine_0: 41 : ... 286 453 1038 1227 1081 973 996 2289 5853 7936 1848 ~1085        23   143    197.05 sec  T/O =  0  PRV =  3
+SBY  5:22:16 [psmall_s1] engine_0: 41 : ... 288 458 1042 1233 1086 979 1000 2293 5858 7944 1865 ~1085       28   143    198.62 sec  T/O =  0  PRV =  3
+SBY  5:22:16 [psmall_s1] engine_0: 41 : ... 289 459 1043 1236 1088 980 1001 2295 5861 7950 1873 ~1085       24   147    199.46 sec  T/O =  0  PRV =  3
+SBY  5:22:18 [psmall_s1] engine_0: 41 : ... 291 467 1052 1243 1094 987 1007 2300 5867 7958 1877 ~1085       27   147    201.24 sec  T/O =  0  PRV =  3
+SBY  5:22:23 [psmall_s1] engine_0: 41 : ... 291 468 1054 1247 1101 995 1013 2316 5901 8008 2000 ~1085       21   156    206.11 sec  T/O =  0  PRV =  3
+SBY  5:22:26 [psmall_s1] engine_0: 41 : ... 292 469 1057 1251 1102 997 1020 2327 5936 8063 2116 ~1085       22   160    210.20 sec  T/O =  0  PRV =  3
+SBY  5:22:27 [psmall_s1] engine_0: 41 : ... 292 469 1058 1252 1102 997 1023 2331 5942 8078 2132 ~1085       27   160    211.08 sec  T/O =  0  PRV =  3
+SBY  5:22:32 [psmall_s1] engine_0: 41 : ... 292 469 1058 1252 1105 1003 1030 2350 5980 8153 2363 ~1085      15   162    216.38 sec  T/O =  0  PRV =  3
+SBY  5:22:36 [psmall_s1] engine_0: 41 : ... 292 469 1059 1254 1106 1006 1033 2361 5996 8195 2454 ~1085      18   162    220.22 sec  T/O =  0  PRV =  3
+SBY  5:22:38 [psmall_s1] engine_0: 41 : ... 292 472 1064 1258 1107 1008 1037 2366 6007 8209 2489 ~1085      26   163    221.93 sec  T/O =  0  PRV =  3
+SBY  5:22:39 [psmall_s1] engine_0: 41 : ... 292 474 1071 1264 1109 1011 1040 2368 6012 8214 2490 ~1085      41   163    223.38 sec  T/O =  0  PRV =  3
+SBY  5:22:41 [psmall_s1] engine_0: 41 : ... 296 482 1078 1271 1111 1012 1042 2371 6015 8218 2493 ~1085      45   164    225.16 sec  T/O =  0  PRV =  3
+SBY  5:22:43 [psmall_s1] engine_0: 41 : ... 296 483 1080 1276 1118 1020 1047 2385 6026 8229 2496 ~1085      50   164    227.10 sec  T/O =  0  PRV =  3
+SBY  5:22:45 [psmall_s1] engine_0: 41 : ... 297 486 1083 1281 1121 1024 1048 2392 6032 8237 2500 ~1085      60   164    229.08 sec  T/O =  0  PRV =  3
+SBY  5:22:47 [psmall_s1] engine_0: 41 : ... 300 491 1090 1288 1127 1028 1052 2401 6037 8249 2504 ~1085      60   164    230.90 sec  T/O =  0  PRV =  3
+SBY  5:22:48 [psmall_s1] engine_0: 41 : ... 300 493 1092 1295 1132 1031 1052 2409 6047 8257 2515 ~1085      61   165    232.47 sec  T/O =  0  PRV =  3
+SBY  5:22:50 [psmall_s1] engine_0: 41 : ... 303 496 1098 1304 1136 1034 1053 2415 6051 8259 2519 ~1085      66   165    234.17 sec  T/O =  0  PRV =  3
+SBY  5:22:52 [psmall_s1] engine_0: 41 : ... 308 498 1102 1308 1144 1041 1057 2428 6060 8265 2524 ~1085      68   165    235.83 sec  T/O =  0  PRV =  3
+SBY  5:22:53 [psmall_s1] engine_0: 41 : ... 312 502 1105 1313 1151 1045 1060 2437 6066 8274 2531 ~1085      70   165    237.45 sec  T/O =  0  PRV =  3
+SBY  5:22:55 [psmall_s1] engine_0: 41 : ... 316 504 1108 1315 1155 1048 1064 2444 6071 8279 2544 ~1085      72   166    238.87 sec  T/O =  0  PRV =  3
+SBY  5:22:55 [psmall_s1] engine_0: 41 : ... 323 509 1113 1317 1158 1050 1064 2447 6074 8281 2553 ~1085      63   166    240.13 sec  T/O =  0  PRV =  3
+SBY  5:22:56 [psmall_s1] engine_0: 41 : ... 323 510 1113 1318 1159 1054 1069 2454 6084 8289 2560 ~1085      63   166    241.43 sec  T/O =  0  PRV =  3
+SBY  5:22:57 [psmall_s1] engine_0: 41 : ... 327 514 1116 1322 1163 1059 1072 2462 6089 8292 2569 ~1085      63   166    242.72 sec  T/O =  0  PRV =  3
+SBY  5:22:59 [psmall_s1] engine_0: 41 : ... 327 514 1116 1324 1167 1064 1079 2467 6095 8305 2585 ~1085      55   166    244.12 sec  T/O =  0  PRV =  3
+SBY  5:23:05 [psmall_s1] engine_0: 41 : ... 327 514 1116 1325 1169 1068 1085 2478 6135 8379 2840 ~1085      16   168    250.12 sec  T/O =  0  PRV =  3
+SBY  5:23:07 [psmall_s1] engine_0: 41 : ... 328 515 1117 1328 1174 1073 1091 2488 6146 8393 2863 ~1085      20   169    252.02 sec  T/O =  0  PRV =  3
+SBY  5:23:07 [psmall_s1] engine_0: 41 : ... 328 515 1117 1328 1176 1076 1094 2495 6154 8397 2864 ~1085      26   169    252.76 sec  T/O =  0  PRV =  3
+SBY  5:23:08 [psmall_s1] engine_0: 41 : ... 328 515 1117 1328 1176 1077 1096 2502 6161 8409 2876 ~1085      27   169    253.64 sec  T/O =  0  PRV =  3
+SBY  5:23:09 [psmall_s1] engine_0: 41 : ... 328 515 1117 1328 1176 1077 1097 2505 6167 8417 2896 ~1085      17   169    254.50 sec  T/O =  0  PRV =  3
+SBY  5:23:13 [psmall_s1] engine_0: 41 : ... 328 515 1118 1329 1176 1080 1100 2510 6192 8475 3013 ~1085      18   169    258.38 sec  T/O =  0  PRV =  3
+SBY  5:23:14 [psmall_s1] engine_0: 41 : ... 328 516 1120 1332 1177 1081 1100 2514 6196 8478 3017 ~1085      30   169    259.08 sec  T/O =  0  PRV =  3
+SBY  5:23:15 [psmall_s1] engine_0: 41 : ... 330 516 1122 1334 1177 1081 1100 2516 6199 8485 3031 ~1085      34   169    259.93 sec  T/O =  0  PRV =  3
+SBY  5:23:16 [psmall_s1] engine_0: 41 : ... 330 516 1122 1336 1178 1083 1103 2522 6208 8494 3041 ~1085      21   169    261.06 sec  T/O =  0  PRV =  3
+SBY  5:23:17 [psmall_s1] engine_0: 41 : ... 330 516 1122 1336 1178 1083 1103 2526 6212 8501 3047 ~1085      28   169    261.98 sec  T/O =  0  PRV =  3
+SBY  5:23:19 [psmall_s1] engine_0: 41 : ... 330 516 1122 1336 1178 1084 1103 2529 6221 8522 3169 ~1085      24   169    263.93 sec  T/O =  0  PRV =  3
+SBY  5:23:27 [psmall_s1] engine_0: 41 : ... 330 516 1122 1336 1188 1093 1112 2546 6283 8656 3540 ~1085      21   169    273.83 sec  T/O =  0  PRV =  3
+SBY  5:23:32 [psmall_s1] engine_0: 41 : ... 330 516 1124 1338 1192 1096 1116 2553 6309 8711 3723 ~1085      25   169    278.15 sec  T/O =  0  PRV =  3
+SBY  5:23:40 [psmall_s1] engine_0: 41 : ... 332 518 1128 1346 1195 1100 1123 2567 6345 8822 4118 ~1085      21   169    286.90 sec  T/O =  0  PRV =  3
+SBY  5:23:41 [psmall_s1] engine_0: 41 : ... 333 522 1131 1349 1196 1101 1123 2571 6348 8825 4124 ~1085      26   169    287.56 sec  T/O =  0  PRV =  3
+SBY  5:23:42 [psmall_s1] engine_0: 41 : ... 333 522 1131 1349 1196 1101 1123 2571 6348 8825 4125 ~1085      54   169    288.02 sec  T/O =  0  PRV =  3
+SBY  5:23:42 [psmall_s1] engine_0: 41 : ... 337 528 1136 1353 1201 1104 1125 2573 6351 8835 4131 ~1085      31   169    288.91 sec  T/O =  0  PRV =  3
+SBY  5:23:49 [psmall_s1] engine_0: 41 : ... 337 528 1139 1356 1202 1107 1131 2583 6383 8917 4507 ~1085      25   173    295.88 sec  T/O =  0  PRV =  3
+SBY  5:24:00 [psmall_s1] engine_0: 41 : ... 337 528 1139 1356 1204 1109 1135 2597 6420 9055 5163 ~1085      18   173    307.45 sec  T/O =  0  PRV =  3
+SBY  5:24:19 [psmall_s1] engine_0: 41 : ... 337 528 1139 1356 1207 1119 1146 2616 6469 9206 6447 ~1085      21   173    326.70 sec  T/O =  0  PRV =  3
+SBY  5:24:21 [psmall_s1] engine_0: 41 : ... 337 528 1139 1357 1214 1125 1154 2626 6480 9224 6553 ~1085      22   173    329.20 sec  T/O =  0  PRV =  3
+SBY  5:24:24 [psmall_s1] engine_0: 41 : ... 339 530 1142 1360 1217 1127 1154 2627 6487 9238 6701 ~1085      22   173    331.92 sec  T/O =  0  PRV =  3
+SBY  5:24:25 [psmall_s1] engine_0: 41 : ... 339 533 1145 1364 1220 1132 1160 2630 6492 9245 6709 ~1085      25   173    332.88 sec  T/O =  0  PRV =  3
+SBY  5:24:26 [psmall_s1] engine_0: 41 : ... 344 536 1148 1365 1222 1133 1163 2635 6496 9250 6713 ~1085      34   173    334.05 sec  T/O =  0  PRV =  3
+SBY  5:24:28 [psmall_s1] engine_0: 41 : ... 344 537 1152 1372 1227 1137 1168 2647 6510 9269 6823 ~1085      31   173    337.30 sec  T/O =  0  PRV =  3
+SBY  5:24:29 [psmall_s1] engine_0: 41 : ... 346 541 1157 1374 1228 1139 1172 2649 6515 9276 6825 ~1085      34   173    338.42 sec  T/O =  0  PRV =  3
+SBY  5:24:31 [psmall_s1] engine_0: 41 : ... 348 542 1159 1377 1229 1141 1175 2652 6517 9283 6881 ~1085      36   173    340.04 sec  T/O =  0  PRV =  3
+SBY  5:25:05 [psmall_s1] engine_0: 42 : ... 519 1046 1151 515 704 809 1881 3910 6314 10840 1257 ~1162       16   173    375.11 sec  T/O =  0  PRV =  3
+SBY  5:25:06 [psmall_s1] engine_0: 42 : ... 519 1046 1151 515 706 812 1885 3923 6329 10862 1277 ~1162       17   173    376.66 sec  T/O =  0  PRV =  3
+SBY  5:25:08 [psmall_s1] engine_0: 42 : ... 519 1046 1152 521 713 814 1889 3929 6339 10883 1305 ~1162       20   173    378.25 sec  T/O =  0  PRV =  3
+SBY  5:25:09 [psmall_s1] engine_0: 42 : ... 519 1046 1152 522 713 814 1891 3933 6343 10892 1315 ~1162       21   173    379.12 sec  T/O =  0  PRV =  3
+SBY  5:25:11 [psmall_s1] engine_0: 42 : ... 520 1047 1153 523 716 823 1897 3941 6355 10908 1341 ~1162       19   173    381.29 sec  T/O =  0  PRV =  3
+SBY  5:25:12 [psmall_s1] engine_0: 42 : ... 520 1047 1153 523 716 823 1898 3946 6365 10921 1354 ~1162       16   173    382.27 sec  T/O =  0  PRV =  3
+SBY  5:25:16 [psmall_s1] engine_0: 42 : ... 522 1047 1157 527 719 826 1900 3954 6387 10963 1439 ~1162       27   173    385.84 sec  T/O =  0  PRV =  3
+SBY  5:25:17 [psmall_s1] engine_0: 42 : ... 528 1054 1161 529 721 827 1902 3957 6388 10963 1443 ~1162       26   173    387.07 sec  T/O =  0  PRV =  3
+SBY  5:25:18 [psmall_s1] engine_0: 42 : ... 528 1058 1170 537 725 828 1911 3960 6392 10963 1443 ~1162       30   173    388.38 sec  T/O =  0  PRV =  3
+SBY  5:25:20 [psmall_s1] engine_0: 42 : ... 528 1059 1174 539 729 831 1915 3966 6402 10978 1449 ~1162       30   173    389.85 sec  T/O =  0  PRV =  3
+SBY  5:25:21 [psmall_s1] engine_0: 42 : ... 528 1059 1174 539 729 833 1915 3971 6412 10992 1473 ~1162       23   173    390.92 sec  T/O =  0  PRV =  3
+SBY  5:25:22 [psmall_s1] engine_0: 42 : ... 531 1062 1180 545 735 836 1915 3973 6419 10999 1479 ~1162       24   173    392.28 sec  T/O =  0  PRV =  3
+SBY  5:25:23 [psmall_s1] engine_0: 42 : ... 532 1064 1186 546 737 843 1920 3980 6426 11007 1486 ~1162       29   173    393.73 sec  T/O =  0  PRV =  3
+SBY  5:25:26 [psmall_s1] engine_0: 42 : ... 532 1064 1188 548 741 846 1925 3989 6448 11035 1531 ~1162       30   173    396.08 sec  T/O =  0  PRV =  3
+SBY  5:25:30 [psmall_s1] engine_0: 42 : ... 536 1070 1195 552 748 854 1933 3999 6468 11086 1661 ~1162       22   173    399.75 sec  T/O =  0  PRV =  3
+SBY  5:25:31 [psmall_s1] engine_0: 42 : ... 538 1076 1202 557 754 859 1942 4007 6475 11086 1662 ~1162       31   173    401.34 sec  T/O =  0  PRV =  3
+SBY  5:25:31 [psmall_s1] engine_0: 42 : ... 538 1076 1202 557 755 864 1946 4013 6489 11096 1669 ~1162       36   173    402.77 sec  T/O =  0  PRV =  3
+SBY  5:25:34 [psmall_s1] engine_0: 42 : ... 538 1078 1204 562 757 868 1950 4020 6512 11137 1803 ~1162       20   173    405.57 sec  T/O =  0  PRV =  3
+SBY  5:25:35 [psmall_s1] engine_0: 42 : ... 543 1082 1209 566 762 869 1953 4024 6513 11138 1803 ~1162       28   173    406.36 sec  T/O =  0  PRV =  3
+SBY  5:25:39 [psmall_s1] engine_0: 42 : ... 544 1083 1211 571 768 873 1966 4047 6544 11202 1922 ~1162       27   173    410.20 sec  T/O =  0  PRV =  3
+SBY  5:25:40 [psmall_s1] engine_0: 42 : ... 546 1087 1215 578 774 876 1972 4051 6544 11202 1923 ~1162       36   173    411.16 sec  T/O =  0  PRV =  3
+SBY  5:25:41 [psmall_s1] engine_0: 42 : ... 551 1091 1219 582 777 877 1975 4052 6549 11204 1923 ~1162       40   173    412.24 sec  T/O =  0  PRV =  3
+SBY  5:25:43 [psmall_s1] engine_0: 42 : ... 556 1095 1223 588 785 883 1985 4058 6552 11214 1968 ~1162       29   173    414.17 sec  T/O =  0  PRV =  3
+SBY  5:25:45 [psmall_s1] engine_0: 42 : ... 556 1096 1224 589 785 884 1989 4067 6573 11252 2032 ~1162       18   173    416.47 sec  T/O =  0  PRV =  3
+SBY  5:25:47 [psmall_s1] engine_0: 42 : ... 556 1096 1224 589 785 884 1989 4071 6587 11293 2157 ~1162       10   173    418.87 sec  T/O =  0  PRV =  3
+SBY  5:25:48 [psmall_s1] engine_0: 42 : ... 556 1096 1224 589 785 884 1989 4072 6594 11318 2182 ~1162       14   173    419.66 sec  T/O =  0  PRV =  3
+SBY  5:25:51 [psmall_s1] engine_0: 42 : ... 556 1096 1224 594 790 886 1993 4080 6614 11366 2265 ~1162       16   173    422.23 sec  T/O =  0  PRV =  3
+SBY  5:25:51 [psmall_s1] engine_0: 42 : ... 556 1096 1224 594 790 888 1993 4081 6614 11367 2265 ~1162       43   173    422.69 sec  T/O =  0  PRV =  3
+SBY  5:26:00 [psmall_s1] engine_0: 42 : ... 558 1098 1226 597 794 904 2003 4113 6687 11544 2532 ~1162       25   173    431.59 sec  T/O =  0  PRV =  3
+SBY  5:26:12 [psmall_s1] engine_0: 42 : ... 558 1098 1226 598 799 918 2018 4147 6766 11738 3339 ~1162       17   173    444.74 sec  T/O =  0  PRV =  3
+SBY  5:26:14 [psmall_s1] engine_0: 42 : ... 560 1102 1231 601 803 921 2022 4152 6777 11754 3369 ~1162       23   173    446.20 sec  T/O =  0  PRV =  3
+SBY  5:26:14 [psmall_s1] engine_0: 42 : ... 560 1104 1233 602 803 924 2028 4157 6780 11754 3372 ~1162       29   173    446.75 sec  T/O =  0  PRV =  3
+SBY  5:26:15 [psmall_s1] engine_0: 42 : ... 560 1105 1235 604 804 926 2034 4163 6787 11755 3375 ~1162       38   173    447.42 sec  T/O =  0  PRV =  3
+SBY  5:26:16 [psmall_s1] engine_0: 42 : ... 560 1105 1235 605 807 928 2036 4167 6793 11774 3390 ~1162       40   173    448.20 sec  T/O =  0  PRV =  3
+SBY  5:26:16 [psmall_s1] engine_0: 42 : ... 561 1106 1236 607 812 931 2039 4171 6798 11780 3404 ~1162       23   173    448.81 sec  T/O =  0  PRV =  3
+SBY  5:26:17 [psmall_s1] engine_0: 42 : ... 564 1109 1239 610 817 934 2045 4173 6798 11780 3407 ~1162       32   173    449.43 sec  T/O =  0  PRV =  3
+SBY  5:26:18 [psmall_s1] engine_0: 42 : ... 566 1111 1240 611 821 942 2049 4178 6804 11783 3411 ~1162       39   173    450.41 sec  T/O =  0  PRV =  3
+SBY  5:26:19 [psmall_s1] engine_0: 42 : ... 566 1112 1243 615 825 947 2054 4184 6811 11791 3417 ~1162       46   173    451.44 sec  T/O =  0  PRV =  3
+SBY  5:26:20 [psmall_s1] engine_0: 42 : ... 566 1112 1243 615 825 951 2055 4186 6819 11797 3443 ~1162       19   174    452.24 sec  T/O =  0  PRV =  3
+SBY  5:26:23 [psmall_s1] engine_0: 42 : ... 566 1112 1243 615 825 951 2058 4196 6832 11825 3715 ~1162       23   174    456.03 sec  T/O =  0  PRV =  3
+SBY  5:26:24 [psmall_s1] engine_0: 42 : ... 569 1112 1243 618 829 954 2065 4199 6832 11829 3716 ~1162       29   174    456.71 sec  T/O =  0  PRV =  3
+SBY  5:26:27 [psmall_s1] engine_0: 42 : ... 570 1113 1244 618 830 956 2072 4207 6842 11861 3884 ~1162       32   174    460.14 sec  T/O =  0  PRV =  3
+SBY  5:26:31 [psmall_s1] engine_0: 42 : ... 570 1113 1244 618 830 956 2075 4215 6848 11875 4145 ~1162       26   174    463.18 sec  T/O =  0  PRV =  3
+SBY  5:26:31 [psmall_s1] engine_0: 42 : ... 571 1114 1245 619 832 957 2077 4216 6848 11875 4145 ~1162       52   174    463.63 sec  T/O =  0  PRV =  3
+SBY  5:26:37 [psmall_s1] engine_0: 42 : ... 573 1117 1248 622 837 970 2083 4238 6884 11945 4517 ~1162       35   174    470.49 sec  T/O =  0  PRV =  3
+SBY  5:26:46 [psmall_s1] engine_0: 42 : ... 573 1117 1248 622 838 986 2085 4253 6935 12033 5170 ~1162       22   174    480.01 sec  T/O =  0  PRV =  3
+SBY  5:26:52 [psmall_s1] engine_0: 42 : ... 573 1117 1248 623 841 987 2090 4267 6952 12081 5573 ~1162       23   174    485.64 sec  T/O =  0  PRV =  3
+SBY  5:27:04 [psmall_s1] engine_0: 42 : ... 573 1117 1248 623 842 988 2102 4312 7011 12232 6371 ~1162       14   174    497.95 sec  T/O =  0  PRV =  3
+SBY  5:27:10 [psmall_s1] engine_0: 42 : ... 573 1119 1251 625 845 995 2115 4334 7065 12331 6665 ~1162       21   174    505.13 sec  T/O =  0  PRV =  3
+SBY  5:27:12 [psmall_s1] engine_0: 42 : ... 573 1119 1251 625 846 999 2120 4343 7089 12362 6709 ~1162       14   174    507.01 sec  T/O =  0  PRV =  3
+SBY  5:27:15 [psmall_s1] engine_0: 42 : ... 573 1119 1251 625 852 1009 2129 4360 7110 12413 6831 ~1162      17   174    510.39 sec  T/O =  0  PRV =  3
+SBY  5:27:23 [psmall_s1] engine_0: 42 : ... 573 1119 1251 626 855 1012 2138 4390 7156 12493 7265 ~1162      20   174    518.52 sec  T/O =  0  PRV =  3
+SBY  5:27:52 [psmall_s1] engine_0: 43 : ... 1057 1086 542 707 720 1919 3875 5735 8381 9379 1380 ~1192       28   174    548.10 sec  T/O =  0  PRV =  3
+SBY  5:27:53 [psmall_s1] engine_0: 43 : ... 1058 1094 554 723 732 1927 3875 5735 8381 9379 1380 ~1192       47   174    549.32 sec  T/O =  0  PRV =  3
+SBY  5:27:54 [psmall_s1] engine_0: 43 : ... 1065 1100 559 724 732 1929 3877 5735 8381 9379 1380 ~1192       57   174    550.51 sec  T/O =  0  PRV =  3
+SBY  5:27:55 [psmall_s1] engine_0: 43 : ... 1072 1108 567 730 734 1935 3878 5735 8381 9379 1380 ~1192       69   174    551.61 sec  T/O =  0  PRV =  3
+SBY  5:27:56 [psmall_s1] engine_0: 43 : ... 1074 1111 575 737 743 1943 3880 5736 8381 9379 1380 ~1192       76   174    552.93 sec  T/O =  0  PRV =  3
+SBY  5:27:57 [psmall_s1] engine_0: 43 : ... 1078 1117 580 737 743 1946 3881 5736 8381 9379 1380 ~1192       87   174    553.94 sec  T/O =  0  PRV =  3
+SBY  5:27:59 [psmall_s1] engine_0: 43 : ... 1082 1126 593 749 751 1949 3883 5740 8381 9379 1380 ~1192       98   174    555.34 sec  T/O =  0  PRV =  3
+SBY  5:28:00 [psmall_s1] engine_0: 43 : ... 1087 1135 604 758 756 1950 3884 5741 8381 9379 1380 ~1192      108   174    556.64 sec  T/O =  0  PRV =  3
+SBY  5:28:01 [psmall_s1] engine_0: 43 : ... 1087 1135 606 760 759 1955 3899 5746 8383 9380 1380 ~1192      107   174    557.56 sec  T/O =  0  PRV =  3
+SBY  5:28:02 [psmall_s1] engine_0: 43 : ... 1089 1138 610 769 764 1960 3906 5762 8388 9381 1381 ~1192       61   174    558.91 sec  T/O =  0  PRV =  3
+SBY  5:28:04 [psmall_s1] engine_0: 43 : ... 1090 1144 618 774 776 1970 3912 5766 8389 9381 1381 ~1192       65   174    560.22 sec  T/O =  0  PRV =  3
+SBY  5:28:05 [psmall_s1] engine_0: 43 : ... 1094 1147 619 776 781 1974 3918 5775 8395 9383 1382 ~1192       76   174    561.25 sec  T/O =  0  PRV =  3
+SBY  5:28:06 [psmall_s1] engine_0: 43 : ... 1097 1156 633 787 789 1978 3921 5777 8395 9383 1382 ~1192       92   174    562.83 sec  T/O =  0  PRV =  3
+SBY  5:28:06 [psmall_s1] engine_0: 43 : ... 1100 1161 636 791 793 1983 3929 5788 8398 9385 1382 ~1192      105   174    564.11 sec  T/O =  0  PRV =  3
+SBY  5:28:08 [psmall_s1] engine_0: 43 : ... 1104 1167 642 799 798 1987 3932 5789 8399 9386 1382 ~1192      107   174    565.17 sec  T/O =  0  PRV =  3
+SBY  5:28:09 [psmall_s1] engine_0: 43 : ... 1107 1172 647 807 804 1997 3941 5799 8404 9388 1382 ~1192      110   174    566.71 sec  T/O =  0  PRV =  3
+SBY  5:28:10 [psmall_s1] engine_0: 43 : ... 1109 1173 649 809 808 2000 3947 5812 8420 9391 1385 ~1192      128   174    568.03 sec  T/O =  0  PRV =  3
+SBY  5:28:12 [psmall_s1] engine_0: 43 : ... 1114 1177 652 812 811 2005 3953 5820 8428 9394 1387 ~1192      133   174    569.47 sec  T/O =  0  PRV =  3
+SBY  5:28:13 [psmall_s1] engine_0: 43 : ... 1118 1180 655 814 811 2012 3959 5830 8438 9399 1388 ~1192      140   174    570.75 sec  T/O =  0  PRV =  3
+SBY  5:28:15 [psmall_s1] engine_0: 43 : ... 1121 1186 665 818 816 2019 3964 5838 8445 9403 1392 ~1192      149   174    572.25 sec  T/O =  0  PRV =  3
+SBY  5:28:15 [psmall_s1] engine_0: 43 : ... 1121 1186 665 818 816 2019 3964 5840 8453 9416 1401 ~1192      100   174    572.93 sec  T/O =  0  PRV =  3
+SBY  5:28:17 [psmall_s1] engine_0: 43 : ... 1123 1189 669 822 819 2022 3967 5846 8458 9428 1406 ~1192      100   174    574.16 sec  T/O =  0  PRV =  3
+SBY  5:28:18 [psmall_s1] engine_0: 43 : ... 1123 1189 669 822 819 2022 3967 5847 8460 9436 1449 ~1192       55   174    575.17 sec  T/O =  0  PRV =  3
+SBY  5:28:18 [psmall_s1] engine_0: 43 : ... 1123 1189 669 822 821 2025 3974 5852 8469 9445 1454 ~1192       17   174    575.91 sec  T/O =  0  PRV =  3
+SBY  5:28:19 [psmall_s1] engine_0: 43 : ... 1123 1192 674 830 827 2032 3981 5856 8471 9445 1457 ~1192       31   174    577.11 sec  T/O =  0  PRV =  3
+SBY  5:28:20 [psmall_s1] engine_0: 43 : ... 1123 1192 674 830 829 2037 3990 5865 8478 9449 1466 ~1192       38   174    578.12 sec  T/O =  0  PRV =  3
+SBY  5:28:21 [psmall_s1] engine_0: 43 : ... 1123 1192 674 831 829 2038 3991 5871 8490 9460 1478 ~1192       14   174    578.88 sec  T/O =  0  PRV =  3
+SBY  5:28:22 [psmall_s1] engine_0: 43 : ... 1124 1192 674 832 829 2038 3992 5878 8497 9472 1487 ~1192       19   174    579.68 sec  T/O =  0  PRV =  3
+SBY  5:28:23 [psmall_s1] engine_0: 43 : ... 1129 1198 676 839 834 2040 3998 5885 8502 9477 1495 ~1192       18   175    580.65 sec  T/O =  0  PRV =  3
+SBY  5:28:24 [psmall_s1] engine_0: 43 : ... 1129 1199 677 844 836 2040 4000 5895 8516 9490 1514 ~1192       17   175    581.79 sec  T/O =  0  PRV =  3
+SBY  5:28:25 [psmall_s1] engine_0: 43 : ... 1131 1201 678 849 838 2040 4002 5905 8528 9502 1528 ~1192       14   175    582.80 sec  T/O =  0  PRV =  3
+SBY  5:28:26 [psmall_s1] engine_0: 43 : ... 1131 1203 680 855 840 2040 4005 5917 8543 9512 1532 ~1192       18   175    583.73 sec  T/O =  0  PRV =  3
+SBY  5:28:28 [psmall_s1] engine_0: 43 : ... 1131 1203 680 855 841 2042 4009 5922 8550 9561 1609 ~1192       23   175    586.12 sec  T/O =  0  PRV =  3
+SBY  5:28:30 [psmall_s1] engine_0: 43 : ... 1140 1215 686 860 846 2051 4017 5925 8556 9564 1609 ~1192       27   175    588.00 sec  T/O =  0  PRV =  3
+SBY  5:28:32 [psmall_s1] engine_0: 43 : ... 1145 1222 696 868 855 2057 4019 5928 8561 9566 1609 ~1192       48   175    589.51 sec  T/O =  0  PRV =  3
+SBY  5:28:33 [psmall_s1] engine_0: 43 : ... 1146 1224 699 871 857 2068 4034 5937 8562 9569 1610 ~1192       51   175    590.91 sec  T/O =  0  PRV =  3
+SBY  5:28:35 [psmall_s1] engine_0: 43 : ... 1147 1231 704 882 867 2077 4040 5944 8567 9570 1611 ~1192       56   175    592.36 sec  T/O =  0  PRV =  3
+SBY  5:28:36 [psmall_s1] engine_0: 43 : ... 1152 1238 711 887 871 2080 4040 5944 8570 9573 1611 ~1192       63   175    593.84 sec  T/O =  0  PRV =  3
+SBY  5:28:38 [psmall_s1] engine_0: 43 : ... 1158 1243 717 893 875 2089 4049 5950 8572 9576 1613 ~1192       67   175    595.35 sec  T/O =  0  PRV =  3
+SBY  5:28:38 [psmall_s1] engine_0: 43 : ... 1165 1254 727 905 884 2094 4050 5953 8572 9576 1613 ~1192       73   175    596.93 sec  T/O =  0  PRV =  3
+SBY  5:28:39 [psmall_s1] engine_0: 43 : ... 1167 1258 728 906 885 2102 4066 5963 8576 9577 1615 ~1192       83   175    598.20 sec  T/O =  0  PRV =  3
+SBY  5:28:40 [psmall_s1] engine_0: 43 : ... 1174 1272 742 915 886 2105 4066 5963 8576 9577 1615 ~1192       90   175    599.36 sec  T/O =  0  PRV =  3
+SBY  5:28:42 [psmall_s1] engine_0: 43 : ... 1174 1272 743 917 892 2116 4078 5971 8577 9579 1615 ~1192       96   175    600.51 sec  T/O =  0  PRV =  3
+SBY  5:28:43 [psmall_s1] engine_0: 43 : ... 1180 1280 751 924 898 2120 4084 5979 8581 9581 1616 ~1192      103   175    601.83 sec  T/O =  0  PRV =  3
+SBY  5:28:44 [psmall_s1] engine_0: 43 : ... 1180 1280 753 926 903 2128 4091 5991 8596 9588 1619 ~1192      112   175    603.23 sec  T/O =  0  PRV =  3
+SBY  5:28:46 [psmall_s1] engine_0: 43 : ... 1180 1286 757 936 912 2136 4091 5997 8602 9591 1620 ~1192      107   175    604.60 sec  T/O =  0  PRV =  3
+SBY  5:28:47 [psmall_s1] engine_0: 43 : ... 1180 1295 771 947 919 2139 4096 6002 8607 9594 1622 ~1192      120   175    606.19 sec  T/O =  0  PRV =  3
+SBY  5:28:49 [psmall_s1] engine_0: 43 : ... 1182 1298 774 950 926 2149 4106 6010 8609 9596 1622 ~1192      127   175    607.52 sec  T/O =  0  PRV =  3
+SBY  5:28:50 [psmall_s1] engine_0: 43 : ... 1182 1299 775 954 930 2152 4110 6020 8619 9605 1625 ~1192      123   175    608.63 sec  T/O =  0  PRV =  3
+SBY  5:28:50 [psmall_s1] engine_0: 43 : ... 1182 1299 775 955 931 2152 4110 6020 8620 9609 1641 ~1192       54   175    609.16 sec  T/O =  0  PRV =  3
+SBY  5:28:51 [psmall_s1] engine_0: 43 : ... 1184 1301 776 956 932 2154 4112 6022 8620 9610 1648 ~1192       28   175    609.91 sec  T/O =  0  PRV =  3
+SBY  5:28:52 [psmall_s1] engine_0: 43 : ... 1188 1305 779 961 935 2160 4117 6024 8620 9610 1648 ~1192       33   175    611.31 sec  T/O =  0  PRV =  3
+SBY  5:28:54 [psmall_s1] engine_0: 43 : ... 1189 1306 781 963 939 2162 4126 6035 8633 9614 1649 ~1192       38   175    612.56 sec  T/O =  0  PRV =  3
+SBY  5:28:55 [psmall_s1] engine_0: 43 : ... 1189 1306 781 964 940 2162 4127 6039 8639 9630 1675 ~1192       31   175    613.49 sec  T/O =  0  PRV =  3
+SBY  5:28:55 [psmall_s1] engine_0: 43 : ... 1189 1306 784 969 946 2166 4130 6043 8645 9639 1681 ~1192       20   175    614.35 sec  T/O =  0  PRV =  3
+SBY  5:28:56 [psmall_s1] engine_0: 43 : ... 1189 1306 784 969 946 2166 4130 6043 8649 9662 1701 ~1192       11   175    615.10 sec  T/O =  0  PRV =  3
+SBY  5:28:57 [psmall_s1] engine_0: 43 : ... 1189 1306 785 971 951 2171 4135 6052 8654 9671 1706 ~1192       19   175    616.34 sec  T/O =  0  PRV =  3
+SBY  5:28:59 [psmall_s1] engine_0: 43 : ... 1189 1306 787 974 953 2172 4138 6058 8661 9695 1744 ~1192       15   175    617.70 sec  T/O =  0  PRV =  3
+SBY  5:29:00 [psmall_s1] engine_0: 43 : ... 1190 1306 790 975 954 2176 4143 6067 8670 9713 1766 ~1192       22   175    619.09 sec  T/O =  0  PRV =  3
+SBY  5:29:01 [psmall_s1] engine_0: 43 : ... 1191 1308 796 983 959 2182 4149 6072 8674 9715 1770 ~1192       25   175    620.11 sec  T/O =  0  PRV =  3
+SBY  5:29:02 [psmall_s1] engine_0: 43 : ... 1192 1310 797 985 965 2185 4154 6075 8683 9723 1783 ~1192       29   175    621.07 sec  T/O =  0  PRV =  3
+SBY  5:29:03 [psmall_s1] engine_0: 43 : ... 1194 1312 800 988 969 2187 4156 6075 8684 9730 1789 ~1192       23   175    621.76 sec  T/O =  0  PRV =  3
+SBY  5:29:04 [psmall_s1] engine_0: 43 : ... 1195 1313 802 991 971 2189 4159 6082 8691 9739 1806 ~1192       25   175    622.83 sec  T/O =  0  PRV =  3
+SBY  5:29:05 [psmall_s1] engine_0: 43 : ... 1196 1315 805 994 975 2193 4164 6086 8695 9747 1822 ~1192       20   175    624.05 sec  T/O =  0  PRV =  3
+SBY  5:29:07 [psmall_s1] engine_0: 43 : ... 1196 1315 806 995 982 2197 4166 6092 8706 9765 1852 ~1192       12   175    625.65 sec  T/O =  0  PRV =  3
+SBY  5:29:08 [psmall_s1] engine_0: 43 : ... 1198 1315 806 996 982 2197 4169 6095 8713 9772 1858 ~1192       19   175    626.47 sec  T/O =  0  PRV =  3
+SBY  5:29:08 [psmall_s1] engine_0: 43 : ... 1201 1319 809 1001 987 2203 4172 6099 8714 9772 1858 ~1192      32   175    627.32 sec  T/O =  0  PRV =  3
+SBY  5:29:10 [psmall_s1] engine_0: 43 : ... 1201 1320 810 1003 992 2209 4175 6108 8722 9783 1881 ~1192      30   175    628.68 sec  T/O =  0  PRV =  3
+SBY  5:29:09 [psmall_s1] engine_0: 43 : ... 1205 1323 811 1006 995 2214 4182 6110 8723 9783 1881 ~1192      30   175    629.72 sec  T/O =  0  PRV =  3
+SBY  5:29:11 [psmall_s1] engine_0: 43 : ... 1208 1326 812 1010 1000 2217 4188 6116 8728 9784 1881 ~1192     38   175    630.80 sec  T/O =  0  PRV =  3
+SBY  5:29:12 [psmall_s1] engine_0: 43 : ... 1209 1327 813 1012 1003 2220 4194 6124 8735 9805 1912 ~1192     28   175    632.61 sec  T/O =  0  PRV =  3
+SBY  5:29:14 [psmall_s1] engine_0: 43 : ... 1211 1334 822 1019 1008 2226 4199 6132 8741 9805 1912 ~1192     30   175    634.44 sec  T/O =  0  PRV =  3
+SBY  5:29:17 [psmall_s1] engine_0: 43 : ... 1215 1334 822 1021 1008 2231 4208 6139 8747 9821 1940 ~1192     29   176    636.80 sec  T/O =  0  PRV =  3
+SBY  5:29:18 [psmall_s1] engine_0: 43 : ... 1217 1338 824 1026 1015 2239 4217 6143 8750 9822 1940 ~1192     30   176    637.99 sec  T/O =  0  PRV =  3
+SBY  5:29:19 [psmall_s1] engine_0: 43 : ... 1219 1344 827 1030 1019 2246 4222 6149 8756 9834 1941 ~1192     32   176    639.32 sec  T/O =  0  PRV =  3
+SBY  5:29:20 [psmall_s1] engine_0: 43 : ... 1220 1350 831 1035 1024 2255 4226 6155 8762 9837 1947 ~1192     37   176    640.70 sec  T/O =  0  PRV =  3
+SBY  5:29:23 [psmall_s1] engine_0: 43 : ... 1220 1350 831 1035 1024 2255 4228 6160 8771 9880 2034 ~1192     34   176    642.94 sec  T/O =  0  PRV =  3
+SBY  5:29:23 [psmall_s1] engine_0: Timing out on output 0 in frame 43 (retrying in next anytime pass).
+SBY  5:29:23 [psmall_s1] engine_0: 43 : ... 1220 1350 831 1035 1024 2255 4228 6160 8771 9880 2034 ~1192      0   176    642.94 sec  T/O =  1  PRV =  3
+SBY  5:29:40 [psmall_s1] engine_0: 44 : ... 1274 704 949 870 2163 4067 5730 8131 9460 2036 708 ~1201         0   176    662.03 sec  T/O =  1  PRV =  3
+SBY  5:31:02 [psmall_s1] engine_0: All outputs solved or timed out in frame 44.
+SBY  5:31:02 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:31:02 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:31:02 [psmall_s1] engine_0: 1 : 0 39306 ~1200                                                        0     0     83.36 sec  T/O =  0  PRV =  3
+SBY  5:31:06 [psmall_s1] engine_0: 2 : 0 1 39305 ~1200                                                      0     0     88.03 sec  T/O =  0  PRV =  3
+SBY  5:31:11 [psmall_s1] engine_0: 3 : 0 1 1 39304 ~1200                                                    0     0     93.03 sec  T/O =  0  PRV =  3
+SBY  5:31:15 [psmall_s1] engine_0: 4 : 0 1 1 1 39303 ~1200                                                  0     0     97.77 sec  T/O =  0  PRV =  3
+SBY  5:31:19 [psmall_s1] engine_0: 5 : 0 1 1 1 1 39302 ~1200                                                0     0    102.52 sec  T/O =  0  PRV =  3
+SBY  5:31:24 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 39301 ~1200                                              0     0    107.31 sec  T/O =  0  PRV =  3
+SBY  5:31:29 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 39300 ~1200                                            0     0    112.04 sec  T/O =  0  PRV =  3
+SBY  5:31:34 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 39299 ~1200                                          0     0    116.95 sec  T/O =  0  PRV =  3
+SBY  5:31:39 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 39298 ~1200                                        0     0    121.84 sec  T/O =  0  PRV =  3
+SBY  5:31:43 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 39297 ~1200                                      0     0    126.55 sec  T/O =  0  PRV =  3
+SBY  5:31:47 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 39296 ~1200                                    0     0    131.29 sec  T/O =  0  PRV =  3
+SBY  5:31:52 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 39295 ~1200                                  0     0    136.13 sec  T/O =  0  PRV =  3
+SBY  5:31:57 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 39294 ~1200                                0     0    141.43 sec  T/O =  0  PRV =  3
+SBY  5:32:02 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 39293 ~1200                              0     0    146.39 sec  T/O =  0  PRV =  3
+SBY  5:32:07 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 39292 ~1200                            0     0    151.26 sec  T/O =  0  PRV =  3
+SBY  5:32:12 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 39290 ~1200                          0     0    156.16 sec  T/O =  0  PRV =  3
+SBY  5:32:17 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 39286 ~1200                        0     0    161.01 sec  T/O =  0  PRV =  3
+SBY  5:32:20 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 39246 ~1200                     0     0    165.66 sec  T/O =  0  PRV =  3
+SBY  5:32:24 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 39208 ~1200                  0     0    170.21 sec  T/O =  0  PRV =  3
+SBY  5:32:29 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 39163 ~1200               0     0    175.14 sec  T/O =  0  PRV =  3
+SBY  5:32:34 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 39104 ~1200            0     0    179.82 sec  T/O =  0  PRV =  3
+SBY  5:32:39 [psmall_s1] engine_0: 22 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 39087 ~1200       0     0    184.42 sec  T/O =  0  PRV =  3
+SBY  5:32:43 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 39042 ~1200      0     0    189.10 sec  T/O =  0  PRV =  3
+SBY  5:32:48 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 39022 ~1200       0     0    193.64 sec  T/O =  0  PRV =  3
+SBY  5:32:51 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 24 38998 ~1200      0     0    198.21 sec  T/O =  0  PRV =  3
+SBY  5:32:56 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 24 55 38943 ~1200       0     0    202.83 sec  T/O =  0  PRV =  3
+SBY  5:33:00 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 24 55 85 38858 ~1200      0     0    207.40 sec  T/O =  0  PRV =  3
+SBY  5:33:05 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 24 55 85 133 38725 ~1200      0     0    212.20 sec  T/O =  0  PRV =  3
+SBY  5:33:10 [psmall_s1] engine_0: 29 : ... 1 1 1 2 4 40 38 45 59 17 45 20 24 55 85 133 190 38535 ~1200      0     0    216.85 sec  T/O =  0  PRV =  3
+SBY  5:33:15 [psmall_s1] engine_0: 30 : ... 1 2 4 40 38 45 59 17 45 20 24 55 85 133 190 206 38329 ~1200      0     0    221.70 sec  T/O =  0  PRV =  3
+SBY  5:33:18 [psmall_s1] engine_0: 31 : ... 4 40 38 45 59 17 45 20 24 55 85 133 190 206 307 38022 ~1200      0     0    226.60 sec  T/O =  0  PRV =  3
+SBY  5:33:23 [psmall_s1] engine_0: 32 : ... 38 45 59 17 45 20 24 55 85 133 190 206 307 415 37607 ~1200       0     0    231.60 sec  T/O =  0  PRV =  3
+SBY  5:33:29 [psmall_s1] engine_0: 33 : ... 45 59 17 45 20 24 55 85 133 190 206 307 415 643 36964 ~1200      0     0    237.06 sec  T/O =  0  PRV =  3
+SBY  5:33:34 [psmall_s1] engine_0: 34 : ... 17 45 20 24 55 85 133 190 206 307 415 643 1156 35808 ~1200       0     0    242.81 sec  T/O =  0  PRV =  3
+SBY  5:33:40 [psmall_s1] engine_0: 35 : ... 20 24 55 85 133 190 206 307 415 643 1156 1266 34542 ~1200        0     0    248.88 sec  T/O =  0  PRV =  3
+SBY  5:33:47 [psmall_s1] engine_0: 36 : ... 24 55 85 133 190 206 307 415 643 1156 1266 695 33847 ~1200       0     0    255.31 sec  T/O =  0  PRV =  3
+SBY  5:33:52 [psmall_s1] engine_0: 37 : ... 55 85 133 190 206 307 415 643 1156 1266 695 930 32917 ~1200      0     0    262.17 sec  T/O =  0  PRV =  3
+SBY  5:33:59 [psmall_s1] engine_0: 38 : ... 133 190 206 307 415 643 1156 1266 695 930 865 32052 ~1200        0     0    269.17 sec  T/O =  0  PRV =  3
+SBY  5:34:08 [psmall_s1] engine_0: 39 : ... 190 206 307 415 643 1156 1266 695 930 865 2147 29905 ~1200       0     0    277.26 sec  T/O =  0  PRV =  3
+SBY  5:34:17 [psmall_s1] engine_0: 40 : ... 206 307 415 643 1156 1266 695 930 865 2147 4059 25846 ~1200      0     0    286.45 sec  T/O =  0  PRV =  3
+SBY  5:34:26 [psmall_s1] engine_0: 41 : ... 415 643 1156 1266 695 930 865 2147 4059 5688 20158 ~1200         0     0    297.51 sec  T/O =  0  PRV =  3
+SBY  5:34:40 [psmall_s1] engine_0: 42 : ... 643 1156 1266 695 930 865 2147 4059 5688 8027 12131 ~1200        0     0    311.26 sec  T/O =  0  PRV =  3
+SBY  5:34:56 [psmall_s1] engine_0: 43 : ... 1156 1266 695 930 866 2149 4059 5693 8037 9441 2730 ~1200       22    93    328.35 sec  T/O =  0  PRV =  3
+SBY  5:34:57 [psmall_s1] engine_0: 43 : ... 1157 1267 696 931 868 2155 4064 5701 8050 9469 2780 ~1200       22   120    329.76 sec  T/O =  0  PRV =  3
+SBY  5:34:59 [psmall_s1] engine_0: 43 : ... 1157 1267 697 934 870 2161 4068 5709 8069 9505 2834 ~1200       22   139    331.82 sec  T/O =  0  PRV =  3
+SBY  5:35:01 [psmall_s1] engine_0: 43 : ... 1161 1272 701 939 873 2167 4068 5709 8069 9510 2847 ~1200       21   144    332.96 sec  T/O =  0  PRV =  3
+SBY  5:35:02 [psmall_s1] engine_0: 43 : ... 1163 1273 705 949 879 2173 4073 5721 8080 9519 2848 ~1200       27   147    334.29 sec  T/O =  0  PRV =  3
+SBY  5:35:03 [psmall_s1] engine_0: 43 : ... 1165 1275 709 953 882 2180 4083 5732 8086 9525 2862 ~1200       21   147    335.73 sec  T/O =  0  PRV =  3
+SBY  5:35:05 [psmall_s1] engine_0: 43 : ... 1165 1275 710 954 885 2182 4087 5738 8098 9541 2878 ~1200       25   147    337.06 sec  T/O =  0  PRV =  3
+SBY  5:35:06 [psmall_s1] engine_0: 43 : ... 1168 1280 715 959 888 2186 4092 5746 8110 9550 2891 ~1200       23   149    338.62 sec  T/O =  0  PRV =  3
+SBY  5:35:08 [psmall_s1] engine_0: 43 : ... 1168 1280 715 959 888 2186 4097 5752 8125 9580 2938 ~1200       18   152    340.00 sec  T/O =  0  PRV =  3
+SBY  5:35:09 [psmall_s1] engine_0: 43 : ... 1168 1280 715 959 889 2187 4101 5759 8138 9602 2979 ~1200       26   154    341.24 sec  T/O =  0  PRV =  3
+SBY  5:35:10 [psmall_s1] engine_0: 43 : ... 1168 1280 715 961 892 2193 4107 5765 8148 9620 3024 ~1200       16   156    342.64 sec  T/O =  0  PRV =  3
+SBY  5:35:11 [psmall_s1] engine_0: 43 : ... 1169 1282 717 964 895 2197 4111 5769 8153 9628 3036 ~1200       19   157    343.61 sec  T/O =  0  PRV =  3
+SBY  5:35:13 [psmall_s1] engine_0: 43 : ... 1169 1283 718 964 896 2202 4119 5775 8160 9640 3063 ~1200       19   157    344.99 sec  T/O =  0  PRV =  3
+SBY  5:35:14 [psmall_s1] engine_0: 43 : ... 1171 1286 720 968 899 2204 4123 5778 8164 9644 3065 ~1200       27   157    346.04 sec  T/O =  0  PRV =  3
+SBY  5:35:16 [psmall_s1] engine_0: 43 : ... 1173 1288 725 974 909 2212 4134 5786 8176 9673 3129 ~1200       20   158    348.82 sec  T/O =  0  PRV =  3
+SBY  5:35:20 [psmall_s1] engine_0: 43 : ... 1176 1290 727 976 915 2216 4136 5791 8182 9719 3239 ~1200       23   158    352.24 sec  T/O =  0  PRV =  3
+SBY  5:35:21 [psmall_s1] engine_0: 43 : ... 1178 1293 731 982 922 2222 4141 5795 8185 9719 3239 ~1200       29   158    353.22 sec  T/O =  0  PRV =  3
+SBY  5:35:22 [psmall_s1] engine_0: 43 : ... 1179 1298 736 985 924 2228 4148 5801 8191 9726 3240 ~1200       30   158    354.72 sec  T/O =  0  PRV =  3
+SBY  5:35:24 [psmall_s1] engine_0: 43 : ... 1179 1299 737 987 924 2231 4153 5812 8208 9738 3243 ~1200       41   158    356.19 sec  T/O =  0  PRV =  3
+SBY  5:35:23 [psmall_s1] engine_0: 43 : ... 1181 1300 738 988 925 2232 4155 5813 8211 9750 3260 ~1200       41   158    357.12 sec  T/O =  0  PRV =  3
+SBY  5:35:25 [psmall_s1] engine_0: 43 : ... 1183 1305 739 995 931 2238 4159 5819 8218 9753 3260 ~1200       45   158    358.41 sec  T/O =  0  PRV =  3
+SBY  5:35:26 [psmall_s1] engine_0: 43 : ... 1185 1312 742 999 937 2246 4165 5824 8218 9753 3260 ~1200       53   158    359.80 sec  T/O =  0  PRV =  3
+SBY  5:35:27 [psmall_s1] engine_0: 43 : ... 1185 1312 742 1001 938 2252 4172 5837 8234 9759 3260 ~1200      62   158    360.97 sec  T/O =  0  PRV =  3
+SBY  5:35:28 [psmall_s1] engine_0: 43 : ... 1185 1312 744 1005 940 2260 4176 5845 8238 9778 3260 ~1200      68   158    362.16 sec  T/O =  0  PRV =  3
+SBY  5:35:30 [psmall_s1] engine_0: 43 : ... 1185 1312 744 1005 940 2260 4179 5850 8243 9793 3289 ~1200      70   158    363.34 sec  T/O =  0  PRV =  3
+SBY  5:35:31 [psmall_s1] engine_0: 43 : ... 1187 1315 748 1008 941 2265 4182 5855 8245 9797 3301 ~1200      19   158    364.39 sec  T/O =  0  PRV =  3
+SBY  5:35:32 [psmall_s1] engine_0: 43 : ... 1189 1319 751 1010 942 2265 4182 5856 8245 9798 3313 ~1200      27   158    365.41 sec  T/O =  0  PRV =  3
+SBY  5:35:33 [psmall_s1] engine_0: 43 : ... 1190 1320 756 1015 950 2269 4187 5860 8249 9801 3313 ~1200      26   158    366.54 sec  T/O =  0  PRV =  3
+SBY  5:35:34 [psmall_s1] engine_0: 43 : ... 1195 1329 767 1018 951 2272 4189 5862 8251 9801 3313 ~1200      34   158    367.70 sec  T/O =  0  PRV =  3
+SBY  5:35:35 [psmall_s1] engine_0: 43 : ... 1195 1345 780 1024 957 2279 4190 5862 8251 9801 3313 ~1200      42   159    369.29 sec  T/O =  0  PRV =  3
+SBY  5:35:37 [psmall_s1] engine_0: 43 : ... 1198 1348 785 1028 962 2287 4203 5874 8258 9809 3314 ~1200      46   159    371.11 sec  T/O =  0  PRV =  3
+SBY  5:35:39 [psmall_s1] engine_0: 43 : ... 1200 1356 794 1032 965 2291 4209 5880 8261 9810 3314 ~1200      51   159    372.41 sec  T/O =  0  PRV =  3
+SBY  5:35:40 [psmall_s1] engine_0: 43 : ... 1200 1358 798 1042 975 2304 4217 5888 8264 9815 3316 ~1200      55   159    374.07 sec  T/O =  0  PRV =  3
+SBY  5:35:42 [psmall_s1] engine_0: 43 : ... 1200 1358 798 1044 976 2308 4220 5898 8277 9828 3326 ~1200      61   161    375.36 sec  T/O =  0  PRV =  3
+SBY  5:35:43 [psmall_s1] engine_0: 43 : ... 1200 1358 798 1045 976 2309 4222 5903 8285 9843 3338 ~1200      42   161    376.46 sec  T/O =  0  PRV =  3
+SBY  5:35:44 [psmall_s1] engine_0: 43 : ... 1201 1359 800 1045 976 2309 4222 5906 8295 9853 3359 ~1200      40   161    377.65 sec  T/O =  0  PRV =  3
+SBY  5:35:45 [psmall_s1] engine_0: 43 : ... 1204 1369 806 1052 979 2313 4226 5910 8301 9861 3365 ~1200      33   162    379.11 sec  T/O =  0  PRV =  3
+SBY  5:35:47 [psmall_s1] engine_0: 43 : ... 1207 1373 812 1056 980 2316 4230 5919 8312 9867 3370 ~1200      46   162    380.49 sec  T/O =  0  PRV =  3
+SBY  5:35:48 [psmall_s1] engine_0: 43 : ... 1209 1376 815 1059 982 2317 4233 5924 8318 9881 3400 ~1200      23   162    382.26 sec  T/O =  0  PRV =  3
+SBY  5:35:50 [psmall_s1] engine_0: 43 : ... 1210 1380 819 1062 988 2326 4241 5931 8325 9885 3403 ~1200      28   162    383.97 sec  T/O =  0  PRV =  3
+SBY  5:35:52 [psmall_s1] engine_0: 43 : ... 1211 1385 828 1069 997 2338 4250 5937 8330 9887 3404 ~1200      37   162    385.64 sec  T/O =  0  PRV =  3
+SBY  5:35:53 [psmall_s1] engine_0: 43 : ... 1211 1385 829 1070 998 2344 4258 5950 8339 9903 3414 ~1200      44   162    387.17 sec  T/O =  0  PRV =  3
+SBY  5:35:55 [psmall_s1] engine_0: 43 : ... 1212 1387 830 1071 1002 2350 4263 5958 8346 9913 3423 ~1200     36   162    388.60 sec  T/O =  0  PRV =  3
+SBY  5:35:55 [psmall_s1] engine_0: 43 : ... 1212 1387 830 1072 1002 2352 4264 5960 8356 9926 3450 ~1200     38   162    389.67 sec  T/O =  0  PRV =  3
+SBY  5:35:57 [psmall_s1] engine_0: 43 : ... 1212 1387 832 1076 1011 2362 4272 5966 8370 9949 3487 ~1200     19   162    391.88 sec  T/O =  0  PRV =  3
+SBY  5:35:58 [psmall_s1] engine_0: 43 : ... 1215 1391 837 1081 1013 2366 4275 5973 8373 9958 3502 ~1200     20   162    393.18 sec  T/O =  0  PRV =  3
+SBY  5:36:00 [psmall_s1] engine_0: 43 : ... 1216 1394 840 1084 1017 2370 4277 5977 8382 9975 3528 ~1200     26   162    394.96 sec  T/O =  0  PRV =  3
+SBY  5:36:01 [psmall_s1] engine_0: 43 : ... 1217 1394 840 1084 1017 2370 4277 5980 8390 9988 3543 ~1200     19   162    396.16 sec  T/O =  0  PRV =  3
+SBY  5:36:02 [psmall_s1] engine_0: 43 : ... 1218 1396 842 1089 1022 2376 4281 5986 8394 9993 3549 ~1200     23   162    397.15 sec  T/O =  0  PRV =  3
+SBY  5:36:04 [psmall_s1] engine_0: 43 : ... 1401 851 1097 1029 2383 4287 5994 8401 10005 3574 ~1200         28   162    399.49 sec  T/O =  0  PRV =  3
+SBY  5:36:05 [psmall_s1] engine_0: 43 : ... 1401 851 1098 1032 2386 4291 5999 8407 10017 3596 ~1200         21   162    400.56 sec  T/O =  0  PRV =  3
+SBY  5:36:08 [psmall_s1] engine_0: 43 : ... 1401 852 1100 1039 2397 4302 6003 8415 10059 3716 ~1200         17   162    403.60 sec  T/O =  0  PRV =  3
+SBY  5:36:12 [psmall_s1] engine_0: 43 : ... 1404 853 1104 1042 2407 4318 6016 8426 10099 3840 ~1200         24   165    407.11 sec  T/O =  0  PRV =  3
+SBY  5:36:14 [psmall_s1] engine_0: 43 : ... 1406 855 1107 1047 2411 4322 6027 8437 10108 3859 ~1200         29   167    408.83 sec  T/O =  0  PRV =  3
+SBY  5:36:17 [psmall_s1] engine_0: 43 : ... 1408 857 1113 1054 2421 4332 6041 8449 10131 3904 ~1200         23   167    411.77 sec  T/O =  0  PRV =  3
+SBY  5:36:20 [psmall_s1] engine_0: 43 : ... 1411 860 1119 1063 2430 4342 6053 8455 10147 3943 ~1200         26   167    414.66 sec  T/O =  0  PRV =  3
+SBY  5:36:21 [psmall_s1] engine_0: 43 : ... 1411 860 1122 1068 2432 4345 6058 8462 10156 3954 ~1200         20   167    415.72 sec  T/O =  0  PRV =  3
+SBY  5:36:21 [psmall_s1] engine_0: 43 : ... 1413 860 1123 1068 2433 4348 6060 8465 10165 3966 ~1200         23   167    416.52 sec  T/O =  0  PRV =  3
+SBY  5:36:24 [psmall_s1] engine_0: 43 : ... 1413 861 1125 1074 2436 4354 6077 8478 10186 4019 ~1200         18   167    418.71 sec  T/O =  0  PRV =  3
+SBY  5:36:25 [psmall_s1] engine_0: 43 : ... 1414 862 1126 1077 2439 4359 6084 8482 10192 4036 ~1200         20   167    419.75 sec  T/O =  0  PRV =  3
+SBY  5:36:29 [psmall_s1] engine_0: 43 : ... 1424 873 1139 1092 2452 4373 6104 8511 10237 4196 ~1200         23   167    425.81 sec  T/O =  0  PRV =  3
+SBY  5:36:30 [psmall_s1] engine_0: 43 : ... 1425 876 1143 1095 2457 4378 6115 8520 10243 4201 ~1200         31   167    426.78 sec  T/O =  0  PRV =  3
+SBY  5:36:32 [psmall_s1] engine_0: 43 : ... 1426 877 1147 1101 2465 4388 6122 8525 10246 4215 ~1200         24   167    428.10 sec  T/O =  0  PRV =  3
+SBY  5:36:33 [psmall_s1] engine_0: 43 : ... 1437 888 1152 1103 2468 4389 6123 8527 10246 4215 ~1200         40   167    429.55 sec  T/O =  0  PRV =  3
+SBY  5:36:35 [psmall_s1] engine_0: 43 : ... 1439 892 1163 1114 2483 4402 6138 8531 10250 4215 ~1200         43   167    431.76 sec  T/O =  0  PRV =  3
+SBY  5:36:37 [psmall_s1] engine_0: 43 : ... 1443 896 1167 1119 2491 4410 6146 8541 10258 4218 ~1200         57   167    433.71 sec  T/O =  0  PRV =  3
+SBY  5:36:39 [psmall_s1] engine_0: 43 : ... 1443 896 1167 1119 2491 4410 6148 8552 10280 4232 ~1200         57   167    435.23 sec  T/O =  0  PRV =  3
+SBY  5:36:40 [psmall_s1] engine_0: 43 : ... 1448 900 1171 1124 2498 4418 6156 8563 10291 4243 ~1200         56   167    436.99 sec  T/O =  0  PRV =  3
+SBY  5:36:42 [psmall_s1] engine_0: 43 : ... 1452 900 1171 1124 2498 4418 6157 8564 10294 4286 ~1200         47   167    438.42 sec  T/O =  0  PRV =  3
+SBY  5:36:44 [psmall_s1] engine_0: 43 : ... 1457 912 1179 1129 2506 4425 6165 8571 10302 4290 ~1200         29   167    440.09 sec  T/O =  0  PRV =  3
+SBY  5:36:45 [psmall_s1] engine_0: 43 : ... 1459 915 1182 1133 2512 4430 6173 8579 10309 4315 ~1200         30   167    441.67 sec  T/O =  0  PRV =  3
+SBY  5:36:46 [psmall_s1] engine_0: 43 : ... 1463 917 1187 1139 2518 4436 6180 8582 10311 4317 ~1200         19   167    442.87 sec  T/O =  0  PRV =  3
+SBY  5:36:48 [psmall_s1] engine_0: 43 : ... 1470 924 1196 1147 2528 4440 6184 8590 10314 4318 ~1200         39   167    444.75 sec  T/O =  0  PRV =  3
+SBY  5:36:50 [psmall_s1] engine_0: 43 : ... 1470 924 1196 1147 2528 4444 6194 8599 10334 4352 ~1200         36   167    446.53 sec  T/O =  0  PRV =  3
+SBY  5:36:52 [psmall_s1] engine_0: 43 : ... 1473 927 1201 1149 2535 4454 6203 8601 10334 4352 ~1200         32   167    448.11 sec  T/O =  0  PRV =  3
+SBY  5:36:53 [psmall_s1] engine_0: 43 : ... 1481 931 1205 1152 2543 4464 6213 8602 10334 4352 ~1200         43   167    449.82 sec  T/O =  0  PRV =  3
+SBY  5:36:55 [psmall_s1] engine_0: 43 : ... 1488 939 1213 1159 2557 4477 6224 8603 10334 4352 ~1200         50   167    451.54 sec  T/O =  0  PRV =  3
+SBY  5:36:56 [psmall_s1] engine_0: 43 : ... 1489 939 1214 1159 2558 4480 6234 8630 10352 4356 ~1200         50   167    452.90 sec  T/O =  0  PRV =  3
+SBY  5:36:56 [psmall_s1] engine_0: 43 : ... 1493 944 1222 1165 2558 4480 6234 8632 10365 4385 ~1200         34   167    454.26 sec  T/O =  0  PRV =  3
+SBY  5:36:58 [psmall_s1] engine_0: 43 : ... 1497 947 1227 1167 2568 4492 6247 8645 10367 4386 ~1200         30   167    455.84 sec  T/O =  0  PRV =  3
+SBY  5:36:59 [psmall_s1] engine_0: 43 : ... 1500 947 1227 1173 2580 4501 6254 8648 10369 4392 ~1200         41   167    457.34 sec  T/O =  0  PRV =  3
+SBY  5:37:01 [psmall_s1] engine_0: 43 : ... 1504 954 1237 1180 2595 4513 6267 8652 10369 4392 ~1200         47   167    459.07 sec  T/O =  0  PRV =  3
+SBY  5:37:03 [psmall_s1] engine_0: 43 : ... 1509 960 1242 1182 2601 4516 6271 8654 10370 4393 ~1200         68   167    460.43 sec  T/O =  0  PRV =  3
+SBY  5:37:04 [psmall_s1] engine_0: 43 : ... 1514 965 1252 1191 2608 4522 6276 8655 10371 4395 ~1200         78   167    461.78 sec  T/O =  0  PRV =  3
+SBY  5:37:06 [psmall_s1] engine_0: 43 : ... 1516 967 1254 1194 2617 4531 6291 8675 10378 4400 ~1200         80   167    463.52 sec  T/O =  0  PRV =  3
+SBY  5:37:07 [psmall_s1] engine_0: 43 : ... 1517 968 1256 1195 2619 4535 6298 8689 10399 4414 ~1200         80   167    465.04 sec  T/O =  0  PRV =  3
+SBY  5:37:08 [psmall_s1] engine_0: 43 : ... 1517 968 1257 1200 2622 4537 6299 8692 10407 4445 ~1200         67   167    466.00 sec  T/O =  0  PRV =  3
+SBY  5:37:11 [psmall_s1] engine_0: 43 : ... 1521 968 1257 1201 2625 4545 6307 8702 10428 4553 ~1200         29   168    468.76 sec  T/O =  0  PRV =  3
+SBY  5:37:12 [psmall_s1] engine_0: 43 : ... 1522 969 1260 1205 2629 4549 6313 8708 10436 4562 ~1200         17   168    469.97 sec  T/O =  0  PRV =  3
+SBY  5:37:13 [psmall_s1] engine_0: 43 : ... 1523 970 1263 1206 2632 4552 6315 8708 10441 4575 ~1200         26   168    470.83 sec  T/O =  0  PRV =  3
+SBY  5:37:14 [psmall_s1] engine_0: 43 : ... 1524 973 1265 1211 2635 4558 6319 8715 10449 4579 ~1200         26   168    471.93 sec  T/O =  0  PRV =  3
+SBY  5:37:15 [psmall_s1] engine_0: 43 : ... 1525 974 1268 1216 2644 4563 6326 8720 10451 4583 ~1200         21   168    472.94 sec  T/O =  0  PRV =  3
+SBY  5:37:16 [psmall_s1] engine_0: 43 : ... 1525 974 1268 1217 2645 4566 6327 8728 10461 4601 ~1200         24   168    473.85 sec  T/O =  0  PRV =  3
+SBY  5:37:18 [psmall_s1] engine_0: 43 : ... 1525 975 1269 1222 2648 4575 6340 8735 10482 4631 ~1200         18   168    475.72 sec  T/O =  0  PRV =  3
+SBY  5:37:19 [psmall_s1] engine_0: 43 : ... 1526 977 1271 1226 2651 4579 6346 8742 10495 4641 ~1200         19   168    476.82 sec  T/O =  0  PRV =  3
+SBY  5:37:20 [psmall_s1] engine_0: 43 : ... 1528 978 1273 1229 2654 4584 6352 8746 10498 4652 ~1200         21   168    477.82 sec  T/O =  0  PRV =  3
+SBY  5:37:21 [psmall_s1] engine_0: 43 : ... 1532 980 1274 1229 2656 4590 6353 8748 10506 4667 ~1200         32   168    478.96 sec  T/O =  0  PRV =  3
+SBY  5:37:22 [psmall_s1] engine_0: 43 : ... 1535 982 1277 1233 2659 4594 6360 8754 10514 4680 ~1200         32   168    480.09 sec  T/O =  0  PRV =  3
+SBY  5:37:23 [psmall_s1] engine_0: 43 : ... 1535 982 1277 1233 2659 4595 6362 8758 10525 4692 ~1200         21   168    480.74 sec  T/O =  0  PRV =  3
+SBY  5:37:24 [psmall_s1] engine_0: 43 : ... 1537 986 1284 1240 2665 4604 6372 8763 10526 4694 ~1200         22   168    482.11 sec  T/O =  0  PRV =  3
+SBY  5:37:25 [psmall_s1] engine_0: 43 : ... 1537 986 1286 1240 2668 4604 6373 8769 10540 4715 ~1200         22   168    482.97 sec  T/O =  0  PRV =  3
+SBY  5:37:26 [psmall_s1] engine_0: 43 : ... 1537 986 1286 1240 2670 4605 6376 8771 10551 4730 ~1200          9   168    483.54 sec  T/O =  0  PRV =  3
+SBY  5:37:27 [psmall_s1] engine_0: 43 : ... 1546 988 1288 1240 2671 4608 6378 8773 10553 4747 ~1200         26   168    484.43 sec  T/O =  0  PRV =  3
+SBY  5:37:28 [psmall_s1] engine_0: 43 : ... 1551 992 1293 1246 2677 4612 6382 8776 10555 4747 ~1200         31   168    485.39 sec  T/O =  0  PRV =  3
+SBY  5:37:28 [psmall_s1] engine_0: 43 : ... 1551 992 1294 1248 2679 4616 6391 8784 10559 4747 ~1200         32   168    486.26 sec  T/O =  0  PRV =  3
+SBY  5:37:28 [psmall_s1] engine_0: 43 : ... 1551 993 1294 1248 2680 4617 6393 8790 10570 4772 ~1200         25   168    487.19 sec  T/O =  0  PRV =  3
+SBY  5:37:30 [psmall_s1] engine_0: 43 : ... 1552 994 1296 1252 2689 4623 6403 8795 10586 4809 ~1200         19   168    488.76 sec  T/O =  0  PRV =  3
+SBY  5:37:32 [psmall_s1] engine_0: 43 : ... 1554 998 1303 1262 2697 4629 6414 8810 10619 4885 ~1200         19   168    491.70 sec  T/O =  0  PRV =  3
+SBY  5:37:33 [psmall_s1] engine_0: 43 : ... 1555 1001 1308 1267 2701 4634 6420 8817 10625 4893 ~1200        20   168    492.66 sec  T/O =  0  PRV =  3
+SBY  5:37:34 [psmall_s1] engine_0: 43 : ... 1557 1006 1313 1273 2709 4636 6424 8821 10628 4899 ~1200        19   168    493.71 sec  T/O =  0  PRV =  3
+SBY  5:37:36 [psmall_s1] engine_0: 43 : ... 1557 1006 1317 1277 2712 4639 6428 8828 10649 4934 ~1200        16   168    495.15 sec  T/O =  0  PRV =  3
+SBY  5:37:38 [psmall_s1] engine_0: 43 : ... 1559 1010 1326 1285 2718 4643 6430 8842 10668 5018 ~1200        19   168    497.57 sec  T/O =  0  PRV =  3
+SBY  5:37:48 [psmall_s1] engine_0: 43 : ... 1559 1010 1331 1289 2726 4657 6464 8917 10822 5394 ~1200        25   169    506.85 sec  T/O =  0  PRV =  3
+SBY  5:37:48 [psmall_s1] engine_0: 43 : ... 1559 1010 1331 1289 2726 4659 6469 8925 10834 5413 ~1200        25   169    507.63 sec  T/O =  0  PRV =  3
+SBY  5:37:50 [psmall_s1] engine_0: 43 : ... 1559 1010 1331 1289 2726 4660 6470 8946 10881 5448 ~1200        26   169    509.11 sec  T/O =  0  PRV =  3
+SBY  5:37:53 [psmall_s1] engine_0: 43 : ... 1559 1010 1331 1289 2726 4660 6471 8953 10918 5533 ~1200        27   169    511.74 sec  T/O =  0  PRV =  3
+SBY  5:37:54 [psmall_s1] engine_0: 43 : ... 1567 1015 1334 1290 2733 4662 6473 8956 10919 5533 ~1200        28   169    513.45 sec  T/O =  0  PRV =  3
+SBY  5:37:56 [psmall_s1] engine_0: 43 : ... 1572 1021 1342 1293 2746 4671 6480 8963 10919 5533 ~1200        28   169    515.29 sec  T/O =  0  PRV =  3
+SBY  5:37:57 [psmall_s1] engine_0: 43 : ... 1574 1025 1350 1293 2746 4671 6483 8973 10934 5537 ~1200        35   169    516.69 sec  T/O =  0  PRV =  3
+SBY  5:37:59 [psmall_s1] engine_0: 43 : ... 1576 1028 1355 1293 2746 4671 6485 8979 10946 5550 ~1200        36   169    517.86 sec  T/O =  0  PRV =  3
+SBY  5:37:59 [psmall_s1] engine_0: 43 : ... 1584 1038 1362 1296 2749 4673 6488 8986 10952 5553 ~1200        45   169    519.96 sec  T/O =  0  PRV =  3
+SBY  5:38:01 [psmall_s1] engine_0: 43 : ... 1588 1040 1364 1297 2758 4678 6494 8993 10960 5557 ~1200        49   169    521.72 sec  T/O =  0  PRV =  3
+SBY  5:38:02 [psmall_s1] engine_0: 43 : ... 1589 1042 1368 1298 2758 4680 6496 8998 10969 5584 ~1200        53   169    523.07 sec  T/O =  0  PRV =  3
+SBY  5:38:04 [psmall_s1] engine_0: 43 : ... 1592 1045 1370 1301 2760 4681 6497 9000 10974 5588 ~1200        32   169    524.69 sec  T/O =  0  PRV =  3
+SBY  5:38:06 [psmall_s1] engine_0: 43 : ... 1600 1052 1376 1306 2770 4684 6501 9004 10975 5589 ~1200        36   169    526.66 sec  T/O =  0  PRV =  3
+SBY  5:38:08 [psmall_s1] engine_0: 43 : ... 1606 1058 1380 1315 2782 4692 6507 9008 10976 5591 ~1200        39   169    528.68 sec  T/O =  0  PRV =  3
+SBY  5:38:10 [psmall_s1] engine_0: 43 : ... 1609 1061 1384 1317 2790 4699 6514 9017 10979 5593 ~1200        47   169    530.40 sec  T/O =  0  PRV =  3
+SBY  5:38:12 [psmall_s1] engine_0: 43 : ... 1615 1067 1390 1320 2798 4707 6522 9025 10985 5594 ~1200        48   169    532.33 sec  T/O =  0  PRV =  3
+SBY  5:38:14 [psmall_s1] engine_0: 43 : ... 1619 1071 1397 1322 2806 4719 6532 9032 10988 5598 ~1200        64   169    534.07 sec  T/O =  0  PRV =  3
+SBY  5:38:15 [psmall_s1] engine_0: 43 : ... 1625 1078 1404 1326 2814 4727 6539 9037 10991 5602 ~1200        77   169    535.97 sec  T/O =  0  PRV =  3
+SBY  5:38:17 [psmall_s1] engine_0: 43 : ... 1625 1078 1405 1328 2818 4731 6543 9048 11005 5608 ~1200        84   169    537.43 sec  T/O =  0  PRV =  3
+SBY  5:38:18 [psmall_s1] engine_0: 43 : ... 1633 1086 1409 1329 2823 4735 6545 9048 11005 5608 ~1200        89   169    538.86 sec  T/O =  0  PRV =  3
+SBY  5:38:20 [psmall_s1] engine_0: 43 : ... 1633 1086 1409 1329 2830 4740 6552 9060 11025 5612 ~1200        84   169    540.14 sec  T/O =  0  PRV =  3
+SBY  5:38:20 [psmall_s1] engine_0: 43 : ... 1633 1086 1409 1330 2830 4740 6553 9064 11035 5644 ~1200        57   169    540.93 sec  T/O =  0  PRV =  3
+SBY  5:38:22 [psmall_s1] engine_0: 43 : ... 1633 1086 1409 1331 2831 4742 6559 9078 11053 5664 ~1200        16   169    542.22 sec  T/O =  0  PRV =  3
+SBY  5:38:23 [psmall_s1] engine_0: 43 : ... 1635 1090 1412 1334 2834 4744 6561 9082 11058 5672 ~1200        25   169    543.45 sec  T/O =  0  PRV =  3
+SBY  5:38:24 [psmall_s1] engine_0: 43 : ... 1636 1092 1416 1342 2839 4748 6565 9085 11063 5672 ~1200        31   169    544.79 sec  T/O =  0  PRV =  3
+SBY  5:38:29 [psmall_s1] engine_0: 43 : ... 1636 1093 1419 1344 2840 4756 6575 9105 11121 5951 ~1200        22   169    549.90 sec  T/O =  0  PRV =  3
+SBY  5:38:31 [psmall_s1] engine_0: 43 : ... 1637 1094 1421 1349 2849 4765 6593 9134 11147 6007 ~1200        17   169    553.04 sec  T/O =  0  PRV =  3
+SBY  5:38:32 [psmall_s1] engine_0: 43 : ... 1637 1094 1421 1351 2849 4768 6596 9140 11161 6029 ~1200        17   169    554.16 sec  T/O =  0  PRV =  3
+SBY  5:38:34 [psmall_s1] engine_0: 43 : ... 1638 1095 1423 1357 2852 4773 6605 9149 11178 6060 ~1200        17   169    555.87 sec  T/O =  0  PRV =  3
+SBY  5:38:40 [psmall_s1] engine_0: 43 : ... 1638 1095 1425 1362 2859 4788 6620 9174 11262 6319 ~1200        14   170    561.99 sec  T/O =  0  PRV =  3
+SBY  5:38:41 [psmall_s1] engine_0: 43 : ... 1638 1095 1425 1364 2861 4794 6626 9184 11273 6329 ~1200        14   170    562.96 sec  T/O =  0  PRV =  3
+SBY  5:38:49 [psmall_s1] engine_0: 43 : ... 1638 1095 1428 1370 2865 4798 6635 9224 11369 6632 ~1200        18   171    570.51 sec  T/O =  0  PRV =  3
+SBY  5:38:53 [psmall_s1] engine_0: 43 : ... 1638 1096 1430 1370 2867 4801 6643 9248 11414 6941 ~1200        18   171    575.35 sec  T/O =  0  PRV =  3
+SBY  5:38:55 [psmall_s1] engine_0: 43 : ... 1639 1097 1432 1374 2872 4804 6650 9256 11417 6941 ~1200        33   171    576.58 sec  T/O =  0  PRV =  3
+SBY  5:38:56 [psmall_s1] engine_0: 43 : ... 1641 1099 1435 1380 2879 4810 6654 9261 11425 6942 ~1200        35   171    578.00 sec  T/O =  0  PRV =  3
+SBY  5:38:59 [psmall_s1] engine_0: 43 : ... 1642 1100 1437 1383 2884 4815 6662 9274 11450 7001 ~1200        34   171    580.48 sec  T/O =  0  PRV =  3
+SBY  5:39:01 [psmall_s1] engine_0: 43 : ... 1644 1102 1438 1386 2889 4820 6669 9289 11471 7049 ~1200        21   171    583.18 sec  T/O =  0  PRV =  3
+SBY  5:39:01 [psmall_s1] engine_0: 43 : ... 1645 1105 1444 1389 2892 4820 6675 9300 11481 7062 ~1200        14   171    584.80 sec  T/O =  0  PRV =  3
+SBY  5:39:05 [psmall_s1] engine_0: 43 : ... 1645 1105 1446 1395 2896 4823 6682 9320 11503 7133 ~1200        20   171    588.09 sec  T/O =  0  PRV =  3
+SBY  5:39:07 [psmall_s1] engine_0: 43 : ... 1645 1106 1449 1396 2903 4824 6683 9336 11525 7164 ~1200        20   171    590.26 sec  T/O =  0  PRV =  3
+SBY  5:39:08 [psmall_s1] engine_0: 43 : ... 1645 1106 1452 1396 2905 4833 6687 9336 11526 7202 ~1200        24   171    591.52 sec  T/O =  0  PRV =  3
+SBY  5:39:09 [psmall_s1] engine_0: 43 : ... 1645 1106 1453 1396 2905 4838 6696 9346 11539 7216 ~1200        25   171    592.78 sec  T/O =  0  PRV =  3
+SBY  5:39:11 [psmall_s1] engine_0: 43 : ... 1646 1107 1454 1398 2905 4838 6697 9354 11556 7235 ~1200        17   171    594.03 sec  T/O =  0  PRV =  3
+SBY  5:39:12 [psmall_s1] engine_0: 43 : ... 1646 1107 1457 1400 2906 4845 6708 9364 11559 7237 ~1200        23   171    595.17 sec  T/O =  0  PRV =  3
+SBY  5:39:27 [psmall_s1] engine_0: 43 : ... 1649 1110 1462 1408 2917 4860 6727 9414 11708 7883 ~1200        23   171    609.98 sec  T/O =  0  PRV =  3
+SBY  5:39:29 [psmall_s1] engine_0: 43 : ... 1650 1111 1463 1409 2920 4865 6739 9436 11735 7915 ~1200        20   171    612.08 sec  T/O =  0  PRV =  3
+SBY  5:39:31 [psmall_s1] engine_0: 43 : ... 1650 1111 1464 1415 2924 4869 6754 9456 11764 7965 ~1200        19   171    614.44 sec  T/O =  0  PRV =  3
+SBY  5:39:32 [psmall_s1] engine_0: 43 : ... 1651 1115 1467 1417 2928 4873 6759 9463 11770 7970 ~1200        19   171    615.29 sec  T/O =  0  PRV =  3
+SBY  5:39:33 [psmall_s1] engine_0: 43 : ... 1652 1119 1473 1422 2929 4875 6762 9469 11776 7982 ~1200        23   171    616.24 sec  T/O =  0  PRV =  3
+SBY  5:39:32 [psmall_s1] engine_0: 43 : ... 1653 1119 1474 1425 2930 4876 6764 9475 11789 8001 ~1200        20   171    617.37 sec  T/O =  0  PRV =  3
+SBY  5:39:34 [psmall_s1] engine_0: 43 : ... 1653 1119 1477 1427 2936 4884 6776 9483 11811 8030 ~1200        18   171    619.23 sec  T/O =  0  PRV =  3
+SBY  5:39:35 [psmall_s1] engine_0: 43 : ... 1653 1119 1477 1427 2937 4885 6779 9487 11829 8051 ~1200        18   171    620.20 sec  T/O =  0  PRV =  3
+SBY  5:39:36 [psmall_s1] engine_0: 43 : ... 1655 1121 1479 1430 2940 4890 6783 9491 11834 8055 ~1200        24   171    621.00 sec  T/O =  0  PRV =  3
+SBY  5:39:38 [psmall_s1] engine_0: 43 : ... 1658 1124 1483 1437 2946 4898 6793 9498 11847 8082 ~1200        22   171    623.08 sec  T/O =  0  PRV =  3
+SBY  5:39:41 [psmall_s1] engine_0: 43 : ... 1659 1126 1484 1439 2951 4906 6808 9521 11891 8181 ~1200        25   171    626.28 sec  T/O =  0  PRV =  3
+SBY  5:39:42 [psmall_s1] engine_0: 43 : ... 1660 1130 1490 1444 2957 4910 6812 9527 11899 8190 ~1200        20   171    627.29 sec  T/O =  0  PRV =  3
+SBY  5:39:43 [psmall_s1] engine_0: 43 : ... 1660 1130 1493 1449 2961 4915 6816 9534 11914 8211 ~1200        22   171    628.75 sec  T/O =  0  PRV =  3
+SBY  5:39:44 [psmall_s1] engine_0: 43 : ... 1661 1131 1494 1450 2963 4919 6827 9546 11923 8219 ~1200        23   171    629.80 sec  T/O =  0  PRV =  3
+SBY  5:39:46 [psmall_s1] engine_0: 43 : ... 1663 1131 1497 1453 2966 4924 6833 9554 11933 8240 ~1200        21   171    631.27 sec  T/O =  0  PRV =  3
+SBY  5:39:47 [psmall_s1] engine_0: 43 : ... 1663 1133 1499 1454 2968 4929 6837 9562 11944 8250 ~1200        18   171    632.23 sec  T/O =  0  PRV =  3
+SBY  5:40:06 [psmall_s1] engine_0: 43 : ... 1668 1136 1503 1462 2982 4948 6870 9620 12171 9151 ~1200        18   171    653.04 sec  T/O =  0  PRV =  3
+SBY  5:40:21 [psmall_s1] engine_0: 43 : ... 1669 1136 1504 1464 2987 4959 6895 9681 12366 9745 ~1200        21   171    668.37 sec  T/O =  0  PRV =  3
+SBY  5:40:29 [psmall_s1] engine_0: 43 : ... 1669 1136 1504 1469 2988 4966 6904 9693 12455 10106 ~1200       21   171    675.75 sec  T/O =  0  PRV =  3
+SBY  5:40:30 [psmall_s1] engine_0: 43 : ... 1672 1137 1505 1472 2990 4968 6909 9698 12462 10117 ~1200       21   171    677.15 sec  T/O =  0  PRV =  3
+SBY  5:40:31 [psmall_s1] engine_0: 43 : ... 1673 1139 1507 1473 2991 4974 6914 9702 12472 10125 ~1200       22   171    678.38 sec  T/O =  0  PRV =  3
+SBY  5:40:33 [psmall_s1] engine_0: 43 : ... 1673 1139 1508 1476 2994 4974 6914 9706 12492 10169 ~1200       11   171    680.03 sec  T/O =  0  PRV =  3
+SBY  5:40:54 [psmall_s1] engine_0: 43 : ... 1674 1141 1509 1483 3007 4989 6930 9766 12712 11104 ~1200       51   172    702.33 sec  T/O =  0  PRV =  3
+SBY  5:40:54 [psmall_s1] engine_0: 43 : ... 1676 1144 1511 1483 3007 4989 6930 9766 12712 11104 ~1200       50   172    702.75 sec  T/O =  0  PRV =  3
+SBY  5:41:03 [psmall_s1] engine_0: 43 : ... 1676 1144 1512 1490 3013 4999 6941 9789 12767 11628 ~1200       21   172    711.85 sec  T/O =  0  PRV =  3
+SBY  5:41:22 [psmall_s1] engine_0: 43 : ... 1678 1146 1513 1495 3022 5015 6957 9828 12928 12701 ~1200       17   172    731.71 sec  T/O =  0  PRV =  3
+SBY  5:42:05 [psmall_s1] engine_0: 43 : ... 1679 1148 1517 1506 3031 5039 6993 9959 13362 14887 ~1200       18   173    776.59 sec  T/O =  0  PRV =  3
+SBY  5:42:15 [psmall_s1] engine_0: 43 : ... 1680 1150 1521 1517 3045 5063 7015 10009 13482 15277 ~1200      17   173    788.36 sec  T/O =  0  PRV =  3
+SBY  5:42:24 [psmall_s1] engine_0: 43 : ... 1682 1152 1524 1522 3049 5067 7026 10039 13565 15729 ~1200      23   174    797.21 sec  T/O =  0  PRV =  3
+SBY  5:42:27 [psmall_s1] engine_0: 43 : ... 1686 1156 1528 1525 3053 5070 7030 10047 13578 15741 ~1200      28   174    799.76 sec  T/O =  0  PRV =  3
+SBY  5:42:38 [psmall_s1] engine_0: 43 : ... 1693 1159 1535 1530 3060 5082 7045 10103 13701 16068 ~1200      28   174    811.46 sec  T/O =  0  PRV =  3
+SBY  5:42:44 [psmall_s1] engine_0: 43 : ... 1696 1163 1539 1537 3072 5097 7059 10132 13771 16284 ~1200      23   174    818.65 sec  T/O =  0  PRV =  3
+SBY  5:42:48 [psmall_s1] engine_0: 43 : ... 1703 1168 1545 1543 3080 5103 7067 10147 13790 16376 ~1200      19   174    822.64 sec  T/O =  0  PRV =  3
+SBY  5:42:50 [psmall_s1] engine_0: 43 : ... 1707 1172 1548 1544 3083 5104 7071 10151 13798 16382 ~1200      22   174    824.61 sec  T/O =  0  PRV =  3
+SBY  5:42:52 [psmall_s1] engine_0: 43 : ... 1709 1176 1555 1552 3091 5108 7079 10156 13804 16390 ~1200      21   174    827.05 sec  T/O =  0  PRV =  3
+SBY  5:43:19 [psmall_s1] engine_0: 43 : ... 1712 1179 1558 1560 3107 5141 7115 10241 14052 17728 ~1200      25   174    855.14 sec  T/O =  0  PRV =  3
+SBY  5:43:20 [psmall_s1] engine_0: 43 : ... 1714 1181 1560 1562 3110 5143 7115 10242 14053 17728 ~1200      59   174    856.11 sec  T/O =  0  PRV =  3
+SBY  5:43:20 [psmall_s1] engine_0: 43 : ... 1716 1183 1562 1564 3112 5145 7118 10244 14053 17728 ~1200      58   174    856.64 sec  T/O =  0  PRV =  3
+SBY  5:45:25 [psmall_s1] engine_0: 43 : ... 1716 1183 1562 1570 3116 5168 7173 10379 14891 25190 ~1200      22   174    987.06 sec  T/O =  0  PRV =  3
+SBY  5:46:36 [psmall_s1] engine_0: 43 : ... 1716 1183 1563 1575 3127 5194 7222 10517 15333 29040 ~1200      17   174   1062.00 sec  T/O =  0  PRV =  3
+SBY  5:47:36 [psmall_s1] engine_0: 43 : ... 1716 1183 1563 1575 3127 5198 7231 10548 15511 32806 ~1200      13   174   1125.07 sec  T/O =  0  PRV =  3
+SBY  5:49:01 [psmall_s1] engine_0: 44 : ... 799 1213 1100 2684 4355 6221 9138 12039 27377 5677 ~1851         8   174   1214.48 sec  T/O =  0  PRV =  3
+SBY  5:49:03 [psmall_s1] engine_0: 44 : ... 801 1216 1103 2689 4362 6224 9142 12050 27393 5705 ~1851        17   174   1217.08 sec  T/O =  0  PRV =  3
+SBY  5:49:05 [psmall_s1] engine_0: 44 : ... 801 1217 1103 2693 4364 6227 9148 12061 27404 5715 ~1851        20   174   1218.69 sec  T/O =  0  PRV =  3
+SBY  5:49:08 [psmall_s1] engine_0: 44 : ... 807 1223 1108 2704 4370 6233 9156 12072 27410 5716 ~1851        25   174   1221.47 sec  T/O =  0  PRV =  3
+SBY  5:49:12 [psmall_s1] engine_0: 44 : ... 807 1223 1108 2706 4371 6236 9164 12088 27451 5847 ~1851        23   174   1225.45 sec  T/O =  0  PRV =  3
+SBY  5:49:13 [psmall_s1] engine_0: 44 : ... 810 1226 1108 2707 4372 6238 9168 12092 27456 5852 ~1851        22   174   1227.00 sec  T/O =  0  PRV =  3
+SBY  5:49:16 [psmall_s1] engine_0: 44 : ... 810 1227 1112 2712 4378 6245 9177 12106 27476 5882 ~1851        21   174   1229.58 sec  T/O =  0  PRV =  3
+SBY  5:49:17 [psmall_s1] engine_0: 44 : ... 810 1227 1112 2712 4380 6248 9181 12113 27484 5886 ~1851        12   174   1230.55 sec  T/O =  0  PRV =  3
+SBY  5:49:17 [psmall_s1] engine_0: Timing out on output 0 in frame 44 (retrying in next anytime pass).
+SBY  5:49:17 [psmall_s1] engine_0: 44 : ... 810 1227 1112 2712 4380 6248 9181 12113 27484 5886 ~1851         0   174   1230.55 sec  T/O =  1  PRV =  3
+SBY  5:50:01 [psmall_s1] engine_0: 45 : ... 1197 1093 2662 4350 6186 9127 11929 26497 5918 479 ~1253         0   174   1278.35 sec  T/O =  1  PRV =  3
+SBY  5:53:45 [psmall_s1] engine_0: All outputs solved or timed out in frame 45.
+SBY  5:53:45 [psmall_s1] engine_0: Starting new anytime pass, reusing clauses.
+SBY  5:53:45 [psmall_s1] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY  5:53:45 [psmall_s1] engine_0: 1 : 0 75586 ~1248                                                        0     0    234.73 sec  T/O =  0  PRV =  3
+SBY  5:54:01 [psmall_s1] engine_0: 2 : 0 1 75585 ~1248                                                      0     0    251.39 sec  T/O =  0  PRV =  3
+SBY  5:54:17 [psmall_s1] engine_0: 3 : 0 1 1 75584 ~1248                                                    0     0    268.20 sec  T/O =  0  PRV =  3
+SBY  5:54:33 [psmall_s1] engine_0: 4 : 0 1 1 1 75583 ~1248                                                  0     0    285.08 sec  T/O =  0  PRV =  3
+SBY  5:54:50 [psmall_s1] engine_0: 5 : 0 1 1 1 1 75582 ~1248                                                0     0    301.98 sec  T/O =  0  PRV =  3
+SBY  5:55:05 [psmall_s1] engine_0: 6 : 0 1 1 1 1 1 75581 ~1248                                              0     0    318.67 sec  T/O =  0  PRV =  3
+SBY  5:55:21 [psmall_s1] engine_0: 7 : 0 1 1 1 1 1 1 75580 ~1248                                            0     0    335.54 sec  T/O =  0  PRV =  3
+SBY  5:55:37 [psmall_s1] engine_0: 8 : 0 1 1 1 1 1 1 1 75579 ~1248                                          0     0    352.27 sec  T/O =  0  PRV =  3
+SBY  5:55:53 [psmall_s1] engine_0: 9 : 0 1 1 1 1 1 1 1 1 75578 ~1248                                        0     0    368.97 sec  T/O =  0  PRV =  3
+SBY  5:56:08 [psmall_s1] engine_0: 10 : 0 1 1 1 1 1 1 1 1 1 75577 ~1248                                      0     0    385.47 sec  T/O =  0  PRV =  3
+SBY  5:56:25 [psmall_s1] engine_0: 11 : 0 1 1 1 1 1 1 1 1 1 1 75576 ~1248                                    0     0    401.82 sec  T/O =  0  PRV =  3
+SBY  5:56:41 [psmall_s1] engine_0: 12 : 0 1 1 1 1 1 1 1 1 1 1 1 75575 ~1248                                  0     0    419.79 sec  T/O =  0  PRV =  3
+SBY  5:56:59 [psmall_s1] engine_0: 13 : 0 1 1 1 1 1 1 1 1 1 1 1 1 75574 ~1248                                0     0    438.27 sec  T/O =  0  PRV =  3
+SBY  5:57:15 [psmall_s1] engine_0: 14 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 75573 ~1248                              0     0    455.93 sec  T/O =  0  PRV =  3
+SBY  5:57:33 [psmall_s1] engine_0: 15 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 75572 ~1248                            0     0    473.46 sec  T/O =  0  PRV =  3
+SBY  5:57:48 [psmall_s1] engine_0: 16 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 75570 ~1248                          0     0    490.21 sec  T/O =  0  PRV =  3
+SBY  5:58:05 [psmall_s1] engine_0: 17 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 75566 ~1248                        0     0    507.35 sec  T/O =  0  PRV =  3
+SBY  5:58:20 [psmall_s1] engine_0: 18 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 75526 ~1248                     0     0    524.15 sec  T/O =  0  PRV =  3
+SBY  5:58:37 [psmall_s1] engine_0: 19 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 75488 ~1248                  0     0    540.73 sec  T/O =  0  PRV =  3
+SBY  5:58:53 [psmall_s1] engine_0: 20 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 75443 ~1248               0     0    558.56 sec  T/O =  0  PRV =  3
+SBY  5:59:09 [psmall_s1] engine_0: 21 : 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 75384 ~1248            0     0    576.14 sec  T/O =  0  PRV =  3
+SBY  5:59:26 [psmall_s1] engine_0: 22 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 75367 ~1248       0     0    593.42 sec  T/O =  0  PRV =  3
+SBY  5:59:42 [psmall_s1] engine_0: 23 : ... 1 1 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 75322 ~1248      0     0    610.55 sec  T/O =  0  PRV =  3
+SBY  5:59:59 [psmall_s1] engine_0: 24 : ... 1 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 75302 ~1248       0     0    627.59 sec  T/O =  0  PRV =  3
+SBY  6:00:15 [psmall_s1] engine_0: 25 : ... 1 1 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 26 75276 ~1248      0     0    645.30 sec  T/O =  0  PRV =  3
+SBY  6:00:32 [psmall_s1] engine_0: 26 : ... 1 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 26 57 75219 ~1248       0     0    662.53 sec  T/O =  0  PRV =  3
+SBY  6:00:48 [psmall_s1] engine_0: 27 : ... 1 1 1 1 1 1 1 2 4 40 38 45 59 17 45 20 26 57 96 75123 ~1248      0     0    679.90 sec  T/O =  0  PRV =  3
+SBY  6:01:07 [psmall_s1] engine_0: 28 : ... 1 1 1 1 1 2 4 40 38 45 59 17 45 20 26 57 96 150 74973 ~1248      0     0    698.52 sec  T/O =  0  PRV =  3
+SBY  6:01:22 [psmall_s1] engine_0: 29 : ... 1 1 1 2 4 40 38 45 59 17 45 20 26 57 96 150 218 74755 ~1248      0     0    715.77 sec  T/O =  0  PRV =  3
+SBY  6:01:40 [psmall_s1] engine_0: 30 : ... 1 2 4 40 38 45 59 17 45 20 26 57 96 150 218 230 74525 ~1248      0     0    733.07 sec  T/O =  0  PRV =  3
+SBY  6:01:56 [psmall_s1] engine_0: 31 : ... 4 40 38 45 59 17 45 20 26 57 96 150 218 230 400 74125 ~1248      0     0    750.53 sec  T/O =  0  PRV =  3
+SBY  6:02:13 [psmall_s1] engine_0: 32 : ... 38 45 59 17 45 20 26 57 96 150 218 230 400 527 73598 ~1248       0     0    768.11 sec  T/O =  0  PRV =  3
+SBY  6:02:30 [psmall_s1] engine_0: 33 : ... 45 59 17 45 20 26 57 96 150 218 230 400 527 772 72826 ~1248      0     0    786.20 sec  T/O =  0  PRV =  3
+SBY  6:02:46 [psmall_s1] engine_0: 34 : ... 17 45 20 26 57 96 150 218 230 400 527 772 1248 71578 ~1248       0     0    804.26 sec  T/O =  0  PRV =  3
+SBY  6:03:04 [psmall_s1] engine_0: 35 : ... 20 26 57 96 150 218 230 400 527 772 1248 1477 70101 ~1248        0     0    822.72 sec  T/O =  0  PRV =  3
+SBY  6:03:22 [psmall_s1] engine_0: 36 : ... 26 57 96 150 218 230 400 527 772 1248 1477 790 69311 ~1248       0     0    841.47 sec  T/O =  0  PRV =  3
+SBY  6:03:41 [psmall_s1] engine_0: 37 : ... 96 150 218 230 400 527 772 1248 1477 790 1196 68115 ~1248        0     0    860.95 sec  T/O =  0  PRV =  3
+SBY  6:04:00 [psmall_s1] engine_0: 38 : ... 150 218 230 400 527 772 1248 1477 790 1196 1092 67023 ~1248      0     0    881.03 sec  T/O =  0  PRV =  3
+SBY  6:04:19 [psmall_s1] engine_0: 39 : ... 230 400 527 772 1248 1477 790 1196 1092 2661 64362 ~1248         0     0    902.02 sec  T/O =  0  PRV =  3
+SBY  6:04:42 [psmall_s1] engine_0: 40 : ... 400 527 772 1248 1477 790 1196 1092 2661 4350 60012 ~1248        0     0    925.22 sec  T/O =  0  PRV =  3
+SBY  6:05:07 [psmall_s1] engine_0: 41 : ... 527 772 1248 1477 790 1196 1092 2661 4350 6186 53826 ~1248       0     0    951.46 sec  T/O =  0  PRV =  3
+SBY  6:05:35 [psmall_s1] engine_0: 42 : ... 772 1248 1477 790 1196 1092 2661 4350 6186 9123 44703 ~1248      0     0    981.32 sec  T/O =  0  PRV =  3
+SBY  6:06:09 [psmall_s1] engine_0: 43 : ... 1477 790 1196 1092 2661 4350 6186 9123 11926 32777 ~1248         0     0   1017.40 sec  T/O =  0  PRV =  3
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY  6:06:33 [psmall_s1] engine_0: terminating process

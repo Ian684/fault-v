@@ -1,0 +1,23 @@
+{
+ "id": "C05",
+ "desc": "index width W=10 (speech ring 0 C=280 needs W>=11: expected compile rejection)",
+ "sim_sp": {
+  "verdict": "FAIL",
+  "note": "compile: REJECTED: ring 0: capacity 280 violates the index-width bound 2^(W-2) (Lemma W)"
+ },
+ "sim_f9": {
+  "verdict": "PASS",
+  "cycles_per_hop": 34567,
+  "hops_ok": 12,
+  "note": ""
+ },
+ "synth": {
+  "status": "ROUTED",
+  "lut": 9866,
+  "ff": 4980,
+  "bram": 14.0,
+  "dsp": 18,
+  "wns": -6.214,
+  "fmax_mhz": 61.68
+ }
+}

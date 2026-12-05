@@ -1,0 +1,389 @@
+{
+ "summary": {
+  "control_pass": true,
+  "mutants": 10,
+  "detected": 10,
+  "build_errors": 0
+ },
+ "rows": [
+  {
+   "name": "control",
+   "target": "-",
+   "what": "unmutated design",
+   "tests": {
+    "T1": {
+     "verdict": "PASS",
+     "hops_ok": 6,
+     "hops": 6,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "PASS",
+     "hops_ok": 8,
+     "hops": 8,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T3": {
+     "verdict": "PASS",
+     "tail": "ALL PASS"
+    }
+   },
+   "detected": false
+  },
+  {
+   "name": "g1_wport_collide",
+   "target": "soc/fv2_soc.sv",
+   "what": "engine write accepted while the A read uses the same bank (port-0 conflict)",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 6,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 8,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "name": "g2_scratch_offset",
+   "target": "soc/fv2_soc.sv",
+   "what": "engine A address into the scratchpad off by one word",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 6,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "PASS",
+     "hops_ok": 8,
+     "hops": 8,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1"
+   ]
+  },
+  {
+   "name": "g3_legacy_during_engine",
+   "target": "soc/fv2_mem.sv",
+   "what": "CPU data access granted while the sequencer owns the memory",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [
+      "SEQERR eebadda8"
+     ],
+     "timeout": false,
+     "halt": [
+      "HALT cause=9 status=00000000"
+     ]
+    },
+    "T2": {
+     "verdict": "PASS",
+     "hops_ok": 8,
+     "hops": 8,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1"
+   ]
+  },
+  {
+   "name": "g4_port1_bank",
+   "target": "soc/fv2_mem.sv",
+   "what": "engine B read data taken from the A bank select",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 6,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 8,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "name": "g5_stat_addr",
+   "target": "soc/fv2_mmio.sv",
+   "what": "status reads return the next status word",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": true,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [
+      "SEQERR ee00002c"
+     ],
+     "timeout": false,
+     "halt": [
+      "HALT cause=9 status=00000000"
+     ]
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "name": "g6_cmd_noblock",
+   "target": "soc/fv2_mmio.sv",
+   "what": "command store completes before the sequencer accepts it",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": true,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [
+      "SEQERR ee400025"
+     ],
+     "timeout": false,
+     "halt": [
+      "HALT cause=9 status=00000000"
+     ]
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "name": "g7_pop_empty",
+   "target": "soc/fv2_mmio.sv",
+   "what": "input load pops the FIFO when it is empty",
+   "tests": {
+    "T1": {
+     "verdict": "PASS",
+     "hops_ok": 6,
+     "hops": 6,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 8,
+     "errors": [
+      "hop 0: logits/class mismatch",
+      "hop 1: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T2"
+   ]
+  },
+  {
+   "name": "g8_fv2c_no_tap_reverse",
+   "target": "tool",
+   "what": "compiler packs conv taps without the reversal (ADR-0009)",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 3,
+     "hops": 6,
+     "errors": [
+      "hop 1: logits/class mismatch",
+      "hop 3: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 1,
+     "hops": 8,
+     "errors": [
+      "hop 1: logits/class mismatch",
+      "hop 2: logits/class mismatch"
+     ],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T3": {
+     "verdict": "PASS",
+     "tail": "ALL PASS"
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2"
+   ]
+  },
+  {
+   "name": "g9_fv2c_ring_short",
+   "target": "tool",
+   "what": "compiler sizes rings 4 frames below Theorem R",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [
+      "SEQERR ee010015"
+     ],
+     "timeout": false,
+     "halt": [
+      "HALT cause=9 status=00000000"
+     ]
+    },
+    "T2": {
+     "verdict": "FAIL",
+     "hops_ok": 0,
+     "hops": 0,
+     "errors": [],
+     "seq_errors": [
+      "SEQERR ee010015"
+     ],
+     "timeout": false,
+     "halt": [
+      "HALT cause=9 status=00000000"
+     ]
+    },
+    "T3": {
+     "verdict": "FAIL",
+     "tail": "FAILED 7"
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T2",
+    "T3"
+   ]
+  },
+  {
+   "name": "g10_fv2c_no_capacity",
+   "target": "tool",
+   "what": "compiler placement ignores the region end (64 words)",
+   "tests": {
+    "T1": {
+     "verdict": "FAIL",
+     "note": "compile/firmware: run_soc.py\", line 156, in <module>\n    main()\n  File \"E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\run_soc.py\", line 92, in main\n    assert dm[base + i // 4] == 0, \"model image overlaps the firmware region\"\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: model image overlaps the firmware region"
+    },
+    "T2": {
+     "verdict": "PASS",
+     "hops_ok": 8,
+     "hops": 8,
+     "errors": [],
+     "seq_errors": [],
+     "timeout": false,
+     "halt": []
+    },
+    "T3": {
+     "verdict": "FAIL",
+     "tail": "FAILED 4"
+    }
+   },
+   "detected": true,
+   "detected_by": [
+    "T1",
+    "T3"
+   ]
+  }
+ ]
+}

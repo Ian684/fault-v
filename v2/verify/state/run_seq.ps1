@@ -6,9 +6,9 @@ $viv = 'D:\Xilinx\Vivado\2022.2\bin'
 Set-Location $PSScriptRoot
 New-Item -ItemType Directory -Force sim | Out-Null
 Push-Location sim
-& "$viv\xvlog.bat" --sv ..\..\..\rtl\feed\fv2_dot_engine2.sv ..\..\..\rtl\state\fv2_ring_chk.sv (Resolve-Path (Join-Path $PSScriptRoot $Rtl)) ..\tb_seq.sv | Out-Null
+& "$viv\xvlog.bat" --sv ..\..\..\rtl\feed\fv2_dot_engine2.sv ..\..\..\rtl\state\fv2_ring_chk.sv ..\..\..\rtl\bounds\fv2_cert_unit.sv (Resolve-Path (Join-Path $PSScriptRoot $Rtl)) ..\tb_seq.sv | Out-Null
 if ($LASTEXITCODE) { Pop-Location; throw 'xvlog' }
-foreach ($top in 'tb_seq_p1', 'tb_seq_p4', 'tb_seq_p1_w9', 'tb_seq_p1_w16') {
+foreach ($top in 'tb_seq_p1', 'tb_seq_p4', 'tb_seq_p1_w9', 'tb_seq_p1_w16', 'tb_seq_p1_c1', 'tb_seq_p4_c1', 'tb_seq_p1_nc') {
     & "$viv\xelab.bat" $top -s $top --debug off | Out-Null
     if ($LASTEXITCODE) { Pop-Location; throw "xelab $top" }
 }

@@ -1,0 +1,17 @@
+[options]
+mode prove
+
+aigsmt none
+
+[engines]
+abc pdr
+
+[script]
+read_verilog -sv -formal -DSMALL -DCERT_WL=8 fv2_cert_unit.sv
+read_verilog -sv -formal -DSMALL -DCERT_WL=8 cert_formal.sv
+chparam -set SCHEME 1 cert_formal
+prep -top cert_formal
+
+[files]
+../../../rtl/bounds/fv2_cert_unit.sv
+cert_formal.sv

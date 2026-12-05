@@ -1,0 +1,54 @@
+{
+ "name": "dse_C04_f9",
+ "model": "../../models/cwru_pilot/fault9_v1/model_gap_s2.json",
+ "hop": 128,
+ "P": 1,
+ "fw_flags": "-DFAST_GAP",
+ "rtl_params": {
+  "SEQ_QD": "16"
+ },
+ "core": "v1_zmmul_p",
+ "swap": null,
+ "tool": null,
+ "sram": "macro",
+ "hops_requested": 12,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 3400,
+  "scratch_total": 4096,
+  "model_scratch_used": 0,
+  "model_total": 3400,
+  "model_capacity": 18432,
+  "weights_bytes": 2000,
+  "bias_bytes": 260,
+  "ring_bytes": 1060
+ },
+ "errors": [],
+ "timeout": false,
+ "halt": [],
+ "seq_errors": [],
+ "hops_checked": 12,
+ "hops_ok": 12,
+ "steady_cycles_per_hop": 34567,
+ "cycles_per_hop": [
+  34585,
+  34597,
+  34591,
+  34597,
+  34597,
+  34597,
+  34591,
+  34567,
+  34567,
+  34567,
+  34567
+ ],
+ "end": {
+  "cycles": 418721,
+  "seq_busy": 46086,
+  "retired": 58853,
+  "hops": 12
+ },
+ "verdict": "PASS"
+}

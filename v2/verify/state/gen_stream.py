@@ -1,7 +1,7 @@
 """G5 (E24-E26, E15): full-stream script generator for fv2_seq (hardware streaming state + engine2).
 
   python gen_stream.py <outdir> <P> <model.json> <stream.npy|random> --hop=H --W=W --hops=N
-                       [--epoch-at=E] [--reset-at=R] [--errors] [--small-ring=r:C]
+                       [--epoch-at=E] [--reset-at=R] [--errors] [--small-ring=r:C] [--seed=5]
 
 The script plays the CPU: configuration writes, input-sample writes into the input ring, commands, and checks.
 Expected values: for every hop, Oracle.window() (FULL recomputation of the window, no reuse) gives the last-layer
@@ -218,7 +218,7 @@ def main():
         lines.append(f"C {op} {idx} {arg % MW} {exp}")
         return exp
 
-    rng = np.random.default_rng(5)
+    rng = np.random.default_rng(int(opt.get("seed", 5)))          # --seed (G7 E33 campaign); 5 = the G5 sets
     if spath == "random":
         base_x = rng.integers(-60, 61, hops * hop + 4096).astype(np.int64)
     else:

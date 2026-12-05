@@ -1,0 +1,176 @@
+{
+ "registered_utc": "2026-12-05T05:21:39.780451Z",
+ "protocol": "G7 (E35): design-space exploration of the Fault-V 2.0 SoC. Registered configurations first, then runs.\n\n  python e35_dse.py register      -> evidence/g7/dse_registry.json (written before any run; not edited afterwards)\n  python e35_dse.py run [Cxx ...] -> sims + synth for each config (skips finished ones), raw rows in work_dse/\n  python e35_dse.py table         -> evidence/g7/dse_raw.csv (every config, failures included) + dse_pareto.csv\n\nPer config:\n  sim  : run_soc.py on (a) speech flat primary, real tune stream, hop 256, 12 hops and (b) fault9 GAP, real stream,\n         hop 128, 12 hops; verdict = every hop bit-exact vs the full-recompute oracle; steady cycles/hop (median).\n  synth: fpga/g7_soc_ooc/synth_soc.tcl, xc7z020clg400-1, 10 ns, OOC place+route (LUT, FF, BRAM, DSP, WNS);\n         fmax = 1000 / (10 - WNS) MHz; configs that only change firmware share their hardware's synthesis (noted).\n  derived: latency per hop = cycles/hop / fmax (us), for each workload.\nPareto (minimise LUT and speech latency) over the valid rows (sim PASS on both workloads + routed synthesis).\n",
+ "configs": {
+  "C01": {
+   "desc": "baseline: P=1, QD=8, W=16, no cert, zmmul_p core, default firmware",
+   "rtl_params": {},
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    ""
+   ],
+   "fw_bytes": 2048,
+   "synth": "C01"
+  },
+  "C02": {
+   "desc": "FAST_GAP firmware (rolling frame sum + RQNT8 instruction for the GAP FC1)",
+   "rtl_params": {},
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C01"
+  },
+  "C03": {
+   "desc": "engine write queue QD=4",
+   "rtl_params": {
+    "SEQ_QD": 4
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C03"
+  },
+  "C04": {
+   "desc": "engine write queue QD=16",
+   "rtl_params": {
+    "SEQ_QD": 16
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C04"
+  },
+  "C05": {
+   "desc": "index width W=10 (speech ring 0 C=280 needs W>=11: expected compile rejection)",
+   "rtl_params": {
+    "SEQ_W": 10
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C05"
+  },
+  "C06": {
+   "desc": "index width W=12",
+   "rtl_params": {
+    "SEQ_W": 12
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C06"
+  },
+  "C07": {
+   "desc": "certified-head hardware present (pair scheme), firmware ALWAYS_FULL (ADR-0021)",
+   "rtl_params": {
+    "SEQ_CERT": 1
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C07"
+  },
+  "C08": {
+   "desc": "certified-head hardware present (class scheme), firmware ALWAYS_FULL",
+   "rtl_params": {
+    "SEQ_CERT": 1,
+    "SEQ_CSCHEME": 1
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C08"
+  },
+  "C09": {
+   "desc": "host core v1_zmmul (Zmmul, not pipelined custom unit)",
+   "rtl_params": {},
+   "core": "v1_zmmul",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C09"
+  },
+  "C10": {
+   "desc": "engine P=4 (4 lanes) on the single-A-port memory region",
+   "rtl_params": {
+    "SEQ_P": 4
+   },
+   "core": "v1_zmmul_p",
+   "P": 4,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C10"
+  },
+  "C11": {
+   "desc": "firmware region 1 KiB (--fw-bytes=1024, more model capacity)",
+   "rtl_params": {},
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 1024,
+   "synth": "C01"
+  },
+  "C12": {
+   "desc": "1.0 reference SoC (final/design/rtl), B1 firmware; cycles from evidence/g4 (276,487 / fault9 hop)",
+   "rtl_params": null,
+   "core": null,
+   "P": null,
+   "fw_flags": null,
+   "fw_bytes": null,
+   "synth": "C12"
+  },
+  "C13": {
+   "desc": "data memory response delay 2 cycles (DMEM_DELAY=2)",
+   "rtl_params": {
+    "DMEM_DELAY": 2
+   },
+   "core": "v1_zmmul_p",
+   "P": 1,
+   "fw_flags": [
+    "",
+    "-DFAST_GAP"
+   ],
+   "fw_bytes": 2048,
+   "synth": "C13"
+  }
+ }
+}

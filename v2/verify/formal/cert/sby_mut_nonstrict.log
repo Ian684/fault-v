@@ -1,0 +1,19 @@
+SBY 15:11:21 [mut_nonstrict] Removing directory '/w/v2/verify/formal/cert/mut_nonstrict'.
+SBY 15:11:21 [mut_nonstrict] Copy '/w/v2/verify/formal/cert/mut_nonstrict.sv' to '/w/v2/verify/formal/cert/mut_nonstrict/src/mut_nonstrict.sv'.
+SBY 15:11:21 [mut_nonstrict] Copy '/w/v2/verify/formal/cert/cert_formal.sv' to '/w/v2/verify/formal/cert/mut_nonstrict/src/cert_formal.sv'.
+SBY 15:11:21 [mut_nonstrict] engine_0: abc bmc3
+SBY 15:11:21 [mut_nonstrict] base: starting process "cd mut_nonstrict/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \ok with list of registers. See mut_nonstrict.sv:137, mut_nonstrict.sv:126
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \acc2 with list of registers. See mut_nonstrict.sv:99
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \acc with list of registers. See mut_nonstrict.sv:99
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \t_ch with list of registers. See mut_nonstrict.sv:78
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \t_cu with list of registers. See mut_nonstrict.sv:77
+SBY 15:11:21 [mut_nonstrict] base: Warning: Replacing memory \z with list of registers. See cert_formal.sv:60, cert_formal.sv:59
+SBY 15:11:21 [mut_nonstrict] base: cert_formal.sv:11: ERROR: Identifier `\W2' does map to an unexpanded memory!
+SBY 15:11:22 [mut_nonstrict] base: finished (returncode=1)
+SBY 15:11:22 [mut_nonstrict] base: task failed. ERROR.
+SBY 15:11:22 [mut_nonstrict] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:22 [mut_nonstrict] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 15:11:22 [mut_nonstrict] summary: engine_0 (abc bmc3) did not return a status
+SBY 15:11:22 [mut_nonstrict] summary: engine_0 did not produce any traces
+SBY 15:11:22 [mut_nonstrict] DONE (ERROR, rc=16)

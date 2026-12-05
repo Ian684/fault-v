@@ -1,0 +1,12 @@
+control {'T1': 'PASS', 'T2': 'PASS', 'T3': 'PASS'}
+g1_wport_collide detected ['T1', 'T2']
+g2_scratch_offset detected ['T1']
+g3_legacy_during_engine detected ['T1']
+g4_port1_bank detected ['T1', 'T2']
+g5_stat_addr detected ['T1', 'T2']
+g6_cmd_noblock detected ['T1', 'T2']
+g7_pop_empty detected ['T2']
+g8_fv2c_no_tap_reverse detected ['T1', 'T2']
+g9_fv2c_ring_short detected ['T1', 'T2', 'T3']
+g10_fv2c_no_capacity detected ['T1', 'T3']
+{"control_pass": true, "mutants": 10, "detected": 10, "build_errors": 0}
