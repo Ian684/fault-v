@@ -151,6 +151,10 @@ Edge devices that watch machines or listen for keywords must re-run a neural net
 
 ---
 
+**同時參賽：** 本作品也將報名第 27 屆旺宏金矽獎與 2027 全國創意與智慧科技競賽，兩者在本屆育秀盃截止時都還沒有結果。
+
+---
+
 ## 附：事實來源與待辦
 
 - 所有〔〕內的來源指向 `v2/` 的 G0x_REPORT.md、ADR 與 evidence。正式版刪掉〔〕，數字不變。
