@@ -13,6 +13,10 @@ LIBRELANE_IMAGE_ID = "sha256:62371fe70faeb48f0d9dc142636f9e03729e85e8ad7d72b7a42
 
 PROBES = [
     ("git", ["git", "--version"]),
+    ("git_branch", ["git", "rev-parse", "--abbrev-ref", "HEAD"]),
+    ("git_head", ["git", "rev-parse", "HEAD"]),
+    ("git_dirty", ["git", "status", "--porcelain"]),
+    ("git_worktrees", ["git", "worktree", "list"]),
     ("python", ["python", "--version"]),
     ("vivado", [r"D:\Xilinx\Vivado\2022.2\bin\vivado.bat", "-version"]),
     ("wsl_list", ["wsl", "-l", "-v"]),
@@ -26,6 +30,7 @@ WSL_PROBES = [
     ("wsl_yosys_native", "command -v yosys || echo MISSING"),
     ("wsl_sby", "command -v sby || echo MISSING"),
     ("wsl_smt_solvers", "command -v z3 boolector bitwuzla yices-smt2 || echo MISSING"),
+    ("librelane_sta310", f"docker run --rm -v $HOME/fv2_asic:/work {LIBRELANE_IMAGE_ID} /work/tools/sta_fixed_bin/sta -version 2>&1 | tail -1"),
     ("wsl_docker_images", "docker images --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}'"),
     ("librelane_yosys", f"docker run --rm {LIBRELANE_IMAGE_ID} yosys -V 2>&1 | tail -1"),
     ("librelane_openroad", f"docker run --rm {LIBRELANE_IMAGE_ID} openroad -version 2>&1 | tail -1"),

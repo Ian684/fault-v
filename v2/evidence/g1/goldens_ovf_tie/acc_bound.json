@@ -1,0 +1,145 @@
+{
+ "verdict": "PASS",
+ "models": {
+  "kws10_primary_flat": {
+   "path": "models/speech_pilot/kws10_c/model_flat_s1.json",
+   "gap": false,
+   "layers": {
+    "conv0": 251873,
+    "conv1": 367254,
+    "conv2": 670461,
+    "fc1": 1010615,
+    "fc2": 85210
+   },
+   "max_abs_acc": 1010615,
+   "headroom_bits": 11.05,
+   "fits_int32": true
+  },
+  "kws10_gap": {
+   "path": "models/speech_pilot/kws10_c_qat/model_gap_s2.json",
+   "gap": true,
+   "layers": {
+    "conv0": 234637,
+    "conv1": 537379,
+    "conv2": 528649,
+    "fc1": 1389976,
+    "fc2": 89495
+   },
+   "max_abs_acc": 1389976,
+   "headroom_bits": 10.59,
+   "fits_int32": true
+  },
+  "pu3_flat": {
+   "path": "models/paderborn/pu3_r1/model_flat_s1.json",
+   "gap": false,
+   "layers": {
+    "conv0": 60128,
+    "conv1": 141805,
+    "conv2": 307808,
+    "fc1": 2121654,
+    "fc2": 40404
+   },
+   "max_abs_acc": 2121654,
+   "headroom_bits": 9.98,
+   "fits_int32": true
+  },
+  "pu3_gap": {
+   "path": "models/paderborn/pu3_r1/model_gap_s3.json",
+   "gap": true,
+   "layers": {
+    "conv0": 72212,
+    "conv1": 200407,
+    "conv2": 230908,
+    "fc1": 2614477,
+    "fc2": 63293
+   },
+   "max_abs_acc": 2614477,
+   "headroom_bits": 9.68,
+   "fits_int32": true
+  },
+  "fault9_v1/model_flat_s1": {
+   "path": "models/cwru_pilot/fault9_v1/model_flat_s1.json",
+   "gap": false,
+   "layers": {
+    "conv0": 63605,
+    "conv1": 153072,
+    "conv2": 374714,
+    "fc1": 2485281,
+    "fc2": 47118
+   },
+   "max_abs_acc": 2485281,
+   "headroom_bits": 9.76,
+   "fits_int32": true
+  },
+  "fault9_v1/model_flat_s2": {
+   "path": "models/cwru_pilot/fault9_v1/model_flat_s2.json",
+   "gap": false,
+   "layers": {
+    "conv0": 64909,
+    "conv1": 156439,
+    "conv2": 333807,
+    "fc1": 1651288,
+    "fc2": 93983
+   },
+   "max_abs_acc": 1651288,
+   "headroom_bits": 10.34,
+   "fits_int32": true
+  },
+  "fault9_v1/model_flat_s3": {
+   "path": "models/cwru_pilot/fault9_v1/model_flat_s3.json",
+   "gap": false,
+   "layers": {
+    "conv0": 74167,
+    "conv1": 204702,
+    "conv2": 378947,
+    "fc1": 1854606,
+    "fc2": 61982
+   },
+   "max_abs_acc": 1854606,
+   "headroom_bits": 10.18,
+   "fits_int32": true
+  },
+  "fault9_v1/model_gap_s1": {
+   "path": "models/cwru_pilot/fault9_v1/model_gap_s1.json",
+   "gap": true,
+   "layers": {
+    "conv0": 67877,
+    "conv1": 174323,
+    "conv2": 687907,
+    "fc1": 2544341,
+    "fc2": 81037
+   },
+   "max_abs_acc": 2544341,
+   "headroom_bits": 9.72,
+   "fits_int32": true
+  },
+  "fault9_v1/model_gap_s2": {
+   "path": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "gap": true,
+   "layers": {
+    "conv0": 82849,
+    "conv1": 146589,
+    "conv2": 321161,
+    "fc1": 2255843,
+    "fc2": 69860
+   },
+   "max_abs_acc": 2255843,
+   "headroom_bits": 9.89,
+   "fits_int32": true
+  },
+  "fault9_v1/model_gap_s3": {
+   "path": "models/cwru_pilot/fault9_v1/model_gap_s3.json",
+   "gap": true,
+   "layers": {
+    "conv0": 79963,
+    "conv1": 300197,
+    "conv2": 635128,
+    "fc1": 2146092,
+    "fc2": 67822
+   },
+   "max_abs_acc": 2146092,
+   "headroom_bits": 9.97,
+   "fits_int32": true
+  }
+ }
+}

@@ -136,3 +136,11 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G8-REGRESS | SIM | `evidence/g8/regression/` (1.0 suite on soc2 default, soc2r REG, soc2rd REG+DEC; mutants g11, g12 detected) |
 | EV-G8-BUNDLE | (board inputs, not evidence of a board run) | `evidence/g8/bundles/<tag>.json` (manifest: build result, model, images, stream, sha256 of every file); bundles in `../data/derived/board/bundles/` |
 | EV-G8-BOARD | BOARD_MEASURED | `evidence/g8/board/<bundle>/` per run (UTC stamp): `receipts_*.jsonl` (raw), `summary_*.json` (PC-side oracle verdict), `manifest_*.json`, `host_*.log`. K4_75: 121152Z FAIL (host MMIO bug, with `mmio_diag_20261205.*`), 122925Z PASS, 131457Z 30-min stress PASS (receipts outside git, see `receipts_20261205T131457Z.EXTERNAL.txt`); K2_50 124429Z PASS; K3_50 125917Z PASS. `demo_v10/`: v1.0 demo live stress 20/20 (log, per-run evidence JSON, key-login patch, source commit). Bundles of the failed run kept as `bundles/*_host1_struct_mmio.json` |
+
+## PARTIAL fixes (2026-12-05/06)
+| Evidence ID | Class | Artifact | SHA256 |
+|---|---|---|---|
+| EV-G0-DOCTOR | stdout | `evidence/doctor/doctor_20261205.json` | `8c7773843ec54e44a077ca75c774ba6bfc841d8184d9dc7d09d46385e300dfe3` |
+| EV-G1-GOLDENS | SIM | `evidence/g1/goldens_ovf_tie/goldens_result.json` | `f631d912956a78cd599d0e26cd3841fb7bbb56a22e3e716e0c7887c8b9db81d1` |
+| EV-G1-GOLDENS | THEORETICAL | `evidence/g1/goldens_ovf_tie/acc_bound.json` | `536d8a16a4d6a5e795ee79b6744feb4ff63af316a6e6b3aa510c18d40bd8cc6b` |
+| EV-G1-GOLDENS | SIM | `evidence/g1/goldens_ovf_tie/` (meta.json, SHA256SUMS, rqnt8_goldens.txt) | see SHA256SUMS |

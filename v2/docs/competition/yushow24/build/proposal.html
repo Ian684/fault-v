@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>初賽作品企劃書</title>
+<style>
+@page { size: A4; margin: 18mm 18mm 16mm 18mm; }
+body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; font-size: 12pt; line-height: 1.5; color: #111; }
+h1 { font-size: 15pt; text-align: center; margin: 0 0 8pt; }
+h2 { font-size: 13pt; margin: 12pt 0 4pt; border-bottom: 1.5px solid #333; padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 12pt; margin: 8pt 0 2pt; break-after: avoid; }
+p { margin: 3pt 0; text-align: justify; }
+ul, ol { margin: 2pt 0 2pt 0; padding-left: 20pt; }
+li { margin: 1pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0; font-size: 11pt; break-inside: avoid; }
+th, td { border: 1px solid #555; padding: 2pt 4pt; vertical-align: top; }
+th { background: #e8e8e8; }
+.meta td:first-child { width: 22%; background: #f2f2f2; font-weight: bold; }
+figure { margin: 6pt 0; text-align: center; break-inside: avoid; }
+figcaption { font-size: 10.5pt; color: #333; margin-top: 2pt; }
+.note { font-size: 10.5pt; color: #333; }
+.box { border: 1px solid #555; padding: 4pt 6pt; margin: 4pt 0; }
+.ph { border: 1.5px dashed #999; color: #888; height: 70mm; display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+.en { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; }
+</style>
+</head>
+<body>
+<h1>聯華神通集團【第24屆育秀盃創意獎】初賽作品企劃書（數位應用類）</h1>
+<table class="meta">
+<tr><td>參賽編號(ID)</td><td>［報名後填入］</td></tr>
+<tr><td>隊伍名稱</td><td>［待定］</td></tr>
+<tr><td>作品名稱（中文）</td><td>串流精算：逐位元精確的邊緣 AI 串流推論晶片</td></tr>
+<tr><td>作品名稱（英文）</td><td>ExactStream: A Bit-Exact Streaming Edge-AI Inference SoC</td></tr>
+</table>
+
+<h2>一、作品說明介紹</h2>
+<p>工廠的軸承監測和裝置的語音喚醒，都要對連續不斷的感測訊號反覆做 AI 判斷：每來一小段新資料，就要對最近一整段視窗重新推論，但相鄰視窗大部分內容其實相同。從頭重算浪費能量；只算新的部分、沿用舊的中間結果，又可能因為狀態管理出錯而算錯，而且錯了很難發現。</p>
+<p>本作品是一顆自行設計的 RISC-V 邊緣 AI 晶片。我們用硬體管理串流狀態，只計算新進的資料，並保證結果和完整重算「逐位元相同」。晶片已在 FPGA 開發板上實機運作，36,000 個語音測試視窗全部與獨立參考程式逐位元一致；每次更新所需的運算週期只有上一版晶片的 1/8。</p>
+<p class="en">Edge devices that watch machines or listen for keywords must re-run a neural network every few milliseconds on a sliding window of sensor data. Reusing earlier results saves work but is risky: one stale value silently changes the answer. ExactStream is our RISC-V system-on-chip that keeps the streaming state in hardware, computes only new data, and guarantees results bit-identical to full recomputation. On an FPGA board it classified 36,000 held-out speech windows with zero mismatches against an independent reference, using 8× fewer cycles per update than our previous chip.</p>
+
+<h2>二、創新構想</h2>
+<h3>2.1 要解決的問題</h3>
+<p>邊緣 AI 越來越常處理「串流」資料，例如馬達振動、麥克風聲音、生理訊號。常見做法是滑動視窗：每收到一個 hop 的新資料（例如 256 個樣本，在 16 kHz 取樣下是 16 毫秒），就對最近一整個視窗（例如 8,192 個樣本）做一次卷積神經網路推論。這樣有兩個問題：</p>
+<ol>
+<li><b>浪費：</b>相鄰兩個視窗大部分重疊，每次從頭算，絕大部分運算都是重複的。</li>
+<li><b>重用容易出錯：</b>只算新的部分，就必須管理一個不斷被覆寫的狀態緩衝區。讀到過期或已被覆寫的資料時，程式不會當機，只會給出「有點不一樣」的答案，很難察覺。對需要追溯責任的工業監測來說，這種錯誤不能接受。</li>
+</ol>
+<h3>2.2 我們的做法：讓硬體保證「重用的結果和重算一樣」</h3>
+<ul>
+<li><b>硬體串流狀態管理：</b>串流序列器把每一層卷積的中間結果放在環形緩衝區，每個儲存格都帶有「屬於第幾筆資料、哪個世代（epoch）」的標記。每次讀取時硬體都會檢查標記，讀到過期或被覆寫的資料就直接報錯停止，不會悄悄算錯。</li>
+<li><b>有證明支撐：</b>我們先推導出「緩衝區要多大、什麼時候可以覆寫」的條件，再對索引運算電路做形式驗證：有限位元索引回繞的性質，以窮舉方式證明（W=6、8），內積引擎做了深度 36 的有界證明。完整的無界證明仍在進行，我們照實列為限制。</li>
+<li><b>CPU 只下命令：</b>原本處理器每個 hop 要準備 43 個運算描述，現在只要下 6 條命令（EPOCH、INPUT、RUN、RELEASE），其餘由序列器自動完成。</li>
+<li><b>新的融合內積引擎：</b>把乘加、偏置、再量化和 ReLU 合在同一條資料路徑上。長內積時每週期約 3.9 次乘加，達到峰值的 98–99%；上一版加速器同樣條件只有 14%（RTL 模擬）。</li>
+</ul>
+<h3>2.3 和現有作法的比較</h3>
+<table>
+<tr><th></th><th>每次完整重算</th><th>軟體管理狀態重用</th><th>本作品</th></tr>
+<tr><td>運算量</td><td>最多</td><td>少</td><td>少</td></tr>
+<tr><td>狀態出錯時</td><td>不會發生</td><td>可能悄悄算錯</td><td>硬體偵測並停止</td></tr>
+<tr><td>正確性證據</td><td>—</td><td>一般測試</td><td>與完整重算逐位元比對、形式驗證、實機收據</td></tr>
+<tr><td>CPU 負擔</td><td>高</td><td>高（要管理緩衝區）</td><td>低（每 hop 6 條命令）</td></tr>
+</table>
+<p>學術界已有重用串流中間結果的研究，多半在軟體或一般加速器上實作。本作品的重點是把「重用＝重算」做成硬體保證，並在晶片設計流程中驗證到實機為止。</p>
+
+<h2>三、功能介紹、系統架構、操作介面、規格說明</h2>
+<h3>3.1 系統架構</h3>
+<figure>
+<svg width="660" height="250" viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect x="5" y="95" width="85" height="56" rx="6" fill="#f4f4f4" stroke="#333"/>
+<text x="47" y="118" text-anchor="middle">感測器</text><text x="47" y="136" text-anchor="middle" font-size="11">振動／語音</text>
+<line x1="90" y1="123" x2="126" y2="123" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="130" y="10" width="400" height="230" rx="8" fill="none" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="330" y="28" text-anchor="middle" font-weight="bold">本作品 SoC</text>
+<rect x="145" y="100" width="80" height="46" rx="5" fill="#fff" stroke="#333"/>
+<text x="185" y="120" text-anchor="middle">串流輸入</text><text x="185" y="136" text-anchor="middle">FIFO</text>
+<rect x="250" y="40" width="120" height="50" rx="5" fill="#e3edf9" stroke="#333"/>
+<text x="310" y="61" text-anchor="middle">RISC-V CPU</text><text x="310" y="78" text-anchor="middle" font-size="11">只下 6 條命令／hop</text>
+<rect x="250" y="110" width="120" height="58" rx="5" fill="#fde9c9" stroke="#333"/>
+<text x="310" y="130" text-anchor="middle" font-weight="bold">串流序列器</text><text x="310" y="146" text-anchor="middle" font-size="11">環形緩衝＋標記檢查</text><text x="310" y="160" text-anchor="middle" font-size="11">讀到舊資料→停止</text>
+<rect x="395" y="110" width="120" height="58" rx="5" fill="#fde9c9" stroke="#333"/>
+<text x="455" y="133" text-anchor="middle" font-weight="bold">融合內積引擎</text><text x="455" y="150" text-anchor="middle" font-size="11">乘加＋再量化＋ReLU</text>
+<rect x="250" y="190" width="265" height="40" rx="5" fill="#eee" stroke="#333"/>
+<text x="382" y="215" text-anchor="middle">共用 SRAM 36 KiB（雙埠，硬體仲裁）</text>
+<line x1="225" y1="123" x2="246" y2="135" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="310" y1="90" x2="310" y2="106" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="370" y1="139" x2="391" y2="139" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="310" y1="168" x2="310" y2="186" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="455" y1="168" x2="455" y2="186" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="515" y1="139" x2="551" y2="139" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="555" y="100" width="100" height="78" rx="6" fill="#f4f4f4" stroke="#333"/>
+<text x="605" y="122" text-anchor="middle">分類結果</text><text x="605" y="140" text-anchor="middle" font-size="11">＋硬體收據</text><text x="605" y="156" text-anchor="middle" font-size="11">（CRC、計數）</text>
+</svg>
+<figcaption>圖 1　系統架構。橘色是本作品新設計的模組。</figcaption>
+</figure>
+<ul>
+<li><b>處理器：</b>自行設計的 32 位元 RISC-V（RV32I 加 Zmmul 乘法擴充）。經過管線化，FPGA 合成時脈約 90 MHz，上一版約 56 MHz。</li>
+<li><b>串流序列器：</b>管理各層環形緩衝、標記與 epoch，提供 EPOCH、INPUT、RUN、RELEASE 四種命令。</li>
+<li><b>融合內積引擎：</b>同時使用 SRAM 的兩個讀取埠。</li>
+<li><b>記憶體：</b>與上一版相同的 36 KiB SRAM，由引擎與 CPU 共用，硬體仲裁。</li>
+<li><b>模型編譯器：</b>把訓練好的 INT8 模型轉成記憶體映像與韌體設定。放不下或不支援的模型直接拒絕，不做近似。</li>
+<li><b>硬體收據：</b>每個 hop 的輸出都附上硬體算出的 CRC 與計數，讓主機逐筆核對。</li>
+</ul>
+<h3>3.2 操作方式（實機展示）</h3>
+<ol>
+<li>PC 經網路連到 FPGA 開發板（PYNQ-Z2），載入晶片設計與模型。</li>
+<li>PC 播放真實語音或軸承振動資料，逐 hop 送進晶片。</li>
+<li>晶片即時回傳每個視窗的分類結果與硬體收據；PC 端用獨立參考程式重算同一視窗，即時顯示是否一致。</li>
+<li>現場可故意送入錯誤設定（例如緩衝區太小），示範硬體拒絕執行，而不是給出錯誤答案。</li>
+</ol>
+<p class="note">目前操作介面是命令列工具；決賽前會補上圖形化畫面，顯示波形、分類結果、一致率與每 hop 週期。</p>
+<h3>3.3 規格與實測結果</h3>
+<table>
+<tr><th style="width:22%">項目</th><th>結果</th><th style="width:16%">證據類別</th></tr>
+<tr><td>實機正確性</td><td>3 種硬體設定，各 12,000 個保留語音測試視窗（376 段錄音、27 位說話者），與參考程式 <b>0 筆不一致</b></td><td>FPGA 實測</td></tr>
+<tr><td>長時間測試</td><td>30 分鐘、710 次重置與重新串流、1,420,000 個視窗（12,000 個為獨立樣本，其餘為重播），0 筆不一致</td><td>FPGA 實測</td></tr>
+<tr><td>FPGA 時脈</td><td>最高 76.9 MHz（Xilinx xc7z020）；100 MHz 尚未達成</td><td>繞線後時序</td></tr>
+<tr><td>每次更新運算量</td><td>軸承模型每 hop 34,567 週期；上一版 276,487 週期，<b>減少 8.0 倍</b></td><td>RTL 模擬</td></tr>
+<tr><td>精確性測試</td><td>12,460 個 hop、1,670,320 次比對，0 筆不一致；故意植入的 10 種錯誤全部抓到</td><td>RTL 模擬</td></tr>
+<tr><td>應用模型</td><td>語音關鍵字 10 類、軸承故障 9 類、第二個軸承資料集 3 類，皆為 INT8 量化模型</td><td>—</td></tr>
+<tr><td>硬體代價</td><td>比上一版多 4,079 LUT、2,532 FF、5 BRAM、16 DSP</td><td>FPGA 合成</td></tr>
+</table>
+<figure>
+<svg width="640" height="150" viewBox="0 0 640 150" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif" font-size="12">
+<text x="10" y="18" font-weight="bold">每 hop 運算週期（軸承模型，RTL 模擬）</text>
+<text x="10" y="52">上一版</text><rect x="80" y="36" width="520" height="24" fill="#9aa5b1"/><text x="590" y="53" text-anchor="end" fill="#fff">276,487</text>
+<text x="10" y="92">本作品</text><rect x="80" y="76" width="65" height="24" fill="#d9822b"/><text x="152" y="93">34,567（1/8.0）</text>
+<text x="10" y="135" font-size="11" fill="#444">註：板上實際時間受 PC 端 Python 餵資料速度限制（約 1.2 ms/hop），不作為晶片效能數字。</text>
+</svg>
+<figcaption>圖 2　每次更新所需運算週期比較</figcaption>
+</figure>
+
+<h2>四、其它（應用情境與商業模式）</h2>
+<ul>
+<li><b>工業預知保養：</b>用於馬達、軸承振動監測節點。逐位元精確代表同一筆資料不論在晶片、雲端或稽核時重算，都得到完全相同的判斷，方便追溯與認證。</li>
+<li><b>低功耗語音喚醒：</b>只計算新資料，每次更新的運算週期降到上一版的 1/8。</li>
+<li><b>商業模式構想：</b>以 IP 授權或模組形式提供給感測器模組廠。開發者用我們的編譯器把 INT8 模型轉成晶片格式，不必自己管理串流狀態。</li>
+<li><b>開源基礎：</b>使用開源的 RISC-V 指令集、SKY130 製程與設計工具，降低學生與新創做晶片的門檻。</li>
+</ul>
+
+<h2>五、作品圖</h2>
+<div class="ph">［FPGA 開發板實機照片＋即時比對畫面（待拍攝）］</div>
+<p class="note">另見圖 1 系統架構、圖 2 運算週期比較。A3 海報與作品圖 2 張另行上傳。</p>
+
+<h2>六、專利、版權</h2>
+<ul>
+<li>目前沒有申請專利。</li>
+<li>使用的第三方資料與工具：Google Speech Commands v0.02（CC BY 4.0）、Paderborn 軸承資料集（CC BY-NC 4.0）、CWRU 軸承資料（只用於研究評估、不重新散布）、SkyWater SKY130 PDK 與 OpenRAM SRAM（Apache-2.0）。</li>
+</ul>
+
+<h2>七、參與其它競賽、修改舊作說明</h2>
+<p>□ 本專案開發之作品未使用團隊曾獲競賽獎勵之作品。<br>☑ 本專案開發之作品採用團隊曾獲競賽獎勵之作品，至少應有50%差異，請說明。</p>
+<p><b>舊作與得獎紀錄：</b>團隊前一版作品（以下稱 1.0）曾參加 2026 年全國智慧運算與量子資訊創新應用競賽，獲得第二名與最佳創新實作。1.0 的原始碼與報告已在網路上公開。</p>
+<table>
+<tr><th style="width:16%">項目</th><th>1.0</th><th>本作品</th></tr>
+<tr><td>研究問題</td><td>用自訂指令加速 INT8 內積</td><td>串流推論的精確狀態重用，由硬體保證正確（新）</td></tr>
+<tr><td>串流狀態</td><td>無，每次重算</td><td>硬體序列器、環形緩衝與標記檢查（新）</td></tr>
+<tr><td>運算引擎</td><td>DOT4 加速器（峰值使用率 14%）</td><td>融合內積引擎（98–99%）（新）</td></tr>
+<tr><td>處理器</td><td>多週期 RV32I</td><td>加入乘法擴充並管線化（改寫）</td></tr>
+<tr><td>SoC 與軟體</td><td>1.0 SoC 與韌體</td><td>記憶體共用、命令介面、ABI v1、模型編譯器（新）</td></tr>
+<tr><td>驗證</td><td>模擬與版圖預檢</td><td>形式驗證、與完整重算逐位元比對、錯誤植入、FPGA 實機收據（新）</td></tr>
+<tr><td>應用</td><td>單一示範</td><td>語音與兩個軸承資料集，共 4 個凍結模型（新）</td></tr>
+</table>
+<p>沿用 1.0 的部分只有 RISC-V 核心的基本架構、SRAM 規格與晶片外部介面，其餘模組與全部驗證都是新的。［差異比例：待以模組／程式碼行數實際計算後填入］</p>
+<p><b>同時參賽：</b>本作品也將報名第 27 屆旺宏金矽獎與 2027 全國創意與智慧科技競賽；在本屆育秀盃初賽截止時，兩者都還沒有結果。</p>
+</body>
+</html>

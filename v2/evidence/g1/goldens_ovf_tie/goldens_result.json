@@ -1,0 +1,184 @@
+{
+ "verdict": "PASS",
+ "rqnt8_vectors": 2830,
+ "by_kind": {
+  "extreme": 40,
+  "near": 1842,
+  "sat": 54,
+  "tie": 894
+ },
+ "mismatches": {
+  "oracle": 0,
+  "stream_sim": 0,
+  "c_fv2_ref": 0
+ },
+ "first_mismatch": {
+  "oracle": [],
+  "stream_sim": [],
+  "c_fv2_ref": []
+ },
+ "negative_controls_detected": {
+  "half_even_on_ties": 334,
+  "truncate_on_ties": 659,
+  "no_clamp_on_saturation": 67
+ },
+ "argmax_cases": [
+  {
+   "logits": [
+    5,
+    5,
+    1,
+    0
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    1,
+    7,
+    7,
+    7
+   ],
+   "expected": 1,
+   "np_argmax": 1,
+   "fw_rule": 1,
+   "ok": true
+  },
+  {
+   "logits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    -3,
+    -3,
+    -3,
+    -4
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    -2147483648,
+    -2147483648,
+    -2147483648
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    2147483647,
+    0,
+    2147483647
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    -2147483648,
+    2147483647,
+    2147483647,
+    2147483647
+   ],
+   "expected": 1,
+   "np_argmax": 1,
+   "fw_rule": 1,
+   "ok": true
+  },
+  {
+   "logits": [
+    -1,
+    -2,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "expected": 2,
+   "np_argmax": 2,
+   "fw_rule": 2,
+   "ok": true
+  },
+  {
+   "logits": [
+    9,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+   ],
+   "expected": 0,
+   "np_argmax": 0,
+   "fw_rule": 0,
+   "ok": true
+  },
+  {
+   "logits": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "expected": 3,
+   "np_argmax": 3,
+   "fw_rule": 3,
+   "ok": true
+  }
+ ],
+ "c_compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+ "expected_value_histogram": {
+  "-128": 401,
+  "-127": 84,
+  "0": 102,
+  "126": 98,
+  "127": 478
+ }
+}
