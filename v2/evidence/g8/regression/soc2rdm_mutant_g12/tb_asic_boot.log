@@ -1,0 +1,22 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 16:57:10 2026
+# Process ID: 18824
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/baseline_repro/design_soc2rdm_copy/sim
+# Command line: xsim.exe -log tb_asic_boot.log -mode tcl -source {xsim.dir/tb_asic_boot/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/baseline_repro/design_soc2rdm_copy/sim/tb_asic_boot.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/baseline_repro/design_soc2rdm_copy/sim\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_asic_boot/xsim_script.tcl
+# xsim {tb_asic_boot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+Fatal: BOOT real UART load executes complete C self-check ROM debug=00000c04 fault=00001048
+Time: 30708461 ns  Iteration: 0  Process: /tb_asic_boot/must  Scope: tb_asic_boot.must  File: E:/Codex/Fault_V2_Diamond/fault-v/v2/baseline_repro/design_soc2rdm_copy/verify/tb_asic_boot.sv Line: 15
+$finish called at time : 30708461 ns
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:10 . Memory (MB): peak = 239.035 ; gain = 0.000
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec  5 16:57:21 2026...

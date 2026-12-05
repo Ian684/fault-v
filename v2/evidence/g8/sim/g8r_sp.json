@@ -1,0 +1,48 @@
+{
+ "name": "g8r_sp",
+ "model": "../../models/speech_pilot/kws10_c/model_flat_s1.json",
+ "hop": 256,
+ "P": 1,
+ "fw_flags": "-DBUSY_TOUCH",
+ "rtl_params": {
+  "CPU_REQ_REG": "1"
+ },
+ "core": "v1_zmmul_p",
+ "swap": null,
+ "tool": null,
+ "sram": "macro",
+ "hops_requested": 4,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 14336,
+  "scratch_total": 4096,
+  "model_scratch_used": 2640,
+  "model_total": 16976,
+  "model_capacity": 18432,
+  "weights_bytes": 15008,
+  "bias_bytes": 328,
+  "ring_bytes": 1560
+ },
+ "errors": [],
+ "timeout": false,
+ "halt": [],
+ "seq_errors": [],
+ "tb": "soc",
+ "board": [],
+ "hops_checked": 4,
+ "hops_ok": 4,
+ "steady_cycles_per_hop": 22433,
+ "cycles_per_hop": [
+  22433,
+  22427,
+  22439
+ ],
+ "end": {
+  "cycles": 98878,
+  "seq_busy": 58691,
+  "retired": 5835,
+  "hops": 4
+ },
+ "verdict": "PASS"
+}

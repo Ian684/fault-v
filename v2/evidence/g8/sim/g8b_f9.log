@@ -1,0 +1,65 @@
+#-----------------------------------------------------------
+# xsim v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 17:01:13 2026
+# Process ID: 15332
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/soc/work_g8b_f9
+# Command line: xsim.exe -log E:\Codex\Fault_V2_Diamond\fault-v\v2\verify\soc\work_g8b_f9\soc.log -mode tcl -source {xsim.dir/tb_top/xsim_script.tcl}
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/soc/work_g8b_f9/soc.log
+# Journal file: E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/soc/work_g8b_f9\xsim.jou
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source xsim.dir/tb_top/xsim_script.tcl
+# xsim {tb_top} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+OUT 37683 f2000000
+OUT 37731 ffffffa8
+OUT 37795 0000006f
+OUT 37865 fffffecb
+OUT 37929 ffffffc0
+OUT 37993 00000049
+OUT 38057 0000001c
+OUT 38121 ffffff03
+OUT 38185 ffffffb0
+OUT 38249 ffffffd9
+OUT 38291 00000001
+OUT 72268 f2000001
+OUT 72316 ffffff75
+OUT 72380 ffffffe6
+OUT 72450 fffffe93
+OUT 72514 ffffffed
+OUT 72584 00000053
+OUT 72654 0000004b
+OUT 72718 fffffded
+OUT 72782 fffffd1a
+OUT 72846 ffffff45
+OUT 72888 00000004
+OUT 106865 f2000002
+OUT 106913 fffffef9
+OUT 106977 ffffffdc
+OUT 107047 fffffda6
+OUT 107111 ffffff87
+OUT 107175 000000be
+OUT 107245 0000005e
+OUT 107309 fffffd0c
+OUT 107373 fffffc43
+OUT 107437 ffffff12
+OUT 107479 00000004
+OUT 141456 f2000003
+OUT 141504 fffffee7
+OUT 141568 ffffff9d
+OUT 141638 fffffcb2
+OUT 141702 ffffffaa
+OUT 141772 000000cf
+OUT 141842 000000a7
+OUT 141906 fffffbd2
+OUT 141970 fffffa63
+OUT 142034 fffffe70
+OUT 142076 00000004
+BOARD receipts crc=5411309a count=44 consumed=128 polls=8833 errors=0
+END cycles=142169 seq_busy=0 retired=0 hops=4
+$finish called at time : 1928090 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/verify/board/tb_board.sv" Line 108
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec  5 17:01:17 2026...

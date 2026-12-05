@@ -1,0 +1,54 @@
+{
+ "name": "g8r_f9",
+ "model": "../../models/cwru_pilot/fault9_v1/model_gap_s2.json",
+ "hop": 128,
+ "P": 1,
+ "fw_flags": "-DFAST_GAP",
+ "rtl_params": {
+  "CPU_REQ_REG": "1"
+ },
+ "core": "v1_zmmul_p",
+ "swap": null,
+ "tool": null,
+ "sram": "fpga",
+ "hops_requested": 8,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 3400,
+  "scratch_total": 4096,
+  "model_scratch_used": 0,
+  "model_total": 3400,
+  "model_capacity": 18432,
+  "weights_bytes": 2000,
+  "bias_bytes": 260,
+  "ring_bytes": 1060
+ },
+ "errors": [],
+ "timeout": false,
+ "halt": [],
+ "seq_errors": [],
+ "tb": "board",
+ "board": [
+  "BOARD receipts crc=806c202e count=88 consumed=256 polls=17986 errors=0"
+ ],
+ "hops_checked": 8,
+ "hops_ok": 8,
+ "steady_cycles_per_hop": 35681,
+ "cycles_per_hop": [
+  35669,
+  35681,
+  35675,
+  35681,
+  35681,
+  35681,
+  35675
+ ],
+ "end": {
+  "cycles": 289369,
+  "seq_busy": 0,
+  "retired": 0,
+  "hops": 8
+ },
+ "verdict": "PASS"
+}

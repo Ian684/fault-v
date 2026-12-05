@@ -1,0 +1,41 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec  5 16:13:31 2026
+| Host         : DESKTOP-A7ECHDJ running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/out/K3_100/util_hier.rpt
+| Design       : board_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------+--------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|      Instance      |                         Module                         | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------+--------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| board_wrapper      |                                                  (top) |      11197 |      10217 |     882 |   98 | 6033 |     10 |      8 |         25 |
+|   (board_wrapper)  |                                                  (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   board_i          |                                                  board |      11197 |      10217 |     882 |   98 | 6033 |     10 |      8 |         25 |
+|     (board_i)      |                                                  board |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     axi_bus        |                                        board_axi_bus_0 |        360 |        301 |       0 |   59 |  426 |      0 |      0 |          0 |
+|       s00_couplers |                               s00_couplers_imp_1S6L1EO |        360 |        301 |       0 |   59 |  426 |      0 |      0 |          0 |
+|     fabric_reset   |                                   board_fabric_reset_0 |         17 |         16 |       0 |    1 |   33 |      0 |      0 |          0 |
+|       U0           |                    board_fabric_reset_0_proc_sys_reset |         17 |         16 |       0 |    1 |   33 |      0 |      0 |          0 |
+|     fault_v        |                                        board_fault_v_0 |      10820 |       9900 |     882 |   38 | 5574 |     10 |      8 |         25 |
+|       (fault_v)    |                                        board_fault_v_0 |        120 |        120 |       0 |    0 |  330 |      0 |      0 |          0 |
+|       inst         |                      board_fault_v_0_fv2_board_payload |      10701 |       9781 |     882 |   38 | 5244 |     10 |      8 |         25 |
+|     ps7            |                                            board_ps7_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       inst         | board_ps7_0_processing_system7_v5_5_processing_system7 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
++--------------------+--------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

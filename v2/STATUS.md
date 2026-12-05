@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-05
-- **Current gate:** G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022; G02–G07 reports). Next: G8 (timing closure of the CPU→memory path, then board work; board operations need human approval).
+- **Current gate:** G8 BLOCKED_BOARD: build side done (ADR-0023, G08_REPORT); E38–E40 need a human to run the physical PYNQ-Z2. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,13 +10,37 @@
 
 | | PASS | PARTIAL | FAIL | BLOCKED | NOT_RUN |
 |---|---|---|---|---|---|
-| E (56) | 23 (E06, E12, E14-E19, E21-E35) | 11 | 0 | 0 | 22 |
+| E (56) | 24 (E06, E12, E14-E19, E21-E35, E37) | 12 | 0 | 3 (E38-E40, BLOCKED_BOARD) | 17 |
 | R (6) | 0 | 0 | 0 | 0 | 6 |
 | O (2) | 0 | 0 | 0 | 0 | 2 |
 
 All PASS rows are self-assessed and await independent review.
 
-## Latest (2026-12-05, G6 + G7)
+## Latest (2026-12-05, G8: FPGA board)
+
+**Board boundary** (ADR-0023, G08_REPORT): PS7 → AXI-Lite → `fv2_board_impl` (never-stalling register map, boot port, 512/256-word FIFOs, hardware CRC/count/consumed receipts, ID/CAND/PARAMS). Every candidate uses the same boundary; only the cell generics differ.
+
+**Timing fix:** two opt-in `fault_v_soc` parameters (default 0; 1.0 regression byte-identical to G7).
+- `CPU_REQ_REG`: a one-entry slice on the CPU data request, with the region-lock flags computed at capture.
+- `CPU_REQ_DEC`: the CPU target decode also computed at capture.
+- Both are exact. The cost is +3.2% (fault9) / +4.8% (speech BUSY_TOUCH) cycles per hop.
+- Checks: 1.0 regression on REG and on REG+DEC all PASS; mutants g11 and g12 detected; SoC/board testbenches exact on every hop.
+
+**Sweep (ROUTED, xc7z020, Vivado 2022.2):**
+- 50 MHz: K1 (1.0), K2 (C02), K3 (REG) and K4 (REG+DEC) all clean (WNS/WHS ≥ 0, DRC 0, 0 unconstrained, util ≤ 21.4%) → **E37 PASS**.
+- 76.923 MHz: only K4 passes (+0.302 ns).
+- 100 MHz: none passes (K4 −1.588 ns); the advanced challenge is not met.
+
+**Board:**
+- Ready: bundles K2_50, K3_50, K4_75, each with 12,000 held-out speech hops, plus an independent-oracle receipt verifier (self-tests PASS, SIM only).
+- Not yet run: E36 is PARTIAL (no same-board validation); E38–E40 are BLOCKED_BOARD.
+
+**Mistakes found and recorded (G08_REPORT §6):**
+- Vivado block-design start failures, including one caused by my own overlapping xsim and a stray scratch xsim.
+- The held-out stream briefly written inside the repo (never committed).
+- Build-time source hashes of 11 pre-DEC builds overwritten by a later collect run. `collect.py` is fixed; those rows are marked invalid and none of them is bundled.
+
+## Earlier (2026-12-05, G6 + G7)
 
 **G6: certified head** (ADR-0021, G06_REPORT).
 - Built as a verified option, with U computed in hardware. A soundness gap in the C2 tamper claim was found and fixed.

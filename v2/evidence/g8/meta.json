@@ -1,0 +1,8 @@
+{
+  "gate": "G8",
+  "created_utc": "2026-12-05T09:33:53Z",
+  "base_commit": "072a43f3a1f33f589c3a7bce1f5848f851a5d9bb",
+  "dirty": true,
+  "note": "Assembled from runs on the working tree that is committed together with this directory; see G08_REPORT.md and ADR-0023. Hashes in SHA256SUMS. Bitstreams are outside git and identified by sha256 in builds/<tag>/build.json and bundles/<tag>.json. 11 pre-DEC build tags carry SOURCES_SHA256_INVALID.txt. No BOARD_MEASURED evidence yet.",
+  "commands": ["fpga/g8_board/queue.sh <queue> (build.tcl via run_build.sh), fpga/g8_board/collect.py", "verify/soc/run_soc.py g8b_*/g8r_*/g8d_* (--tb=board|soc)", "baseline_repro/run_g8_regress.ps1 soc2|soc2r|soc2rd; design_soc2rm_copy, design_soc2rdm_copy run_xsim/run_regression (mutants g11, g12)", "verify/board/make_bundle.py K2_50_speech_test|K3_50_speech_test|K4_75_speech_test", "verify/board/test_verify_receipts.py; verify/board/test_host_dryrun.py (SIM self-tests)"]
+}

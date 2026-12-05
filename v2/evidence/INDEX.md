@@ -127,3 +127,12 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G7-E33 | SIM | `evidence/g7/e33_counts.json`, `evidence/g7/e33_logs/` (`verify/state/e33_campaign.py`) |
 | EV-G7-MUTANTS | SIM | `evidence/g7/mutants_g7_result.{json,txt}`, `evidence/g7/soc_runs/` |
 | EV-G7-DSE | SIM + ROUTED-OOC | `evidence/g7/dse_registry.json` (pre-registered), `dse_raw.csv`, `dse_pareto.csv`, `dse_rows/`, `synth/` (util/timing per config) |
+
+## G8 (2026-12-05) — hashes in `evidence/g8/SHA256SUMS`
+| Evidence ID | Class | Artifact |
+|---|---|---|
+| EV-G8-BUILD | ROUTED | `evidence/g8/builds/<tag>/` (timing, clocks, check_timing, DRC, methodology, route, util, util_hier reports, `build.json` with bit/hwh sha256, `sources.list` + `sources.sha256`, `vivado.log`), `evidence/g8/builds/sweep_raw.csv` (every build incl. failures, superseded K3a and `_preDEC`); 11 older tags carry `SOURCES_SHA256_INVALID.txt` (see G08_REPORT §6); `evidence/g8/failed_starts/` (Vivado IP-integrator start failures). Bitstreams are outside git (`fpga/g8_board/out/`, bundles) and identified by sha256 |
+| EV-G8-SIM | SIM | `evidence/g8/sim/` (board/SoC testbench runs g8b_* default, g8r_* CPU_REQ_REG, g8d_* CPU_REQ_REG+DEC; every hop exact vs oracle) |
+| EV-G8-REGRESS | SIM | `evidence/g8/regression/` (1.0 suite on soc2 default, soc2r REG, soc2rd REG+DEC; mutants g11, g12 detected) |
+| EV-G8-BUNDLE | (board inputs, not evidence of a board run) | `evidence/g8/bundles/<tag>.json` (manifest: build result, model, images, stream, sha256 of every file); bundles in `../data/derived/board/bundles/` |
+| EV-G8-BOARD | BOARD_MEASURED | **none yet**: `evidence/g8/board/<tag>/` is written by `verify/board/board_run.ps1` when a human runs the board |

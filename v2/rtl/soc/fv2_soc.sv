@@ -14,7 +14,11 @@ module fault_v_soc #(
     parameter bit SEQ_CERT=0,
     parameter int SEQ_W=16,
     parameter int SEQ_QD=8,
-    parameter int SEQ_CSCHEME=0
+    parameter int SEQ_CSCHEME=0,
+    parameter bit CPU_REQ_REG=0,     // G8: 1 = one-entry register slice on the CPU data request (cuts CPU decode and the region-lock compare ->
+                                     // arbiter -> bank write enable; +1 cycle per CPU data access; ADR-0023)
+    parameter bit CPU_REQ_DEC=0      // G8: 1 (needs CPU_REQ_REG) = the CPU target decode (io/seq/sio/dma/acc hits) is also computed when the
+                                     // request enters the slice; exact, the hits are functions of the registered address only (ADR-0023)
 ) (
     input logic clk,rst,
     input logic boot_valid,
@@ -73,15 +77,33 @@ module fault_v_soc #(
     logic [31:0] b_req_addr,b_req_wdata,b_rsp_data;
     logic [3:0] b_req_wstrb;
     logic [1:0] arb_owner;
-    wire io_hit=(dmem_req_addr[31:4]==28'h2000010) || (dmem_req_addr[31:4]==28'h2000020);
-    wire seq_hit=dmem_req_addr[31:12]==20'h20001;
-    wire sio_hit=dmem_req_addr[31:4]==28'h2000200;
+    function automatic logic [4:0] cpu_hits(input logic [31:0] a); // {acc,dma,sio,seq,io}
+        return {a[31:5]==27'h1000020, a[31:5]==27'h1000018, a[31:4]==28'h2000200, a[31:12]==20'h20001,
+                (a[31:4]==28'h2000010) || (a[31:4]==28'h2000020)};
+    endfunction
+    logic [4:0] hits_q;
+    wire [4:0] hits=(CPU_REQ_REG && CPU_REQ_DEC) ? hits_q : cpu_hits(dmem_req_addr);
+    wire io_hit=hits[0];
+    wire seq_hit=hits[1];
+    wire sio_hit=hits[2];
     logic seq_req_ready,seq_rsp_valid,seq_rsp_err,sio_req_ready,sio_rsp_valid,sio_rsp_err;
     logic [31:0] seq_rsp_data,sio_rsp_data;
-    wire dma_hit=dmem_req_addr[31:5]==27'h1000018;
-    wire acc_hit=dmem_req_addr[31:5]==27'h1000020;
-    wire cpu_locked=(dma_busy && (in_region(dmem_req_addr,dma_a,dma_count<<2) || in_region(dmem_req_addr,dma_dst,dma_count<<2))) ||
-                    (acc_busy && (in_region(dmem_req_addr,acc_a,acc_count<<2) || in_region(dmem_req_addr,acc_b,acc_count<<2) || in_region(dmem_req_addr,acc_dst,4)));
+    wire dma_hit=hits[3];
+    wire acc_hit=hits[4];
+    // 1.0 region lock: a CPU data access inside a busy DMA/accelerator job's regions gets an error response.
+    // With CPU_REQ_REG the region-membership part is computed when the request enters the slice (lk_*_q) and only
+    // the live busy bits are applied each cycle. Exact: the job registers (dma_a/dst/count, acc_a/b/dst/count) are
+    // written only by CPU config writes, which are themselves the CPU's single outstanding request, so they cannot
+    // change while a request waits in the slice (ADR-0023).
+    logic lk_dma_q,lk_acc_q;
+    function automatic logic lk_dma(input logic [31:0] a);
+        return in_region(a,dma_a,dma_count<<2) || in_region(a,dma_dst,dma_count<<2);
+    endfunction
+    function automatic logic lk_acc(input logic [31:0] a);
+        return in_region(a,acc_a,acc_count<<2) || in_region(a,acc_b,acc_count<<2) || in_region(a,acc_dst,4);
+    endfunction
+    wire cpu_locked=CPU_REQ_REG ? ((dma_busy && lk_dma_q) || (acc_busy && lk_acc_q)) :
+                    ((dma_busy && lk_dma(dmem_req_addr)) || (acc_busy && lk_acc(dmem_req_addr)));
     wire scratch_hit=b_req_addr>=SCRATCH_BASE && b_req_addr<SCRATCH_END;
     wire ram_req_valid=b_req_valid && !scratch_hit;
     wire sp_req_valid=b_req_valid && scratch_hit;
@@ -159,7 +181,31 @@ module fault_v_soc #(
         .mem_req_valid(m_req_valid[2]),.mem_req_write(m_req_write[2]),.mem_req_addr(m_req_addr[2]),.mem_req_wdata(m_req_wdata[2]),.mem_req_wstrb(m_req_wstrb[2]),
         .mem_req_ready(m_req_ready[2]),.mem_rsp_valid(m_rsp_valid[2]),.mem_rsp_err(m_rsp_err[2]),.mem_rsp_data(m_rsp_data[2]),.mem_rsp_ready(m_rsp_ready[2]),
         .dma_busy(dma_busy),.dma_a(dma_a),.dma_dst(dma_dst),.dma_count(dma_count),.busy(acc_busy),.src_a(acc_a),.src_b(acc_b),.dst(acc_dst),.count(acc_count));
-    fault_v_cpu u_cpu(.*);
+    // CPU data request, optionally through a one-entry register slice. The CPU has at most one data access
+    // outstanding (it waits for the response), so the slice never needs a second entry: it accepts when empty,
+    // presents the registered request downstream until accepted, and the response path is unchanged.
+    logic c_req_valid,c_req_ready,c_req_write; logic [31:0] c_req_addr,c_req_wdata; logic [3:0] c_req_wstrb;
+    if (CPU_REQ_REG) begin : g_cpu_req_reg
+        logic full;
+        always_ff @(posedge clk) begin
+            if (rst) full<=0;
+            else if (!full) begin
+                if (c_req_valid) begin
+                    full<=1; dmem_req_write<=c_req_write; dmem_req_addr<=c_req_addr;
+                    dmem_req_wdata<=c_req_wdata; dmem_req_wstrb<=c_req_wstrb;
+                    lk_dma_q<=lk_dma(c_req_addr); lk_acc_q<=lk_acc(c_req_addr); hits_q<=cpu_hits(c_req_addr);
+                end
+            end else if (dmem_req_ready) full<=0;
+        end
+        assign dmem_req_valid=full;
+        assign c_req_ready=!full;
+    end else begin : g_cpu_req_direct
+        assign dmem_req_valid=c_req_valid; assign dmem_req_write=c_req_write; assign dmem_req_addr=c_req_addr;
+        assign dmem_req_wdata=c_req_wdata; assign dmem_req_wstrb=c_req_wstrb; assign c_req_ready=dmem_req_ready;
+        assign lk_dma_q=1'b0; assign lk_acc_q=1'b0; assign hits_q=5'b0;
+    end
+    fault_v_cpu u_cpu(.*,.dmem_req_valid(c_req_valid),.dmem_req_ready(c_req_ready),.dmem_req_write(c_req_write),
+        .dmem_req_addr(c_req_addr),.dmem_req_wdata(c_req_wdata),.dmem_req_wstrb(c_req_wstrb));
     fault_v_memory #(.BASE_ADDR(0),.READ_ONLY(1),.INIT_FILE(IMEM_FILE),.RESPONSE_DELAY(IMEM_DELAY)) u_imem(
         .clk(clk),.rst(rst),.req_valid(imem_req_valid),.req_ready(imem_req_ready),
         .req_write(1'b0),.req_addr(imem_req_addr),.req_wdata(32'b0),.req_wstrb(4'b0),

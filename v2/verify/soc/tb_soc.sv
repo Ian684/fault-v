@@ -5,7 +5,7 @@
 // words into the sensor FIFO and logs every result word with its cycle: "OUT <cycle> <hex>". Stops after n_hops
 // complete results (header + K logits + class), on HALT, or at max_cycles.
 module tb_soc #(parameter int SEQ_P = 1, parameter int SEQ_W = 16, parameter int SEQ_QD = 8, parameter bit SEQ_CERT = 0,
-               parameter int SEQ_CSCHEME = 0, parameter int DMEM_DELAY = 1,
+               parameter int SEQ_CSCHEME = 0, parameter int DMEM_DELAY = 1, parameter bit CPU_REQ_REG = 0, parameter bit CPU_REQ_DEC = 0,
                parameter int SIN_GAP = 0);   // sensor: at most one input word every SIN_GAP+1 cycles (0 = back to back)
     import fault_v_pkg::*;
     logic clk = 0; always #5 clk = ~clk;
@@ -15,7 +15,7 @@ module tb_soc #(parameter int SEQ_P = 1, parameter int SEQ_W = 16, parameter int
     wire [4:0] retire_rd_addr; wire [3:0] gpio_out; halt_cause_t halt_cause; cpu_state_t state;
     logic sin_valid; logic [31:0] sin_data;
     fault_v_soc #(.IMEM_DELAY(1), .DMEM_DELAY(DMEM_DELAY), .UART_CLKS_PER_BIT(8), .SEQ_P(SEQ_P), .SEQ_W(SEQ_W), .SEQ_QD(SEQ_QD),
-                  .SEQ_CERT(SEQ_CERT), .SEQ_CSCHEME(SEQ_CSCHEME)) dut(
+                  .SEQ_CERT(SEQ_CERT), .SEQ_CSCHEME(SEQ_CSCHEME), .CPU_REQ_REG(CPU_REQ_REG), .CPU_REQ_DEC(CPU_REQ_DEC)) dut(
         .clk, .rst, .boot_valid, .boot_addr, .boot_wdata, .boot_wstrb(4'hf), .boot_ready, .gpio_in(2'b0), .gpio_out,
         .uart_tx, .program_status, .halted, .halt_cause, .fault_pc, .fault_addr, .pc, .state, .retire_valid,
         .retire_rd_we, .retire_pc, .retire_instruction, .retire_rd_data, .retire_rd_addr,

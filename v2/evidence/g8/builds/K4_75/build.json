@@ -1,0 +1,51 @@
+{
+ "tag": "K4_75",
+ "requested_mhz": 75,
+ "actual_mhz": 76.92308,
+ "core": "v1_zmmul_p",
+ "v1soc": 0,
+ "generics": [
+  "CAND_ID:4",
+  "CPU_REQ_REG:1",
+  "CPU_REQ_DEC:1"
+ ],
+ "synth_ok": 1,
+ "impl_ok": 1,
+ "vivado": 2022.2,
+ "wns": 0.302,
+ "whs": 0.036,
+ "tns": 0.0,
+ "ths": 0.0,
+ "check_timing": {
+  "input port with no input delay but user has a false path constraint. (MEDIUM)": 1,
+  "ports with no output delay but user has a false path constraint (MEDIUM)": 5
+ },
+ "drc_errors": 0,
+ "drc_critical": 0,
+ "util": {
+  "LUT": {
+   "used": 10743,
+   "pct": 20.19
+  },
+  "FF": {
+   "used": 5996,
+   "pct": 5.64
+  },
+  "BRAM": {
+   "used": 14,
+   "pct": 10.0
+  },
+  "DSP": {
+   "used": 25,
+   "pct": 11.36
+  }
+ },
+ "util_max_pct": 20.19,
+ "timing_ok": 1,
+ "pass": true,
+ "unconstrained": 0,
+ "async_exceptions": 6,
+ "sources_sha256": "0e0576a837353f317801de827f897989f30577c22fdc33e950703d5c85729a48",
+ "bit_sha256": "c7637854ee5887e1a43d6dafcbabd6dcff1b5d9d77621628370f24f5c45949bf",
+ "hwh_sha256": "c3b4206e5c43b5faf366aae66001de7398297c6b532d413b645aa9bd959d3024"
+}

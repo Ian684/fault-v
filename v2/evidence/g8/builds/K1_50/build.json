@@ -1,0 +1,49 @@
+{
+ "tag": "K1_50",
+ "requested_mhz": 50,
+ "actual_mhz": 50.0,
+ "core": "v1:../../final/design/rtl",
+ "v1soc": 1,
+ "generics": [
+  "CAND_ID:1"
+ ],
+ "synth_ok": 1,
+ "impl_ok": 1,
+ "vivado": 2022.2,
+ "wns": 0.944,
+ "whs": 0.025,
+ "tns": 0.0,
+ "ths": 0.0,
+ "check_timing": {
+  "input port with no input delay but user has a false path constraint. (MEDIUM)": 1,
+  "ports with no output delay but user has a false path constraint (MEDIUM)": 4
+ },
+ "drc_errors": 0,
+ "drc_critical": 0,
+ "util": {
+  "LUT": {
+   "used": 5785,
+   "pct": 10.87
+  },
+  "FF": {
+   "used": 3207,
+   "pct": 3.01
+  },
+  "BRAM": {
+   "used": 9,
+   "pct": 6.43
+  },
+  "DSP": {
+   "used": 9,
+   "pct": 4.09
+  }
+ },
+ "util_max_pct": 10.87,
+ "timing_ok": 1,
+ "pass": true,
+ "unconstrained": 0,
+ "async_exceptions": 5,
+ "sources_sha256": "56f105ac70b4dd4a1fcf7cdf0c9d1f1ef6234b07843da5c63a59c806c1f60059",
+ "bit_sha256": "e23faa7412a5cc66b51639cc51176ceb7f384e898d9e7be90d85387a87db34f1",
+ "hwh_sha256": "8bd18ef4c977df6a54b13d388b351e751e58757d3d62b9f17f4f60849884f5f0"
+}

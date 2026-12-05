@@ -1,0 +1,112 @@
+{
+ "tag": "K3_50_speech_test",
+ "build": "K3_50",
+ "build_result": {
+  "tag": "K3_50",
+  "requested_mhz": 50,
+  "actual_mhz": 50.0,
+  "core": "v1_zmmul_p",
+  "v1soc": 0,
+  "generics": [
+   "CAND_ID:3",
+   "CPU_REQ_REG:1"
+  ],
+  "synth_ok": 1,
+  "impl_ok": 1,
+  "vivado": 2022.2,
+  "wns": 1.275,
+  "whs": 0.03,
+  "tns": 0.0,
+  "ths": 0.0,
+  "check_timing": {
+   "input port with no input delay but user has a false path constraint. (MEDIUM)": 1,
+   "ports with no output delay but user has a false path constraint (MEDIUM)": 5
+  },
+  "drc_errors": 0,
+  "drc_critical": 0,
+  "util": {
+   "LUT": {
+    "used": 10879,
+    "pct": 20.45
+   },
+   "FF": {
+    "used": 5975,
+    "pct": 5.62
+   },
+   "BRAM": {
+    "used": 14,
+    "pct": 10.0
+   },
+   "DSP": {
+    "used": 25,
+    "pct": 11.36
+   }
+  },
+  "util_max_pct": 20.45,
+  "timing_ok": 1,
+  "pass": true,
+  "unconstrained": 0,
+  "async_exceptions": 6,
+  "sources_sha256": "0e0576a837353f317801de827f897989f30577c22fdc33e950703d5c85729a48",
+  "bit_sha256": "ceb87b59eb3e27e1ad9d8f0eadae70b0b4a117e3ebba84d63fbdae2a562a557a",
+  "hwh_sha256": "e99c43ec2596f47067e6b9dd5b9d9b2a5a8cf7bf5a822fc6fff11e74f9f79ba6",
+  "cand_id": 3
+ },
+ "model": "models/speech_pilot/kws10_c/model_flat_s1.json",
+ "model_sha256": "478419981b90922688fd71c6d0b8df8fea6da97db3d9d63da726d26d9d686416",
+ "stream_source": "E:\\Codex\\Fault_V2_Diamond\\data\\derived\\board\\speech_test_12000.npy",
+ "run_soc_options": [
+  "--rtl-params=CPU_REQ_REG:1"
+ ],
+ "hop": 256,
+ "K": 10,
+ "hops": 12000,
+ "segments": [
+  [
+   0,
+   2000
+  ],
+  [
+   2000,
+   2000
+  ],
+  [
+   4000,
+   2000
+  ],
+  [
+   6000,
+   2000
+  ],
+  [
+   8000,
+   2000
+  ],
+  [
+   10000,
+   2000
+  ]
+ ],
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 14336,
+  "scratch_total": 4096,
+  "model_scratch_used": 2640,
+  "model_total": 16976,
+  "model_capacity": 18432,
+  "weights_bytes": 15008,
+  "bias_bytes": 328,
+  "ring_bytes": 1560
+ },
+ "sha256": {
+  "bit": "ceb87b59eb3e27e1ad9d8f0eadae70b0b4a117e3ebba84d63fbdae2a562a557a",
+  "hwh": "e99c43ec2596f47067e6b9dd5b9d9b2a5a8cf7bf5a822fc6fff11e74f9f79ba6",
+  "imem": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+  "dmem": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+  "scratch": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+  "stream": "639a6de6a67734d28dd77e2fa773ba9a1ce8660453a1018cf87f0983dbfd3380",
+  "job": "d78de21d47a6b33a19e4bde1ab931fa5efa05d9a1211b808e02cb793e55bb78c",
+  "host": "3bb01920667c7e3bf41f29d8e3916e6ad9bede7949eecc406ecd19fc93b0d48d"
+ }
+}

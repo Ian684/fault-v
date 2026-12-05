@@ -1,0 +1,1437 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec  5 16:36:14 2026
+| Host         : DESKTOP-A7ECHDJ running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -delay_type min_max -report_unconstrained -max_paths 5 -file E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/out/K3_50/timing.rpt
+| Design       : board_wrapper
+| Device       : 7z020-clg400
+| Speed File   : -1  PRODUCTION 1.12 2019-11-22
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (1)
+6. checking no_output_delay (5)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (1)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There is 1 input port with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (5)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 5 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.275        0.000                      0                24543        0.030        0.000                      0                24543        8.750        0.000                       0                  7167  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock       Waveform(ns)       Period(ns)      Frequency(MHz)
+-----       ------------       ----------      --------------
+clk_fpga_0  {0.000 10.000}     20.000          50.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_fpga_0          1.275        0.000                      0                24543        0.030        0.000                      0                24543        8.750        0.000                       0                  7167  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)        clk_fpga_0                  
+(none)                      clk_fpga_0    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_fpga_0
+  To Clock:  clk_fpga_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.275ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.030ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        8.750ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.275ns  (required time - arrival time)
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_fpga_0 rise@20.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        17.526ns  (logic 3.835ns (21.882%)  route 13.691ns (78.118%))
+  Logic Levels:           16  (CARRY4=2 LUT1=1 LUT2=1 LUT4=2 LUT5=4 LUT6=6)
+  Clock Path Skew:        -0.365ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.690ns = ( 22.690 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.184ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.302ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.890     3.184    board_i/fault_v/inst/u_impl/g_soc.u_soc/clk
+    SLICE_X55Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y120        FDRE (Prop_fdre_C_Q)         0.456     3.640 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/Q
+                         net (fo=21, routed)          1.212     4.852    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/Q[6]
+    SLICE_X56Y121        LUT5 (Prop_lut5_I0_O)        0.152     5.004 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_26/O
+                         net (fo=2, routed)           0.828     5.832    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[8]_0
+    SLICE_X58Y121        LUT6 (Prop_lut6_I0_O)        0.326     6.158 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_12__0/O
+                         net (fo=2, routed)           0.842     7.000    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/sel0[2]
+    SLICE_X58Y120        LUT6 (Prop_lut6_I1_O)        0.124     7.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_5__2/O
+                         net (fo=13, routed)          0.850     7.973    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/selected_target_reg[0]_0
+    SLICE_X57Y118        LUT6 (Prop_lut6_I5_O)        0.124     8.097 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[0]_i_3/O
+                         net (fo=3, routed)           1.004     9.102    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/m_req_valid[0]
+    SLICE_X56Y107        LUT5 (Prop_lut5_I0_O)        0.153     9.255 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[1]_i_9/O
+                         net (fo=4, routed)           0.820    10.075    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status_reg[0]
+    SLICE_X55Y107        LUT5 (Prop_lut5_I0_O)        0.327    10.402 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_6/O
+                         net (fo=69, routed)          1.217    11.619    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/held_grant_reg[1]_2
+    SLICE_X55Y115        LUT6 (Prop_lut6_I5_O)        0.124    11.743 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_1__0/O
+                         net (fo=7, routed)           1.017    12.760    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[30][19]
+    SLICE_X53Y108        LUT1 (Prop_lut1_I0_O)        0.124    12.884 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_4__0/O
+                         net (fo=1, routed)           0.000    12.884    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/program_status[31]_i_14[1]
+    SLICE_X53Y108        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.434 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry/CO[3]
+                         net (fo=1, routed)           0.000    13.434    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.656 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry__0/O[0]
+                         net (fo=3, routed)           0.608    14.264    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/program_status[31]_i_14_0[0]
+    SLICE_X52Y108        LUT4 (Prop_lut4_I2_O)        0.299    14.563 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/mem_reg_i_107__0/O
+                         net (fo=4, routed)           0.546    15.108    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_5
+    SLICE_X54Y108        LUT6 (Prop_lut6_I3_O)        0.124    15.232 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14/O
+                         net (fo=1, routed)           0.466    15.698    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14_n_0
+    SLICE_X54Y108        LUT5 (Prop_lut5_I4_O)        0.124    15.822 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_5/O
+                         net (fo=3, routed)           0.976    16.798    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_74_in
+    SLICE_X49Y106        LUT2 (Prop_lut2_I0_O)        0.150    16.948 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/read_pending_i_2__0/O
+                         net (fo=10, routed)          1.288    18.236    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_77_in
+    SLICE_X51Y77         LUT4 (Prop_lut4_I1_O)        0.332    18.568 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_53__1/O
+                         net (fo=20, routed)          0.751    19.320    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_70
+    SLICE_X51Y75         LUT6 (Prop_lut6_I4_O)        0.124    19.444 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_i_46__2/O
+                         net (fo=1, routed)           1.266    20.710    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/WEA[0]
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     20.000    20.000 r  
+    PS7_X0Y0             PS7                          0.000    20.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    21.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    21.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.511    22.690    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/clk
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/CLKARDCLK
+                         clock pessimism              0.129    22.819    
+                         clock uncertainty           -0.302    22.517    
+    RAMB36_X2Y13         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_WEA[0])
+                                                     -0.532    21.985    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg
+  -------------------------------------------------------------------
+                         required time                         21.985    
+                         arrival time                         -20.710    
+  -------------------------------------------------------------------
+                         slack                                  1.275    
+
+Slack (MET) :             1.365ns  (required time - arrival time)
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[3]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_fpga_0 rise@20.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        17.436ns  (logic 3.835ns (21.995%)  route 13.601ns (78.005%))
+  Logic Levels:           16  (CARRY4=2 LUT1=1 LUT2=1 LUT4=2 LUT5=4 LUT6=6)
+  Clock Path Skew:        -0.365ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.690ns = ( 22.690 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.184ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.302ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.890     3.184    board_i/fault_v/inst/u_impl/g_soc.u_soc/clk
+    SLICE_X55Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y120        FDRE (Prop_fdre_C_Q)         0.456     3.640 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/Q
+                         net (fo=21, routed)          1.212     4.852    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/Q[6]
+    SLICE_X56Y121        LUT5 (Prop_lut5_I0_O)        0.152     5.004 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_26/O
+                         net (fo=2, routed)           0.828     5.832    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[8]_0
+    SLICE_X58Y121        LUT6 (Prop_lut6_I0_O)        0.326     6.158 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_12__0/O
+                         net (fo=2, routed)           0.842     7.000    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/sel0[2]
+    SLICE_X58Y120        LUT6 (Prop_lut6_I1_O)        0.124     7.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_5__2/O
+                         net (fo=13, routed)          0.850     7.973    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/selected_target_reg[0]_0
+    SLICE_X57Y118        LUT6 (Prop_lut6_I5_O)        0.124     8.097 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[0]_i_3/O
+                         net (fo=3, routed)           1.004     9.102    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/m_req_valid[0]
+    SLICE_X56Y107        LUT5 (Prop_lut5_I0_O)        0.153     9.255 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[1]_i_9/O
+                         net (fo=4, routed)           0.820    10.075    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status_reg[0]
+    SLICE_X55Y107        LUT5 (Prop_lut5_I0_O)        0.327    10.402 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_6/O
+                         net (fo=69, routed)          1.217    11.619    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/held_grant_reg[1]_2
+    SLICE_X55Y115        LUT6 (Prop_lut6_I5_O)        0.124    11.743 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_1__0/O
+                         net (fo=7, routed)           1.017    12.760    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[30][19]
+    SLICE_X53Y108        LUT1 (Prop_lut1_I0_O)        0.124    12.884 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_4__0/O
+                         net (fo=1, routed)           0.000    12.884    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/program_status[31]_i_14[1]
+    SLICE_X53Y108        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.434 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry/CO[3]
+                         net (fo=1, routed)           0.000    13.434    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.656 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry__0/O[0]
+                         net (fo=3, routed)           0.608    14.264    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/program_status[31]_i_14_0[0]
+    SLICE_X52Y108        LUT4 (Prop_lut4_I2_O)        0.299    14.563 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/mem_reg_i_107__0/O
+                         net (fo=4, routed)           0.546    15.108    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_5
+    SLICE_X54Y108        LUT6 (Prop_lut6_I3_O)        0.124    15.232 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14/O
+                         net (fo=1, routed)           0.466    15.698    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14_n_0
+    SLICE_X54Y108        LUT5 (Prop_lut5_I4_O)        0.124    15.822 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_5/O
+                         net (fo=3, routed)           0.976    16.798    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_74_in
+    SLICE_X49Y106        LUT2 (Prop_lut2_I0_O)        0.150    16.948 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/read_pending_i_2__0/O
+                         net (fo=10, routed)          1.288    18.236    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_77_in
+    SLICE_X51Y77         LUT4 (Prop_lut4_I1_O)        0.332    18.568 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_53__1/O
+                         net (fo=20, routed)          0.746    19.314    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[11]
+    SLICE_X50Y75         LUT6 (Prop_lut6_I4_O)        0.124    19.438 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_43__1/O
+                         net (fo=1, routed)           1.182    20.620    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/WEA[3]
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     20.000    20.000 r  
+    PS7_X0Y0             PS7                          0.000    20.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    21.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    21.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.511    22.690    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/clk
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/CLKARDCLK
+                         clock pessimism              0.129    22.819    
+                         clock uncertainty           -0.302    22.517    
+    RAMB36_X2Y13         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_WEA[3])
+                                                     -0.532    21.985    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg
+  -------------------------------------------------------------------
+                         required time                         21.985    
+                         arrival time                         -20.620    
+  -------------------------------------------------------------------
+                         slack                                  1.365    
+
+Slack (MET) :             1.505ns  (required time - arrival time)
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[2]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_fpga_0 rise@20.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        17.296ns  (logic 3.835ns (22.173%)  route 13.461ns (77.827%))
+  Logic Levels:           16  (CARRY4=2 LUT1=1 LUT2=1 LUT4=2 LUT5=4 LUT6=6)
+  Clock Path Skew:        -0.365ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.690ns = ( 22.690 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.184ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.302ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.890     3.184    board_i/fault_v/inst/u_impl/g_soc.u_soc/clk
+    SLICE_X55Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y120        FDRE (Prop_fdre_C_Q)         0.456     3.640 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/Q
+                         net (fo=21, routed)          1.212     4.852    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/Q[6]
+    SLICE_X56Y121        LUT5 (Prop_lut5_I0_O)        0.152     5.004 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_26/O
+                         net (fo=2, routed)           0.828     5.832    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[8]_0
+    SLICE_X58Y121        LUT6 (Prop_lut6_I0_O)        0.326     6.158 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_12__0/O
+                         net (fo=2, routed)           0.842     7.000    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/sel0[2]
+    SLICE_X58Y120        LUT6 (Prop_lut6_I1_O)        0.124     7.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_5__2/O
+                         net (fo=13, routed)          0.850     7.973    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/selected_target_reg[0]_0
+    SLICE_X57Y118        LUT6 (Prop_lut6_I5_O)        0.124     8.097 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[0]_i_3/O
+                         net (fo=3, routed)           1.004     9.102    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/m_req_valid[0]
+    SLICE_X56Y107        LUT5 (Prop_lut5_I0_O)        0.153     9.255 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[1]_i_9/O
+                         net (fo=4, routed)           0.820    10.075    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status_reg[0]
+    SLICE_X55Y107        LUT5 (Prop_lut5_I0_O)        0.327    10.402 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_6/O
+                         net (fo=69, routed)          1.217    11.619    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/held_grant_reg[1]_2
+    SLICE_X55Y115        LUT6 (Prop_lut6_I5_O)        0.124    11.743 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_1__0/O
+                         net (fo=7, routed)           1.017    12.760    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[30][19]
+    SLICE_X53Y108        LUT1 (Prop_lut1_I0_O)        0.124    12.884 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_4__0/O
+                         net (fo=1, routed)           0.000    12.884    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/program_status[31]_i_14[1]
+    SLICE_X53Y108        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.434 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry/CO[3]
+                         net (fo=1, routed)           0.000    13.434    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.656 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry__0/O[0]
+                         net (fo=3, routed)           0.608    14.264    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/program_status[31]_i_14_0[0]
+    SLICE_X52Y108        LUT4 (Prop_lut4_I2_O)        0.299    14.563 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/mem_reg_i_107__0/O
+                         net (fo=4, routed)           0.546    15.108    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_5
+    SLICE_X54Y108        LUT6 (Prop_lut6_I3_O)        0.124    15.232 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14/O
+                         net (fo=1, routed)           0.466    15.698    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14_n_0
+    SLICE_X54Y108        LUT5 (Prop_lut5_I4_O)        0.124    15.822 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_5/O
+                         net (fo=3, routed)           0.976    16.798    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_74_in
+    SLICE_X49Y106        LUT2 (Prop_lut2_I0_O)        0.150    16.948 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/read_pending_i_2__0/O
+                         net (fo=10, routed)          1.288    18.236    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_77_in
+    SLICE_X51Y77         LUT4 (Prop_lut4_I1_O)        0.332    18.568 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_53__1/O
+                         net (fo=20, routed)          0.661    19.230    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_70
+    SLICE_X51Y75         LUT6 (Prop_lut6_I4_O)        0.124    19.354 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_i_44__1/O
+                         net (fo=1, routed)           1.126    20.480    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/WEA[2]
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[2]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     20.000    20.000 r  
+    PS7_X0Y0             PS7                          0.000    20.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    21.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    21.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.511    22.690    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/clk
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/CLKARDCLK
+                         clock pessimism              0.129    22.819    
+                         clock uncertainty           -0.302    22.517    
+    RAMB36_X2Y13         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_WEA[2])
+                                                     -0.532    21.985    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg
+  -------------------------------------------------------------------
+                         required time                         21.985    
+                         arrival time                         -20.480    
+  -------------------------------------------------------------------
+                         slack                                  1.505    
+
+Slack (MET) :             1.513ns  (required time - arrival time)
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/mem_reg/WEA[3]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_fpga_0 rise@20.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        17.283ns  (logic 3.835ns (22.190%)  route 13.448ns (77.810%))
+  Logic Levels:           16  (CARRY4=2 LUT1=1 LUT2=1 LUT4=2 LUT5=4 LUT6=6)
+  Clock Path Skew:        -0.370ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.685ns = ( 22.685 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.184ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.302ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.890     3.184    board_i/fault_v/inst/u_impl/g_soc.u_soc/clk
+    SLICE_X55Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y120        FDRE (Prop_fdre_C_Q)         0.456     3.640 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/Q
+                         net (fo=21, routed)          1.212     4.852    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/Q[6]
+    SLICE_X56Y121        LUT5 (Prop_lut5_I0_O)        0.152     5.004 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_26/O
+                         net (fo=2, routed)           0.828     5.832    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[8]_0
+    SLICE_X58Y121        LUT6 (Prop_lut6_I0_O)        0.326     6.158 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_12__0/O
+                         net (fo=2, routed)           0.842     7.000    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/sel0[2]
+    SLICE_X58Y120        LUT6 (Prop_lut6_I1_O)        0.124     7.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_5__2/O
+                         net (fo=13, routed)          0.850     7.973    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/selected_target_reg[0]_0
+    SLICE_X57Y118        LUT6 (Prop_lut6_I5_O)        0.124     8.097 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[0]_i_3/O
+                         net (fo=3, routed)           1.004     9.102    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/m_req_valid[0]
+    SLICE_X56Y107        LUT5 (Prop_lut5_I0_O)        0.153     9.255 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[1]_i_9/O
+                         net (fo=4, routed)           0.820    10.075    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status_reg[0]
+    SLICE_X55Y107        LUT5 (Prop_lut5_I0_O)        0.327    10.402 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_6/O
+                         net (fo=69, routed)          1.217    11.619    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/held_grant_reg[1]_2
+    SLICE_X55Y115        LUT6 (Prop_lut6_I5_O)        0.124    11.743 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_1__0/O
+                         net (fo=7, routed)           1.017    12.760    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[30][19]
+    SLICE_X53Y108        LUT1 (Prop_lut1_I0_O)        0.124    12.884 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_4__0/O
+                         net (fo=1, routed)           0.000    12.884    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/program_status[31]_i_14[1]
+    SLICE_X53Y108        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.434 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry/CO[3]
+                         net (fo=1, routed)           0.000    13.434    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.656 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry__0/O[0]
+                         net (fo=3, routed)           0.608    14.264    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/program_status[31]_i_14_0[0]
+    SLICE_X52Y108        LUT4 (Prop_lut4_I2_O)        0.299    14.563 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/mem_reg_i_107__0/O
+                         net (fo=4, routed)           0.546    15.108    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_5
+    SLICE_X54Y108        LUT6 (Prop_lut6_I3_O)        0.124    15.232 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14/O
+                         net (fo=1, routed)           0.466    15.698    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14_n_0
+    SLICE_X54Y108        LUT5 (Prop_lut5_I4_O)        0.124    15.822 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_5/O
+                         net (fo=3, routed)           0.976    16.798    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_74_in
+    SLICE_X49Y106        LUT2 (Prop_lut2_I0_O)        0.150    16.948 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/read_pending_i_2__0/O
+                         net (fo=10, routed)          1.288    18.236    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_77_in
+    SLICE_X51Y77         LUT4 (Prop_lut4_I1_O)        0.332    18.568 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_53__1/O
+                         net (fo=20, routed)          0.812    19.381    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[11]
+    SLICE_X50Y76         LUT6 (Prop_lut6_I4_O)        0.124    19.505 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_43__3/O
+                         net (fo=1, routed)           0.962    20.467    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/mem_reg_68[3]
+    RAMB36_X2Y14         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/mem_reg/WEA[3]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     20.000    20.000 r  
+    PS7_X0Y0             PS7                          0.000    20.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    21.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    21.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.506    22.685    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/clk
+    RAMB36_X2Y14         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/mem_reg/CLKARDCLK
+                         clock pessimism              0.129    22.814    
+                         clock uncertainty           -0.302    22.512    
+    RAMB36_X2Y14         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_WEA[3])
+                                                     -0.532    21.980    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[5].u_sram/mem_reg
+  -------------------------------------------------------------------
+                         required time                         21.980    
+                         arrival time                         -20.467    
+  -------------------------------------------------------------------
+                         slack                                  1.513    
+
+Slack (MET) :             1.553ns  (required time - arrival time)
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[1]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk_fpga_0 rise@20.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        17.248ns  (logic 3.835ns (22.234%)  route 13.413ns (77.766%))
+  Logic Levels:           16  (CARRY4=2 LUT1=1 LUT2=1 LUT4=2 LUT5=4 LUT6=6)
+  Clock Path Skew:        -0.365ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.690ns = ( 22.690 - 20.000 ) 
+    Source Clock Delay      (SCD):    3.184ns
+    Clock Pessimism Removal (CPR):    0.129ns
+  Clock Uncertainty:      0.302ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.890     3.184    board_i/fault_v/inst/u_impl/g_soc.u_soc/clk
+    SLICE_X55Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X55Y120        FDRE (Prop_fdre_C_Q)         0.456     3.640 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/g_cpu_req_reg.dmem_req_addr_reg[8]/Q
+                         net (fo=21, routed)          1.212     4.852    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/Q[6]
+    SLICE_X56Y121        LUT5 (Prop_lut5_I0_O)        0.152     5.004 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_26/O
+                         net (fo=2, routed)           0.828     5.832    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[8]_0
+    SLICE_X58Y121        LUT6 (Prop_lut6_I0_O)        0.326     6.158 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_12__0/O
+                         net (fo=2, routed)           0.842     7.000    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/sel0[2]
+    SLICE_X58Y120        LUT6 (Prop_lut6_I1_O)        0.124     7.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/rsp_data[31]_i_5__2/O
+                         net (fo=13, routed)          0.850     7.973    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/selected_target_reg[0]_0
+    SLICE_X57Y118        LUT6 (Prop_lut6_I5_O)        0.124     8.097 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[0]_i_3/O
+                         net (fo=3, routed)           1.004     9.102    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/m_req_valid[0]
+    SLICE_X56Y107        LUT5 (Prop_lut5_I0_O)        0.153     9.255 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dma/owner[1]_i_9/O
+                         net (fo=4, routed)           0.820    10.075    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status_reg[0]
+    SLICE_X55Y107        LUT5 (Prop_lut5_I0_O)        0.327    10.402 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_6/O
+                         net (fo=69, routed)          1.217    11.619    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/held_grant_reg[1]_2
+    SLICE_X55Y115        LUT6 (Prop_lut6_I5_O)        0.124    11.743 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_1__0/O
+                         net (fo=7, routed)           1.017    12.760    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/g_cpu_req_reg.dmem_req_addr_reg[30][19]
+    SLICE_X53Y108        LUT1 (Prop_lut1_I0_O)        0.124    12.884 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/word_index0_carry_i_4__0/O
+                         net (fo=1, routed)           0.000    12.884    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/program_status[31]_i_14[1]
+    SLICE_X53Y108        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    13.434 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry/CO[3]
+                         net (fo=1, routed)           0.000    13.434    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry_n_0
+    SLICE_X53Y109        CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    13.656 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/word_index0_carry__0/O[0]
+                         net (fo=3, routed)           0.608    14.264    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/program_status[31]_i_14_0[0]
+    SLICE_X52Y108        LUT4 (Prop_lut4_I2_O)        0.299    14.563 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[0].u_sram/mem_reg_i_107__0/O
+                         net (fo=4, routed)           0.546    15.108    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_5
+    SLICE_X54Y108        LUT6 (Prop_lut6_I3_O)        0.124    15.232 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14/O
+                         net (fo=1, routed)           0.466    15.698    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_14_n_0
+    SLICE_X54Y108        LUT5 (Prop_lut5_I4_O)        0.124    15.822 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/program_status[31]_i_5/O
+                         net (fo=3, routed)           0.976    16.798    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_74_in
+    SLICE_X49Y106        LUT2 (Prop_lut2_I0_O)        0.150    16.948 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/read_pending_i_2__0/O
+                         net (fo=10, routed)          1.288    18.236    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/p_77_in
+    SLICE_X51Y77         LUT4 (Prop_lut4_I1_O)        0.332    18.568 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_arb/mem_reg_i_53__1/O
+                         net (fo=20, routed)          0.659    19.227    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_70
+    SLICE_X51Y75         LUT6 (Prop_lut6_I4_O)        0.124    19.351 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/u_eng/mem_reg_i_45__1/O
+                         net (fo=1, routed)           1.081    20.432    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/WEA[1]
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/WEA[1]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                     20.000    20.000 r  
+    PS7_X0Y0             PS7                          0.000    20.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088    21.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091    21.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.511    22.690    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/clk
+    RAMB36_X2Y13         RAMB36E1                                     r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg/CLKARDCLK
+                         clock pessimism              0.129    22.819    
+                         clock uncertainty           -0.302    22.517    
+    RAMB36_X2Y13         RAMB36E1 (Setup_ramb36e1_CLKARDCLK_WEA[1])
+                                                     -0.532    21.985    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_dmem/banks[1].u_sram/mem_reg
+  -------------------------------------------------------------------
+                         required time                         21.985    
+                         arrival time                         -20.432    
+  -------------------------------------------------------------------
+                         slack                                  1.553    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.030ns  (arrival time - required time)
+  Source:                 board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[55]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[5]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.233ns  (logic 0.128ns (54.912%)  route 0.105ns (45.088%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.181ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.211ns
+    Source Clock Delay      (SCD):    0.995ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.659     0.995    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/aclk
+    SLICE_X28Y100        FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[55]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y100        FDRE (Prop_fdre_C_Q)         0.128     1.123 r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[55]/Q
+                         net (fo=1, routed)           0.105     1.228    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[11]_0[24]
+    SLICE_X31Y99         FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[5]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.845     1.211    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/aclk
+    SLICE_X31Y99         FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[5]/C
+                         clock pessimism             -0.035     1.176    
+    SLICE_X31Y99         FDRE (Hold_fdre_C_D)         0.022     1.198    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[5]
+  -------------------------------------------------------------------
+                         required time                         -1.198    
+                         arrival time                           1.228    
+  -------------------------------------------------------------------
+                         slack                                  0.030    
+
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[57]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[7]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.238ns  (logic 0.128ns (53.828%)  route 0.110ns (46.172%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.181ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.211ns
+    Source Clock Delay      (SCD):    0.995ns
+    Clock Pessimism Removal (CPR):    0.035ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.659     0.995    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/aclk
+    SLICE_X28Y100        FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[57]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X28Y100        FDRE (Prop_fdre_C_Q)         0.128     1.123 r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/SI_REG/aw.aw_pipe/m_payload_i_reg[57]/Q
+                         net (fo=1, routed)           0.110     1.233    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[11]_0[26]
+    SLICE_X31Y99         FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.845     1.211    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/aclk
+    SLICE_X31Y99         FDRE                                         r  board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[7]/C
+                         clock pessimism             -0.035     1.176    
+    SLICE_X31Y99         FDRE (Hold_fdre_C_D)         0.025     1.201    board_i/axi_bus/s00_couplers/auto_pc/inst/gen_axilite.gen_b2s_conv.axilite_b2s/WR.aw_channel_0/s_awid_r_reg[7]
+  -------------------------------------------------------------------
+                         required time                         -1.201    
+                         arrival time                           1.233    
+  -------------------------------------------------------------------
+                         slack                                  0.032    
+
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMA/WADR4
+                            (rising edge-triggered cell RAMD64E clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.245ns  (logic 0.141ns (57.449%)  route 0.104ns (42.551%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.191ns
+    Source Clock Delay      (SCD):    0.893ns
+    Clock Pessimism Removal (CPR):    0.285ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.557     0.893    board_i/fault_v/inst/u_impl/clk
+    SLICE_X47Y97         FDRE                                         r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y97         FDRE (Prop_fdre_C_Q)         0.141     1.034 r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/Q
+                         net (fo=438, routed)         0.104     1.138    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/ADDRD4
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMA/WADR4
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.825     1.191    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/WCLK
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMA/CLK
+                         clock pessimism             -0.285     0.906    
+    SLICE_X46Y97         RAMD64E (Hold_ramd64e_CLK_WADR4)
+                                                      0.200     1.106    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMA
+  -------------------------------------------------------------------
+                         required time                         -1.106    
+                         arrival time                           1.138    
+  -------------------------------------------------------------------
+                         slack                                  0.032    
+
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMB/WADR4
+                            (rising edge-triggered cell RAMD64E clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.245ns  (logic 0.141ns (57.449%)  route 0.104ns (42.551%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.191ns
+    Source Clock Delay      (SCD):    0.893ns
+    Clock Pessimism Removal (CPR):    0.285ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.557     0.893    board_i/fault_v/inst/u_impl/clk
+    SLICE_X47Y97         FDRE                                         r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y97         FDRE (Prop_fdre_C_Q)         0.141     1.034 r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/Q
+                         net (fo=438, routed)         0.104     1.138    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/ADDRD4
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMB/WADR4
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.825     1.191    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/WCLK
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMB/CLK
+                         clock pessimism             -0.285     0.906    
+    SLICE_X46Y97         RAMD64E (Hold_ramd64e_CLK_WADR4)
+                                                      0.200     1.106    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMB
+  -------------------------------------------------------------------
+                         required time                         -1.106    
+                         arrival time                           1.138    
+  -------------------------------------------------------------------
+                         slack                                  0.032    
+
+Slack (MET) :             0.032ns  (arrival time - required time)
+  Source:                 board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMC/WADR4
+                            (rising edge-triggered cell RAMD64E clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk_fpga_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_fpga_0 rise@0.000ns - clk_fpga_0 rise@0.000ns)
+  Data Path Delay:        0.245ns  (logic 0.141ns (57.449%)  route 0.104ns (42.551%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.191ns
+    Source Clock Delay      (SCD):    0.893ns
+    Clock Pessimism Removal (CPR):    0.285ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.557     0.893    board_i/fault_v/inst/u_impl/clk
+    SLICE_X47Y97         FDRE                                         r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y97         FDRE (Prop_fdre_C_Q)         0.141     1.034 r  board_i/fault_v/inst/u_impl/out_wp_reg[4]/Q
+                         net (fo=438, routed)         0.104     1.138    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/ADDRD4
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMC/WADR4
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.825     1.191    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/WCLK
+    SLICE_X46Y97         RAMD64E                                      r  board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMC/CLK
+                         clock pessimism             -0.285     0.906    
+    SLICE_X46Y97         RAMD64E (Hold_ramd64e_CLK_WADR4)
+                                                      0.200     1.106    board_i/fault_v/inst/u_impl/out_mem_reg_64_127_0_2/RAMC
+  -------------------------------------------------------------------
+                         required time                         -1.106    
+                         arrival time                           1.138    
+  -------------------------------------------------------------------
+                         slack                                  0.032    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_fpga_0
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { board_i/ps7/inst/PS7_i/FCLKCLK[0] }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         20.000      16.116     DSP48_X2Y40   board_i/fault_v/inst/u_impl/g_soc.u_soc/u_acc/u_pipe/p1_reg[1]/CLK
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         20.000      16.116     DSP48_X2Y18   board_i/fault_v/inst/u_impl/g_soc.u_soc/u_acc/u_pipe/p1_reg[2]/CLK
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         20.000      16.116     DSP48_X2Y19   board_i/fault_v/inst/u_impl/g_soc.u_soc/u_acc/u_pipe/p1_reg[3]/CLK
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         20.000      16.116     DSP48_X2Y55   board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/mul_p1_reg/CLK
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         20.000      16.116     DSP48_X2Y57   board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/mul_p1_reg__0/CLK
+Low Pulse Width   Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA/CLK
+Low Pulse Width   Fast    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA/CLK
+Low Pulse Width   Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA_D1/CLK
+Low Pulse Width   Fast    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA_D1/CLK
+Low Pulse Width   Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMB/CLK
+High Pulse Width  Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA/CLK
+High Pulse Width  Fast    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA/CLK
+High Pulse Width  Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA_D1/CLK
+High Pulse Width  Fast    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMA_D1/CLK
+High Pulse Width  Slow    RAMD32/CLK   n/a            1.250         10.000      8.750      SLICE_X94Y85  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/l_as_reg_0_7_0_5/RAMB/CLK
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  clk_fpga_0
+  To Clock:  
+
+Max Delay             5 Endpoints
+Min Delay             5 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        12.298ns  (logic 4.285ns (34.843%)  route 8.013ns (65.157%))
+  Logic Levels:           3  (LUT5=2 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.897     3.191    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/clk
+    SLICE_X56Y134        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y134        FDRE (Prop_fdre_C_Q)         0.456     3.647 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/Q
+                         net (fo=51, routed)          2.361     6.008    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg_n_0_[1]
+    SLICE_X55Y127        LUT5 (Prop_lut5_I4_O)        0.124     6.132 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[1]_INST_0/O
+                         net (fo=3, routed)           1.847     7.979    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[0]
+    SLICE_X47Y98         LUT5 (Prop_lut5_I1_O)        0.124     8.103 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[3]_INST_0/O
+                         net (fo=1, routed)           3.805    11.908    led_OBUF[3]
+    M14                  OBUF (Prop_obuf_I_O)         3.581    15.489 r  led_OBUF[3]_inst/O
+                         net (fo=0)                   0.000    15.489    led[3]
+    M14                                                               r  led[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        11.572ns  (logic 4.137ns (35.755%)  route 7.434ns (64.245%))
+  Logic Levels:           2  (LUT5=1 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.897     3.191    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/clk
+    SLICE_X56Y134        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y134        FDRE (Prop_fdre_C_Q)         0.456     3.647 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[1]/Q
+                         net (fo=51, routed)          2.361     6.008    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg_n_0_[1]
+    SLICE_X55Y127        LUT5 (Prop_lut5_I4_O)        0.124     6.132 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[1]_INST_0/O
+                         net (fo=3, routed)           5.073    11.205    led_OBUF[1]
+    P14                  OBUF (Prop_obuf_I_O)         3.557    14.763 r  led_OBUF[1]_inst/O
+                         net (fo=0)                   0.000    14.763    led[1]
+    P14                                                               r  led[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[2]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        9.318ns  (logic 4.152ns (44.562%)  route 5.166ns (55.438%))
+  Logic Levels:           2  (LUT4=1 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.892     3.186    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/clk
+    SLICE_X63Y121        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y121        FDRE (Prop_fdre_C_Q)         0.456     3.642 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[0]/Q
+                         net (fo=259, routed)         2.061     5.703    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st[0]
+    SLICE_X80Y100        LUT4 (Prop_lut4_I1_O)        0.124     5.827 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/led[2]_INST_0/O
+                         net (fo=93, routed)          3.105     8.932    led_OBUF[2]
+    N16                  OBUF (Prop_obuf_I_O)         3.572    12.504 r  led_OBUF[2]_inst/O
+                         net (fo=0)                   0.000    12.504    led[2]
+    N16                                                               r  led[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/C
+                            (rising edge-triggered cell FDSE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            uart_tx
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.393ns  (logic 4.111ns (48.981%)  route 4.282ns (51.019%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.886     3.180    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/clk
+    SLICE_X57Y126        FDSE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X57Y126        FDSE (Prop_fdse_C_Q)         0.456     3.636 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/Q
+                         net (fo=2, routed)           4.282     7.918    uart_tx_OBUF
+    W14                  OBUF (Prop_obuf_I_O)         3.655    11.573 r  uart_tx_OBUF_inst/O
+                         net (fo=0)                   0.000    11.573    uart_tx
+    W14                                                               r  uart_tx (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/run_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        8.493ns  (logic 4.124ns (48.554%)  route 4.369ns (51.446%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.193     1.193    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.101     1.294 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.644     2.938    board_i/fault_v/inst/u_impl/clk
+    SLICE_X37Y83         FDRE                                         r  board_i/fault_v/inst/u_impl/run_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y83         FDRE (Prop_fdre_C_Q)         0.419     3.357 r  board_i/fault_v/inst/u_impl/run_reg/Q
+                         net (fo=10, routed)          4.369     7.726    led_OBUF[0]
+    R14                  OBUF (Prop_obuf_I_O)         3.705    11.431 r  led_OBUF[0]_inst/O
+                         net (fo=0)                   0.000    11.431    led[0]
+    R14                                                               r  led[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/out_ovf_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.080ns  (logic 1.467ns (47.639%)  route 1.613ns (52.361%))
+  Logic Levels:           2  (LUT5=1 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.556     0.892    board_i/fault_v/inst/u_impl/clk
+    SLICE_X45Y96         FDRE                                         r  board_i/fault_v/inst/u_impl/out_ovf_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y96         FDRE (Prop_fdre_C_Q)         0.141     1.033 r  board_i/fault_v/inst/u_impl/out_ovf_reg/Q
+                         net (fo=3, routed)           0.207     1.239    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[3]_0
+    SLICE_X47Y98         LUT5 (Prop_lut5_I0_O)        0.045     1.284 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[3]_INST_0/O
+                         net (fo=1, routed)           1.406     2.690    led_OBUF[3]
+    M14                  OBUF (Prop_obuf_I_O)         1.281     3.972 r  led_OBUF[3]_inst/O
+                         net (fo=0)                   0.000     3.972    led[3]
+    M14                                                               r  led[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/run_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[0]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.107ns  (logic 1.413ns (45.466%)  route 1.694ns (54.534%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.551     0.887    board_i/fault_v/inst/u_impl/clk
+    SLICE_X37Y83         FDRE                                         r  board_i/fault_v/inst/u_impl/run_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y83         FDRE (Prop_fdre_C_Q)         0.128     1.015 r  board_i/fault_v/inst/u_impl/run_reg/Q
+                         net (fo=10, routed)          1.694     2.709    led_OBUF[0]
+    R14                  OBUF (Prop_obuf_I_O)         1.285     3.994 r  led_OBUF[0]_inst/O
+                         net (fo=0)                   0.000     3.994    led[0]
+    R14                                                               r  led[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/C
+                            (rising edge-triggered cell FDSE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            uart_tx
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.057ns  (logic 1.496ns (48.931%)  route 1.561ns (51.069%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.647     0.983    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/clk
+    SLICE_X57Y126        FDSE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X57Y126        FDSE (Prop_fdse_C_Q)         0.141     1.124 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_io/u_tx/tx_reg/Q
+                         net (fo=2, routed)           1.561     2.685    uart_tx_OBUF
+    W14                  OBUF (Prop_obuf_I_O)         1.355     4.040 r  uart_tx_OBUF_inst/O
+                         net (fo=0)                   0.000     4.040    uart_tx
+    W14                                                               r  uart_tx (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[2]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.189ns  (logic 1.459ns (45.744%)  route 1.730ns (54.256%))
+  Logic Levels:           2  (LUT4=1 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.652     0.988    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/clk
+    SLICE_X63Y120        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y120        FDRE (Prop_fdre_C_Q)         0.141     1.129 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[2]/Q
+                         net (fo=320, routed)         0.705     1.834    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/st_reg[3]_0[1]
+    SLICE_X80Y100        LUT4 (Prop_lut4_I2_O)        0.045     1.879 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_seq/led[2]_INST_0/O
+                         net (fo=93, routed)          1.025     2.904    led_OBUF[2]
+    N16                  OBUF (Prop_obuf_I_O)         1.273     4.177 r  led_OBUF[2]_inst/O
+                         net (fo=0)                   0.000     4.177    led[2]
+    N16                                                               r  led[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            led[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        3.955ns  (logic 1.444ns (36.514%)  route 2.511ns (63.486%))
+  Logic Levels:           2  (LUT5=1 OBUF=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.310     0.310    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.026     0.336 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.655     0.991    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/clk
+    SLICE_X56Y134        FDRE                                         r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X56Y134        FDRE (Prop_fdre_C_Q)         0.141     1.132 f  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg[4]/Q
+                         net (fo=38, routed)          0.529     1.661    board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/state_reg_n_0_[4]
+    SLICE_X55Y127        LUT5 (Prop_lut5_I0_O)        0.045     1.706 r  board_i/fault_v/inst/u_impl/g_soc.u_soc/u_cpu/u_control/led[1]_INST_0/O
+                         net (fo=3, routed)           1.981     3.688    led_OBUF[1]
+    P14                  OBUF (Prop_obuf_I_O)         1.258     4.946 r  led_OBUF[1]_inst/O
+                         net (fo=0)                   0.000     4.946    led[1]
+    P14                                                               r  led[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  clk_fpga_0
+
+Max Delay             2 Endpoints
+Min Delay             2 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 btn_reset
+                            (input port)
+  Destination:            board_i/fault_v/inst/u_impl/btn_s_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        4.774ns  (logic 1.463ns (30.654%)  route 3.311ns (69.346%))
+  Logic Levels:           1  (IBUF=1)
+  Clock Path Skew:        2.888ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.888ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    D19                                               0.000     0.000 r  btn_reset (IN)
+                         net (fo=0)                   0.000     0.000    btn_reset
+    D19                  IBUF (Prop_ibuf_I_O)         1.463     1.463 r  btn_reset_IBUF_inst/O
+                         net (fo=1, routed)           3.311     4.774    board_i/fault_v/inst/u_impl/btn_reset
+    SLICE_X54Y108        FDRE                                         r  board_i/fault_v/inst/u_impl/btn_s_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.709     2.888    board_i/fault_v/inst/u_impl/clk
+    SLICE_X54Y108        FDRE                                         r  board_i/fault_v/inst/u_impl/btn_s_reg[0]/C
+
+Slack:                    inf
+  Source:                 board_i/ps7/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Setup (Max at Slow Process Corner)
+  Data Path Delay:        1.793ns  (logic 0.124ns (6.915%)  route 1.669ns (93.085%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  board_i/ps7/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           0.827     0.827    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/ext_reset_in
+    SLICE_X27Y97         LUT1 (Prop_lut1_I0_O)        0.124     0.951 r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to_i_1/O
+                         net (fo=1, routed)           0.842     1.793    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/exr_d1
+    SLICE_X28Y105        FDRE                                         r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           1.088     1.088    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     1.179 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        1.699     2.878    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/slowest_sync_clk
+    SLICE_X28Y105        FDRE                                         r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 board_i/ps7/inst/PS7_i/FCLKRESETN[0]
+                            (internal pin)
+  Destination:            board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        0.662ns  (logic 0.045ns (6.795%)  route 0.617ns (93.205%))
+  Logic Levels:           1  (LUT1=1)
+  Clock Uncertainty:      0.301ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.600ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    PS7_X0Y0             PS7                          0.000     0.000 f  board_i/ps7/inst/PS7_i/FCLKRESETN[0]
+                         net (fo=1, routed)           0.289     0.289    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/ext_reset_in
+    SLICE_X27Y97         LUT1 (Prop_lut1_I0_O)        0.045     0.334 r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to_i_1/O
+                         net (fo=1, routed)           0.328     0.662    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/exr_d1
+    SLICE_X28Y105        FDRE                                         r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.930     1.296    board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/slowest_sync_clk
+    SLICE_X28Y105        FDRE                                         r  board_i/fabric_reset/U0/EXT_LPF/ACTIVE_LOW_EXT.ACT_LO_EXT/GENERATE_LEVEL_P_S_CDC.SINGLE_BIT.CROSS_PLEVEL_IN2SCNDRY_IN_cdc_to/C
+
+Slack:                    inf
+  Source:                 btn_reset
+                            (input port)
+  Destination:            board_i/fault_v/inst/u_impl/btn_s_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_fpga_0  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        1.739ns  (logic 0.231ns (13.307%)  route 1.508ns (86.693%))
+  Logic Levels:           1  (IBUF=1)
+  Clock Path Skew:        1.296ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    1.296ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    D19                                               0.000     0.000 r  btn_reset (IN)
+                         net (fo=0)                   0.000     0.000    btn_reset
+    D19                  IBUF (Prop_ibuf_I_O)         0.231     0.231 r  btn_reset_IBUF_inst/O
+                         net (fo=1, routed)           1.508     1.739    board_i/fault_v/inst/u_impl/btn_reset
+    SLICE_X54Y108        FDRE                                         r  board_i/fault_v/inst/u_impl/btn_s_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_fpga_0 rise edge)
+                                                      0.000     0.000 r  
+    PS7_X0Y0             PS7                          0.000     0.000 r  board_i/ps7/inst/PS7_i/FCLKCLK[0]
+                         net (fo=1, routed)           0.337     0.337    board_i/ps7/inst/FCLK_CLK_unbuffered[0]
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.029     0.366 r  board_i/ps7/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O
+                         net (fo=7177, routed)        0.930     1.296    board_i/fault_v/inst/u_impl/clk
+    SLICE_X54Y108        FDRE                                         r  board_i/fault_v/inst/u_impl/btn_s_reg[0]/C
+
+
+
+
+

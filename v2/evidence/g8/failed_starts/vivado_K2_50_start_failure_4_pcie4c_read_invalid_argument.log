@@ -1,0 +1,53 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec  5 17:22:50 2026
+# Process ID: 26512
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/wd/K2_50
+# Command line: vivado.exe -mode batch -nojournal -log E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/vivado_K2_50.log -source E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/build.tcl -tclargs K2_50 50 v1_zmmul_p CAND_ID:2
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/vivado_K2_50.log
+# Journal file: 
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/build.tcl
+# set tag   [lindex $argv 0]
+# set mhz   [lindex $argv 1]
+# set core  [lindex $argv 2]
+# set gens  [lrange $argv 3 end]
+# set here  [file dirname [file normalize [info script]]]
+# set R     [file normalize $here/../../rtl]
+# set out   $here/out/$tag
+# file mkdir $out
+# set_param general.maxThreads 2
+# set v1 0
+# if {[string match v1:* $core]} { set v1 1; set cdir [file normalize $R/[string range $core 3 end]] } else { set cdir $R/$core }
+# set files [list $cdir/fault_v_pkg.sv $cdir/a_stream_pkg.sv]
+# foreach f [lsort [glob $cdir/*.sv]] {
+#   if {[file tail $f] ni {fault_v_pkg.sv a_stream_pkg.sv fault_v_soc.sv fault_v_asic_top.sv}} { lappend files $f }
+# }
+# if {$v1} {
+#   lappend files $cdir/fault_v_soc.sv
+# } else {
+#   foreach f {feed/fv2_dot_engine2.sv state/fv2_ring_chk.sv bounds/fv2_cert_unit.sv state/fv2_seq.sv soc/fv2_mem.sv
+#              soc/fv2_mmio.sv soc/fv2_soc.sv} { lappend files $R/$f }
+# }
+# lappend files $R/fpga/sky130_sram_fpga.sv $R/board/fv2_board_impl.sv
+# set shell $R/board/fv2_board_payload.v
+# create_project $tag $here/proj/$tag -part xc7z020clg400-1 -force
+# set_property target_language Verilog [current_project]
+# add_files $files
+# set_property file_type SystemVerilog [get_files *.sv]
+# add_files $shell
+# add_files -fileset constrs_1 $here/pynq_z2_g8.xdc
+# update_compile_order -fileset sources_1
+# create_bd_design board
+couldn't read file "D:/Xilinx/Vivado/2022.2/data/rsb/design_assist/block/pcie4c_uscale_plus/bd.tcl": invalid argument
+ERROR: [Ip 78-90] Error in initialization of Rule object 'xilinx.com:bd_rule:pcie4c_uscale_plus:1.0'
+Wrote  : <E:\Codex\Fault_V2_Diamond\fault-v\v2\fpga\g8_board\proj\K2_50\K2_50.srcs\sources_1\bd\board\board.bd> 
+ERROR: [Common 17-39] 'create_bd_design' failed due to earlier errors.
+
+    while executing
+"create_bd_design board"
+    (file "E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/build.tcl" line 46)
+INFO: [Common 17-206] Exiting Vivado at Sat Dec  5 17:22:57 2026...

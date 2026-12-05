@@ -1,0 +1,51 @@
+{
+ "tag": "K3_75",
+ "requested_mhz": 75,
+ "actual_mhz": 76.92308,
+ "core": "v1_zmmul_p",
+ "v1soc": 0,
+ "generics": [
+  "CAND_ID:3",
+  "CPU_REQ_REG:1"
+ ],
+ "synth_ok": 1,
+ "impl_ok": 1,
+ "vivado": 2022.2,
+ "wns": -1.038,
+ "whs": 0.027,
+ "tns": -44.99099999999998,
+ "ths": 0.0,
+ "check_timing": {
+  "input port with no input delay but user has a false path constraint. (MEDIUM)": 1,
+  "ports with no output delay but user has a false path constraint (MEDIUM)": 5
+ },
+ "drc_errors": 0,
+ "drc_critical": 0,
+ "util": {
+  "LUT": {
+   "used": 11110,
+   "pct": 20.88
+  },
+  "FF": {
+   "used": 6019,
+   "pct": 5.66
+  },
+  "BRAM": {
+   "used": 14,
+   "pct": 10.0
+  },
+  "DSP": {
+   "used": 25,
+   "pct": 11.36
+  }
+ },
+ "util_max_pct": 20.88,
+ "timing_ok": 0,
+ "pass": false,
+ "unconstrained": 0,
+ "async_exceptions": 6,
+ "sources_sha256": null,
+ "sources_note": "sources.sha256 for this build was overwritten on 2026-12-05 17:23 by a collect.py run that re-hashed the then-current tree (after CPU_REQ_DEC was added). It does not identify the sources this bitstream was built from; the bit/hwh hashes and reports are build-time. The rewritten file is kept as sources.sha256.recomputed_later. Not bundled for the board.",
+ "bit_sha256": "9c291126d6fe4cf4d689fe3f29a17bdb98662c503348d84a6e0b40e777f0fbde",
+ "hwh_sha256": "8b2fa055f74ce100ae744175c9c7951fbd43a02afadc7e718f8e9a8be1fd1518"
+}

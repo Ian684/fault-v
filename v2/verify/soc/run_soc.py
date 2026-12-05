@@ -4,6 +4,9 @@
                    [--fw-flags=-DFAST_GAP] [--rtl-params=SEQ_QD:4,SEQ_W:10] [--core=v1_zmmul] [--fw-bytes=2048]
                    [--swap=soc/fv2_mem.sv:mutants/x.sv] [--tool=mutants/fv2c_x.py]   (G7 E34 negative controls)
                    [--sram=fpga]  (SRAM macro model -> rtl/fpga/sky130_sram_fpga.sv, the model the DSE synthesizes)
+                   [--tb=board]   (G8: drive the SoC through the board payload rtl/board/fv2_board_impl.sv over AXI-Lite,
+                                   as the PS host does; also checks the hardware CRC/count receipts)
+                   [--prepare-only=1] (G8: compile + firmware + boot images, no simulation)
 Steps: tools/fv2c.py (layout, config, budget) -> runtime/fw2/build.sh (WSL riscv gcc, RV32I+Zmmul) -> boot images
 (IMEM; DMEM = model image + firmware .data at the firmware region; scratchpad) -> xsim of tb_soc.sv with the 2.0 RTL
 set -> every hop's K logits and class compared with Oracle.window() (full recomputation) -> cycles per hop.
@@ -33,7 +36,7 @@ def wslpath(p):
     return "/mnt/" + p[0].lower() + p[2:].replace("\\", "/")
 
 
-def rtl_files(core="v1_zmmul_p", swap=None, sram="macro"):
+def rtl_files(core="v1_zmmul_p", swap=None, sram="macro", tb="soc"):
     r = os.path.join(V2, "rtl")
     z = os.path.join(r, core)
     order = ["fault_v_pkg.sv", "a_stream_pkg.sv"]
@@ -42,7 +45,9 @@ def rtl_files(core="v1_zmmul_p", swap=None, sram="macro"):
     files += [os.path.join(r, p) for p in ("feed/fv2_dot_engine2.sv", "state/fv2_ring_chk.sv", "bounds/fv2_cert_unit.sv",
                                            "state/fv2_seq.sv", "soc/fv2_mem.sv", "soc/fv2_mmio.sv", "soc/fv2_soc.sv")]
     files += [os.path.join(REPO, "final", "design", "macros", "model.v") if sram == "macro" else
-              os.path.join(r, "fpga", "sky130_sram_fpga.sv"), os.path.join(HERE, "tb_soc.sv")]
+              os.path.join(r, "fpga", "sky130_sram_fpga.sv")]
+    files += [os.path.join(HERE, "tb_soc.sv")] if tb == "soc" else [os.path.join(r, "board", "fv2_board_impl.sv"),
+                                                                    os.path.join(V2, "verify", "board", "tb_board.sv")]
     if swap:                                  # rtl-relative file -> replacement (relative to this directory)
         orig, rep = swap.split(":")
         o = os.path.join(r, orig)
@@ -51,10 +56,10 @@ def rtl_files(core="v1_zmmul_p", swap=None, sram="macro"):
     return files
 
 
-def top_wrapper(work, params):
+def top_wrapper(work, params, tb="soc"):
     """Vivado .bat wrappers split arguments on '=', so RTL parameters go through a generated top."""
     ps = ", ".join(f".{k}({v})" for k, v in params.items())
-    open(os.path.join(work, "tb_top.sv"), "w").write("module tb_top; tb_soc #(" + ps + ") t(); endmodule\n")
+    open(os.path.join(work, "tb_top.sv"), "w").write(f"module tb_top; tb_{tb} #(" + ps + ") t(); endmodule\n")
 
 
 def main():
@@ -103,10 +108,15 @@ def main():
     maxc = int(opt.get("max-cycles", nh * 400000 + 200000))
     open(os.path.join(work, "soc_args.txt"), "w").write(
         f"imem.hex {len(iw)} dmem.hex {os.path.relpath(os.path.join(comp, 'scratch.hex'), work)} stream.hex {len(words)} {nh} {K} {maxc}\n")
+    if opt.get("prepare-only"):              # G8 make_bundle.py: images only (no simulation)
+        print(json.dumps(dict(work=work, K=K, imem_words=len(iw), stream_words=len(words), budget=man["budget"])))
+        return
     # sim
     if not os.path.exists(os.path.join(work, "xsim.dir", "tb_top")):
-        top_wrapper(work, params)
-        r = subprocess.run([os.path.join(VIV, "xvlog.bat"), "--sv"] + rtl_files(core, opt.get("swap"), opt.get("sram", "macro")) + ["tb_top.sv"], cwd=work,
+        tb = opt.get("tb", "soc")
+        tparams = dict(params, HOP_WORDS=hop // 4) if tb == "board" else params
+        top_wrapper(work, tparams, tb)
+        r = subprocess.run([os.path.join(VIV, "xvlog.bat"), "--sv"] + rtl_files(core, opt.get("swap"), opt.get("sram", "macro"), tb) + ["tb_top.sv"], cwd=work,
                            capture_output=True, text=True)
         if r.returncode:
             raise SystemExit("xvlog: " + r.stdout[-3000:])
@@ -121,7 +131,9 @@ def main():
     end = re.search(r"^END cycles=(\d+) seq_busy=(\d+) retired=(\d+) hops=(\d+)", txt, re.M)
     oracle = Oracle(model)
     res = dict(name=name, model=mpath, hop=hop, P=P, fw_flags=opt.get("fw-flags", ""), rtl_params=params, core=core, swap=opt.get("swap"), tool=opt.get("tool"), sram=opt.get("sram", "macro"), hops_requested=nh, budget=man["budget"], errors=[],
-               timeout="TIMEOUT" in txt, halt=re.findall(r"^HALT.*", txt, re.M), seq_errors=re.findall(r"^SEQERR.*", txt, re.M))
+               timeout="TIMEOUT" in txt, halt=re.findall(r"^HALT.*", txt, re.M), seq_errors=re.findall(r"^SEQERR.*", txt, re.M), tb=opt.get("tb", "soc"),
+               board=re.findall(r"^BOARD .*", txt, re.M))
+    res["errors"] += re.findall(r"^ERROR.*", txt, re.M)
     hops, i = [], 0
     while i + K + 1 < len(outs) + 1 and i < len(outs):
         c0, w = outs[i]
