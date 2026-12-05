@@ -2,7 +2,8 @@
 model of the fv2_board_impl register map (FIFOs, boot port, CTRL clear/run, CRC/count receipts); the model's SoC
 produces each hop's result with the oracle once HOP/4 input words are in. This exercises the host's control flow
 (reset + boot per segment, flow control, draining, receipts) and its receipt format end to end through
-verify_receipts.py. A second run injects a sticky output overflow and must be reported as a failed segment.
+verify_receipts.py. A second run injects a sticky output overflow and must be reported as a failed segment. A third run repeats the job
+(--repeat=2): every window of the second pass must be counted as a replay, not as a new distinct window.
   python test_host_dryrun.py <bundle_dir>
 """
 import collections
@@ -74,7 +75,7 @@ class FakePL:
         self.h += 1
 
 
-def run(bdir, tag, inject=None):
+def run(bdir, tag, inject=None, extra=()):
     import fv2_host
     job = json.load(open(os.path.join(bdir, "job.json")))
     man = json.load(open(os.path.join(bdir, "manifest.json")))
@@ -87,7 +88,7 @@ def run(bdir, tag, inject=None):
     rp = os.path.join(bdir, f"dryrun_{tag}.jsonl"); sp = os.path.join(bdir, f"dryrun_{tag}.sum.json")
     if os.path.exists(rp):
         os.remove(rp)
-    sys.argv = ["fv2_host.py", os.path.join(bdir, "job.json"), rp]
+    sys.argv = ["fv2_host.py", os.path.join(bdir, "job.json"), rp] + list(extra)
     fv2_host.main()
     r = subprocess.run([sys.executable, os.path.join(HERE, "verify_receipts.py"), bdir, rp, sp], capture_output=True, text=True)
     return json.load(open(sp))
@@ -97,9 +98,12 @@ def main():
     bdir = sys.argv[1]
     a = run(bdir, "clean")
     b = run(bdir, "overflow", "overflow")
-    ok = a["verdict"] == "PASS" and b["verdict"] == "FAIL"
+    c = run(bdir, "repeat", extra=["--repeat=2"])
+    ok = (a["verdict"] == "PASS" and b["verdict"] == "FAIL" and c["verdict"] == "PASS"
+          and c["windows"] == 2 * a["windows"] and c["replays"] == a["windows"] and c["distinct_windows"] == a["windows"])
     print("clean:", a["verdict"], a["windows"], "windows", a["segments_ok"], "/", a["segments"], "segments")
     print("injected out-overflow:", b["verdict"], b["errors"][:2])
+    print("repeat=2:", c["verdict"], c["windows"], "windows,", c["distinct_windows"], "distinct,", c["replays"], "replays")
     print("ALL PASS" if ok else "FAILED")
     return 0 if ok else 1
 

@@ -5,10 +5,14 @@ words the host drained; identities (bit/hwh/images/stream sha256) are compared w
 
   python verify_receipts.py <bundle_dir> <receipts.jsonl> <summary.json>
 
+Speed: each distinct window (segment start, hop) is recomputed once, in parallel worker processes (each with its own
+Oracle); replayed windows are compared against that same recomputation. This changes nothing that is checked.
+
 Evidence class: BOARD_MEASURED only if the receipts came from the physical board (the host program records the
 board hostname and the PL ID register; a simulation cannot produce them through this path).
 """
 import json
+import multiprocessing
 import os
 import statistics
 import sys
@@ -26,6 +30,21 @@ def s32(v):
     return v - (1 << 32) if v >> 31 else v
 
 
+_W = {}
+
+
+def _init(model, x, hop):
+    _W.update(o=Oracle(model), x=x, hop=hop)
+
+
+def _ref(key):
+    s0, hid = key
+    hop = _W["hop"]
+    t_end = hid * hop + hop - 1
+    r = _W["o"].window(_W["x"][s0 * hop:][:t_end + 1], t_end)
+    return key, ([int(z) for z in r["logits"]], int(r["cls"]))
+
+
 def main():
     bdir, rpath, spath = sys.argv[1:4]
     man = json.load(open(os.path.join(bdir, "manifest.json")))
@@ -33,7 +52,6 @@ def main():
     model = json.load(open(os.path.join(V2, man["model"])))
     x = np.frombuffer(open(os.path.join(bdir, job["stream"]), "rb").read(), dtype=np.int8).astype(np.int64)
     hop, K = job["hop"], job["K"]
-    oracle = Oracle(model)
     lines = [json.loads(l) for l in open(rpath) if l.strip()]
     begin = [l for l in lines if l["t"] == "begin"]
     res = dict(bundle=man["tag"], receipts=os.path.basename(rpath), errors=[], windows=0, windows_ok=0,
@@ -58,12 +76,24 @@ def main():
         if l["t"] == "hop":
             hops_by_seg.setdefault((l["rep"], l["seg"]), []).append(l)
     seen = set()
+    keys = set()
+    for l in [l for l in lines if l["t"] == "seg_end"]:
+        for i, h in enumerate(hops_by_seg.get((l["rep"], l["seg"]), [])):
+            w0 = int(h["words"][0], 16) if h.get("words") else 0
+            if w0 >> 24 == 0xF2 and w0 & 0xFFFFFF == i and i < l["hops"]:
+                keys.add((l["start_hop"], i))
+    procs = int(os.environ.get("FV2_VERIFY_PROCS", max(1, (os.cpu_count() or 2) - 2)))
+    if keys:
+        with multiprocessing.Pool(min(procs, len(keys)), _init, (model, x, hop)) as pool:
+            refs = dict(pool.imap_unordered(_ref, sorted(keys), chunksize=16))
+    else:
+        refs = {}
+    res["oracle_windows_computed"] = len(refs)
     for l in [l for l in lines if l["t"] == "seg_end"]:
         key = (l["rep"], l["seg"])
         res["segments"] += 1
         hs = hops_by_seg.get(key, [])
         s0, n = l["start_hop"], l["hops"]
-        xs = x[s0 * hop:]
         ok = l["error"] is None and l["boot_ok"] and len(hs) == n and not l["partial"]
         crc = 0
         for i, h in enumerate(hs):
@@ -75,17 +105,20 @@ def main():
                 res["errors"].append(f"rep{key[0]} seg{key[1]}: bad header {w[0]:08x} at {i}")
                 ok = False
                 continue
-            t_end = hid * hop + hop - 1
-            ref = oracle.window(xs[:t_end + 1], t_end)
+            if (s0, hid) not in refs:
+                res["errors"].append(f"rep{key[0]} seg{key[1]}: hop {hid} beyond the segment's {n} hops")
+                ok = False
+                continue
+            ref_logits, ref_cls = refs[(s0, hid)]
             lg = [s32(v) for v in w[1:1 + K]]
             res["windows"] += 1
             if (s0 + hid) in seen:
                 res["replays"] += 1
             seen.add(s0 + hid)
             good = True
-            if lg != [int(z) for z in ref["logits"]]:
+            if lg != ref_logits:
                 res["logit_mismatch"] += 1; good = False
-            if w[1 + K] != int(ref["cls"]):
+            if w[1 + K] != ref_cls:
                 res["class_mismatch"] += 1; good = False
             res["windows_ok"] += good
             ok &= good
