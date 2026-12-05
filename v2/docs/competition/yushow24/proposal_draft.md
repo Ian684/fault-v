@@ -148,7 +148,6 @@ Edge devices that watch machines or listen for keywords must re-run a neural net
 
 沿用 1.0 的部分只有 RISC-V 指令集核心的基本架構、SRAM 規格與晶片外部介面；其餘模組與全部驗證都是新的。〔正式版附上以程式碼行數或模組數計算的差異比例，數字要實際計算〕
 
-**同時參賽：** 本作品也將報名第 27 屆旺宏金矽獎與 2027 全國創意與智慧科技競賽，兩者在本屆育秀盃截止時都還沒有結果。
 
 ---
 
