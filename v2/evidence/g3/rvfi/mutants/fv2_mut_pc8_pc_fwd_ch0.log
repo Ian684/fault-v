@@ -1,0 +1,69 @@
+SBY 18:42:38 [pc_fwd_ch0] Removing directory '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0'.
+SBY 18:42:38 [pc_fwd_ch0] Writing '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/defines.sv'.
+SBY 18:42:38 [pc_fwd_ch0] Writing '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/pc_fwd_ch0.sv'.
+SBY 18:42:38 [pc_fwd_ch0] Copy '/rf/cores/fv2_mut_pc8/../../checks/rvfi_macros.vh' to '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/rvfi_macros.vh'.
+SBY 18:42:38 [pc_fwd_ch0] Copy '/rf/cores/fv2_mut_pc8/../../checks/rvfi_channel.sv' to '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/rvfi_channel.sv'.
+SBY 18:42:38 [pc_fwd_ch0] Copy '/rf/cores/fv2_mut_pc8/../../checks/rvfi_testbench.sv' to '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/rvfi_testbench.sv'.
+SBY 18:42:38 [pc_fwd_ch0] Copy '/rf/cores/fv2_mut_pc8/../../checks/rvfi_pc_fwd_check.sv' to '/rf/cores/fv2_mut_pc8/checks/pc_fwd_ch0/src/rvfi_pc_fwd_check.sv'.
+SBY 18:42:38 [pc_fwd_ch0] engine_0: abc bmc3
+SBY 18:42:38 [pc_fwd_ch0] base: starting process "cd pc_fwd_ch0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:42:38 [pc_fwd_ch0] base: Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+SBY 18:42:38 [pc_fwd_ch0] base: Warning: Replacing memory \u_custom.product with list of registers. See /rf/cores/fv2_mut_pc8/../../cores/fv2_mut_pc8/fv2_cpu_tap_flat.v:1761
+SBY 18:42:50 [pc_fwd_ch0] base: finished (returncode=0)
+SBY 18:42:50 [pc_fwd_ch0] prep: starting process "cd pc_fwd_ch0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:42:50 [pc_fwd_ch0] prep: finished (returncode=0)
+SBY 18:42:50 [pc_fwd_ch0] aig: starting process "cd pc_fwd_ch0/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:43:26 [pc_fwd_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\reset like $anyseq.
+SBY 18:43:26 [pc_fwd_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\clock like $anyseq.
+SBY 18:43:26 [pc_fwd_ch0] aig: Warning: Treating a total of 2 undriven bits in rvfi_testbench like $anyseq.
+SBY 18:43:27 [pc_fwd_ch0] aig: finished (returncode=0)
+SBY 18:43:27 [pc_fwd_ch0] engine_0: starting process "cd pc_fwd_ch0; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 33 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:43:27 [pc_fwd_ch0] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 33 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:43:27 [pc_fwd_ch0] engine_0: Warning: The last 4 outputs are interpreted as constraints.
+SBY 18:43:27 [pc_fwd_ch0] engine_0: Running "bmc3". PI/PO/Reg = 3396/1/2118. And =  59521. Lev =    69. ObjNums = 29255.
+SBY 18:43:27 [pc_fwd_ch0] engine_0: Params: FramesMax = 33. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 5 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.08 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 6 + : Var =   53319. Cla =   194648. Conf =      0. Learn =      0.    1 MB  14 MB     0.12 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 7 + : Var =   74408. Cla =   275442. Conf =      0. Learn =      0.    1 MB  17 MB     0.13 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 8 + : Var =   95970. Cla =   358179. Conf =      0. Learn =      0.    1 MB  21 MB     0.15 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 9 + : Var =  117656. Cla =   441538. Conf =      0. Learn =      0.    1 MB  29 MB     0.18 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 10 + : Var =  139342. Cla =   524897. Conf =      0. Learn =      0.    1 MB  32 MB     0.20 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 11 + : Var =  161028. Cla =   608256. Conf =      0. Learn =      0.    1 MB  35 MB     0.22 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 12 + : Var =  182714. Cla =   691615. Conf =      0. Learn =      0.    1 MB  39 MB     0.24 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 13 + : Var =  204400. Cla =   774974. Conf =      0. Learn =      0.    2 MB  53 MB     0.28 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 14 + : Var =  226086. Cla =   858333. Conf =      0. Learn =      0.    2 MB  56 MB     0.30 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 15 + : Var =  247772. Cla =   941692. Conf =      0. Learn =      0.    2 MB  59 MB     0.32 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 16 + : Var =  269458. Cla =  1025051. Conf =      0. Learn =      0.    2 MB  62 MB     0.35 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 17 + : Var =  291144. Cla =  1108410. Conf =      0. Learn =      0.    2 MB  66 MB     0.37 sec
+SBY 18:43:27 [pc_fwd_ch0] engine_0: 18 + : Var =  312830. Cla =  1191769. Conf =      0. Learn =      0.    2 MB  69 MB     0.40 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 19 + : Var =  334516. Cla =  1275128. Conf =      0. Learn =      0.    2 MB  72 MB     0.43 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 20 + : Var =  356202. Cla =  1358487. Conf =      0. Learn =      0.    2 MB  75 MB     0.46 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 21 + : Var =  377888. Cla =  1441846. Conf =      0. Learn =      0.    2 MB  78 MB     0.49 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 22 + : Var =  399574. Cla =  1525205. Conf =      0. Learn =      0.    3 MB  82 MB     0.52 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 23 + : Var =  421260. Cla =  1608564. Conf =      0. Learn =      0.    3 MB 107 MB     0.55 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 24 + : Var =  442946. Cla =  1691923. Conf =      0. Learn =      0.    3 MB 110 MB     0.58 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 25 + : Var =  464632. Cla =  1775282. Conf =      0. Learn =      0.    3 MB 113 MB     0.61 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 26 + : Var =  486318. Cla =  1858641. Conf =      0. Learn =      0.    3 MB 116 MB     0.64 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 27 + : Var =  508004. Cla =  1942000. Conf =      0. Learn =      0.    3 MB 120 MB     0.66 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 28 + : Var =  529690. Cla =  2025359. Conf =      0. Learn =      0.    3 MB 123 MB     0.69 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 29 + : Var =  551376. Cla =  2108718. Conf =      0. Learn =      0.    3 MB 126 MB     0.72 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 30 + : Var =  573062. Cla =  2192077. Conf =      0. Learn =      0.    3 MB 129 MB     0.75 sec
+SBY 18:43:28 [pc_fwd_ch0] engine_0: 31 + : Var =  594748. Cla =  2275436. Conf =      0. Learn =      0.    4 MB 132 MB     0.78 sec
+SBY 18:43:30 [pc_fwd_ch0] engine_0: 32 + : Var =  616434. Cla =  2358795. Conf =   9523. Learn =   9505.    4 MB 139 MB     2.63 sec
+SBY 18:43:30 [pc_fwd_ch0] engine_0: Runtime:  CNF = 0.6 sec (22.6 %)  UNSAT = 1.9 sec (73.5 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 18:43:30 [pc_fwd_ch0] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 616434  Used = 415052 (67.33 %)
+SBY 18:43:30 [pc_fwd_ch0] engine_0: Buffs = 62994. Dups = 0.   Hash hits = 5864.  Hash misses = 546129.  UniProps = 0.
+SBY 18:43:30 [pc_fwd_ch0] engine_0: No output asserted in 33 frames. Resource limit reached (conf limit 0). Time =     2.68 sec
+SBY 18:43:30 [pc_fwd_ch0] engine_0: Counter-example is not available.
+SBY 18:43:30 [pc_fwd_ch0] engine_0: finished (returncode=0)
+SBY 18:43:30 [pc_fwd_ch0] engine_0: Status returned by engine: PASS
+SBY 18:43:30 [pc_fwd_ch0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:52 (52)
+SBY 18:43:30 [pc_fwd_ch0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:51 (51)
+SBY 18:43:30 [pc_fwd_ch0] summary: engine_0 (abc bmc3) returned PASS
+SBY 18:43:30 [pc_fwd_ch0] summary: engine_0 did not produce any traces
+SBY 18:43:30 [pc_fwd_ch0] DONE (PASS, rc=0)

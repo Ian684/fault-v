@@ -1,0 +1,69 @@
+SBY 20:54:50 [reg_ch0] Removing directory '/rf/cores/fv2/checks/reg_ch0'.
+SBY 20:54:50 [reg_ch0] Writing '/rf/cores/fv2/checks/reg_ch0/src/defines.sv'.
+SBY 20:54:50 [reg_ch0] Writing '/rf/cores/fv2/checks/reg_ch0/src/reg_ch0.sv'.
+SBY 20:54:50 [reg_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_macros.vh' to '/rf/cores/fv2/checks/reg_ch0/src/rvfi_macros.vh'.
+SBY 20:54:50 [reg_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_channel.sv' to '/rf/cores/fv2/checks/reg_ch0/src/rvfi_channel.sv'.
+SBY 20:54:50 [reg_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_testbench.sv' to '/rf/cores/fv2/checks/reg_ch0/src/rvfi_testbench.sv'.
+SBY 20:54:50 [reg_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_reg_check.sv' to '/rf/cores/fv2/checks/reg_ch0/src/rvfi_reg_check.sv'.
+SBY 20:54:50 [reg_ch0] engine_0: abc bmc3
+SBY 20:54:50 [reg_ch0] base: starting process "cd reg_ch0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:54:48 [reg_ch0] base: Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+SBY 20:54:49 [reg_ch0] base: Warning: Replacing memory \u_custom.product with list of registers. See /rf/cores/fv2/../../cores/fv2/fv2_cpu_tap_flat.v:1761
+SBY 20:55:01 [reg_ch0] base: finished (returncode=0)
+SBY 20:55:01 [reg_ch0] prep: starting process "cd reg_ch0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:55:01 [reg_ch0] prep: finished (returncode=0)
+SBY 20:55:01 [reg_ch0] aig: starting process "cd reg_ch0/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 20:55:38 [reg_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\reset like $anyseq.
+SBY 20:55:38 [reg_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\clock like $anyseq.
+SBY 20:55:38 [reg_ch0] aig: Warning: Treating a total of 2 undriven bits in rvfi_testbench like $anyseq.
+SBY 20:55:40 [reg_ch0] aig: finished (returncode=0)
+SBY 20:55:40 [reg_ch0] engine_0: starting process "cd reg_ch0; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 33 -v; write_cex -a engine_0/trace.aiw'"
+SBY 20:55:40 [reg_ch0] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 33 -v; write_cex -a engine_0/trace.aiw"
+SBY 20:55:40 [reg_ch0] engine_0: Warning: The last 4 outputs are interpreted as constraints.
+SBY 20:55:40 [reg_ch0] engine_0: Running "bmc3". PI/PO/Reg = 3448/2/2202. And =  59809. Lev =    69. ObjNums = 29548.
+SBY 20:55:40 [reg_ch0] engine_0: Params: FramesMax = 33. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 20:55:40 [reg_ch0] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 5 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.08 sec
+SBY 20:55:40 [reg_ch0] engine_0: 6 + : Var =   74592. Cla =   274355. Conf =      0. Learn =      0.    1 MB  17 MB     0.14 sec
+SBY 20:55:40 [reg_ch0] engine_0: 7 + : Var =   96525. Cla =   358564. Conf =      0. Learn =      0.    1 MB  21 MB     0.16 sec
+SBY 20:55:40 [reg_ch0] engine_0: 8 + : Var =  118460. Cla =   442782. Conf =      0. Learn =      0.    1 MB  29 MB     0.18 sec
+SBY 20:55:40 [reg_ch0] engine_0: 9 + : Var =  140399. Cla =   527019. Conf =      0. Learn =      0.    1 MB  32 MB     0.20 sec
+SBY 20:55:40 [reg_ch0] engine_0: 10 + : Var =  162338. Cla =   611256. Conf =      0. Learn =      0.    1 MB  36 MB     0.23 sec
+SBY 20:55:40 [reg_ch0] engine_0: 11 + : Var =  184277. Cla =   695493. Conf =      0. Learn =      0.    1 MB  39 MB     0.26 sec
+SBY 20:55:40 [reg_ch0] engine_0: 12 + : Var =  206216. Cla =   779730. Conf =      0. Learn =      0.    1 MB  53 MB     0.29 sec
+SBY 20:55:40 [reg_ch0] engine_0: 13 + : Var =  228155. Cla =   863967. Conf =      0. Learn =      0.    2 MB  56 MB     0.32 sec
+SBY 20:55:40 [reg_ch0] engine_0: 14 + : Var =  250094. Cla =   948204. Conf =      0. Learn =      0.    2 MB  59 MB     0.35 sec
+SBY 20:55:40 [reg_ch0] engine_0: 15 + : Var =  272033. Cla =  1032441. Conf =      0. Learn =      0.    2 MB  63 MB     0.39 sec
+SBY 20:55:40 [reg_ch0] engine_0: 16 + : Var =  293972. Cla =  1116678. Conf =      0. Learn =      0.    2 MB  66 MB     0.42 sec
+SBY 20:55:40 [reg_ch0] engine_0: 17 + : Var =  315911. Cla =  1200915. Conf =      0. Learn =      0.    2 MB  69 MB     0.45 sec
+SBY 20:55:40 [reg_ch0] engine_0: 18 + : Var =  337850. Cla =  1285152. Conf =      0. Learn =      0.    2 MB  72 MB     0.48 sec
+SBY 20:55:40 [reg_ch0] engine_0: 19 + : Var =  359789. Cla =  1369389. Conf =      0. Learn =      0.    2 MB  76 MB     0.52 sec
+SBY 20:55:40 [reg_ch0] engine_0: 20 + : Var =  381728. Cla =  1453626. Conf =      0. Learn =      0.    2 MB  79 MB     0.56 sec
+SBY 20:55:40 [reg_ch0] engine_0: 21 + : Var =  403667. Cla =  1537863. Conf =      0. Learn =      0.    2 MB 103 MB     0.60 sec
+SBY 20:55:40 [reg_ch0] engine_0: 22 + : Var =  425606. Cla =  1622100. Conf =      0. Learn =      0.    3 MB 107 MB     0.63 sec
+SBY 20:55:40 [reg_ch0] engine_0: 23 + : Var =  447545. Cla =  1706337. Conf =      0. Learn =      0.    3 MB 110 MB     0.66 sec
+SBY 20:55:40 [reg_ch0] engine_0: 24 + : Var =  469484. Cla =  1790574. Conf =      0. Learn =      0.    3 MB 114 MB     0.70 sec
+SBY 20:55:40 [reg_ch0] engine_0: 25 + : Var =  491423. Cla =  1874811. Conf =      0. Learn =      0.    3 MB 117 MB     0.73 sec
+SBY 20:55:40 [reg_ch0] engine_0: 26 + : Var =  513362. Cla =  1959048. Conf =      0. Learn =      0.    3 MB 120 MB     0.77 sec
+SBY 20:55:40 [reg_ch0] engine_0: 27 + : Var =  535301. Cla =  2043285. Conf =      0. Learn =      0.    3 MB 123 MB     0.80 sec
+SBY 20:55:40 [reg_ch0] engine_0: 28 + : Var =  557240. Cla =  2127522. Conf =      0. Learn =      0.    3 MB 126 MB     0.84 sec
+SBY 20:55:41 [reg_ch0] engine_0: 29 + : Var =  579179. Cla =  2211759. Conf =      0. Learn =      0.    3 MB 130 MB     0.88 sec
+SBY 20:55:41 [reg_ch0] engine_0: 30 + : Var =  601118. Cla =  2295996. Conf =      0. Learn =      0.    3 MB 133 MB     0.92 sec
+SBY 20:55:41 [reg_ch0] engine_0: 31 + : Var =  623057. Cla =  2380233. Conf =      0. Learn =      0.    4 MB 137 MB     0.96 sec
+SBY 20:59:48 [reg_ch0] engine_0: 32 + : Var =  644996. Cla =  2464470. Conf = 456802. Learn =  83344.    4 MB 171 MB   257.91 sec
+SBY 20:59:48 [reg_ch0] engine_0: Runtime:  CNF = 0.7 sec (0.3 %)  UNSAT = 257.1 sec (99.7 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 20:59:48 [reg_ch0] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 39  Vars = 644996  Used = 597012 (92.56 %)
+SBY 20:59:48 [reg_ch0] engine_0: Buffs = 66495. Dups = 0.   Hash hits = 259.  Hash misses = 570782.  UniProps = 0.
+SBY 20:59:48 [reg_ch0] engine_0: No output asserted in 33 frames. Resource limit reached (conf limit 0). Time =   257.96 sec
+SBY 20:59:48 [reg_ch0] engine_0: Counter-example is not available.
+SBY 20:59:48 [reg_ch0] engine_0: finished (returncode=0)
+SBY 20:59:48 [reg_ch0] engine_0: Status returned by engine: PASS
+SBY 20:59:48 [reg_ch0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:05:10 (310)
+SBY 20:59:48 [reg_ch0] summary: Elapsed process time [H:MM:SS (secs)]: 0:04:58 (298)
+SBY 20:59:48 [reg_ch0] summary: engine_0 (abc bmc3) returned PASS
+SBY 20:59:48 [reg_ch0] summary: engine_0 did not produce any traces
+SBY 20:59:48 [reg_ch0] DONE (PASS, rc=0)

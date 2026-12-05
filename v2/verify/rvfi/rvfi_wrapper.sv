@@ -1,5 +1,5 @@
 // E20: riscv-formal wrapper for the Fault-V 2.0 CPU (rtl/v1_zmmul_p, multi-cycle RV32I + Zmmul).
-// The core is fault_v_cpu_tap: a generated copy of the frozen fault_v_cpu with read-only tap outputs,
+// The core is fault_v_cpu_tap (read as the flat netlist fv2_cpu_tap_flat.v, see elab_tap.ys): a generated copy of the frozen fault_v_cpu with read-only tap outputs,
 // proven equivalent on all original outputs by equiv_check.ys (negative control: equiv_check_mut.ys).
 //
 // RVFI is emitted one cycle after the core's retire pulse (instr_done), so rvfi_pc_wdata can be read
@@ -15,7 +15,6 @@ module rvfi_wrapper (
     input reset,
     `RVFI_OUTPUTS
 );
-    import fault_v_pkg::*;
     (* keep *) `rvformal_rand_reg        imem_req_ready, imem_rsp_valid, imem_rsp_err;
     (* keep *) `rvformal_rand_reg [31:0] imem_rsp_data;
     (* keep *) `rvformal_rand_reg        dmem_req_ready, dmem_rsp_valid, dmem_rsp_err;
@@ -24,14 +23,14 @@ module rvfi_wrapper (
     wire imem_req_valid, imem_rsp_ready, dmem_req_valid, dmem_req_write, dmem_rsp_ready, halted;
     wire [31:0] imem_req_addr, dmem_req_addr, dmem_req_wdata, fault_pc, fault_addr, pc;
     wire [3:0] dmem_req_wstrb;
-    halt_cause_t halt_cause;
-    cpu_state_t state;
+    wire [3:0] halt_cause;
+    wire [4:0] state;
     wire retire_valid, retire_rd_we;
     wire [31:0] retire_pc, retire_instruction, retire_rd_data;
     wire [4:0] retire_rd_addr;
     wire [31:0] tap_a_reg, tap_b_reg, tap_aluout;
-    mem_size_t tap_mem_size;
-    instr_class_t tap_instr_class;
+    wire [1:0] tap_mem_size;   // fault_v_pkg::mem_size_t: BYTE=0 HALF=1 WORD=2
+    wire [3:0] tap_instr_class; // fault_v_pkg::instr_class_t: LOAD=2 STORE=3
 
     fault_v_cpu_tap uut (
         .clk(clock), .rst(reset),
@@ -74,13 +73,13 @@ module rvfi_wrapper (
     wire uses_rs2 = opc == 7'b0110011 || opc == 7'b0100011 || opc == 7'b1100011;
     wire [4:0] rs1_a = uses_rs1 ? retire_instruction[19:15] : 5'd0;
     wire [4:0] rs2_a = uses_rs2 ? retire_instruction[24:20] : 5'd0;
-    wire is_load  = tap_instr_class == IC_LOAD;
-    wire is_store = tap_instr_class == IC_STORE;
+    wire is_load  = tap_instr_class == 4'd2;
+    wire is_store = tap_instr_class == 4'd3;
     reg [3:0] lmask;
     always @* begin
         case (tap_mem_size)
-            MEM_BYTE: lmask = 4'b0001 << tap_aluout[1:0];
-            MEM_HALF: lmask = 4'b0011 << tap_aluout[1:0];
+            2'd0: lmask = 4'b0001 << tap_aluout[1:0];
+            2'd1: lmask = 4'b0011 << tap_aluout[1:0];
             default:  lmask = 4'b1111;
         endcase
     end

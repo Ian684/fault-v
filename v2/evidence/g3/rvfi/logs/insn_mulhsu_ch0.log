@@ -1,0 +1,51 @@
+SBY 18:52:39 [insn_mulhsu_ch0] Removing directory '/rf/cores/fv2/checks/insn_mulhsu_ch0'.
+SBY 18:52:39 [insn_mulhsu_ch0] Writing '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/defines.sv'.
+SBY 18:52:39 [insn_mulhsu_ch0] Writing '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/insn_mulhsu_ch0.sv'.
+SBY 18:52:39 [insn_mulhsu_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_macros.vh' to '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/rvfi_macros.vh'.
+SBY 18:52:39 [insn_mulhsu_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_channel.sv' to '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/rvfi_channel.sv'.
+SBY 18:52:39 [insn_mulhsu_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_testbench.sv' to '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/rvfi_testbench.sv'.
+SBY 18:52:39 [insn_mulhsu_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_insn_check.sv' to '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/rvfi_insn_check.sv'.
+SBY 18:52:39 [insn_mulhsu_ch0] Copy '/rf/cores/fv2/../../insns/insn_mulhsu.v' to '/rf/cores/fv2/checks/insn_mulhsu_ch0/src/insn_mulhsu.v'.
+SBY 18:52:39 [insn_mulhsu_ch0] engine_0: abc bmc3
+SBY 18:52:39 [insn_mulhsu_ch0] base: starting process "cd insn_mulhsu_ch0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:52:39 [insn_mulhsu_ch0] base: Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+SBY 18:52:39 [insn_mulhsu_ch0] base: Warning: Replacing memory \u_custom.product with list of registers. See /rf/cores/fv2/../../cores/fv2/fv2_cpu_tap_flat.v:1761
+SBY 18:52:52 [insn_mulhsu_ch0] base: finished (returncode=0)
+SBY 18:52:52 [insn_mulhsu_ch0] prep: starting process "cd insn_mulhsu_ch0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:52:52 [insn_mulhsu_ch0] prep: finished (returncode=0)
+SBY 18:52:52 [insn_mulhsu_ch0] aig: starting process "cd insn_mulhsu_ch0/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:53:30 [insn_mulhsu_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\reset like $anyseq.
+SBY 18:53:30 [insn_mulhsu_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\clock like $anyseq.
+SBY 18:53:30 [insn_mulhsu_ch0] aig: Warning: Treating a total of 2 undriven bits in rvfi_testbench like $anyseq.
+SBY 18:53:31 [insn_mulhsu_ch0] aig: finished (returncode=0)
+SBY 18:53:31 [insn_mulhsu_ch0] engine_0: starting process "cd insn_mulhsu_ch0; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: Running "bmc3". PI/PO/Reg = 3583/33/2240. And =  71052. Lev =    70. ObjNums = 34479.
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: Params: FramesMax = 25. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.12 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.12 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.12 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.12 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.12 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 5 + : Var =   67378. Cla =   247602. Conf =      0. Learn =      0.    1 MB  16 MB     0.18 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 6 + : Var =   94003. Cla =   351137. Conf =      0. Learn =      0.    1 MB  20 MB     0.22 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 7 + : Var =  120631. Cla =   454686. Conf =      0. Learn =      0.    1 MB  29 MB     0.25 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 8 + : Var =  147261. Cla =   558244. Conf =      0. Learn =      0.    1 MB  33 MB     0.29 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 9 + : Var =  173895. Cla =   661821. Conf =      0. Learn =      0.    1 MB  37 MB     0.31 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 10 + : Var =  200529. Cla =   765398. Conf =      0. Learn =      0.    1 MB  53 MB     0.36 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 11 + : Var =  227163. Cla =   868975. Conf =      0. Learn =      0.    2 MB  56 MB     0.40 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 12 + : Var =  253797. Cla =   972552. Conf =      0. Learn =      0.    2 MB  60 MB     0.45 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 13 + : Var =  280431. Cla =  1076129. Conf =      0. Learn =      0.    2 MB  65 MB     0.50 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 14 + : Var =  307065. Cla =  1179706. Conf =      0. Learn =      0.    2 MB  69 MB     0.55 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 15 + : Var =  333699. Cla =  1283283. Conf =      0. Learn =      0.    2 MB  72 MB     0.61 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 16 + : Var =  360333. Cla =  1386860. Conf =      0. Learn =      0.    2 MB  76 MB     0.67 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 17 + : Var =  386967. Cla =  1490437. Conf =      0. Learn =      0.    2 MB  80 MB     0.73 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 18 + : Var =  413601. Cla =  1594014. Conf =      0. Learn =      0.    2 MB 105 MB     0.79 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 19 + : Var =  440235. Cla =  1697591. Conf =      0. Learn =      0.    3 MB 110 MB     0.85 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 20 + : Var =  466869. Cla =  1801168. Conf =      0. Learn =      0.    3 MB 114 MB     0.91 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 21 + : Var =  493503. Cla =  1904745. Conf =      0. Learn =      0.    3 MB 118 MB     0.96 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 22 + : Var =  520137. Cla =  2008322. Conf =      0. Learn =      0.    3 MB 121 MB     1.01 sec
+SBY 18:53:32 [insn_mulhsu_ch0] engine_0: 23 + : Var =  546771. Cla =  2111899. Conf =      0. Learn =      0.    3 MB 125 MB     1.07 sec
+SBY ---- Keyboard interrupt or external termination signal ----
+SBY 20:48:36 [insn_mulhsu_ch0] engine_0: terminating process

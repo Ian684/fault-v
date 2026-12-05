@@ -1,0 +1,40 @@
+[options]
+mode cover
+expect pass,fail
+append 0
+depth 33
+
+[engines]
+abc bmc3
+
+[script]
+read -sv cover.sv /rf/cores/fv2/../../cores/fv2/rvfi_wrapper.sv /rf/cores/fv2/../../cores/fv2/fv2_cpu_tap_flat.v
+prep -flatten -nordff -top rvfi_testbench
+chformal -early
+
+[files]
+/rf/cores/fv2/../../checks/rvfi_macros.vh
+/rf/cores/fv2/../../checks/rvfi_channel.sv
+/rf/cores/fv2/../../checks/rvfi_testbench.sv
+/rf/cores/fv2/../../checks/rvfi_cover_check.sv
+
+[file defines.sv]
+`define RISCV_FORMAL
+`define RISCV_FORMAL_NRET 1
+`define RISCV_FORMAL_XLEN 32
+`define RISCV_FORMAL_ILEN 32
+`define RISCV_FORMAL_CHECKER rvfi_cover_check
+`define RISCV_FORMAL_RESET_CYCLES 1
+`define RISCV_FORMAL_CHECK_CYCLE 32
+`define RISCV_FORMAL_ALIGNED_MEM
+`include "rvfi_macros.vh"
+
+[file cover.sv]
+`include "defines.sv"
+`include "rvfi_channel.sv"
+`include "rvfi_testbench.sv"
+`include "rvfi_cover_check.sv"
+
+[file cover_stmts.vh]
+always @* if (!reset) cover (channel[0].cnt_insns == 2);
+

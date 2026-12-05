@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 24
+
+[engines]
+abc bmc3
+
+[script]
+read -sv -I /rf/checks reach.sv rvfi_wrapper.sv fv2_cpu_tap_flat.v
+chparam -set K 19 reach
+prep -flatten -nordff -top reach
+
+[files]
+/rf/checks/rvfi_macros.vh
+/rf/cores/fv2/rvfi_wrapper.sv
+/rf/cores/fv2/fv2_cpu_tap_flat.v
+/rf/cores/fv2/reach/reach.sv

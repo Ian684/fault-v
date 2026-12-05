@@ -1,0 +1,7 @@
+# Mutant: ADD gets an extra carry when a[3]&b[3].
+# Elaborates the tap copy (SystemVerilog packages/enums) with slang into flat plain Verilog for riscv-formal.
+plugin -i slang
+read_slang /v2/rtl/v1_zmmul_p/fault_v_pkg.sv /v2/verify/rvfi/mutants/alu_add_carry.sv /v2/rtl/v1_zmmul_p/branch_compare.sv /v2/rtl/v1_zmmul_p/control_fsm.sv /v2/rtl/v1_zmmul_p/custom_exec.sv /v2/rtl/v1_zmmul_p/decoder.sv /v2/rtl/v1_zmmul_p/imm_gen.sv /v2/rtl/v1_zmmul_p/load_extract.sv /v2/rtl/v1_zmmul_p/pc_reg.sv /v2/rtl/v1_zmmul_p/regfile.sv /v2/rtl/v1_zmmul_p/store_align.sv /v2/verify/rvfi/fault_v_cpu_tap.sv --top fault_v_cpu_tap
+proc; flatten; opt_clean
+hierarchy -top fault_v_cpu_tap
+write_verilog -noattr /v2/verify/rvfi/build/fv2_mut_alu.v

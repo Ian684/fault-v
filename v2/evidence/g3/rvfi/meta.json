@@ -1,0 +1,10 @@
+{"evidence_id":"EV-G3-RVFI","class":"FORMAL_BOUNDED (BMC, abc bmc3, depth 24-32 cycles)","date_utc":"2026-12-05T21:15:08Z","commit":"2c21812d348536baf5d319c6ec39755a9c9ae71b","dirty":true,
+ "command":"wsl -d Ubuntu-D -- bash v2/verify/rvfi/run_rvfi.sh ; run_mutants.sh ; run_reach.sh ; collect_evidence.sh",
+ "tools":"riscv-formal c992aa61fdfe0846c5ed90324c596202a1c69b76 (YosysHQ); yosys 0.62 + slang + sby + yosys-abc from LibreLane image sha256:02d50f25...",
+ "dut":"fault_v_cpu_tap = frozen rtl/v1_zmmul_p/fault_v_cpu.sv (sha 1cf6acfb...) + taps; equivalence EV-G3-RVFI-EQUIV",
+ "result":{"pass":42,"inconclusive_timeout_7200s":["insn_mul_ch0","insn_mulh_ch0","insn_mulhsu_ch0","insn_mulhu_ch0"],
+   "not_applicable":{"cover":"abc has no cover mode; replaced by reach/ (21/21 reachable, frames 7-14 <= insn depth 24)"},
+   "filtered":["insn_div/divu/rem/remu (not in Zmmul)","ill, liveness, hang, csr* (traps halt; no CSRs)"],
+   "negative_controls":{"fv2_mut_alu (ADD extra carry)":"insn_add, insn_addi: engine FAIL","fv2_mut_pc8 (PC+8)":"insn_add: engine FAIL; pc_fwd PASS (mutant is self-consistent, expected)"}},
+ "note":"rc=16 ERROR on FAIL results = abc found the counterexample but aigsmt replay needs an SMT solver (none in image); engine verdict is FAIL",
+ "mul_equivalent_evidence":"EV-G4-CPU evidence/g4/isa/isa_diff_zmmul_p.json: 1,226 MUL-family retirements vs independent ISS, 0 mismatches; mutant isa_diff_mut_mulh_sb detected"}

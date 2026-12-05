@@ -150,7 +150,8 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 
 | ID | Class | Artifacts |
 |---|---|---|
-| EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha 1cf6acfb…): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal checks not yet run (framework not downloaded). |
+| EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha 1cf6acfb…): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal results: EV-G3-RVFI. |
+| EV-G3-RVFI | FORMAL_BOUNDED (BMC depth 24-32, abc bmc3) | `evidence/g3/rvfi/` — riscv-formal c992aa61: 42 PASS, MUL x4 inconclusive (timeout; see EV-G4-CPU SIM), reach 21/21, mutants `mutants/`, `meta.json`, `SHA256SUMS` |
 
 ## E04 full-text pass 2 (2026-12-06)
 

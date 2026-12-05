@@ -1,0 +1,73 @@
+SBY 18:41:29 [insn_add_ch0] Removing directory '/rf/cores/fv2_mut_alu/checks/insn_add_ch0'.
+SBY 18:41:29 [insn_add_ch0] Writing '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/defines.sv'.
+SBY 18:41:29 [insn_add_ch0] Writing '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/insn_add_ch0.sv'.
+SBY 18:41:29 [insn_add_ch0] Copy '/rf/cores/fv2_mut_alu/../../checks/rvfi_macros.vh' to '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/rvfi_macros.vh'.
+SBY 18:41:29 [insn_add_ch0] Copy '/rf/cores/fv2_mut_alu/../../checks/rvfi_channel.sv' to '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/rvfi_channel.sv'.
+SBY 18:41:29 [insn_add_ch0] Copy '/rf/cores/fv2_mut_alu/../../checks/rvfi_testbench.sv' to '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/rvfi_testbench.sv'.
+SBY 18:41:29 [insn_add_ch0] Copy '/rf/cores/fv2_mut_alu/../../checks/rvfi_insn_check.sv' to '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/rvfi_insn_check.sv'.
+SBY 18:41:29 [insn_add_ch0] Copy '/rf/cores/fv2_mut_alu/../../insns/insn_add.v' to '/rf/cores/fv2_mut_alu/checks/insn_add_ch0/src/insn_add.v'.
+SBY 18:41:29 [insn_add_ch0] engine_0: abc bmc3
+SBY 18:41:29 [insn_add_ch0] base: starting process "cd insn_add_ch0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:41:29 [insn_add_ch0] base: Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+SBY 18:41:29 [insn_add_ch0] base: Warning: Replacing memory \u_custom.product with list of registers. See /rf/cores/fv2_mut_alu/../../cores/fv2_mut_alu/fv2_cpu_tap_flat.v:1763
+SBY 18:41:41 [insn_add_ch0] base: finished (returncode=0)
+SBY 18:41:41 [insn_add_ch0] prep: starting process "cd insn_add_ch0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:41:42 [insn_add_ch0] prep: finished (returncode=0)
+SBY 18:41:42 [insn_add_ch0] aig: starting process "cd insn_add_ch0/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:42:23 [insn_add_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\reset like $anyseq.
+SBY 18:42:23 [insn_add_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\clock like $anyseq.
+SBY 18:42:23 [insn_add_ch0] aig: Warning: Treating a total of 2 undriven bits in rvfi_testbench like $anyseq.
+SBY 18:42:24 [insn_add_ch0] aig: finished (returncode=0)
+SBY 18:42:24 [insn_add_ch0] engine_0: starting process "cd insn_add_ch0; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:42:24 [insn_add_ch0] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:42:24 [insn_add_ch0] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 18:42:24 [insn_add_ch0] engine_0: Running "bmc3". PI/PO/Reg = 3583/33/2240. And =  60817. Lev =    69. ObjNums = 30360.
+SBY 18:42:24 [insn_add_ch0] engine_0: Params: FramesMax = 25. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:42:24 [insn_add_ch0] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.09 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 5 + : Var =   63479. Cla =   230241. Conf =      0. Learn =      0.    1 MB  16 MB     0.13 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 6 + : Var =   85962. Cla =   315995. Conf =      0. Learn =      0.    1 MB  19 MB     0.15 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 7 + : Var =  108448. Cla =   401763. Conf =      0. Learn =      0.    1 MB  27 MB     0.17 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 8 + : Var =  130936. Cla =   487540. Conf =      0. Learn =      0.    1 MB  31 MB     0.19 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 9 + : Var =  153428. Cla =   573336. Conf =      0. Learn =      0.    1 MB  34 MB     0.21 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 10 + : Var =  175920. Cla =   659132. Conf =      0. Learn =      0.    1 MB  38 MB     0.23 sec
+SBY 18:42:24 [insn_add_ch0] engine_0: 11 + : Var =  198412. Cla =   744928. Conf =      0. Learn =      0.    1 MB  41 MB     0.26 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 12 + : Var =  220904. Cla =   830724. Conf =      0. Learn =      0.    2 MB  55 MB     0.30 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 13 + : Var =  243396. Cla =   916520. Conf =      0. Learn =      0.    2 MB  58 MB     0.33 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 14 + : Var =  265888. Cla =  1002316. Conf =      0. Learn =      0.    2 MB  62 MB     0.36 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 15 + : Var =  288380. Cla =  1088112. Conf =      0. Learn =      0.    2 MB  65 MB     0.40 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 16 + : Var =  310872. Cla =  1173908. Conf =      0. Learn =      0.    2 MB  68 MB     0.44 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 17 + : Var =  333364. Cla =  1259704. Conf =      0. Learn =      0.    2 MB  71 MB     0.49 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 18 + : Var =  355856. Cla =  1345500. Conf =      0. Learn =      0.    2 MB  75 MB     0.53 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 19 + : Var =  378348. Cla =  1431296. Conf =      0. Learn =      0.    2 MB  78 MB     0.59 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 20 + : Var =  400840. Cla =  1517092. Conf =      0. Learn =      0.    2 MB 102 MB     0.65 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 21 + : Var =  423332. Cla =  1602888. Conf =      0. Learn =      0.    3 MB 106 MB     0.70 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 22 + : Var =  445824. Cla =  1688684. Conf =      0. Learn =      0.    3 MB 110 MB     0.75 sec
+SBY 18:42:25 [insn_add_ch0] engine_0: 23 + : Var =  468316. Cla =  1774480. Conf =      0. Learn =      0.    3 MB 113 MB     0.80 sec
+SBY 18:42:34 [insn_add_ch0] engine_0: 24 + : Var =  489985. Cla =  1857587. Conf =  13659. Learn =  11710.    3 MB 125 MB    10.58 sec
+SBY 18:42:34 [insn_add_ch0] engine_0: Runtime:  CNF = 0.5 sec (4.3 %)  UNSAT = 1.2 sec (11.3 %)  SAT = 8.8 sec (83.4 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 18:42:34 [insn_add_ch0] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 1  Vars = 489985  Used = 489985 (100.00 %)
+SBY 18:42:34 [insn_add_ch0] engine_0: Buffs = 51327. Dups = 0.   Hash hits = 612.  Hash misses = 432921.  UniProps = 0.
+SBY 18:42:34 [insn_add_ch0] engine_0: Output 9 of miter "model/design_aiger" was asserted in frame 24. Time =    10.62 sec
+SBY 18:42:34 [insn_add_ch0] engine_0: finished (returncode=0)
+SBY 18:42:34 [insn_add_ch0] engine_0: Status returned by engine: FAIL
+SBY 18:42:34 [insn_add_ch0] smt2: starting process "cd insn_add_ch0/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 18:42:34 [insn_add_ch0] engine_0: starting process "cd insn_add_ch0; yosys-witness aiw2yw engine_0/trace.aiw model/design_aiger.ywa engine_0/trace_aiw.yw"
+SBY 18:42:34 [insn_add_ch0] engine_0: Converting AIGER witness trace 'engine_0/trace.aiw' to Yosys witness trace 'engine_0/trace_aiw.yw'...
+SBY 18:42:34 [insn_add_ch0] engine_0: Using Yosys witness AIGER map file 'model/design_aiger.ywa'
+SBY 18:42:34 [insn_add_ch0] engine_0: Converted 25 time steps.
+SBY 18:42:34 [insn_add_ch0] engine_0: finished (returncode=0)
+SBY 18:42:34 [insn_add_ch0] smt2: finished (returncode=0)
+SBY 18:42:34 [insn_add_ch0] engine_0: starting process "cd insn_add_ch0; yosys-smtbmc -s yices --noprogress --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc --yw engine_0/trace_aiw.yw model/design_smt2.smt2"
+SBY 18:42:34 [insn_add_ch0] engine_0: ##   0:00:00  Solver: yices
+SBY 18:42:34 [insn_add_ch0] engine_0: ##   0:00:00  SMT Solver 'yices-smt2' not found in path.
+SBY 18:42:34 [insn_add_ch0] engine_0: finished (returncode=1)
+SBY 18:42:34 [insn_add_ch0] ERROR: engine_0: Could not determine aigsmt status.
+SBY 18:42:34 [insn_add_ch0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:07 (67)
+SBY 18:42:34 [insn_add_ch0] summary: Elapsed process time [H:MM:SS (secs)]: 0:01:05 (65)
+SBY 18:42:34 [insn_add_ch0] summary: engine_0 (abc bmc3) returned FAIL
+SBY 18:42:34 [insn_add_ch0] summary: engine_0 did not produce any traces
+SBY 18:42:34 [insn_add_ch0] DONE (ERROR, rc=16)

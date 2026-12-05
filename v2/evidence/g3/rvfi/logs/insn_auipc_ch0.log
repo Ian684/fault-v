@@ -1,0 +1,62 @@
+SBY 18:46:24 [insn_auipc_ch0] Removing directory '/rf/cores/fv2/checks/insn_auipc_ch0'.
+SBY 18:46:24 [insn_auipc_ch0] Writing '/rf/cores/fv2/checks/insn_auipc_ch0/src/defines.sv'.
+SBY 18:46:24 [insn_auipc_ch0] Writing '/rf/cores/fv2/checks/insn_auipc_ch0/src/insn_auipc_ch0.sv'.
+SBY 18:46:24 [insn_auipc_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_macros.vh' to '/rf/cores/fv2/checks/insn_auipc_ch0/src/rvfi_macros.vh'.
+SBY 18:46:24 [insn_auipc_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_channel.sv' to '/rf/cores/fv2/checks/insn_auipc_ch0/src/rvfi_channel.sv'.
+SBY 18:46:24 [insn_auipc_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_testbench.sv' to '/rf/cores/fv2/checks/insn_auipc_ch0/src/rvfi_testbench.sv'.
+SBY 18:46:24 [insn_auipc_ch0] Copy '/rf/cores/fv2/../../checks/rvfi_insn_check.sv' to '/rf/cores/fv2/checks/insn_auipc_ch0/src/rvfi_insn_check.sv'.
+SBY 18:46:24 [insn_auipc_ch0] Copy '/rf/cores/fv2/../../insns/insn_auipc.v' to '/rf/cores/fv2/checks/insn_auipc_ch0/src/insn_auipc.v'.
+SBY 18:46:24 [insn_auipc_ch0] engine_0: abc bmc3
+SBY 18:46:24 [insn_auipc_ch0] base: starting process "cd insn_auipc_ch0/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:46:24 [insn_auipc_ch0] base: Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+SBY 18:46:24 [insn_auipc_ch0] base: Warning: Replacing memory \u_custom.product with list of registers. See /rf/cores/fv2/../../cores/fv2/fv2_cpu_tap_flat.v:1761
+SBY 18:46:37 [insn_auipc_ch0] base: finished (returncode=0)
+SBY 18:46:37 [insn_auipc_ch0] prep: starting process "cd insn_auipc_ch0/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:46:38 [insn_auipc_ch0] prep: finished (returncode=0)
+SBY 18:46:38 [insn_auipc_ch0] aig: starting process "cd insn_auipc_ch0/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:47:23 [insn_auipc_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\reset like $anyseq.
+SBY 18:47:23 [insn_auipc_ch0] aig: Warning: Treating undriven bit rvfi_testbench.\clock like $anyseq.
+SBY 18:47:23 [insn_auipc_ch0] aig: Warning: Treating a total of 2 undriven bits in rvfi_testbench like $anyseq.
+SBY 18:47:25 [insn_auipc_ch0] aig: finished (returncode=0)
+SBY 18:47:25 [insn_auipc_ch0] engine_0: starting process "cd insn_auipc_ch0; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:47:25 [insn_auipc_ch0] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 25 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:47:25 [insn_auipc_ch0] engine_0: Warning: The last 3 outputs are interpreted as constraints.
+SBY 18:47:25 [insn_auipc_ch0] engine_0: Running "bmc3". PI/PO/Reg = 3583/33/2240. And =  60565. Lev =    69. ObjNums = 30163.
+SBY 18:47:25 [insn_auipc_ch0] engine_0: Params: FramesMax = 25. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    1 MB   4 MB     0.09 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 5 + : Var =   63089. Cla =   229233. Conf =      0. Learn =      0.    1 MB  16 MB     0.15 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 6 + : Var =   85400. Cla =   314421. Conf =      0. Learn =      0.    1 MB  19 MB     0.17 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 7 + : Var =  107714. Cla =   399623. Conf =      0. Learn =      0.    1 MB  27 MB     0.20 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 8 + : Var =  130030. Cla =   484834. Conf =      0. Learn =      0.    1 MB  31 MB     0.22 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 9 + : Var =  152350. Cla =   570064. Conf =      0. Learn =      0.    1 MB  34 MB     0.24 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 10 + : Var =  174670. Cla =   655294. Conf =      0. Learn =      0.    1 MB  38 MB     0.27 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 11 + : Var =  196990. Cla =   740524. Conf =      0. Learn =      0.    1 MB  41 MB     0.31 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 12 + : Var =  219310. Cla =   825754. Conf =      0. Learn =      0.    1 MB  55 MB     0.34 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 13 + : Var =  241630. Cla =   910984. Conf =      0. Learn =      0.    2 MB  57 MB     0.37 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 14 + : Var =  263950. Cla =   996214. Conf =      0. Learn =      0.    2 MB  61 MB     0.40 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 15 + : Var =  286270. Cla =  1081444. Conf =      0. Learn =      0.    2 MB  65 MB     0.44 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 16 + : Var =  308590. Cla =  1166674. Conf =      0. Learn =      0.    2 MB  68 MB     0.47 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 17 + : Var =  330910. Cla =  1251904. Conf =      0. Learn =      0.    2 MB  71 MB     0.51 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 18 + : Var =  353230. Cla =  1337134. Conf =      0. Learn =      0.    2 MB  75 MB     0.56 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 19 + : Var =  375550. Cla =  1422364. Conf =      0. Learn =      0.    2 MB  78 MB     0.61 sec
+SBY 18:47:25 [insn_auipc_ch0] engine_0: 20 + : Var =  397870. Cla =  1507594. Conf =      0. Learn =      0.    2 MB  81 MB     0.65 sec
+SBY 18:47:26 [insn_auipc_ch0] engine_0: 21 + : Var =  420190. Cla =  1592824. Conf =      0. Learn =      0.    3 MB 106 MB     0.70 sec
+SBY 18:47:26 [insn_auipc_ch0] engine_0: 22 + : Var =  442510. Cla =  1678054. Conf =      0. Learn =      0.    3 MB 110 MB     0.74 sec
+SBY 18:47:26 [insn_auipc_ch0] engine_0: 23 + : Var =  464830. Cla =  1763284. Conf =      0. Learn =      0.    3 MB 113 MB     0.77 sec
+SBY 18:47:29 [insn_auipc_ch0] engine_0: 24 + : Var =  487150. Cla =  1848514. Conf =   5592. Learn =   5584.    3 MB 119 MB     3.90 sec
+SBY 18:47:29 [insn_auipc_ch0] engine_0: Runtime:  CNF = 0.5 sec (13.1 %)  UNSAT = 3.3 sec (84.2 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 18:47:29 [insn_auipc_ch0] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 487150  Used = 445596 (91.47 %)
+SBY 18:47:29 [insn_auipc_ch0] engine_0: Buffs = 51463. Dups = 0.   Hash hits = 175.  Hash misses = 429781.  UniProps = 0.
+SBY 18:47:29 [insn_auipc_ch0] engine_0: No output asserted in 25 frames. Resource limit reached (conf limit 0). Time =     3.94 sec
+SBY 18:47:29 [insn_auipc_ch0] engine_0: Counter-example is not available.
+SBY 18:47:29 [insn_auipc_ch0] engine_0: finished (returncode=0)
+SBY 18:47:29 [insn_auipc_ch0] engine_0: Status returned by engine: PASS
+SBY 18:47:29 [insn_auipc_ch0] summary: Elapsed clock time [H:MM:SS (secs)]: 0:01:06 (66)
+SBY 18:47:29 [insn_auipc_ch0] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:58 (58)
+SBY 18:47:29 [insn_auipc_ch0] summary: engine_0 (abc bmc3) returned PASS
+SBY 18:47:29 [insn_auipc_ch0] summary: engine_0 did not produce any traces
+SBY 18:47:29 [insn_auipc_ch0] DONE (PASS, rc=0)
