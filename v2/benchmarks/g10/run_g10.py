@@ -80,6 +80,9 @@ def main():
     opt = {a.split("=")[0][2:]: a.split("=", 1)[1] for a in sys.argv[7:] if "=" in a}
     model = json.load(open(mpath))
     flags, params, mode = config(cfg, model)
+    ep = int(opt["epoch-at"]) if "epoch-at" in opt else None        # gate: stream restart (EPOCH) at hop ep
+    if ep is not None and not opt.get("negctl-no-fw-epoch"):     # negative control: oracle restarts, firmware does not
+        flags += f" -DEPOCH_AT={ep}"
     name = f"g10_{cfg}_{os.path.splitext(os.path.basename(mpath))[0]}_{hop}_{opt.get('unit', 'u')}"
     rp = ",".join(f"{k}:{v}" for k, v in params.items())
     r = subprocess.run([sys.executable, os.path.join(SOC, "run_soc.py"), name, mpath, str(hop), spath, str(nh),
@@ -129,8 +132,11 @@ def main():
         tail = outs[i + 3 + K + cert:i + fw]
         if hw >> 24 != 0xF2 or tail[0][1] >> 24 != 0xF4:
             errors.append(f"bad frame at word {i}"); break
-        t_end = h * hop + hop - 1
-        ref = oracle.window(x[:t_end + 1], t_end)
+        if ep is not None and h >= ep:                              # the stream restarted at hop ep
+            xs, t_end = x[ep * hop:], (h - ep) * hop + hop - 1
+        else:
+            xs, t_end = x, h * hop + hop - 1
+        ref = oracle.window(xs[:t_end + 1], t_end)
         certified = bool(cert and not (st3 >> 6) & 1)
         if certified:                                               # class-only: no logits, class must be exact
             ok = cls == ref["cls"] and all(w == 0x80000000 for _, w in outs[i + 2:i + 2 + K]) and (st3 >> 2) & 1 == 1
@@ -148,7 +154,7 @@ def main():
     exact = len(hops) == nh and all(hh["ok"] for hh in hops)
     status = "TIMEOUT" if "TIMEOUT" in txt else ("ERROR" if errors else ("OK" if exact else "MISMATCH"))
     rec = dict(config=cfg, model=os.path.relpath(mpath, V2).replace("\\", "/"), hop=hop, unit=opt.get("unit", "u"),
-               status=status, exact=exact, hops_checked=len(hops), hops_ok=sum(hh["ok"] for hh in hops),
+               status=status, exact=exact, epoch_at=ep, hops_checked=len(hops), hops_ok=sum(hh["ok"] for hh in hops),
                l2=l2, l3=l3, l0=l0, jobs=jobs, cls=[hh["cls"] for hh in hops],
                certified=[hh["certified"] for hh in hops] if cert else None,
                cert_steps=[hh["steps"] for hh in hops] if cert else None, fw_flags=flags, rtl_params=params,

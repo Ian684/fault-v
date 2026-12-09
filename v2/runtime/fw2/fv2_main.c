@@ -10,6 +10,8 @@
    -DB6_DENSE   B6 full-window dense recompute: every hop EPOCH, then B6_NCH chunks of S samples (the window plus the
                 receptive-field margin, fewer at stream start) are read from the FIFO (the host resends the window:
                 the SRAM cannot keep 8 K samples of history) and pushed through the same rings and engine.
+   -DEPOCH_AT=n G10 exactness gate: at hop n the stream restarts (EPOCH, time 0); the outputs after it must equal the
+                oracle on the stream that starts at hop n (B6 starts every hop from an epoch anyway).
    -DCERT_HEAD  B8/B9 (ADR-0026): needs fv2c --cert and a CERT_EN=1 SoC. The tables go through the cert port at boot; the
                 flat FC1 is a CERT entry in class-only mode (the sequencer runs FC2 itself when nothing certifies). A
                 certified hop outputs K words 0x80000000 instead of logits and the certified class; after the class
@@ -118,6 +120,13 @@ static void cert_tables(void) {
         certw(1, k, 0, b2[k]);
         for (u32 j = 0; j < FV2_H; j++) certw(0, k, j, w2[k * FV2_H + j]);
     }
+    /* the unit has CK = 10 class rows (fv2_seq default). Rows of classes the model does not have get base -2^22 and
+       coef 0: their interval [-2^22, -2^22] lies below every real logit (|logit| <= 2.62M, E08), so they can never be
+       certified and never stop a real class from being certified unless its own bound already reaches -2^22. */
+    for (u32 k = FV2_K; k < 10u; k++) {
+        certw(1, k, 0, -(1 << 22));
+        for (u32 j = 0; j < FV2_H; j++) certw(0, k, j, 0);
+    }
 #endif
     for (u32 j = 0; j < FV2_H; j++) {
         certw(3, j, 0, b1[j]);
@@ -146,6 +155,15 @@ int main(void) {
     volatile int *logits = (volatile int *)FV2_LBUF;
     u32 t = 0, s0 = 0, hop = 0;
     for (;;) {
+#if defined(EPOCH_AT) && !defined(B6_DENSE)
+        if (hop == EPOCH_AT) {                                  /* G10 gate: the stream restarts here (new epoch) */
+            cmd(OP_EPOCH, 0, 0);
+            t = 0; s0 = 0;
+#if FV2_GAP && defined(FAST_GAP)
+            for (u32 c = 0; c < FV2_C; c++) fsum[c] = 0;
+#endif
+        }
+#endif
 #ifdef B6_DENSE
         {
             u32 N = (hop + 1u) * (FV2_HOP / FV2_S), nch = N < B6_NCH ? N : B6_NCH, tl = 0;

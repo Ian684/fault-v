@@ -45,6 +45,19 @@ int main(void) {
     volatile int *logits = (volatile int *)FV2_LBUF;
     u32 p = FV2_T, hop = 0;                                     /* head frames [p-T, p) are the window (zeros at start) */
     for (;;) {
+#ifdef EPOCH_AT
+        if (hop == EPOCH_AT) {                                  /* G10 gate: the stream restarts here */
+            for (u32 l = 0; l < B7_NBUF; l++) {
+                volatile u32 *b = (volatile u32 *)b7_buf_base[l];
+                for (u32 i = 0; i < (u32)b7_keep_words[l] + b7_new_words[l]; i++) b[i] = 0;
+            }
+            for (u32 i = 0; i < FV2_T * FW; i++) head[i] = 0;
+            p = FV2_T;
+#if FV2_GAP
+            for (u32 c = 0; c < FV2_C; c++) fsum[c] = 0;
+#endif
+        }
+#endif
         /* move the newest keep frames of every conv-input buffer to its front (buffer 0 first: the input lands after) */
         for (u32 l = 0; l < B7_NBUF; l++) {
             volatile u32 *b = (volatile u32 *)b7_buf_base[l];
