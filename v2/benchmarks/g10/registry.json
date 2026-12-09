@@ -1,0 +1,283 @@
+{
+ "adr": "ADR-0024",
+ "registered_utc": "2026-12-09",
+ "frozen": false,
+ "spec_sha256": "8ddd45f466e81eec837cb758fd3cc5147a71867786420cb7050b993321dfe4a5",
+ "analysis": {
+  "path": "benchmarks/g10/analyze.py",
+  "sha256": "19b01477c2eb9f07da9100211207d2bd4276ab6fff09745be87f4a3ef4be381a"
+ },
+ "primary": {
+  "model": "kws10_primary_flat",
+  "hop": 256,
+  "metric": "l2"
+ },
+ "units_rule": "speech: test speakers 0..29 in data.streams('test') order (index -> speaker id recorded at stage 2); paderborn: all 6 test bearings (limited)",
+ "configs": [
+  {
+   "id": "B0",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B1",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B2",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B3",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B4",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B5",
+   "platform": "1.0 SoC / external",
+   "hashes": null
+  },
+  {
+   "id": "B6",
+   "platform": "2.0 SoC",
+   "hashes": null
+  },
+  {
+   "id": "B7",
+   "platform": "2.0 SoC",
+   "hashes": null
+  },
+  {
+   "id": "B8",
+   "platform": "2.0 SoC",
+   "hashes": null
+  },
+  {
+   "id": "B9",
+   "platform": "2.0 SoC",
+   "hashes": null
+  },
+  {
+   "id": "B10",
+   "platform": "2.0 SoC",
+   "hashes": null
+  }
+ ],
+ "workloads": [
+  {
+   "model": "kws10_primary_flat",
+   "hops": [
+    256,
+    512,
+    1024,
+    2048
+   ],
+   "units": [
+    "speech_test_00",
+    "speech_test_01",
+    "speech_test_02",
+    "speech_test_03",
+    "speech_test_04",
+    "speech_test_05",
+    "speech_test_06",
+    "speech_test_07",
+    "speech_test_08",
+    "speech_test_09",
+    "speech_test_10",
+    "speech_test_11",
+    "speech_test_12",
+    "speech_test_13",
+    "speech_test_14",
+    "speech_test_15",
+    "speech_test_16",
+    "speech_test_17",
+    "speech_test_18",
+    "speech_test_19",
+    "speech_test_20",
+    "speech_test_21",
+    "speech_test_22",
+    "speech_test_23",
+    "speech_test_24",
+    "speech_test_25",
+    "speech_test_26",
+    "speech_test_27",
+    "speech_test_28",
+    "speech_test_29"
+   ],
+   "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ]
+  },
+  {
+   "model": "kws10_gap",
+   "hops": [
+    256,
+    512,
+    1024,
+    2048
+   ],
+   "units": [
+    "speech_test_00",
+    "speech_test_01",
+    "speech_test_02",
+    "speech_test_03",
+    "speech_test_04",
+    "speech_test_05",
+    "speech_test_06",
+    "speech_test_07",
+    "speech_test_08",
+    "speech_test_09",
+    "speech_test_10",
+    "speech_test_11",
+    "speech_test_12",
+    "speech_test_13",
+    "speech_test_14",
+    "speech_test_15",
+    "speech_test_16",
+    "speech_test_17",
+    "speech_test_18",
+    "speech_test_19",
+    "speech_test_20",
+    "speech_test_21",
+    "speech_test_22",
+    "speech_test_23",
+    "speech_test_24",
+    "speech_test_25",
+    "speech_test_26",
+    "speech_test_27",
+    "speech_test_28",
+    "speech_test_29"
+   ],
+   "configs": [
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ]
+  },
+  {
+   "model": "pu3_flat",
+   "hops": [
+    32,
+    64,
+    128,
+    256
+   ],
+   "units": [
+    "pu_test_0",
+    "pu_test_1",
+    "pu_test_2",
+    "pu_test_3",
+    "pu_test_4",
+    "pu_test_5"
+   ],
+   "configs": [
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ]
+  },
+  {
+   "model": "pu3_gap",
+   "hops": [
+    32,
+    64,
+    128,
+    256
+   ],
+   "units": [
+    "pu_test_0",
+    "pu_test_1",
+    "pu_test_2",
+    "pu_test_3",
+    "pu_test_4",
+    "pu_test_5"
+   ],
+   "configs": [
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ]
+  }
+ ],
+ "pairs": [
+  [
+   "B6",
+   "B10"
+  ],
+  [
+   "B7",
+   "B10"
+  ],
+  [
+   "B10",
+   "B9"
+  ],
+  [
+   "B6",
+   "B8"
+  ],
+  [
+   "B7",
+   "B9"
+  ],
+  [
+   "B6",
+   "B7"
+  ],
+  [
+   "B1",
+   "B10"
+  ],
+  [
+   "B2",
+   "B10"
+  ],
+  [
+   "B3",
+   "B10"
+  ],
+  [
+   "B4",
+   "B10"
+  ],
+  [
+   "B0",
+   "B10"
+  ]
+ ],
+ "warmup_hops": 3,
+ "bootstrap": {
+  "draws": 2000,
+  "seed": 20261203
+ },
+ "order_seed": 20261209,
+ "thresholds": {
+  "R01": 2.0,
+  "R03": 1.2,
+  "R04_util": 0.8,
+  "R05_mac_reduction": 0.4,
+  "min_claim_diff": 0.05
+ }
+}
