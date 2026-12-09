@@ -24,7 +24,7 @@ import numpy as np
 
 DMEM_WORDS, SCR_WORDS = 4096, 1024
 EPOCH, INPUT, RUN, RELEASE = 0, 1, 2, 3
-K_CONV, K_DRING, K_DBUF = 0, 1, 2
+K_CONV, K_DRING, K_DBUF, K_CERT = 0, 1, 2, 3
 NR, NL = 5, 8
 
 
@@ -78,7 +78,9 @@ class Layout:
                                    f"free scratchpad {4 * (self.regions[1][1] - self.regions[1][0])} B)")
 
 
-def compile_model(model, hop, P=1, W=16, fw_bytes=2048):
+def compile_model(model, hop, P=1, W=16, fw_bytes=2048, cert=None):
+    """cert: None (ABI v1 default) or a certified-head scheme 0/1 (G10 B8/B9, ADR-0026): flat FC1 becomes a CERT
+    entry (class-only mode, next = FC2) and the header carries the cert-port tables."""
     checks = []
     convs = model["convs"]
     if not convs:
@@ -169,8 +171,9 @@ def compile_model(model, hop, P=1, W=16, fw_bytes=2048):
         a1 = L.alloc("fc1.weight", len(data), data=data)
         b1 = L.alloc("fc1.bias", H, data=[int(v) for v in f1["bias"]])
         e_fc1 = len(layers)
-        layers.append(dict(kind=K_DRING, k=T, s=hop // S, cout=H, g=G1, w=a1, a_s=astr, bias=b1, M=f1["M"],
-                           sh=f1["shift"], relu=1, rq=1, inp=len(convs), out=0, outbuf=hbuf, inbuf=0))
+        layers.append(dict(kind=K_DRING if cert is None else K_CERT, k=T, s=hop // S, cout=H, g=G1, w=a1, a_s=astr,
+                           bias=b1, M=f1["M"], sh=f1["shift"], relu=1, rq=1, inp=len(convs), out=0, outbuf=hbuf, inbuf=0,
+                           mode=0 if cert is None else 1, nxt=0 if cert is None else e_fc1 + 1))
     else:
         # GAP: FC1 on the CPU (frame-sum features do not fit int8); constants for the firmware
         w1c = L.alloc("fc1.weight_cpu", (H * C + 3) // 4, data=pack(W1.reshape(-1)))
@@ -199,7 +202,7 @@ def compile_model(model, hop, P=1, W=16, fw_bytes=2048):
         R["base"] = R_(R["base"])
     hbuf, lbuf = R_(hbuf), R_(lbuf)
     for Ly in layers:
-        if Ly["kind"] == K_DRING:
+        if Ly["kind"] in (K_DRING, K_CERT):
             Ly["outbuf"] = hbuf
         if Ly["kind"] == K_DBUF:
             Ly["outbuf"], Ly["inbuf"] = lbuf, hbuf
@@ -211,7 +214,8 @@ def compile_model(model, hop, P=1, W=16, fw_bytes=2048):
         cfg += [(r * 4, R["base"]), (r * 4 + 1, R["C"]), (r * 4 + 2, R["fb"])]
     for e, Ly in enumerate(layers):
         b = 0x40 + e * 8
-        cfg += [(b, Ly["kind"] | Ly["inp"] << 2 | Ly["out"] << 5 | Ly["relu"] << 8 | Ly["rq"] << 9),
+        cfg += [(b, Ly["kind"] | Ly["inp"] << 2 | Ly["out"] << 5 | Ly["relu"] << 8 | Ly["rq"] << 9
+                 | Ly.get("mode", 0) << 10 | Ly.get("nxt", 0) << 11),
                 (b + 1, Ly["k"] | Ly["s"] << 16), (b + 2, Ly["cout"] | Ly["g"] << 16), (b + 3, Ly["w"]),
                 (b + 4, Ly["a_s"]), (b + 5, Ly["bias"]), (b + 6, (Ly["M"] & 0xFFFF) | Ly["sh"] << 16),
                 (b + 7, Ly["outbuf"] | Ly["inbuf"] << 16)]
@@ -234,6 +238,33 @@ def compile_model(model, hop, P=1, W=16, fw_bytes=2048):
                 blobs=L.blobs)
     if gap:
         info.update(w1c=w1c, b1c=b1c, M1=f1["M"], S1=f1["shift"])
+    if cert is not None:
+        if gap:
+            raise CompileError("certified head: flat heads only (ADR-0021)")
+        B2 = np.array(f2["bias"], dtype=np.int64)
+        tab = []
+        X = lambda sel, row, j, d: tab.append((sel << 14 | row << 7 | j, int(d) & 0xFFFFFFFF))
+        if cert == 0:                                   # pairwise margins (as verify/state/gen_cert.py)
+            p = 0
+            for k in range(K):
+                for m in range(K):
+                    if m != k:
+                        X(1, p, 0, B2[k] - B2[m])
+                        for j in range(H):
+                            X(0, p, j, W2[k, j] - W2[m, j])
+                        p += 1
+        else:                                           # per-class logit intervals
+            for k in range(K):
+                X(1, k, 0, B2[k])
+                for j in range(H):
+                    X(0, k, j, W2[k, j])
+        Pos = np.clip(W1.reshape(H, T, C), 0, None).sum(axis=2)
+        for j in range(H):
+            X(3, j, 0, int(f1["bias"][j]))
+            for f in range(T):
+                X(2, j, f, Pos[j, f])
+        info.update(cert=cert, cert_tab=tab, cw1=layers[e_fc1]["w"], cb1=layers[e_fc1]["bias"],
+                    cw2=layers[e_fc2]["w"], cb2=layers[e_fc2]["bias"])
     return info, L.mem
 
 
@@ -252,6 +283,12 @@ def header(info, name):
              f"#define FV2_NCFG {len(info['cfg'])}",
              "static const unsigned short fv2_cfg_addr[FV2_NCFG] = {" + ", ".join(str(c[0]) for c in info["cfg"]) + "};",
              "static const unsigned fv2_cfg_data[FV2_NCFG] = {" + ", ".join(f"{c[1] & 0xFFFFFFFF}u" for c in info["cfg"]) + "};"]
+    if info.get("cert") is not None:
+        # the firmware derives the cert-port tables at boot from the model image (no extra memory); the manifest keeps
+        # the table this compiler expects (cert_tab) so a test can compare
+        lines += [f"#define FV2_CERT {info['cert']}", f"#define FV2_NCERT {len(info['cert_tab'])}",
+                  f"#define FV2_CW1 {a(info['cw1'])}", f"#define FV2_CB1 {a(info['cb1'])}",
+                  f"#define FV2_CW2 {a(info['cw2'])}", f"#define FV2_CB2 {a(info['cb2'])}"]
     if info["gap"]:
         lines += [f"#define FV2_W1 {a(info['w1c'])}", f"#define FV2_B1 {a(info['b1c'])}", f"#define FV2_M1 {info['M1']}",
                   f"#define FV2_S1 {info['S1']}"]
@@ -267,7 +304,7 @@ def main():
     name = opt.get("name", os.path.basename(mpath))
     try:
         info, mem = compile_model(model, int(opt["hop"]), int(opt.get("P", 1)), int(opt.get("W", 16)),
-                                  int(opt.get("fw-bytes", 2048)))
+                                  int(opt.get("fw-bytes", 2048)), None if "cert" not in opt else int(opt["cert"]))
     except CompileError as e:
         json.dump(dict(model=mpath, status="REJECTED", reason=str(e)), open(os.path.join(out, "manifest.json"), "w"), indent=1)
         print(f"REJECTED: {e}")

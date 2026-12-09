@@ -64,7 +64,7 @@ def top_wrapper(work, params, tb="soc"):
 
 def main():
     name, mpath, hop, spath, nh = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], int(sys.argv[5])
-    opt = {a.split("=")[0][2:]: a.split("=")[1] for a in sys.argv[6:] if a.startswith("--") and "=" in a}
+    opt = {a.split("=")[0][2:]: a.split("=", 1)[1] for a in sys.argv[6:] if a.startswith("--") and "=" in a}
     P = int(opt.get("P", 1))
     work = os.path.join(HERE, f"work_{name}")
     os.makedirs(work, exist_ok=True)

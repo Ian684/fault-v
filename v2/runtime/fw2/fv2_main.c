@@ -3,7 +3,17 @@
    Output words (stream IO +0x8): 0xF2000000 | hop, K logits, class. On a sequencer error: 0xEE000000 | status, EBREAK.
    -DFAST_GAP (GAP heads, G7 DSE): rolling frame sum (subtract the frames the last conv layer is about to overwrite,
    add the new ones) and FC1 with 32-bit accumulation + the 1.0 RQNT8 instruction, instead of re-summing T frames
-   and 64-bit arithmetic every hop. Same results (checked against the oracle like the default build). */
+   and 64-bit arithmetic every hop. Same results (checked against the oracle like the default build).
+   G10 (ADR-0024/0025), both off by default so the G7/G8 binaries are unchanged:
+   -DSTAMP      boundary stamps: 0xF3000000 | hop right before the hop's first sequencer command (L2 start), and after
+                the class word 0xF4000000 | hop, busy cycles (status 0x02), jobs (status 0x01) (both cumulative).
+   -DB6_DENSE   B6 full-window dense recompute: every hop EPOCH, then B6_NCH chunks of S samples (the window plus the
+                receptive-field margin, fewer at stream start) are read from the FIFO (the host resends the window:
+                the SRAM cannot keep 8 K samples of history) and pushed through the same rings and engine.
+   -DCERT_HEAD  B8/B9 (ADR-0026): needs fv2c --cert and a CERT_EN=1 SoC. The tables go through the cert port at boot; the
+                flat FC1 is a CERT entry in class-only mode (the sequencer runs FC2 itself when nothing certifies). A
+                certified hop outputs K words 0x80000000 instead of logits and the certified class; after the class
+                word the status 0x03 output contract is written. */
 #include "fv2_model.h"
 typedef unsigned int u32;
 #define REG(a) (*(volatile u32 *)(a))
@@ -83,8 +93,51 @@ static int rq(long long acc, int M, int sh) {                  /* relu(rqnt8(acc
 }
 #endif
 
+#if defined(CERT_HEAD) && (FV2_GAP || !defined(FV2_CERT))
+#error "CERT_HEAD needs a flat head compiled with fv2c --cert"
+#endif
+#ifdef CERT_HEAD
+/* cert-port tables (ADR-0021, as verify/state/gen_cert.py), derived from the model image: address
+   sel<<14 | row<<7 | j; sel 0 coef, 1 base, 2 Pos, 3 B1. Scheme 1 (class intervals): coef = W2[k][j], base = B2[k];
+   Pos[j][f] = sum_c max(0, W1[j][f*C + c]). */
+static void certw(u32 sel, u32 row, u32 j, int d) { REG(0x20001408u) = sel << 14 | row << 7 | j; REG(0x2000140Cu) = (u32)d; }
+static void cert_tables(void) {
+    volatile const signed char *w1 = (volatile const signed char *)FV2_CW1, *w2 = (volatile const signed char *)FV2_CW2;
+    volatile const int *b1 = (volatile const int *)FV2_CB1, *b2 = (volatile const int *)FV2_CB2;
+#if FV2_CERT == 0
+    u32 p = 0;
+    for (u32 k = 0; k < FV2_K; k++)
+        for (u32 m = 0; m < FV2_K; m++) {
+            if (m == k) continue;
+            certw(1, p, 0, b2[k] - b2[m]);
+            for (u32 j = 0; j < FV2_H; j++) certw(0, p, j, w2[k * FV2_H + j] - w2[m * FV2_H + j]);
+            p++;
+        }
+#else
+    for (u32 k = 0; k < FV2_K; k++) {
+        certw(1, k, 0, b2[k]);
+        for (u32 j = 0; j < FV2_H; j++) certw(0, k, j, w2[k * FV2_H + j]);
+    }
+#endif
+    for (u32 j = 0; j < FV2_H; j++) {
+        certw(3, j, 0, b1[j]);
+        for (u32 f = 0; f < FV2_T; f++) {
+            int s = 0;
+            for (u32 c = 0; c < FV2_C; c++) { int w = w1[(j * FV2_T + f) * FV2_C + c]; if (w > 0) s += w; }
+            certw(2, j, f, s);
+        }
+    }
+}
+#endif
+#if defined(B6_DENSE) && (defined(FAST_GAP) || !defined(B6_NCH))
+#error "B6_DENSE needs B6_NCH and the plain GAP head"
+#endif
+
 int main(void) {
     for (u32 i = 0; i < FV2_NCFG; i++) SEQ_CFG(fv2_cfg_addr[i]) = fv2_cfg_data[i];
+#ifdef CERT_HEAD
+    cert_tables();
+#endif
 #ifdef BUSY_TOUCH
     probe_init();
 #endif
@@ -93,13 +146,41 @@ int main(void) {
     volatile int *logits = (volatile int *)FV2_LBUF;
     u32 t = 0, s0 = 0, hop = 0;
     for (;;) {
+#ifdef B6_DENSE
+        {
+            u32 N = (hop + 1u) * (FV2_HOP / FV2_S), nch = N < B6_NCH ? N : B6_NCH, tl = 0;
+#ifdef STAMP
+            SIO_OUT = 0xF3000000u | (hop & 0xFFFFFFu);
+#endif
+            cmd(OP_EPOCH, 0, 0);
+            s0 = 0;
+            for (u32 c = 0; c < nch; c++) {
+                for (u32 i = 0; i < FV2_S / 4; i++) {
+                    ring0[s0 >> 2] = SIO_IN;
+                    s0 += 4;
+                    if (s0 >= FV2_RING0_C) s0 -= FV2_RING0_C;
+                }
+                cmd(OP_INPUT, 0, FV2_S);
+                tl += FV2_S;
+                for (u32 e = 0; e < FV2_NCONV; e++) cmd(OP_RUN, e, tl / fv2_cums[e]);
+                u32 n1 = tl / FV2_S;                            /* head-ring frames 0..n1-1 exist; keep room for one more */
+                if (c + 1 < nch && n1 + 1 > FV2_T) cmd(OP_RELEASE, FV2_RINGL, n1 + 1 - FV2_T);
+            }
+            t = tl;
+            (void)t;                                            /* read only by the GAP head */
+        }
+#else
         for (u32 i = 0; i < FV2_HOP / 4; i++) {                /* the ring slot of sample t+4i is (t+4i) mod C0 */
             ring0[s0 >> 2] = SIO_IN;
             s0 += 4;
             if (s0 >= FV2_RING0_C) s0 -= FV2_RING0_C;
         }
+#ifdef STAMP
+        SIO_OUT = 0xF3000000u | (hop & 0xFFFFFFu);
+#endif
         cmd(OP_INPUT, 0, FV2_HOP);
         t += FV2_HOP;
+#endif
 #if FV2_GAP && defined(FAST_GAP)
         for (u32 e = 0; e + 1 < FV2_NCONV; e++) cmd(OP_RUN, e, t / fv2_cums[e]);
         {
@@ -122,7 +203,7 @@ int main(void) {
             cmd(OP_RUN, FV2_E_FC2, 0);
             cmd(OP_RELEASE, FV2_RINGL, (u32)n1 - FV2_T + FV2_ADV);
         }
-#else
+#elif !defined(B6_DENSE)
         for (u32 e = 0; e < FV2_NCONV; e++) cmd(OP_RUN, e, t / fv2_cums[e]);
 #endif
 #if FV2_GAP && !defined(FAST_GAP)
@@ -152,9 +233,28 @@ int main(void) {
         }
 #elif !FV2_GAP
         cmd(OP_RUN, FV2_E_FC1, 0);
+#ifndef CERT_HEAD
         cmd(OP_RUN, FV2_E_FC2, 0);
 #endif
+#endif
         u32 best = 0;
+#ifdef CERT_HEAD
+        u32 st3 = SEQ_STAT(3);                                  /* [0] valid [2] certified [6] logits [11:8] class */
+        if (!(st3 & 1u) || (st3 & 0x30u)) fail(0xCE0000u | (st3 & 0xFFFFu));
+        SIO_OUT = 0xF2000000u | (hop & 0xFFFFFFu);
+        if (st3 & 0x40u) {
+            for (u32 k = 0; k < FV2_K; k++) {
+                int z = logits[k];
+                SIO_OUT = (u32)z;
+                if (z > logits[best]) best = k;
+            }
+        } else {
+            for (u32 k = 0; k < FV2_K; k++) SIO_OUT = 0x80000000u;
+            best = (st3 >> 8) & 15u;
+        }
+        SIO_OUT = best;
+        SIO_OUT = st3;
+#else
         SIO_OUT = 0xF2000000u | (hop & 0xFFFFFFu);
         for (u32 k = 0; k < FV2_K; k++) {
             int z = logits[k];
@@ -162,6 +262,12 @@ int main(void) {
             if (z > logits[best]) best = k;
         }
         SIO_OUT = best;
+#endif
+#ifdef STAMP
+        SIO_OUT = 0xF4000000u | (hop & 0xFFFFFFu);
+        SIO_OUT = SEQ_STAT(2);
+        SIO_OUT = SEQ_STAT(1);
+#endif
         hop++;
     }
     return 0;
