@@ -8,8 +8,10 @@ Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh
   (the LibreLane route stage was killed by host sleep at DRT iter ~9, 12,973). k6 = k5 keep-outs + 10 top-corner keep-outs
   (`config_floorplan.json` FP_OBSTRUCTIONS). Log `eco/r1.log`; result `runs/h2_eco_r1/*/eco_result.json`, `eco_final.odb`.
 - **Plateau stop** `analysis/plateau_stop.sh p860x590k6 1` (stops the container when the best count of the last 3 iterations is
-  not >=1 % below the best before, after iter 10; writes `eco/r1.exit`). It belongs to the session that started it; if that
-  session is gone, start it again (`bash analysis/plateau_stop.sh p860x590k6 1`).
+  not >=1 % below the best before, after iter 10; writes `eco/r1.exit`). Runs detached inside WSL (started with
+  `bash analysis/plateau_detach.sh p860x590k6 1`, log `eco/plateau_r1.log`; check with `pgrep -af plateau_stop`), because the
+  PowerShell->wsl wrapper of a Claude background task can die on its own (seen as exit 1/4 while the job went on).
+  Nothing notifies a Claude session when it fires: check `eco/r1.exit` / `eco/plateau_r1.log`.
 
 ## Next steps
 1. Progress: `grep -a 'Number of violations' ~/fv2_asic/ppa/h2/p860x590k6/eco/r1.log | tail`; hotspots: `bash eco/bins_latest.sh p860x590k6 h2_eco_r1`.
