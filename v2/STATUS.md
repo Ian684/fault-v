@@ -25,7 +25,7 @@ All PASS rows are self-assessed and await independent review.
 - **E01 PASS:** per-file SHA256 of the whole W24/W25/W26 workspace (90,995 entries, 409.2 GB); 33 WSL symlinks resolved via WSL (1 dangling, recorded).
 - **E07 WAIVED** by the user (2026-12-06): INT8 drop 3.5 pp stays a reported negative result. **E04 PASS** (2026-12-06): the user downloaded 6 paywalled papers; full-text pass 2 + 3 patents moved the novelty claim to checked state validity + bit-exact evidence (hardware state reuse itself is prior art: SOMA, TCN-CUTIE; bound-based argmax stopping is prior art: TA, WAND). **E20 PASS** (2026-12-06): riscv-formal 42 PASS (bounded), MUL family inconclusive -> SIM differential, 21/21 non-vacuity, mutants caught; E09, E10, E13 moved to G10.
 - **育秀盃 package:** draft in `docs/competition/yushow24/` (proposal HTML/PDF), deadline 2026-12-31 23:59.
-- **G9:** H2 synthesized (s1), floorplan sweep picked p860x590 (smallest zero-overflow GRT; 840x570 and smaller fail GRT-0116); full route running.
+- **G9:** H2 synthesized (s1), floorplan sweep picked p860x590 (smallest zero-overflow GRT; 840x570 and smaller fail GRT-0116); full route running. Live routing state and next steps: `asic/h2/G9_ROUTING_HANDOVER.md` (2026-12-09: k6 route resumed as eco r1).
 
 ## Earlier (2026-12-05, G8: FPGA board)
 

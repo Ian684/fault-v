@@ -2,7 +2,7 @@
 # placement change). Pads the logic cells inside a box, re-legalizes with native detailed_placement (bounded
 # displacement), lets global_route -end_incremental re-plan the dirty nets, clears the wires of every net on a moved
 # cell, and writes a new input ODB for a bounded native detailed-route round. No cell is added or removed.
-# Env: ECO_ODB OUT_ODB OUT_NETS X0 Y0 X1 Y1 (um) PAD (sites) DISP_X DISP_Y (um)
+# Env: ECO_ODB OUT_ODB OUT_NETS X0 Y0 X1 Y1 (um) PAD (sites) DISP_X DISP_Y (um) [BLK = shove box + new x]
 read_db $::env(ECO_ODB)
 set block [ord::get_db_block]
 set u [[$block getTech] getDbUnitsPerMicron]
@@ -21,6 +21,19 @@ foreach i [$block getInsts] {
 }
 puts "PLACE_ECO padded_cells=[llength $pad]"
 global_route -start_incremental
+# optional shove: BLK = "x0 y0 x1 y1 newx" (um). Movable logic cells overlapping the box are moved to x=newx (same row),
+# then the native detailed_placement below legalizes them; the box is thereby cleared of logic.
+if {[info exists ::env(BLK)] && $::env(BLK) ne ""} {
+  lassign $::env(BLK) bx0 by0 bx1 by1 nx
+  set ns 0
+  foreach i $pad {
+    set bb [$i getBBox]
+    if {[$bb xMax] <= $bx0*$u || [$bb xMin] >= $bx1*$u || [$bb yMax] <= $by0*$u || [$bb yMin] >= $by1*$u} continue
+    $i setLocation [expr {int($nx*$u)}] [$bb yMin]
+    incr ns
+  }
+  puts "PLACE_ECO shoved=$ns box $::env(BLK)"
+}
 puts "CENSUS after_start_incremental [census $block]"
 set padc [get_cells [lmap i $pad {$i getName}]]
 set_placement_padding -instances $padc -left $::env(PAD) -right $::env(PAD)

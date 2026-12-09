@@ -1,0 +1,1 @@
+python3 -c "import json;print(json.load(open('$HOME/fv2_asic/ppa/h2/p860x590k6/config_floorplan.json'))['FP_OBSTRUCTIONS'])"; ls $HOME/fv2_asic/ppa/h2/p860x590k6 $HOME/fv2_asic/ppa/h2/p860x590k6/logs; tail -3 $HOME/fv2_asic/ppa/h2/p860x590k6/STOPPED.txt 2>/dev/null

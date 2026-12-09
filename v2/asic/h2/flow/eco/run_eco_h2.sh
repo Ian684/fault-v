@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # H2 manual repair round, same mechanism as W24 H1 eco/run_eco_b.sh (eco_cli.py + drt_eco.tcl): clear the wires of
 # the listed nets in a frozen detailed-routing checkpoint, then run a bounded native detailed route.
+# Env ECO_ANT_MARGIN overrides DRT_ANTENNA_REPAIR_MARGIN for the diode repair.
 # Usage (WSL): bash run_eco_h2.sh <impl> <round> <input odb rel. to impl> <clear list rel. to impl> <iterations> [antenna 0|1]
 set -euo pipefail
 V2F=$(cd "$(dirname "$0")/.." && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
@@ -22,7 +23,7 @@ PY
 sha256sum "$odb" "$clear" eco/drt_eco.tcl eco/eco_cli.py config_route.json > "eco/r$round.identity.sha256"
 set +e
 docker run --rm --name "fv2h2-eco-r$round" --user "$(id -u):$(id -g)" --memory=${FV2_MEM:-8000m} --cpus=8 \
-    -e WD="$WD" -e ECO_CLEAR_NETS="$WD/$clear" -e ECO_ITERS="$iters" -e ECO_REPAIR_ANTENNA="$ant" \
+    -e WD="$WD" -e ECO_CLEAR_NETS="$WD/$clear" -e ECO_ITERS="$iters" -e ECO_REPAIR_ANTENNA="$ant" -e ECO_ANT_MARGIN="${ECO_ANT_MARGIN:-}" \
     -v "$R:/work" -w "$WD" "$image" \
     python3 eco/eco_cli.py --pdk-root /work/pdk --pdk sky130A --scl sky130_fd_sc_hd \
     --with-initial-state "$WD/eco/state_r$round.json" --from OpenROAD.DetailedRouting --to OpenROAD.DetailedRouting \

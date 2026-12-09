@@ -9,7 +9,10 @@ set diode_cell [lindex [split $::env(DIODE_CELL) /] 0]
 if {[info exists ::env(ECO_REPAIR_ANTENNA)] && $::env(ECO_REPAIR_ANTENNA)} {
     set before [check_antennas]
     puts "ECO_ANTENNA_BEFORE_REPAIR $before"
-    set cumulative [repair_antennas $diode_cell -ratio_margin $::env(DRT_ANTENNA_REPAIR_MARGIN) -diode_only]
+    set margin $::env(DRT_ANTENNA_REPAIR_MARGIN)
+    if {[info exists ::env(ECO_ANT_MARGIN)] && $::env(ECO_ANT_MARGIN) ne ""} { set margin $::env(ECO_ANT_MARGIN) }
+    puts "ECO_ANTENNA_MARGIN $margin"
+    set cumulative [repair_antennas $diode_cell -ratio_margin $margin -diode_only]
     global_connect
     puts "ECO_NATIVE_DIODES_INSERTED $cumulative"
 }
