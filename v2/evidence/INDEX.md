@@ -164,3 +164,9 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | ID | Class | Artifacts |
 |---|---|---|
 | EV-G10-GATE | SIM | `evidence/runs/g10_gate_20261210T002936Z_22f5dde/` (gitignored, local) gate.json sha256 aa662c0c4db5ab34…: 33 OK (200/200, restart at hop 100), 7 REJECTED_CAPACITY, 8 NOT_APPLICABLE, 0 failed. First run `g10_gate_20261209T191109Z_effd57c` kept (B6/B8 restart bug, ADR-0025 §6). |
+
+## EV-V2-TARGET — 2.0 board target manifest (ADR-0029, PROPOSED)
+
+- `v2/contracts/fv2-pynq-k4_75.target.json`, hardware commit f7272017, K4_75 bit `c7637854…` / hwh `c3b4206e…`.
+- `python v2/scripts/make_target_manifest.py verify` → OK (52 files, bit/HWH, recovery image). Four tamper cases
+  (bit hash, a bound spec, the recovery HWH, a dropped source) each FAIL.
