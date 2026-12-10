@@ -1,0 +1,38 @@
+# ADR-0027: G10 baselines B0–B5 on the frozen workload
+
+Status: accepted (2026-12-10, before the stage-2 freeze). Related: ADR-0018 (host CPU), ADR-0024 (G10 registration), G01/G03 reports.
+
+## 1. Problem
+
+ADR-0024 §2 re-runs B0–B4 "on the frozen workload". The 1.0 SoC has no streaming input: the firmware reads a stream preloaded into DMEM (16 KiB main plus 4 KiB scratch), next to the weights and the rings. The frozen workload is speech (primary) and Paderborn, with CWRU fault9 as the pilot domain.
+
+## 2. Capacity check (2026-12-10)
+
+`runtime/fw/gen_fw.py` was run for 4 windows, followed by the 1.0 link (`runtime/fw/link.ld`, 1 KiB stack reserve):
+
+| Model | fv2_fw.c (B0/B3) | fv2_fw_b1.c (B1) |
+|---|---|---|
+| kws10_primary_flat (hop 256) | DMEM overflow by 11,848 B | overflow by 11,864 B |
+| kws10_gap (hop 256) | overflow by 3,912 B | overflow by 3,928 B |
+| pu3_flat (hop 32) | fits: data 11,360 B, bss 1,196 B | fits: data 11,376 B |
+| pu3_gap (hop 32) | fits: data 3,424 B | fits: data 3,440 B |
+
+One speech window is 8,192 samples (the first output needs 8,960). So even a stream of one window plus the weights does not fit the 1.0 memory for either speech model.
+
+## 3. Decision
+
+1. **Speech on 1.0 (B0–B3) is `REJECTED_CAPACITY`.** The link numbers above are the evidence. The 1.0 SoC is not enlarged or modified for this (spec §7.1: "B0 is history reproduction, not the only opponent"). B4 uses "the same memory sizes" (ADR-0024), so it is rejected for speech on the same grounds. The 2.0 baselines B6–B10 carry the speech comparison.
+2. **Paderborn pu3 flat and GAP (registered hops 32, 64, 128 and 256) and CWRU fault9 flat and GAP (hop 128, third domain)** run B0, B1, B2, B3 and B4. For each unit, the stream is preloaded with as many hops as fit; the number of hops is recorded per run. The first 3 outputs are warm-up, as in ADR-0024. For B0/B1/B3, the cost per hop rises slowly because the ring index uses software division (G01 §5). So the report gives both the median over hops and the slope, and notes that a longer stream would cost more.
+3. **Exactness.** Under `-DG10_LOGITS`, the firmware stores the class and all K logits per window. Every window must match `reference/oracle.py` exactly, on tune before the freeze. The 1.0 firmware has no EPOCH operation, so its only restart is a reset: each unit run starts from reset, and a mid-stream restart is not tested for B0–B4. This is a recorded deviation from ADR-0024 §4, which applies to the 2.0 configurations.
+4. **B2 (1.0 DMA + DOT4, "the original best mode").** Built as a hybrid on `fv2_fw_b1.c`:
+   - Each dot product whose operands are contiguous and at least `L` words long becomes a job on the 1.0 DOT4 accelerator (`0x20000400`: src_a, src_b, dst, count, start, then a status poll). A receptive field that wraps in a ring is split into two jobs.
+   - Shorter dot products stay on in-core `DOT4ACC`.
+   - `L` is chosen per layer (conv1, conv2 and flat FC1; conv0 has 2-word dot products and stays in-core) on the Paderborn tune stream at hop 32, from {never, always, 8, 16, 32 words}. One layer is varied at a time while the others use the accelerator: 11 runs per model. The chosen values are frozen in `registry.json`.
+   - This keeps B2 from being "the slowest form of the 1.0 accelerator". If no layer gains, B2 equals B1, and that is reported as such.
+5. **Platforms.** All five use one C source, `runtime/fw/fv2_fw_b1.c` (ADR-0018), with `-DG10_LOGITS -DMODE_STREAM`.
+   - B0 is rv32i with `-DPLAIN_C`, B1 is rv32i with the custom ISA, and B2 is rv32i with `-DB2_ACCEL`; all three run on the unmodified 1.0 SoC (`final/design/rtl`).
+   - B3 is `rv32i_zmmul` with `-DPLAIN_C` on `rtl/v1_zmmul_p`. This is the 2.0 host core, so B3 is "plain C on the same CPU as 2.0". G3 used `v1_zmmul`, before the G4 pipeline change.
+   - B4 is rv32im with `-DPLAIN_C` on PicoRV32 (`ef203c2b`), using the same link script, so the same memory sizes apply.
+   - The driver is `benchmarks/g10/run_v1.py`.
+6. **B5 (CV32E40P with its DSP/SIMD extension).** Integrating it needs the CV32E40P source at a fixed commit. Downloading it needs the human's approval. Until it is approved, E11 stays open and B5 is `BLOCKED`. Any substitute core needs the human's approval (spec §7.1).
+7. **Reporting.** Cross-platform rows (1.0, PicoRV32, 2.0) give cycles and wall time at each core's own Fmax in separate columns, from the G3 OOC numbers and the G9 result for 2.0. They are not part of R01–R05, which compare only 2.0 configurations on the same engine, SRAM and clock.

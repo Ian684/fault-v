@@ -9,7 +9,12 @@
 
 #define STATUS (*(volatile uint32_t *)0x20000000u)
 extern const int8_t X_STREAM[];
+#ifdef G10_LOGITS
+volatile int32_t g_out[N_WINDOWS * (NCLS + 1)];   /* G10 (ADR-0027): per window the class, then the NCLS logits */
+static int32_t g_z[NCLS];
+#else
 volatile int32_t g_out[N_WINDOWS];
+#endif
 
 #ifndef PLAIN_C
 #define DOT4ACC(acc, a, b) __asm__ volatile(".insn r 0x0b, 0, 1, %0, %1, %2" : "+r"(acc) : "r"(a), "r"(b))
@@ -50,6 +55,34 @@ static inline const int32_t *slot(const int32_t *r, const int32_t *t, int cap, i
     return t[p] == g ? &r[p * wn] : ZERO4;   /* missing -> zeros (only possible outside the receptive field) */
 }
 static inline int8_t byte_of(int32_t w, int k) { return (int8_t)(w >> (8 * k)); }
+#ifdef B2_ACCEL
+/* G10 B2 (ADR-0027): the 1.0 DOT4 accelerator (job registers at 0x20000400). A run of frames that are contiguous in
+   their ring becomes one job of run*wn words when it is at least L words long; shorter runs stay on DOT4ACC. */
+#define ACC_REG ((volatile uint32_t *)0x20000400u)
+static volatile int32_t b2_res;
+static int32_t dotrun(int32_t acc, const int32_t **in, int nf, int wn, const int32_t *w, int L) {
+    int f = 0;
+    while (f < nf) {
+        int e = f + 1;
+        if (in[f] != ZERO4)
+            while (e < nf && in[e] == in[e - 1] + wn) e++;
+        int n = (e - f) * wn;
+        if (L > 0 && n >= L && in[f] != ZERO4) {
+            ACC_REG[2] = (uint32_t)in[f]; ACC_REG[3] = (uint32_t)&w[f * wn]; ACC_REG[4] = (uint32_t)&b2_res;
+            ACC_REG[5] = (uint32_t)n; ACC_REG[0] = 1u;
+            uint32_t st;
+            while ((st = ACC_REG[1]) & 1u) ;
+            if (st & 4u) { STATUS = 0xE0000000u | st; for (;;) ; }      /* job rejected: stop, the run fails */
+            acc += b2_res;
+        } else {
+            for (int t = f; t < e; t++)
+                for (int q = 0; q < wn; q++) DOT4ACC(acc, in[t][q], w[t * wn + q]);
+        }
+        f = e;
+    }
+    return acc;
+}
+#endif
 
 static void layer0(int32_t n) {
     int p = n % CAP0;
@@ -74,8 +107,12 @@ static void layer1(int32_t n) {
     for (int c = 0; c < C1; c++) {
         int32_t acc = B1V[c];
         const int32_t *w = &W1P[c * K1 * W0N];
+#ifdef B2_ACCEL
+        acc = dotrun(acc, in, K1, W0N, w, B2_L1);
+#else
         for (int t = 0; t < K1; t++)
             for (int q = 0; q < W0N; q++) DOT4ACC(acc, in[t][q], w[t * W0N + q]);
+#endif
         outb[c] = (int8_t)relu_q(acc, CFG(M1, SH1));
     }
     for (int q = 0; q < W1N; q++)
@@ -90,8 +127,12 @@ static void layer2(int32_t n) {
     for (int c = 0; c < C2; c++) {
         int32_t acc = B2V[c];
         const int32_t *w = &W2P[c * K2 * W1N];
+#ifdef B2_ACCEL
+        acc = dotrun(acc, in, K2, W1N, w, B2_L2);
+#else
         for (int t = 0; t < K2; t++)
             for (int q = 0; q < W1N; q++) DOT4ACC(acc, in[t][q], w[t * W1N + q]);
+#endif
         outb[c] = (int8_t)relu_q(acc, CFG(M2, SH2));
     }
     for (int q = 0; q < W2N; q++)
@@ -121,6 +162,13 @@ static int window(int32_t t_end) {
         for (int c = 0; c < C2; c++) MAC16(acc, sums[c], (int32_t)FC1W[j * C2 + c]);
         h[j] = relu_q(acc, CFG(FC1M, FC1SH));
     }
+#elif defined(B2_ACCEL)
+    const int32_t *fin[T];
+    for (int f = 0; f < T; f++) fin[f] = slot(r2, t2, CAP2, W2N, N - T + f);
+    for (int j = 0; j < HID; j++) {
+        int32_t acc = dotrun(FC1B[j], fin, T, W2N, &FC1P[j * T * W2N], B2_LF);
+        h[j] = relu_q(acc, CFG(FC1M, FC1SH));
+    }
 #else
     for (int j = 0; j < HID; j++) {
         int32_t acc = FC1B[j];
@@ -136,6 +184,9 @@ static int window(int32_t t_end) {
     for (int k = 0; k < NCLS; k++) {
         int32_t z = FC2B[k];
         for (int j = 0; j < HID; j++) MAC16(z, h[j], (int32_t)FC2W[k * HID + j]);
+#ifdef G10_LOGITS
+        g_z[k] = z;
+#endif
         if (k == 0 || z > bz) { bz = z; best = k; }
     }
     return best;
@@ -154,7 +205,12 @@ int main(void) {
         start -= start % (S0 * S1 * S2);
         done0 = start / S0; done1 = start / (S0 * S1); done2 = start / (S0 * S1 * S2);
 #endif
+#ifdef G10_LOGITS
+        g_out[w * (NCLS + 1)] = window(t_end);
+        for (int k = 0; k < NCLS; k++) g_out[w * (NCLS + 1) + 1 + k] = g_z[k];
+#else
         g_out[w] = window(t_end);
+#endif
         STATUS = (uint32_t)(w + 2);
     }
     STATUS = 1;
