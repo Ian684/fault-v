@@ -158,3 +158,9 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | ID | Class | Artifacts |
 |---|---|---|
 | EV-G0-LIT2 | LITERATURE (full text) | `docs/research/RELATED_WORK.md` §"E04 full-text pass 2", `docs/research/novelty_matrix.csv` P17–P26. PDFs outside git: `E:\Codex\Fault_V2_Diamond\data\papers\` with SHA256SUMS (psb 81843b44…, giraldo 09394963…, ultratrail 663341c5…, vocell affe66b5…, fagin e5170655…, wand 8ca7bb3d…). |
+
+## G10 exactness gate (2026-12-10)
+
+| ID | Class | Artifacts |
+|---|---|---|
+| EV-G10-GATE | SIM | `evidence/runs/g10_gate_20261210T002936Z_22f5dde/` (gitignored, local) gate.json sha256 aa662c0c4db5ab34…: 33 OK (200/200, restart at hop 100), 7 REJECTED_CAPACITY, 8 NOT_APPLICABLE, 0 failed. First run `g10_gate_20261209T191109Z_effd57c` kept (B6/B8 restart bug, ADR-0025 §6). |
