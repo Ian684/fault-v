@@ -64,6 +64,13 @@ def unit_stream(reg, model_key, unit):
         return f
 
 
+def dump(obj, f):
+    """Atomic record write: a stopped run never leaves a truncated record."""
+    with open(f + ".tmp", "w") as h:
+        json.dump(obj, h, indent=1)
+    os.replace(f + ".tmp", f)
+
+
 PRE = {}
 PRE_LOCK = threading.Lock()
 
@@ -94,8 +101,17 @@ def run(reg, cfg, model_key, hop, unit, out):
     f = os.path.join(out, "runs", f"{cfg}_{model_key}_{hop}_{unit}.json")
     old = None
     if os.path.exists(f):
-        old = json.load(open(f, encoding="utf-8"))
-        if not (old.get("status") == "ERROR" and old.get("log", "").startswith("prepare: compile")):
+        try:
+            old = json.load(open(f, encoding="utf-8"))
+        except ValueError:                       # truncated by a stop: keep it aside, run the cell again
+            k = 0
+            while os.path.exists(f"{f}.unreadable_{k}"):
+                k += 1
+            os.replace(f, f"{f}.unreadable_{k}")
+            old = {"status": "RERUN"}
+        if old.get("status") == "RERUN":
+            old = None
+        elif not (old.get("status") == "ERROR" and old.get("log", "").startswith("prepare: compile")):
             return
     w = next(w for w in reg["workloads"] if w["model"] == model_key)
     if cfg not in w["configs"]:
@@ -108,7 +124,7 @@ def run(reg, cfg, model_key, hop, unit, out):
                        classified_by="compile-time precheck (gate.py rule, ADR-0028 §7)")
             if old:
                 rec["superseded_record"] = old
-            json.dump(rec, open(f, "w"), indent=1)
+            dump(rec, f)
             print(cfg, model_key, hop, unit, st, why, flush=True)
             return
         if old:
@@ -129,13 +145,13 @@ def run(reg, cfg, model_key, hop, unit, out):
         r = subprocess.run(a, capture_output=True, text=True)
     if not os.path.exists(f):
         log = (r.stdout + r.stderr)[-3000:]
-        json.dump(dict(status="REJECTED_CAPACITY" if ("region overflow" in log or "over capacity" in log) else "ERROR", log=log), open(f, "w"))
+        dump(dict(status="REJECTED_CAPACITY" if ("region overflow" in log or "over capacity" in log) else "ERROR", log=log), f)
     rec = json.load(open(f))
     rec.update(config=cfg, model=model_key, hop=hop, unit=unit, wall_s=round(time.time() - t0), stream_samples=n)
     if cfg in V1 and rec.get("hops"):
         cyc = [h["cycles"] for h in rec["hops"]]
         rec.update(l2=cyc, l3=cyc, exact=rec["status"] == "OK", l2_definition="per-window cycles (preloaded stream)")
-    json.dump(rec, open(f, "w"), indent=1)
+    dump(rec, f)
     print(cfg, model_key, hop, unit, rec.get("status"), rec.get("hops_ok"), "/", rec.get("hops_checked"),
           rec["wall_s"], "s", flush=True)
 
