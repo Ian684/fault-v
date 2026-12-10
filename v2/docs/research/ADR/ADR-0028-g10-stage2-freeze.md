@@ -23,7 +23,25 @@ No test data was read for any of these decisions. They come from link maps, comp
    - Configurations: all twelve.
    - Reporting: results are reported as a third domain only. They never feed R01–R05.
 4. **B5P** is added as a configuration (ADR-0027 §3.6). The registry also gains the pairs (B5, B10) and (B5P, B10), which are reported as cross-platform rows, not as R rows.
-5. **B2 thresholds** are `1,1,1` (ADR-0027 §5).
+5. **B2 thresholds, and a firmware efficiency fix for the 1.0-platform rows (2026-12-10).**
+   - ADR-0027 §5 tuned B2 at hop 32 only. In the first B0–B5 gate, that choice made B2 slower than B1 at hops 128 and 256, for example 728,447 against 565,060 cycles per hop on pu3 flat at hop 256.
+   - A per-cell sweep (`tune_b2.py`, run `g10_tune_b2_20261210T055239Z_d5a346f`, kept and marked superseded) showed the cause. With the accelerator off (`0,0,0`), B2 was 26% slower than B1 (253,545 against 200,811), but it should equal B1.
+   - Two inefficiencies in `runtime/fw/fv2_fw_b1.c` were fixed:
+     - `dotrun` was an ordinary function with a runtime `wn`, so its in-core path was not unrolled. It is now always inlined, and L = 0 compiles to exactly the B1 loop.
+     - The flat FC1 of every build looked up each ring slot, a software modulo on rv32i, once per hidden unit. It now does so once per window, as the B2 path already did.
+   - The fix changes B0, B1, B3, B4, B5P and B5 as well. They share the source (ADR-0018), so they get the same optimization effort.
+   - Results on pu3 flat at hop 32, all exact:
+
+     | Config | Cycles per hop, before | Cycles per hop, after |
+     |---|---|---|
+     | B1 | 200,811 | 178,689 |
+     | B2, accelerator off | 253,545 | 178,780 |
+     | B2, every layer on the accelerator | 149,185 | 97,381 |
+
+     At hop 256, B2 with every layer on the accelerator is now 425,956 against B1's 540,502.
+   - The numbers in ADR-0027 §4 and §5 come from the old firmware and are superseded for these rows.
+   - B2 thresholds are now chosen per (model, hop) from the 8 candidates of ADR-0027 §5 on tune streams (run `g10_tune_b2_20261210T063103Z_10a8b65`). The fastest exact candidate wins, and its run is the B2 gate record of that cell. `registry.json` `b2_l` stores the choice per cell.
+   - The first B0–B5 gate runs on the old firmware (`g10_gate_v1_20261210T053011Z_9be2e31`) were stopped and are kept as records. The gate was rerun on the fixed firmware: `g10_gate_v1_20261210T063103Z_10a8b65`.
 
 ## 3. Units and streams (test split; read only by the frozen run)
 
@@ -44,7 +62,7 @@ No test data was read for any of these decisions. They come from link maps, comp
 
 - **B6–B10 on speech and Paderborn:** `evidence/runs/g10_gate_20261210T002936Z_22f5dde` (ADR-0025 §6). 33 OK, 7 REJECTED_CAPACITY, 8 NOT_APPLICABLE, 0 failed. B9 and B10 come from the first run, `g10_gate_20261209T191109Z_effd57c`.
 - **B6–B10 on fault9:** `evidence/runs/g10_gate_f9_20261210T052938Z_a4b3946`. The tune stream comes from `scripts/make_cwru_tune_stream.py` (an equal slice of each of the 9 load-2 recordings).
-- **B0–B5 on Paderborn and fault9:** `evidence/runs/g10_gate_v1_20261210T053011Z_9be2e31`. Each run starts from reset, and class and all logits must match the oracle on every hop. An earlier start of this gate, `g10_gate_v1_20261210T052938Z_a4b3946`, was aborted after about 2 minutes because of a work-directory collision. It is kept with an `ABORTED.txt` note.
+- **B0, B1, B3, B4, B5P and B5 on Paderborn and fault9:** `evidence/runs/g10_gate_v1_20261210T063103Z_10a8b65` (B2: its tuning run, §2.5). Each run starts from reset, and class and all logits must match the oracle on every hop. An earlier start of this gate, `g10_gate_v1_20261210T052938Z_a4b3946`, was aborted after about 2 minutes because of a work-directory collision. It is kept with an `ABORTED.txt` note.
 
 The gate results are recorded in §6 when they finish. The freeze happens only if no cell has a status other than OK, NOT_APPLICABLE or REJECTED_CAPACITY.
 
