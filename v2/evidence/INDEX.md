@@ -170,3 +170,10 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 - `v2/contracts/fv2-pynq-k4_75.target.json`, hardware commit f7272017, K4_75 bit `c7637854…` / hwh `c3b4206e…`.
 - `python v2/scripts/make_target_manifest.py verify` → OK (52 files, bit/HWH, recovery image). Four tamper cases
   (bit hash, a bound spec, the recovery HWH, a dropped source) each FAIL.
+
+## EV-G10-GATE-V1 — B0–B5 exactness gate on the fixed firmware (ADR-0028 §6)
+
+- `evidence/runs/g10_gate_v1_20261210T063103Z_10a8b65`: 60 cells (B0, B1, B3, B4, B5P, B5 × Paderborn flat/GAP at
+  hops 32–256 and fault9 flat/GAP at 128). All 60 are OK; each run started from reset and matched the oracle on
+  every hop.
+- B2: `evidence/runs/g10_tune_b2_20261210T063103Z_10a8b65`, which chose `0,1,1` in all 10 cells, all exact.

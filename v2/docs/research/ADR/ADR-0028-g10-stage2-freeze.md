@@ -85,4 +85,27 @@ It checks that `analyze.py` still has its registered hash, then writes `run_orde
 
 ## 6. Gate results
 
-(filled in at the freeze)
+All gates have passed. No cell has a status other than OK, NOT_APPLICABLE or REJECTED_CAPACITY.
+
+| Gate run | Configs taken | OK | REJECTED_CAPACITY | NOT_APPLICABLE |
+|---|---|---|---|---|
+| `g10_gate_20261210T002936Z_22f5dde` | B6, B7, B8 (speech, Paderborn) | 33 | 7 | 8 |
+| `g10_gate_20261209T191109Z_effd57c` | **B9, B10 only** (speech, Paderborn) | 20 | 4 | 8 |
+| `g10_gate_f9_20261210T052938Z_a4b3946` | B6–B10 (fault9) | 8 | 0 | 2 |
+| `g10_gate_v1_20261210T063103Z_10a8b65` | B0, B1, B3, B4, B5P, B5 (Paderborn, fault9) | 60 | 0 | 0 |
+| `g10_tune_b2_20261210T063103Z_10a8b65` | B2 (Paderborn, fault9; its tuning run) | 10 | 0 | 0 |
+
+- **Why only B9 and B10 from the first run.** That run's B6 and B8 cells failed (ADR-0025 §6). The fix between it
+  and the rerun (22f5dde) changed only code that B9 and B10 never use:
+  - in `fv2_main.c`, the `#ifdef B6_DENSE` block under `-DEPOCH_AT`;
+  - in `run_g10.py`, the stream that feeds B6.
+  Their binaries and streams are therefore unchanged. `freeze_stage2.py` takes the run as
+  `<dir>:B9,B10`, and the registry records it that way.
+- **Changes after the gates.** The only later change to the 2.0 path is the observed MAC counter in `tb_soc.sv`
+  (§4a). The DUT and firmware are unchanged, and the smoke test was identical.
+- **v1 cells.**
+  - Every v1 cell started from reset. Each one matched the oracle on every hop that fits in DMEM:
+    10 hops for B0, at most 200 for the others.
+  - Speech on B0–B5 is REJECTED_CAPACITY (§2).
+- **B2 thresholds.** The choice is `0,1,1` in all 10 cells (conv1 stays on the CPU; conv2 and FC1 go to the 1.0
+  accelerator). Every candidate the tuner chose was exact. The values are stored per cell in `registry.json` `b2_l`.

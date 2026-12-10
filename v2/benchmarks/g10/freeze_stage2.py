@@ -1,6 +1,8 @@
 """G10 stage-2 freeze (ADR-0024 §1, ADR-0028). Run only after every exactness gate passed and with a clean tree.
 
-  python freeze_stage2.py --b2=<tune_b2 run dir> <gate run dir> [<gate run dir> ...]
+  python freeze_stage2.py --b2=<tune_b2 run dir> <gate run dir>[:CFG,CFG...] [...]
+      ":CFG,..." takes only those configurations' cells from that run (e.g. B9/B10 from a run whose other cells
+      were superseded by a rerun); every taken cell must be OK, NOT_APPLICABLE or REJECTED_CAPACITY.
 
 Updates registry.json in place: per-configuration hashes (git object ids of every source/RTL/firmware/tool path at HEAD,
 external cores by commit, tool versions), workloads and units as amended by ADR-0028 (speech test speaker ids are
@@ -139,9 +141,14 @@ def main():
     for p in [("B5", "B10"), ("B5P", "B10")]:
         if list(p) not in reg["pairs"]:
             reg["pairs"].append(list(p))
-    reg["gate_runs"] = [os.path.relpath(d, V2).replace("\\", "/") for d in sys.argv[1:]]
-    for d in sys.argv[1:]:
-        g = json.load(open(os.path.join(d, "gate.json")))
+    runs = [(a.rsplit(":", 1) if ":" in os.path.basename(a) else (a, None)) for a in sys.argv[1:]]
+    reg["gate_runs"] = [os.path.relpath(d, V2).replace("\\", "/") + (f":{c}" if c else "") for d, c in runs]
+    for d, c in runs:
+        g = json.load(open(os.path.join(d, "gate.json"), encoding="utf-8"))
+        if c:
+            g = [s for s in g if s["cell"].split("_")[0] in c.split(",")]
+            if not g:
+                raise SystemExit(f"gate {d}: no cells for {c}")
         bad = [s for s in g if s["status"] not in ("OK", "NOT_APPLICABLE", "REJECTED_CAPACITY")]
         if bad:
             raise SystemExit(f"gate {d} not passed: {bad[:3]}")
