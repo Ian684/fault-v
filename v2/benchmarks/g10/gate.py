@@ -1,7 +1,7 @@
 """G10 stage-2 exactness gate (ADR-0024 §4): every 2.0 configuration x model x hop on TUNE streams, >= 200 hops, with a
 stream restart (EPOCH) at hop 100; every run starts from reset. Resumable: cells with a result are skipped.
 
-  python gate.py <out dir> [--hops=200] [--only=B7,B10]
+  python gate.py <out dir> [--hops=200] [--only=B7,B10] [--models=f9_flat,f9_gap]
 
 Writes <out>/<cell>.json (run_g10 records), <out>/gate.json (summary) and <out>/meta.json (commit, dirty, command).
 Cells the compiler rejects (capacity) or that do not apply (certified head on a GAP head) are recorded as such.
@@ -23,6 +23,9 @@ MODELS = {  # frozen models (freeze_g1.json, freeze_g1_pu.json) -> tune stream, 
     "kws10_gap": ("models/speech_pilot/kws10_c_qat/model_gap_s2.json", "speech_tune_stream_420k.npy", [256, 512, 1024, 2048]),
     "pu3_flat": ("models/paderborn/pu3_r1/model_flat_s1.json", "pu_tune_stream_flat.npy", [32, 64, 128, 256]),
     "pu3_gap": ("models/paderborn/pu3_r1/model_gap_s3.json", "pu_tune_stream_flat.npy", [32, 64, 128, 256]),
+    # third domain (ADR-0028): the fault9 instances used in G4-G7, hop 128; stream from scripts/make_cwru_tune_stream.py
+    "f9_flat": ("models/cwru_pilot/fault9_v1/model_flat_s1.json", "f9_tune_stream.npy", [128]),
+    "f9_gap": ("models/cwru_pilot/fault9_v1/model_gap_s2.json", "f9_tune_stream.npy", [128]),
 }
 CONFIGS = ["B10", "B7", "B9", "B6", "B8"]
 
@@ -44,6 +47,7 @@ def main():
     opt = {a.split("=")[0][2:]: a.split("=", 1)[1] for a in sys.argv[2:] if "=" in a}
     nh = int(opt.get("hops", 200))
     only = opt["only"].split(",") if "only" in opt else CONFIGS
+    mods = opt["models"].split(",") if "models" in opt else list(MODELS)
     os.makedirs(out, exist_ok=True)
     meta = os.path.join(out, "meta.json")
     if not os.path.exists(meta):
@@ -56,6 +60,8 @@ def main():
         if cfg not in only:
             continue
         for name, (mpath, stream, hops) in MODELS.items():
+            if name not in mods:
+                continue
             gap = json.load(open(os.path.join(V2, mpath)))["fc1"].get("input") == "frame_sum"
             for hop in hops:
                 cell = f"{cfg}_{name}_{hop}"
