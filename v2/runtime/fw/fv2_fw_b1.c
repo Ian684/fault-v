@@ -66,7 +66,15 @@ static inline int8_t byte_of(int32_t w, int k) { return (int8_t)(w >> (8 * k)); 
    their ring becomes one job of run*wn words when it is at least L words long; shorter runs stay on DOT4ACC. */
 #define ACC_REG ((volatile uint32_t *)0x20000400u)
 static volatile int32_t b2_res;
-static int32_t dotrun(int32_t acc, const int32_t **in, int nf, int wn, const int32_t *w, int L) {
+/* always inlined: wn, nf and L are compile-time constants at every call site, so the in-core path compiles to the same
+   unrolled loop as B1, and L = 0 compiles to exactly the B1 loop (no run detection). */
+static inline __attribute__((always_inline))
+int32_t dotrun(int32_t acc, const int32_t **in, int nf, int wn, const int32_t *w, int L) {
+    if (L <= 0) {
+        for (int t = 0; t < nf; t++)
+            for (int q = 0; q < wn; q++) DOT4ACC(acc, in[t][q], w[t * wn + q]);
+        return acc;
+    }
     int f = 0;
     while (f < nf) {
         int e = f + 1;
@@ -176,11 +184,13 @@ static int window(int32_t t_end) {
         h[j] = relu_q(acc, CFG(FC1M, FC1SH));
     }
 #else
+    const int32_t *fin[T];                        /* G10 (ADR-0028 §2.5): ring lookups once per window, not per unit */
+    for (int f = 0; f < T; f++) fin[f] = slot(r2, t2, CAP2, W2N, N - T + f);
     for (int j = 0; j < HID; j++) {
         int32_t acc = FC1B[j];
         const int32_t *w = &FC1P[j * T * W2N];
         for (int f = 0; f < T; f++) {
-            const int32_t *fr = slot(r2, t2, CAP2, W2N, N - T + f);
+            const int32_t *fr = fin[f];
             for (int q = 0; q < W2N; q++) DOT4ACC(acc, fr[q], w[f * W2N + q]);
         }
         h[j] = relu_q(acc, CFG(FC1M, FC1SH));

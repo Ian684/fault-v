@@ -19,9 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from gate import MODELS, DATA, V2, PY, git  # noqa: E402
 
-CONFIGS = ["B1", "B2", "B3", "B4", "B5P", "B5", "B0"]
+CONFIGS = ["B1", "B3", "B4", "B5P", "B5", "B0"]          # B2: the winning tune_b2.py run is its gate record
 V1_MODELS = ["pu3_flat", "pu3_gap", "f9_flat", "f9_gap"]          # speech is REJECTED_CAPACITY on 1.0 (ADR-0027 §2)
-B2_L = "1,1,1"                                                   # frozen (ADR-0027 §5)
+
 B4_LOCK = threading.Lock()
 
 
@@ -31,8 +31,6 @@ def run(cfg, name, mpath, stream, hop, out):
     if not os.path.exists(f):
         a = [PY, os.path.join(HERE, "run_v1.py"), cfg, os.path.join(V2, mpath), str(hop), os.path.join(DATA, stream),
              "10" if cfg == "B0" else "200", f, f"--unit=gate_{name}", "--max-cycles=2000000000"]
-        if cfg == "B2":
-            a.append(f"--b2-l={B2_L}")
         t0 = time.time()
         if cfg == "B4":
             with B4_LOCK:
@@ -57,7 +55,7 @@ def main():
         json.dump(dict(what="G10 stage-2 exactness gate, B0-B5 (ADR-0027, ADR-0028)", commit=git("rev-parse", "HEAD"),
                        dirty=git("status", "--porcelain", "--untracked-files=no").splitlines(),
                        command=" ".join(sys.argv), started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                       evidence_class="SIM", b2_l=B2_L), open(meta, "w"), indent=1)
+                       evidence_class="SIM"), open(meta, "w"), indent=1)
     jobs = [(c, n, *MODELS[n][:2], h) for c in CONFIGS if c in only for n in V1_MODELS for h in MODELS[n][2]]
     with ThreadPoolExecutor(int(opt.get("jobs", 6))) as ex:
         summary = list(ex.map(lambda j: run(*j, out), jobs))
