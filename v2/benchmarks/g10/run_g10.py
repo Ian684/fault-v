@@ -59,7 +59,7 @@ def config(cfg, model):
     raise SystemExit(f"config {cfg} not built yet")
 
 
-def sensor_words(x, hop, nh, mode):
+def sensor_words(x, hop, nh, mode, ep=None):
     if mode is None:
         s = x[: nh * hop]
     else:
@@ -67,7 +67,8 @@ def sensor_words(x, hop, nh, mode):
         parts = []
         for h in range(nh):
             end = (h + 1) * hop                                   # samples 0..end-1 exist after hop h
-            n = min(nch, end // S)
+            since = end - ep * hop if ep is not None and h >= ep else end   # gate: only samples since the restart
+            n = min(nch, since // S)
             parts.append(x[end - n * S: end])
         s = np.concatenate(parts)
     s = s.astype(np.int64)
@@ -94,7 +95,7 @@ def main():
         raise SystemExit("prepare: " + r.stdout + r.stderr)
     work = os.path.join(SOC, f"work_{name}")
     x = np.load(spath).astype(np.int64)
-    words = sensor_words(x, hop, nh, mode)
+    words = sensor_words(x, hop, nh, mode, None if opt.get("negctl-no-fw-epoch") else ep)
     open(os.path.join(work, "stream.hex"), "w").write("\n".join(f"{w:08x}" for w in words) + "\n")
     man = json.load(open(os.path.join(work, "compiled", "manifest.json")))
     K = man["K"]

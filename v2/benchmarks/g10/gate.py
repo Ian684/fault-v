@@ -73,7 +73,9 @@ def main():
                                         os.path.join(DATA, stream), str(nh), f, f"--unit=gate", f"--epoch-at={nh // 2}"],
                                        capture_output=True, text=True)
                     if not os.path.exists(f):
-                        json.dump(dict(config=cfg, status="RUNNER_FAILED", log=(r.stdout + r.stderr)[-3000:]), open(f, "w"), indent=1)
+                        log = (r.stdout + r.stderr)[-3000:]                 # FWRAM link overflow = capacity, not a fault
+                        json.dump(dict(config=cfg, status="REJECTED_CAPACITY" if "region overflow" in log else "RUNNER_FAILED",
+                                       log=log), open(f, "w"), indent=1)
                     rec = json.load(open(f)); rec["wall_s"] = round(time.time() - t0); json.dump(rec, open(f, "w"), indent=1)
                     print(cell, rec.get("status"), rec.get("hops_ok"), "/", rec.get("hops_checked"), rec["wall_s"], "s", flush=True)
                 rec = json.load(open(f))

@@ -11,7 +11,7 @@
                 receptive-field margin, fewer at stream start) are read from the FIFO (the host resends the window:
                 the SRAM cannot keep 8 K samples of history) and pushed through the same rings and engine.
    -DEPOCH_AT=n G10 exactness gate: at hop n the stream restarts (EPOCH, time 0); the outputs after it must equal the
-                oracle on the stream that starts at hop n (B6 starts every hop from an epoch anyway).
+                oracle on the stream that starts at hop n (B6 feeds only samples since hop n).
    -DCERT_HEAD  B8/B9 (ADR-0026): needs fv2c --cert and a CERT_EN=1 SoC. The tables go through the cert port at boot; the
                 flat FC1 is a CERT entry in class-only mode (the sequencer runs FC2 itself when nothing certifies). A
                 certified hop outputs K words 0x80000000 instead of logits and the certified class; after the class
@@ -166,7 +166,12 @@ int main(void) {
 #endif
 #ifdef B6_DENSE
         {
-            u32 N = (hop + 1u) * (FV2_HOP / FV2_S), nch = N < B6_NCH ? N : B6_NCH, tl = 0;
+#ifdef EPOCH_AT
+            u32 hb = hop >= EPOCH_AT ? hop - EPOCH_AT : hop;  /* G10 gate: samples since the stream restart */
+#else
+            u32 hb = hop;
+#endif
+            u32 N = (hb + 1u) * (FV2_HOP / FV2_S), nch = N < B6_NCH ? N : B6_NCH, tl = 0;
 #ifdef STAMP
             SIO_OUT = 0xF3000000u | (hop & 0xFFFFFFu);
 #endif
