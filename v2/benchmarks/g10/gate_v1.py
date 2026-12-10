@@ -30,7 +30,7 @@ def run(cfg, name, mpath, stream, hop, out):
     f = os.path.join(out, cell + ".json")
     if not os.path.exists(f):
         a = [PY, os.path.join(HERE, "run_v1.py"), cfg, os.path.join(V2, mpath), str(hop), os.path.join(DATA, stream),
-             "10" if cfg == "B0" else "200", f, "--unit=gate", "--max-cycles=2000000000"]
+             "10" if cfg == "B0" else "200", f, f"--unit=gate_{name}", "--max-cycles=2000000000"]
         if cfg == "B2":
             a.append(f"--b2-l={B2_L}")
         t0 = time.time()
