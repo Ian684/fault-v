@@ -64,15 +64,56 @@ def unit_stream(reg, model_key, unit):
         return f
 
 
+PRE = {}
+PRE_LOCK = threading.Lock()
+
+
+def precheck(cfg, mpath, hop):
+    """The exactness gate's own cell classification (gate.py), decided at compile time and independent of the data:
+    a certified head on a GAP head is NOT_APPLICABLE; a compiler rejection is REJECTED_CAPACITY (capacity / fit)
+    or REJECTED. Returns (None, "") when the cell runs. Cached per (cfg, model, hop)."""
+    key = (cfg, mpath, hop)
+    with PRE_LOCK:
+        if key in PRE:
+            return PRE[key]
+    if cfg in ("B8", "B9") and json.load(open(mpath, encoding="utf-8"))["fc1"].get("input") == "frame_sum":
+        res = ("NOT_APPLICABLE", "certified head: flat heads only (ADR-0026)")
+    else:
+        tool = os.path.join(V2, "tools", "fv2c_b7.py" if cfg == "B7" else "fv2c.py")
+        tmp = os.path.join(os.environ.get("TEMP", "."), f"g10frozen_pre_{cfg}_{os.path.basename(mpath)}_{hop}_{os.getpid()}")
+        r = subprocess.run([PY, tool, mpath, tmp, f"--hop={hop}"] + (["--cert=1"] if cfg in ("B8", "B9") else []),
+                           capture_output=True, text=True)
+        msg = (r.stdout + r.stderr).strip().splitlines()[-1] if (r.stdout + r.stderr).strip() else ""
+        res = (None, "") if r.returncode == 0 else               ("REJECTED_CAPACITY" if "capacity" in msg or "fit" in msg else "REJECTED", msg)
+    with PRE_LOCK:
+        PRE[key] = res
+    return res
+
+
 def run(reg, cfg, model_key, hop, unit, out):
     f = os.path.join(out, "runs", f"{cfg}_{model_key}_{hop}_{unit}.json")
+    old = None
     if os.path.exists(f):
-        return
+        old = json.load(open(f, encoding="utf-8"))
+        if not (old.get("status") == "ERROR" and old.get("log", "").startswith("prepare: compile")):
+            return
     w = next(w for w in reg["workloads"] if w["model"] == model_key)
     if cfg not in w["configs"]:
         return
-    spath = unit_stream(reg, model_key, unit)
     mpath = os.path.join(V2, reg["models"][model_key])
+    if cfg not in V1:
+        st, why = precheck(cfg, mpath, hop)
+        if st:
+            rec = dict(status=st, reason=why, config=cfg, model=model_key, hop=hop, unit=unit,
+                       classified_by="compile-time precheck (gate.py rule, ADR-0028 §7)")
+            if old:
+                rec["superseded_record"] = old
+            json.dump(rec, open(f, "w"), indent=1)
+            print(cfg, model_key, hop, unit, st, why, flush=True)
+            return
+        if old:
+            raise SystemExit(f"{f}: compile failed in the run but passes the precheck: {old.get('log')!r}")
+    spath = unit_stream(reg, model_key, unit)
     n = len(np.load(spath, mmap_mode="r"))
     t0 = time.time()
     if cfg in V1:

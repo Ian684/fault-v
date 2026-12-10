@@ -109,3 +109,24 @@ All gates have passed. No cell has a status other than OK, NOT_APPLICABLE or REJ
   - Speech on B0–B5 is REJECTED_CAPACITY (§2).
 - **B2 thresholds.** The choice is `0,1,1` in all 10 cells (conv1 stays on the CPU; conv2 and FC1 go to the 1.0
   accelerator). Every candidate the tuner chose was exact. The values are stored per cell in `registry.json` `b2_l`.
+
+## 7. Amendment (2026-12-10): cell classification in the frozen run
+
+- **What happened.** The first start of the frozen run (`evidence/runs/g10_frozen_20261210T085408Z_e2cd0de`) recorded
+  cells as `ERROR` that the exactness gate had classified at compile time:
+  - B8 and B9 on GAP heads: the certificate applies to flat heads only, so these are NOT_APPLICABLE.
+  - B8 speech flat 2048: the compiler rejects it as over capacity.
+
+  Unlike `gate.py`, `run_frozen.py` did not apply these checks before running, and its log heuristic missed the
+  capacity message.
+- **Fix.** `run_frozen.py` now classifies every 2.0 cell with the gate's own rule before it runs:
+  - a certified head on a GAP head is NOT_APPLICABLE;
+  - a compiler rejection is REJECTED_CAPACITY when the message says "capacity" or "fit", otherwise REJECTED.
+
+  The rule depends only on the model and the hop, never on test data. The registry, models, RTL, firmware and
+  `analyze.py` are unchanged.
+- **Existing records.** On resume, an `ERROR` record whose log starts with "prepare: compile" is reclassified. The
+  old record is kept inside the new one as `superseded_record`. If the precheck passes for such a cell, the run stops
+  instead of reclassifying it. Every other record, OK included, is kept as it is.
+- **The run.** The run was stopped at 57 records and resumed in the same output directory. `RESUMED.txt` there names
+  the commit of the fix.
