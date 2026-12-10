@@ -36,3 +36,16 @@ One speech window is 8,192 samples (the first output needs 8,960). So even a str
    - The driver is `benchmarks/g10/run_v1.py`.
 6. **B5 (CV32E40P with its DSP/SIMD extension).** Integrating it needs the CV32E40P source at a fixed commit. Downloading it needs the human's approval. Until it is approved, E11 stays open and B5 is `BLOCKED`. Any substitute core needs the human's approval (spec §7.1).
 7. **Reporting.** Cross-platform rows (1.0, PicoRV32, 2.0) give cycles and wall time at each core's own Fmax in separate columns, from the G3 OOC numbers and the G9 result for 2.0. They are not part of R01–R05, which compare only 2.0 configurations on the same engine, SRAM and clock.
+
+## 4. Smoke results (tune stream, Paderborn flat, hop 32, 2026-12-10)
+
+| Config | Hops (all that fit in DMEM) | Exact (class + logits) | Median cycles per hop |
+|---|---|---|---|
+| B1 | 60 | 60/60 | 200,811 |
+| B2, every layer on the accelerator | 60 | 60/60 | 149,185 |
+| B3 | 60 | 60/60 | 668,888 |
+| B4 | 60 | 60/60 | 476,693 |
+| B0 | 60 | not checked: TIMEOUT at 2·10^8 cycles | about 8.47·10^6 |
+| B0, 10 hops | 10 | 10/10 | 8,483,578 |
+
+B0 needs about 8.5·10^6 cycles per hop, so it runs with at most 10 hops per unit (`max_hops` = 10) to finish within the 2·10^8-cycle limit. This is a recorded deviation: B0 is a historical reproduction, and its per-hop cost does not depend on the stream length beyond the division slope.
