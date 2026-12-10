@@ -130,3 +130,7 @@ All gates have passed. No cell has a status other than OK, NOT_APPLICABLE or REJ
   instead of reclassifying it. Every other record, OK included, is kept as it is.
 - **The run.** The run was stopped at 57 records and resumed in the same output directory. `RESUMED.txt` there names
   the commit of the fix.
+- **Truncated record after the stop.** The stop left one empty record, `B6_kws10_gap_512_speech_test_07.json`, and
+  the first resume aborted when it reached that record. The fix (aaeb0af) has two parts:
+  - records are now written atomically (a temporary file, then a rename);
+  - an unreadable record is moved aside as `<record>.unreadable_<n>` and its cell runs again.
