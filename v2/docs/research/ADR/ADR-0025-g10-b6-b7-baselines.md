@@ -33,3 +33,9 @@ ADR-0024 defines B6 (full-window dense exact) and B7 (software-managed exact reu
 ## 5. Cells rejected by the compiler (both B7 and B10)
 
 The primary flat model does not fit the budget at hop 1024 or 2048 under either B10 (`fv2c`) or B7 (`fv2c_b7`): the input ring alone grows with the hop. These cells are reported as `REJECTED_CAPACITY` for every 2.0 configuration; nothing is enlarged (ADR-0024 §2).
+
+## 6. Amendment (2026-12-10): exactness-gate findings
+
+- **B6 after a stream restart.** In the first full gate (`evidence/runs/g10_gate_20261209T191109Z_effd57c`), 14 of 14 B6 cells failed (B8 failed for the same reason). The hops that failed were the first ones after the restart at hop 100. Across both models, the number of failed hops times the hop size is about constant (speech 32×256, 16×512, 8×1024 and 3×2048; Paderborn 32×32 through 4×256). Each hop, B6 issues an EPOCH and refeeds the last `B6_NCH·S` samples, so until a full window had passed it still fed samples from before the restart. The oracle restarts with zero history. Fix (22f5dde): with `-DEPOCH_AT`, the firmware counts samples from the restart, and the runner's B6 sensor stream likewise sends only samples since the restart. A smoke test (Paderborn flat hop 32, 40 hops, restart at 20) passed 40/40 for both B6 and B8. The failed run is kept.
+- **B7 kws10 GAP hop 2048.** The compiler accepted the cell, but the firmware link fails ("firmware region overflow: need >= 768 B of stack"): the buffers leave too little FWRAM for the stack. This is a capacity limit, so the cell is `REJECTED_CAPACITY` (the gate now treats a FWRAM link overflow this way), not a correctness failure. B10 runs this cell (200/200).
+- The default and `-DFAST_GAP` firmware binaries are still byte-identical to the G7/G8 builds (speech and fault9 models).
