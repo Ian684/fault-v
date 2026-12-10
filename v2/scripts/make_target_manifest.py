@@ -7,7 +7,8 @@ Every repo file is bound by the sha256 of its Git object content at `hardware_co
 from the working tree), and `write` refuses if any bound path differs from that commit in the working tree. The
 bit/HWH are not in Git (fpga/g8_board/out is ignored): they are bound by sha256 + size, and `write` checks that the
 build's own sources.sha256 equals the Git content at the commit, so the bitstream was built from exactly these
-sources. The recovery image (1.0 demo overlay) is read from Git commit 14f0b9d. Nothing here programs a board.
+sources. Line endings: Vivado read the CRLF working-tree bytes, Git stores LF; both hashes are recorded, and the
+working tree is required clean, so they are the same content. The recovery image (1.0 demo overlay) is read from Git commit 14f0b9d. Nothing here programs a board.
 """
 import hashlib
 import json
@@ -70,10 +71,10 @@ def make(commit):
         raise SystemExit("write only at HEAD (the working-tree check is against HEAD)")
     src = {}
     for want, path in build_sources():
-        got = blob_sha(commit, path)
-        if got != want:
-            raise SystemExit(f"K4_75 was built from a different {path}: build {want[:12]} vs commit {got[:12]}")
-        src[path] = got
+        wt = fsha(os.path.join(REPO, path))  # the bytes Vivado read (CRLF checkout); Git stores LF
+        if wt != want:
+            raise SystemExit(f"K4_75 was built from a different {path}: build {want[:12]} vs worktree {wt[:12]}")
+        src[path] = {"git_blob_sha256": blob_sha(commit, path), "built_bytes_sha256": want}
     b = json.load(open(os.path.join(BUILD, "build.json"), encoding="utf-8"))
     bit, hwh = os.path.join(BUILD, "K4_75.bit"), os.path.join(BUILD, "K4_75.hwh")
     assert fsha(bit) == b["bit_sha256"] and fsha(hwh) == b["hwh_sha256"], "bit/hwh differ from build.json"
@@ -204,7 +205,8 @@ def make(commit):
 def check(m):
     errs = []
     c = m["hardware_commit"]
-    for role, d in list(m["bound_files"].items()) + [("bitstream_sources", m["bitstream_sources"])]:
+    srcs = {p: v["git_blob_sha256"] for p, v in m["bitstream_sources"].items()}
+    for role, d in list(m["bound_files"].items()) + [("bitstream_sources", srcs)]:
         for p, h in d.items():
             if blob_sha(c, p) != h:
                 errs.append(f"{role}: {p} differs at {c[:12]}")
