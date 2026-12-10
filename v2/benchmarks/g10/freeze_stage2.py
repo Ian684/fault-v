@@ -1,6 +1,6 @@
 """G10 stage-2 freeze (ADR-0024 §1, ADR-0028). Run only after every exactness gate passed and with a clean tree.
 
-  python freeze_stage2.py <gate run dir> [<gate run dir> ...]
+  python freeze_stage2.py --b2=<tune_b2 run dir> <gate run dir> [<gate run dir> ...]
 
 Updates registry.json in place: per-configuration hashes (git object ids of every source/RTL/firmware/tool path at HEAD,
 external cores by commit, tool versions), workloads and units as amended by ADR-0028 (speech test speaker ids are
@@ -44,7 +44,7 @@ PATHS = {
           "v2/reference/cert_checker.py"], "B9": COMMON_V2 + ["v2/benchmarks/g10/fv2c_cert1.py",
           "v2/reference/cert_checker.py"], "B10": COMMON_V2,
 }
-FLAGS = {"B0": "rv32i -DPLAIN_C", "B1": "rv32i", "B2": "rv32i -DB2_ACCEL -DB2_L1=1 -DB2_L2=1 -DB2_LF=1",
+FLAGS = {"B0": "rv32i -DPLAIN_C", "B1": "rv32i", "B2": "rv32i -DB2_ACCEL -DB2_L1/L2/LF per cell (b2_l)",
          "B3": "rv32i_zmmul -DPLAIN_C", "B4": "rv32im -DPLAIN_C", "B5P": "rv32im -DPLAIN_C",
          "B5": "rv32im -DPLAIN_C -DB5_XPULP",
          "B6": "-DSTAMP -DB6_DENSE -DB6_NCH=<per model>; K4 RTL", "B7": "-DSTAMP -DB7_SWSTATE; K4 RTL",
@@ -77,6 +77,11 @@ def main():
     st = git("status", "--porcelain", "--untracked-files=no")
     if st:
         raise SystemExit("tree not clean:\n" + st)
+    b2dir = next(a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--b2="))
+    sys.argv = [a for a in sys.argv if not a.startswith("--b2=")]
+    b2 = json.load(open(os.path.join(b2dir, "choice.json")))["choice"]
+    if None in b2.values():
+        raise SystemExit(f"B2 tuning has a cell without an exact candidate: {b2}")
     regp = os.path.join(HERE, "registry.json")
     reg = json.load(open(regp))
     if reg.get("frozen"):
@@ -140,7 +145,8 @@ def main():
         bad = [s for s in g if s["status"] not in ("OK", "NOT_APPLICABLE", "REJECTED_CAPACITY")]
         if bad:
             raise SystemExit(f"gate {d} not passed: {bad[:3]}")
-    reg["b2_l"] = "1,1,1"
+    reg["b2_l"] = b2                                                  # per "<model>_<hop>" (ADR-0028 §2.5)
+    reg["b2_tuning_run"] = os.path.relpath(b2dir, V2).replace("\\", "/")
     reg["frozen"] = True
     reg["frozen_at_commit"] = git("rev-parse", "HEAD")
     reg["adr"] = "ADR-0024, ADR-0028"

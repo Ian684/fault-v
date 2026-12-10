@@ -77,7 +77,7 @@ def run(reg, cfg, model_key, hop, unit, out):
     t0 = time.time()
     if cfg in V1:
         a = [PY, os.path.join(HERE, "run_v1.py"), cfg, mpath, str(hop), spath, "10" if cfg == "B0" else "200", f,
-             f"--unit={unit}_{model_key}", "--max-cycles=2000000000"] + (["--b2-l=" + reg["b2_l"]] if cfg == "B2" else [])
+             f"--unit={unit}_{model_key}", "--max-cycles=2000000000"] + (["--b2-l=" + reg["b2_l"][f"{model_key}_{hop}"]] if cfg == "B2" else [])
     else:
         nh = n // hop if unit.startswith("speech") else min(200, n // hop)
         a = [PY, os.path.join(HERE, "run_g10.py"), cfg, mpath, str(hop), spath, str(nh), f, f"--unit={unit}"]
