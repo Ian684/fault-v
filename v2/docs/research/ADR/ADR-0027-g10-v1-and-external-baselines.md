@@ -71,3 +71,22 @@ The table gives the median cycles per hop. Each row sets the per-layer length th
 | 32,32,32 | 174,425 | 172,096 |
 
 Decision: B2 uses `--b2-l=1,1,1` (every eligible dot product goes on the accelerator) for both models. This is frozen with stage 2. Compared with B1 (in-core custom ISA), B2 saves about 26% per hop on flat.
+
+## 6. Synthesis evidence for B4 and B5 (E11, 2026-12-10)
+
+Out-of-context synthesis, place and route on xc7z020clg400-1 with Vivado 2022.2, using the same flow as G3 (`fpga/g3_cpu_ooc/synth_cpus.tcl`). The CV32E40P script is `fpga/g10_cv32e40p_ooc/synth_cv32e40p.tcl`, with reports in the same folder. The CV32E40P top is `cv32e40p_core` with FPU=0, and its clock gate is a pass-through (`cv32e40p_fpga_clock_gate.sv`), because the latch-based simulation gate is not suitable for FPGA clocking. Memories are outside every core. Timing covers register-to-register paths only; the OOC ports have no I/O delays.
+
+| Core | Period (ns) | WNS (ns) | Met | LUT | FF | DSP | BRAM |
+|---|---|---|---|---|---|---|---|
+| PicoRV32 (B4) | 10 | +3.259 | yes | 1,433 | 844 | 4 | 0 |
+| CV32E40P, COREV_PULP=0 (B5P) | 10 | −4.317 | no | 4,734 | 2,134 | 5 | 0 |
+| CV32E40P, COREV_PULP=0 (B5P) | 15 | −0.239 | no | 4,555 | 2,134 | 5 | 0 |
+| CV32E40P, COREV_PULP=0 (B5P) | **16** | +0.075 | **yes** | 4,536 | 2,134 | 5 | 0 |
+| CV32E40P, COREV_PULP=1 (B5) | 10 | −9.913 | no | 7,234 | 2,488 | 7 | 0 |
+| CV32E40P, COREV_PULP=1 (B5) | 21 | −0.147 | no | 6,895 | 2,488 | 7 | 0 |
+| CV32E40P, COREV_PULP=1 (B5) | **22** | +0.114 | **yes** | 6,849 | 2,488 | 7 | 0 |
+
+- The 10 ns pass was run twice and gave identical results. Each failed pass is kept.
+- The B5P critical path at 16 ns goes through the multiplier (2 DSP48E1, 11 logic levels). The B5 critical path at 21–22 ns has 33 logic levels and is about 69 % routing delay, in the Xpulp datapath.
+
+**Reporting rule.** Cycle counts stay the primary metric, because they do not depend on the FPGA. When G10 reports wall time for B4 and B5, each core uses its own closed frequency: 100 MHz for PicoRV32, 62.5 MHz for B5P and 45.45 MHz for B5. They are never all reported at 100 MHz. On the smoke stream (§4) this gives 4.77 ms per hop for B4, 1.78 ms for B5P and 0.90 ms for B5. This is SYNTH evidence for the cores alone, not a timed SoC.
