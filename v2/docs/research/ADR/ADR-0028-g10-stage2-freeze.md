@@ -48,6 +48,14 @@ No test data was read for any of these decisions. They come from link maps, comp
 
 The gate results are recorded in §6 when they finish. The freeze happens only if no cell has a status other than OK, NOT_APPLICABLE or REJECTED_CAPACITY.
 
+## 4a. MAC counter (observation only)
+
+ADR-0024 §5 asks for "MACs executed (engine counter)", and `analyze.py` reads a per-hop `macs` list for R04 and R05. The engine's `cnt_issue` is not exposed to the firmware. Exposing it would change the RTL and the firmware after their gates passed.
+
+Instead, `verify/soc/tb_soc.sv` counts data issues of `dut.u_seq.u_eng`, taking `step && !is_bias && !do_abort`. With SEQ_P = 1, one issue is one dot4, which is 4 MACs. At every 0xF4 stamp the tb prints the cumulative count as `MACS <cycle> <count>`, and `run_g10.py` turns these into per-hop differences. The DUT and the firmware are unchanged.
+
+This was checked by rerunning B10, B7 and B9 on the fault9 flat gate cell (200 hops, restart at 100). l2, l3, l0, jobs, class and certified flags were identical to the gate records. The MACs per warm hop were 18,576 for B10 and B7, and 18,432 to 18,576 for B9, lower on certified hops. The check is kept in `evidence/runs/g10_macs_smoke_*`. The fault9 gate cells ran before this change (none of their records has `macs`).
+
 ## 5. What is frozen
 
 `benchmarks/g10/freeze_stage2.py` writes the following into `registry.json`:

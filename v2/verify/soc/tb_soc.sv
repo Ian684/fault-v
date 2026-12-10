@@ -24,12 +24,17 @@ module tb_soc #(parameter int SEQ_P = 1, parameter int SEQ_W = 16, parameter int
     string fi, fd, fs, fx; integer ni, ns, nh, kk, af, n; longint maxc, cyc = 0, busy_cyc = 0, retired = 0;
     always @(posedge clk) begin cyc++; if (seq_busy) busy_cyc++; if (!rst && retire_valid) retired++; end
     integer sp = 0, outs = 0, hops_done = 0, per = 0, gap = 0;
+    // G10 (ADR-0028): engine MAC counter, observed only (no DUT change). SEQ_P = 1: one data issue = one dot4 = 4 MACs.
+    longint eng_issues = 0;
+    always @(posedge clk) if (!rst && dut.u_seq.u_eng.step && !dut.u_seq.u_eng.is_bias && !dut.u_seq.u_eng.do_abort)
+        eng_issues++;
     always @(posedge clk) if (!rst) begin
         if (sin_valid && sin_ready) begin sp <= sp + 1; gap <= SIN_GAP; end
         else if (gap != 0) gap <= gap - 1;
         if (sout_valid) begin
             $display("OUT %0d %h", cyc, sout_data);
             if (sout_data[31:24] == 8'hEE) $display("SEQERR %h", sout_data);
+            if (sout_data[31:24] == 8'hF4) $display("MACS %0d %0d", cyc, eng_issues * 4);
             outs++;
             if (outs % (kk + 2) == 0) hops_done++;
         end

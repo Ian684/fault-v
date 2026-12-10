@@ -117,6 +117,7 @@ def main():
                    capture_output=True)
     txt = open(log).read()
     outs = [(int(c), int(v, 16)) for c, v in re.findall(r"^OUT (\d+) ([0-9a-f]+)", txt, re.M)]
+    macs_at = {int(c): int(v) for c, v in re.findall(r"^MACS (\d+) (\d+)", txt, re.M)}   # cumulative, at each F4 stamp
     oracle = Oracle(model)
     hops, i, errors = [], 0, re.findall(r"^(?:ERROR|SEQERR|HALT).*", txt, re.M)
     while i < len(outs):
@@ -144,7 +145,7 @@ def main():
         else:
             ok = logits == [int(z) for z in ref["logits"]] and cls == ref["cls"]
         hops.append(dict(hop=h, stamp=c, header=hc, cls_cycle=cc, ok=ok, cls=cls, ref_cls=int(ref["cls"]),
-                         busy=tail[1][1], jobs=tail[2][1], certified=certified,
+                         busy=tail[1][1], jobs=tail[2][1], macs=macs_at.get(tail[0][0]), certified=certified,
                          steps=(st3 >> 16) & 0xFF if cert else None))
         i += fw
     l2 = [hh["cls_cycle"] - hh["stamp"] for hh in hops]
@@ -152,11 +153,13 @@ def main():
     l3 = [None] + l3
     l0 = [b["busy"] - a["busy"] for a, b in zip([dict(busy=0, jobs=0)] + hops, hops)]
     jobs = [b["jobs"] - a["jobs"] for a, b in zip([dict(busy=0, jobs=0)] + hops, hops)]
+    macs = ([b["macs"] - a["macs"] for a, b in zip([dict(macs=0)] + hops, hops)]
+            if hops and all(hh["macs"] is not None for hh in hops) else None)
     exact = len(hops) == nh and all(hh["ok"] for hh in hops)
     status = "TIMEOUT" if "TIMEOUT" in txt else ("ERROR" if errors else ("OK" if exact else "MISMATCH"))
     rec = dict(config=cfg, model=os.path.relpath(mpath, V2).replace("\\", "/"), hop=hop, unit=opt.get("unit", "u"),
                status=status, exact=exact, epoch_at=ep, hops_checked=len(hops), hops_ok=sum(hh["ok"] for hh in hops),
-               l2=l2, l3=l3, l0=l0, jobs=jobs, cls=[hh["cls"] for hh in hops],
+               l2=l2, l3=l3, l0=l0, jobs=jobs, macs=macs, cls=[hh["cls"] for hh in hops],
                certified=[hh["certified"] for hh in hops] if cert else None,
                cert_steps=[hh["steps"] for hh in hops] if cert else None, fw_flags=flags, rtl_params=params,
                sensor_words=len(words), budget=man["budget"], errors=errors, evidence_class="SIM", work=work)
