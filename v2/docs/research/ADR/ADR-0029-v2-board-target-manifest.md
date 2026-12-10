@@ -1,6 +1,6 @@
-# ADR-0029: 2.0 board target manifest (PYNQ-Z2 K4_75), proposed for owner approval
+# ADR-0029: 2.0 board target manifest (PYNQ-Z2 K4_75)
 
-Date: 2026-12-10. Status: PROPOSED. It becomes active only when the project owner approves it.
+Date: 2026-12-10. Status: **APPROVED** by the project owner on 2026-12-10.
 
 ## Context
 
@@ -40,5 +40,5 @@ ISA, ABI, boot, numeric rules, stream and counters, the PYNQ-Z2 bitstream and HW
 
 ## Approval
 
-Only the owner can approve this target. On approval, a new commit will set `owner_approval` (by and date) and
-re-run `verify`; the hardware commit stays the same. Any later change to a bound file needs a new manifest version.
+The project owner approved this target on 2026-12-10. The approval commit sets `status = APPROVED` and
+`owner_approval`. It does not change the hardware commit f7272017 or any binding, and `verify` passes after it. Any later change to a bound file needs a new manifest version.
