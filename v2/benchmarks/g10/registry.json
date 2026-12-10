@@ -1,7 +1,7 @@
 {
- "adr": "ADR-0024",
+ "adr": "ADR-0024, ADR-0028",
  "registered_utc": "2026-12-09",
- "frozen": false,
+ "frozen": true,
  "spec_sha256": "8ddd45f466e81eec837cb758fd3cc5147a71867786420cb7050b993321dfe4a5",
  "analysis": {
   "path": "benchmarks/g10/analyze.py",
@@ -16,58 +16,252 @@
  "configs": [
   {
    "id": "B0",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "1.0 SoC (final/design/rtl)",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "final/design/rtl": "259320c9159420372e6d18a04ddd4a0351de4e84",
+    "v2/verify/fw_v1/tb_fw.sv": "9db2de8a59d51e5921a05be2c6b3a48a81360c4f",
+    "v2/verify/fw_v1/run_fw.py": "f14779bb412892497dc45b550cf57f0d934ea574",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "f880e2dfec2b3b7d126477a89249c340b2b9128802e5757f590f6b4e4d4bc6f9"
+   },
+   "build": "rv32i -DPLAIN_C"
   },
   {
    "id": "B1",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "1.0 SoC (final/design/rtl)",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "final/design/rtl": "259320c9159420372e6d18a04ddd4a0351de4e84",
+    "v2/verify/fw_v1/tb_fw.sv": "9db2de8a59d51e5921a05be2c6b3a48a81360c4f",
+    "v2/verify/fw_v1/run_fw.py": "f14779bb412892497dc45b550cf57f0d934ea574",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "f880e2dfec2b3b7d126477a89249c340b2b9128802e5757f590f6b4e4d4bc6f9"
+   },
+   "build": "rv32i"
   },
   {
    "id": "B2",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "1.0 SoC (final/design/rtl)",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "final/design/rtl": "259320c9159420372e6d18a04ddd4a0351de4e84",
+    "v2/verify/fw_v1/tb_fw.sv": "9db2de8a59d51e5921a05be2c6b3a48a81360c4f",
+    "v2/verify/fw_v1/run_fw.py": "f14779bb412892497dc45b550cf57f0d934ea574",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "f880e2dfec2b3b7d126477a89249c340b2b9128802e5757f590f6b4e4d4bc6f9"
+   },
+   "build": "rv32i -DB2_ACCEL -DB2_L1/L2/LF per cell (b2_l)"
   },
   {
    "id": "B3",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "1.0 SoC with v1_zmmul_p",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/rtl/v1_zmmul_p": "f322bdc3f62f79c902285c3f0e3ad9e94d5542f5",
+    "v2/verify/fw_v1/tb_fw.sv": "9db2de8a59d51e5921a05be2c6b3a48a81360c4f",
+    "v2/verify/fw_v1/run_fw.py": "f14779bb412892497dc45b550cf57f0d934ea574",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "250b5379179bf4fb7a3265479e7c93e5aaf18b0975a2434212cf483e0cc8c250"
+   },
+   "build": "rv32i_zmmul -DPLAIN_C"
   },
   {
    "id": "B4",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "PicoRV32 ef203c2b, 1.0 memory map",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/verify/b4_picorv32": "be769cba0591964d34a8ccd78ee73344c61886a3",
+    "external/picorv32": "ef203c2b0a3fb793280f5114941416c425c5b461",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "273e736d98b7178a7c9ee4547e0302d134fcaf84142b11c10ec6f869aa52c470"
+   },
+   "build": "rv32im -DPLAIN_C"
+  },
+  {
+   "id": "B5P",
+   "platform": "CV32E40P v1.8.3 COREV_PULP=0, 1.0 memory map",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/verify/b5_cv32e40p": "c576b3983f9c0761df9cb9b31baa69cce52ee306",
+    "external/cv32e40p": "360d272898d81806be3377193870dbf83a3ea79f",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "d8b9d206afead135ecb721aa0a42ca056964911cdbc8064b9b7650e7f982bb8d"
+   },
+   "build": "rv32im -DPLAIN_C"
   },
   {
    "id": "B5",
-   "platform": "1.0 SoC / external",
-   "hashes": null
+   "platform": "CV32E40P v1.8.3 COREV_PULP=1, 1.0 memory map",
+   "hashes": {
+    "v2/runtime/fw/fv2_fw_b1.c": "6962d6e1217a83b4e6df52c2e0f460e3cedb0e8e",
+    "v2/runtime/fw/gen_fw.py": "5e9024ed0aa877d9f7a0d26c1ba94bf52e9ffbaf",
+    "v2/runtime/fw/link.ld": "045f368d038a2c053a68a7a40a202b11848634c9",
+    "v2/benchmarks/g10/run_v1.py": "caaa183926afc7a3ba7216b9f52be10e0b978b79",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/verify/b5_cv32e40p": "c576b3983f9c0761df9cb9b31baa69cce52ee306",
+    "external/cv32e40p": "360d272898d81806be3377193870dbf83a3ea79f",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "d8b9d206afead135ecb721aa0a42ca056964911cdbc8064b9b7650e7f982bb8d"
+   },
+   "build": "rv32im -DPLAIN_C -DB5_XPULP"
   },
   {
    "id": "B6",
    "platform": "2.0 SoC",
-   "hashes": null
+   "hashes": {
+    "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+    "v2/tools/fv2c.py": "1d05e7c86f443c93bf505c71092949524a13b1cf",
+    "v2/rtl": "11d5760c739f77d24e79e65a34bf536bb3a67d37",
+    "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+    "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+    "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "0743785e3be4fae60f87c7dd2ac8d3bc9e39e9a1c39e523422f23ba93898e97e"
+   },
+   "build": "-DSTAMP -DB6_DENSE -DB6_NCH=<per model>; K4 RTL"
   },
   {
    "id": "B7",
    "platform": "2.0 SoC",
-   "hashes": null
+   "hashes": {
+    "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+    "v2/tools/fv2c.py": "1d05e7c86f443c93bf505c71092949524a13b1cf",
+    "v2/rtl": "11d5760c739f77d24e79e65a34bf536bb3a67d37",
+    "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+    "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+    "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/tools/fv2c_b7.py": "01b4c508df197e55cbd68aa5c586cce404b7727f",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "1d7fc7ee0b790608e6decd488282b1357cdb1c4a80a5b2bd9e887e422861c664"
+   },
+   "build": "-DSTAMP -DB7_SWSTATE; K4 RTL"
   },
   {
    "id": "B8",
    "platform": "2.0 SoC",
-   "hashes": null
+   "hashes": {
+    "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+    "v2/tools/fv2c.py": "1d05e7c86f443c93bf505c71092949524a13b1cf",
+    "v2/rtl": "11d5760c739f77d24e79e65a34bf536bb3a67d37",
+    "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+    "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+    "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/benchmarks/g10/fv2c_cert1.py": "7853297f6ca58305f7a65c133dbb7e38258ccdba",
+    "v2/reference/cert_checker.py": "adf0e34fb93385509a67618a459af03c5410f8ca",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "8f3a1c6581485fba774e8e220e0266f1c4959cdfd72896cd96c59f67cd8df55f"
+   },
+   "build": "-DSTAMP -DCERT_HEAD -DB6_DENSE -DB6_NCH=<per model>; K4 RTL + SEQ_CERT=1 SEQ_CSCHEME=1; fv2c --cert=1"
   },
   {
    "id": "B9",
    "platform": "2.0 SoC",
-   "hashes": null
+   "hashes": {
+    "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+    "v2/tools/fv2c.py": "1d05e7c86f443c93bf505c71092949524a13b1cf",
+    "v2/rtl": "11d5760c739f77d24e79e65a34bf536bb3a67d37",
+    "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+    "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+    "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "v2/benchmarks/g10/fv2c_cert1.py": "7853297f6ca58305f7a65c133dbb7e38258ccdba",
+    "v2/reference/cert_checker.py": "adf0e34fb93385509a67618a459af03c5410f8ca",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "8f3a1c6581485fba774e8e220e0266f1c4959cdfd72896cd96c59f67cd8df55f"
+   },
+   "build": "-DSTAMP -DCERT_HEAD; K4 RTL + SEQ_CERT=1 SEQ_CSCHEME=1; fv2c --cert=1"
   },
   {
    "id": "B10",
    "platform": "2.0 SoC",
-   "hashes": null
+   "hashes": {
+    "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+    "v2/tools/fv2c.py": "1d05e7c86f443c93bf505c71092949524a13b1cf",
+    "v2/rtl": "11d5760c739f77d24e79e65a34bf536bb3a67d37",
+    "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+    "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+    "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+    "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+    "tools": {
+     "gcc": "riscv64-unknown-elf-gcc 13.2.0-11ubuntu1+12 (WSL Ubuntu-D)",
+     "xsim": "Vivado 2022.2",
+     "iverilog": "Icarus Verilog 12.0 (B4)"
+    },
+    "digest": "0743785e3be4fae60f87c7dd2ac8d3bc9e39e9a1c39e523422f23ba93898e97e"
+   },
+   "build": "-DSTAMP (+ -DFAST_GAP on GAP heads); K4 RTL"
   }
  ],
  "workloads": [
@@ -112,17 +306,21 @@
     "speech_test_29"
    ],
    "configs": [
-    "B0",
-    "B1",
-    "B2",
-    "B3",
-    "B4",
     "B6",
     "B7",
     "B8",
     "B9",
     "B10"
-   ]
+   ],
+   "rejected_capacity": {
+    "B0": "ADR-0027 \u00a72",
+    "B1": "ADR-0027 \u00a72",
+    "B2": "ADR-0027 \u00a72",
+    "B3": "ADR-0027 \u00a72",
+    "B4": "ADR-0027 \u00a72",
+    "B5P": "ADR-0027 \u00a72",
+    "B5": "ADR-0027 \u00a72"
+   }
   },
   {
    "model": "kws10_gap",
@@ -189,6 +387,13 @@
     "pu_test_5"
    ],
    "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5P",
+    "B5",
     "B6",
     "B7",
     "B8",
@@ -213,12 +418,83 @@
     "pu_test_5"
    ],
    "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5P",
+    "B5",
     "B6",
     "B7",
     "B8",
     "B9",
     "B10"
    ]
+  },
+  {
+   "model": "f9_flat",
+   "hops": [
+    128
+   ],
+   "units": [
+    "f9_test_0",
+    "f9_test_1",
+    "f9_test_2",
+    "f9_test_3",
+    "f9_test_4",
+    "f9_test_5",
+    "f9_test_6",
+    "f9_test_7",
+    "f9_test_8"
+   ],
+   "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5P",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ],
+   "domain": "third (not a claim)"
+  },
+  {
+   "model": "f9_gap",
+   "hops": [
+    128
+   ],
+   "units": [
+    "f9_test_0",
+    "f9_test_1",
+    "f9_test_2",
+    "f9_test_3",
+    "f9_test_4",
+    "f9_test_5",
+    "f9_test_6",
+    "f9_test_7",
+    "f9_test_8"
+   ],
+   "configs": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5P",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ],
+   "domain": "third (not a claim)"
   }
  ],
  "pairs": [
@@ -265,6 +541,14 @@
   [
    "B0",
    "B10"
+  ],
+  [
+   "B5",
+   "B10"
+  ],
+  [
+   "B5P",
+   "B10"
   ]
  ],
  "warmup_hops": 3,
@@ -279,5 +563,89 @@
   "R04_util": 0.8,
   "R05_mac_reduction": 0.4,
   "min_claim_diff": 0.05
- }
+ },
+ "models": {
+  "kws10_primary_flat": "models/speech_pilot/kws10_c/model_flat_s1.json",
+  "kws10_gap": "models/speech_pilot/kws10_c_qat/model_gap_s2.json",
+  "pu3_flat": "models/paderborn/pu3_r1/model_flat_s1.json",
+  "pu3_gap": "models/paderborn/pu3_r1/model_gap_s3.json",
+  "f9_flat": "models/cwru_pilot/fault9_v1/model_flat_s1.json",
+  "f9_gap": "models/cwru_pilot/fault9_v1/model_gap_s2.json"
+ },
+ "model_oids": {
+  "kws10_primary_flat": "1e74a4b86dd51bccaf10f939791438d7e4cf4483",
+  "kws10_gap": "246ba5c2797974d639329dfb1749883cfa345db0",
+  "pu3_flat": "73e7b2a902e59ac9fbbd9ccf641c846bbdc5dab5",
+  "pu3_gap": "833ada16638c2ca3a2f7ff4c024869860c126e47",
+  "f9_flat": "f0c968683c37e9c6f6500b43cb5ed991db1d9c6f",
+  "f9_gap": "7c4294710fa72fcdfb7e2c2d286189b4c1d45895"
+ },
+ "unit_map": {
+  "speech_test_00": "022cd682",
+  "speech_test_01": "03401e93",
+  "speech_test_02": "0487ba9b",
+  "speech_test_03": "0b57a6ed",
+  "speech_test_04": "0bac8a71",
+  "speech_test_05": "0c40e715",
+  "speech_test_06": "0c540988",
+  "speech_test_07": "0cb74144",
+  "speech_test_08": "0d53e045",
+  "speech_test_09": "0ea0e2f4",
+  "speech_test_10": "0f250098",
+  "speech_test_11": "0fa1e7a9",
+  "speech_test_12": "105a0eea",
+  "speech_test_13": "1093c8e7",
+  "speech_test_14": "135c6841",
+  "speech_test_15": "189cbabe",
+  "speech_test_16": "18f8afd5",
+  "speech_test_17": "1acc97de",
+  "speech_test_18": "1b4c9b89",
+  "speech_test_19": "1cb788bc",
+  "speech_test_20": "1f3bece8",
+  "speech_test_21": "1f653d27",
+  "speech_test_22": "1fe4c891",
+  "speech_test_23": "2005ca25",
+  "speech_test_24": "210f3aa9",
+  "speech_test_25": "220ee1ef",
+  "speech_test_26": "24ad3ebe",
+  "speech_test_27": "26b28ea7",
+  "speech_test_28": "2796ac50",
+  "speech_test_29": "27c30960",
+  "pu_test_0": "K005",
+  "pu_test_1": "K006",
+  "pu_test_2": "KA22",
+  "pu_test_3": "KA30",
+  "pu_test_4": "KI18",
+  "pu_test_5": "KI21",
+  "f9_test_0": "IR007/load3",
+  "f9_test_1": "IR014/load3",
+  "f9_test_2": "IR021/load3",
+  "f9_test_3": "B007/load3",
+  "f9_test_4": "B014/load3",
+  "f9_test_5": "B021/load3",
+  "f9_test_6": "OR007@6/load3",
+  "f9_test_7": "OR014@6/load3",
+  "f9_test_8": "OR021@6/load3"
+ },
+ "streams_rule": "ADR-0028 \u00a73: speech = all clips of the speaker (ADR-0024 \u00a76); paderborn = the first recording of the bearing in file order; fault9 = the load-3 recording; 2.0 runs at most 200 hops per unit for paderborn/fault9; 1.0/external runs as many hops as fit in DMEM (at most 200, B0 at most 10)",
+ "gate_runs": [
+  "evidence/runs/g10_gate_20261210T002936Z_22f5dde",
+  "evidence/runs/g10_gate_20261209T191109Z_effd57c:B9,B10",
+  "evidence/runs/g10_gate_f9_20261210T052938Z_a4b3946",
+  "evidence/runs/g10_gate_v1_20261210T063103Z_10a8b65"
+ ],
+ "b2_l": {
+  "pu3_flat_32": "0,1,1",
+  "pu3_flat_64": "0,1,1",
+  "pu3_flat_128": "0,1,1",
+  "pu3_flat_256": "0,1,1",
+  "pu3_gap_32": "0,1,1",
+  "pu3_gap_64": "0,1,1",
+  "pu3_gap_128": "0,1,1",
+  "pu3_gap_256": "0,1,1",
+  "f9_flat_128": "0,1,1",
+  "f9_gap_128": "0,1,1"
+ },
+ "b2_tuning_run": "evidence/runs/g10_tune_b2_20261210T063103Z_10a8b65",
+ "frozen_at_commit": "c4ad565b82a54807b54ae240d86b052e55e6797a"
 }
