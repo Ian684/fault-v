@@ -49,3 +49,19 @@ One speech window is 8,192 samples (the first output needs 8,960). So even a str
 | B0, 10 hops | 10 | 10/10 | 8,483,578 |
 
 B0 needs about 8.5·10^6 cycles per hop, so it runs with at most 10 hops per unit (`max_hops` = 10) to finish within the 2·10^8-cycle limit. This is a recorded deviation: B0 is a historical reproduction, and its per-hop cost does not depend on the stream length beyond the division slope.
+
+## 5. B2 threshold tuning (tune stream, hop 32; 11 runs per model; every run exact)
+
+The table gives the median cycles per hop. Each row sets the per-layer length thresholds `L1, L2, LF`: 0 means never use the accelerator, 1 means always.
+
+| L1, L2, LF | pu3_flat (60 hops) | pu3_gap (200 hops) |
+|---|---|---|
+| 1,1,1 (always) | **149,185** | **147,840** |
+| 0,1,1 | 159,313 | 157,488 |
+| 1,0,1 | 159,361 | 158,080 |
+| 1,1,0 | 256,809 | 147,840 (GAP FC1 uses MAC16, so LF has no effect) |
+| 8 on one layer | 150,993 | 149,952 / 147,840 |
+| 16 on one layer | 150,993 – 163,409 | 147,840 – 161,792 |
+| 32,32,32 | 174,425 | 172,096 |
+
+Decision: B2 uses `--b2-l=1,1,1` (every eligible dot product goes on the accelerator) for both models. This is frozen with stage 2. Compared with B1 (in-core custom ISA), B2 saves about 26% per hop on flat.
