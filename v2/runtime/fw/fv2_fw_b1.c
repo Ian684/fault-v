@@ -37,6 +37,12 @@ static inline int32_t rqnt8(int32_t acc, int32_t cfg) {     /* Fault-V RQNT8, ze
     return v > 127 ? 127 : (v < -128 ? -128 : (int32_t)v);
 }
 #endif
+#if defined(B5_XPULP) && defined(PLAIN_C)
+/* G10 B5 (ADR-0027): CV32E40P Xpulp SIMD dot product cv.sdotsp.b rD += sum of 4 signed int8 products (funct7 0x54,
+   funct3 1, opcode 0x7B; CV32E40P user manual, SIMD dot product). Same semantics as the 1.0 DOT4ACC. */
+#undef DOT4ACC
+#define DOT4ACC(acc, a, b) __asm__ volatile(".insn r 0x7b, 1, 0x54, %0, %1, %2" : "+r"(acc) : "r"(a), "r"(b))
+#endif
 static inline int32_t relu_q(int32_t acc, int32_t cfg) { int32_t v = rqnt8(acc, cfg); return v > 0 ? v : 0; }
 #define CFG(M, SH) ((int32_t)(((SH) << 16) | ((M) & 0xffff)))
 

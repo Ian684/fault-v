@@ -37,7 +37,29 @@ CFG = {
     "B2": ("rv32i", "-DB2_ACCEL", os.path.join(REPO, "final", "design", "rtl")),
     "B3": ("rv32i_zmmul", "-DPLAIN_C", os.path.join(V2, "rtl", "v1_zmmul_p")),
     "B4": ("rv32im", "-DPLAIN_C", None),
+    "B5P": ("rv32im", "-DPLAIN_C", "cv32e40p:0"),                  # the B4 binary on CV32E40P (core-only comparison)
+    "B5": ("rv32im", "-DPLAIN_C -DB5_XPULP", "cv32e40p:1"),         # + Xpulp SIMD dot product (cv.sdotsp.b)
 }
+CV = os.path.join(os.path.dirname(REPO), "external", "cv32e40p")   # tag cv32e40p_v1.8.3 (360d2728)
+
+
+def cv_sim(work, pulp):
+    """Compile tb_cv32e40p with xsim (COREV_PULP = pulp); returns the sim dir."""
+    sim = os.path.join(work, "xsim_cv")
+    os.makedirs(sim, exist_ok=True)
+    rtl = os.path.join(CV, "rtl")
+    fl = [l.strip().replace("${DESIGN_RTL_DIR}", rtl) for l in open(os.path.join(CV, "cv32e40p_manifest.flist"))]
+    inc = [f"--include={l[len('+incdir+'):]}" for l in fl if l.startswith("+incdir+")]
+    src = [l for l in fl if l.endswith(".sv") and "tb_wrapper" not in l and "tracer" not in l]
+    top = os.path.join(sim, "tb_cv_top.sv")                         # the .bat wrappers split arguments on '='
+    open(top, "w").write(f"module tb_cv_top; tb_cv32e40p #(.COREV_PULP({int(pulp)})) t(); endmodule\n")
+    src += [os.path.join(V2, "verify", "b5_cv32e40p", "tb_cv32e40p.sv"), top]
+    for tool, a in (("xvlog.bat", ["--sv"] + inc + src),
+                    ("xelab.bat", ["tb_cv_top", "-s", "tb_cv", "--debug", "off", "--timescale", "1ns/1ps"])):
+        r = subprocess.run([os.path.join(run_fw.VIV, tool)] + a, cwd=sim, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(tool + " failed:\n" + r.stdout[-3000:])
+    return sim
 
 
 def wslp(p):
@@ -84,7 +106,7 @@ def main():
         else:
             log, hi = lg, mid - 1
     rec = dict(config=cfg, model=os.path.basename(mpath), hop=hop, unit=opt.get("unit"), march=march, fw_flags=flags,
-               rtl=os.path.relpath(rtl, REPO) if rtl else "picorv32", evidence_class="SIM")
+               rtl=(rtl if rtl.startswith("cv32e40p") else os.path.relpath(rtl, REPO)) if rtl else "picorv32", evidence_class="SIM")
     if best is None:
         rec.update(status="REJECTED_CAPACITY", log=log[-1500:])
         json.dump(rec, open(out, "w"), indent=1); print(json.dumps(rec)[:400]); return
@@ -98,7 +120,15 @@ def main():
     ni = run_fw.to_hex(os.path.join(work, "fw.imem.bin"), os.path.join(work, "fw.imem.hex"))
     run_fw.to_hex(os.path.join(work, "fw.dmem.bin"), os.path.join(work, "fw.dmem.hex"))
     maxc = int(opt.get("max-cycles", 200_000_000))
-    if cfg == "B4":
+    if rtl and rtl.startswith("cv32e40p"):
+        sim = cv_sim(work, rtl.split(":")[1])
+        open(os.path.join(sim, "cv_args.txt"), "w").write(f"../fw.imem.hex ../fw.dmem.hex {nw} {gout} {maxc}\n")
+        log = os.path.join(work, "xsim_cv.log")
+        subprocess.run([os.path.join(run_fw.VIV, "xsim.bat"), "tb_cv", "-runall", "-log", log], cwd=sim, capture_output=True)
+        txt = open(log).read()
+        halt = re.search(r"HALT done=(\d+) status=(\d+) cycles=(\d+) bad_access=(\d+)", txt)
+        halted = bool(halt and int(halt.group(1)) == 1 and int(halt.group(2)) == 1 and int(halt.group(4)) == 0)
+    elif cfg == "B4":
         b4 = os.path.join(V2, "verify", "b4_picorv32")
         open(os.path.join(b4, "pico_args.txt"), "w").write(
             f"{wslp(os.path.join(work, 'fw.imem.hex'))} {wslp(os.path.join(work, 'fw.dmem.hex'))} {nw} {gout}\n")

@@ -34,7 +34,11 @@ One speech window is 8,192 samples (the first output needs 8,960). So even a str
    - B3 is `rv32i_zmmul` with `-DPLAIN_C` on `rtl/v1_zmmul_p`. This is the 2.0 host core, so B3 is "plain C on the same CPU as 2.0". G3 used `v1_zmmul`, before the G4 pipeline change.
    - B4 is rv32im with `-DPLAIN_C` on PicoRV32 (`ef203c2b`), using the same link script, so the same memory sizes apply.
    - The driver is `benchmarks/g10/run_v1.py`.
-6. **B5 (CV32E40P with its DSP/SIMD extension).** Integrating it needs the CV32E40P source at a fixed commit. Downloading it needs the human's approval. Until it is approved, E11 stays open and B5 is `BLOCKED`. Any substitute core needs the human's approval (spec §7.1).
+6. **B5 (CV32E40P with its DSP/SIMD extension).** The human approved the download (2026-12-10). The source is `external/cv32e40p`, release tag `cv32e40p_v1.8.3` (360d2728, Solderpad 0.51), with FPU = 0. The test bench `verify/b5_cv32e40p/tb_cv32e40p.sv` (xsim) uses the 1.0 memory map: OBI instruction and data ports, grant in the request cycle, rvalid one cycle later. There are two rows:
+   - **B5P:** the B4 rv32im binary, unchanged, with `COREV_PULP = 0`. This is a core-only comparison with B4.
+   - **B5:** the same C, with `DOT4ACC` mapped to the Xpulp SIMD dot product `cv.sdotsp.b` (`.insn r 0x7b, 1, 0x54`; same semantics as the 1.0 DOT4ACC) and `COREV_PULP = 1`.
+
+   Limitation: the toolchain (GCC 13.2) has no Xpulp code generation, so B5 does not use hardware loops, post-increment loads or `cv.mac`. A hand-scheduled Xpulp inner loop would be faster. That would be extra tuning effort, and it is listed as an open item rather than done for one baseline only.
 7. **Reporting.** Cross-platform rows (1.0, PicoRV32, 2.0) give cycles and wall time at each core's own Fmax in separate columns, from the G3 OOC numbers and the G9 result for 2.0. They are not part of R01–R05, which compare only 2.0 configurations on the same engine, SRAM and clock.
 
 ## 4. Smoke results (tune stream, Paderborn flat, hop 32, 2026-12-10)
@@ -47,6 +51,8 @@ One speech window is 8,192 samples (the first output needs 8,960). So even a str
 | B4 | 60 | 60/60 | 476,693 |
 | B0 | 60 | not checked: TIMEOUT at 2·10^8 cycles | about 8.47·10^6 |
 | B0, 10 hops | 10 | 10/10 | 8,483,578 |
+| B5P (CV32E40P, the B4 binary) | 60 | 60/60 | 111,194 |
+| B5 (CV32E40P + `cv.sdotsp.b`) | 60 | 60/60 | 41,071 |
 
 B0 needs about 8.5·10^6 cycles per hop, so it runs with at most 10 hops per unit (`max_hops` = 10) to finish within the 2·10^8-cycle limit. This is a recorded deviation: B0 is a historical reproduction, and its per-hop cost does not depend on the stream length beyond the division slope.
 
