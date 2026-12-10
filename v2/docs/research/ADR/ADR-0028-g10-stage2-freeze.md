@@ -1,0 +1,62 @@
+# ADR-0028: G10 stage-2 freeze — registry amendments, third domain, test units
+
+Status: accepted (2026-12-10). It takes effect with the stage-2 commit, which sets `registry.json` `frozen: true`. Related: ADR-0024 (registration), ADR-0025/0026 (B6–B9), ADR-0027 (B0–B5).
+
+## 1. Why the registry changes before the freeze
+
+ADR-0024 §9 allows a new ADR before any test run when a configuration cannot be built as defined. Four such facts came up after stage 1:
+
+- B0–B4 cannot hold a speech stream (ADR-0027 §2).
+- B5 needs a core-only row, B5P (ADR-0027 §3.6).
+- The fault9 third domain (ADR-0024 §3) never received a model instance, a tune stream or units.
+- Some cells do not fit (`REJECTED_CAPACITY`) or do not apply (certified heads on GAP).
+
+No test data was read for any of these decisions. They come from link maps, compiler capacity checks and tune runs only.
+
+## 2. Amendments
+
+1. **Speech primary (`kws10_primary_flat`).** B6–B10 run it. B0, B1, B2, B3, B4, B5P and B5 are recorded as `REJECTED_CAPACITY` (ADR-0027 §2), so their rows are present but empty. Speech GAP was already 2.0-only.
+2. **Paderborn `pu3_flat` and `pu3_gap`** (hops 32, 64, 128, 256) run all twelve configurations: B0–B4, B5P, B5 and B6–B10.
+3. **CWRU fault9, third domain (not a claim).**
+   - Models: `models/cwru_pilot/fault9_v1/model_flat_s1.json` (`f9_flat`) and `model_gap_s2.json` (`f9_gap`). These are the fault9 instances that every G4–G7 verification already used (E33, the DSE, the G7 SoC runs). They were fixed before any G10 timing run, without reading test data.
+   - Hop: 128, the G0 primary fault9 hop.
+   - Configurations: all twelve.
+   - Reporting: results are reported as a third domain only. They never feed R01–R05.
+4. **B5P** is added as a configuration (ADR-0027 §3.6). The registry also gains the pairs (B5, B10) and (B5P, B10), which are reported as cross-platform rows, not as R rows.
+5. **B2 thresholds** are `1,1,1` (ADR-0027 §5).
+
+## 3. Units and streams (test split; read only by the frozen run)
+
+| Domain | Units | Stream per unit |
+|---|---|---|
+| Speech | `speech_test_00..29`: the first 30 speakers in `data.streams("test")` order. ADR-0024 §6 is unchanged. | All clips of the speaker, concatenated. |
+| Paderborn | `pu_test_0..5` = K005, K006, KA22, KA30, KI18, KI21 (the 6 test bearings, marked `limited`). | The bearing's first recording in file order (64,000 samples at 16 kHz). |
+| fault9 | `f9_test_0..8` = the 9 load-3 recordings, in class order (IR007 … OR021@6), marked `limited`. | That recording. |
+
+- **Speaker ids.** The speech index-to-speaker map is listed from the official file lists at the freeze. No audio is read.
+- **Hop caps.**
+  - 2.0 runs use at most 200 hops per unit for Paderborn and fault9, the same as the gate. Speech uses the whole speaker stream.
+  - 1.0/external runs (B0–B5) use as many hops as fit in DMEM, at most 200; B0 uses at most 10 (ADR-0027 §4).
+  - The number of hops is recorded per run.
+- **Start state.** Every unit run starts from reset, then EPOCH (2.0) or reset only (1.0). The first 3 hops are warm-up.
+
+## 4. Exactness gates (tune; prerequisite of the freeze)
+
+- **B6–B10 on speech and Paderborn:** `evidence/runs/g10_gate_20261210T002936Z_22f5dde` (ADR-0025 §6). 33 OK, 7 REJECTED_CAPACITY, 8 NOT_APPLICABLE, 0 failed. B9 and B10 come from the first run, `g10_gate_20261209T191109Z_effd57c`.
+- **B6–B10 on fault9:** `evidence/runs/g10_gate_f9_20261210T052938Z_a4b3946`. The tune stream comes from `scripts/make_cwru_tune_stream.py` (an equal slice of each of the 9 load-2 recordings).
+- **B0–B5 on Paderborn and fault9:** `evidence/runs/g10_gate_v1_20261210T053011Z_9be2e31`. Each run starts from reset, and class and all logits must match the oracle on every hop. An earlier start of this gate, `g10_gate_v1_20261210T052938Z_a4b3946`, was aborted after about 2 minutes because of a work-directory collision. It is kept with an `ABORTED.txt` note.
+
+The gate results are recorded in §6 when they finish. The freeze happens only if no cell has a status other than OK, NOT_APPLICABLE or REJECTED_CAPACITY.
+
+## 5. What is frozen
+
+`benchmarks/g10/freeze_stage2.py` writes the following into `registry.json`:
+
+- Per configuration: build flags, platform, the git object id of every source, RTL, firmware, tool and test-bench path at the freeze commit, external cores by commit (PicoRV32 ef203c2b, CV32E40P 360d2728), tool versions and one digest.
+- Model object ids, the unit map, the stream rule, the gate run directories and `b2_l`.
+
+It checks that `analyze.py` still has its registered hash, then writes `run_order.json` with `analyze.py order` (seed 20261209). Any change to a hashed path after the freeze needs a new ADR. The run whose hashes differ is reported as such.
+
+## 6. Gate results
+
+(filled in at the freeze)
