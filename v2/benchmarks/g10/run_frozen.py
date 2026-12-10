@@ -101,8 +101,10 @@ def run(reg, cfg, model_key, hop, unit, out):
     f = os.path.join(out, "runs", f"{cfg}_{model_key}_{hop}_{unit}.json")
     old = None
     if os.path.exists(f):
+        with open(f, encoding="utf-8") as h:
+            txt = h.read()
         try:
-            old = json.load(open(f, encoding="utf-8"))
+            old = json.loads(txt)
         except ValueError:                       # truncated by a stop: keep it aside, run the cell again
             k = 0
             while os.path.exists(f"{f}.unreadable_{k}"):
