@@ -126,6 +126,7 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Alternative study only: own sky130_ef_io pad ring (1.0 Pad_ESD review numbers as the starting point).
 - Full-chip: Magic + KLayout DRC, Netgen LVS incl. SRAM SPICE, antenna, density, off-grid, XOR, ERC/latch-up/tap,
   mpw_precheck run.
+- **Stream data path on silicon**: the H2 ASIC top leaves the 2.0 stream port unconnected (P1 lint finding, evidence/runs/p1_lint_20261211T090342Z_5502da2/TRIAGE.md); H2C must bring stream in/out to Wishbone or pins.
 - **Silicon boot path** (the FPGA's AXI word loader does not exist on silicon): load IMEM/DMEM from the Caravel management
   core over Wishbone (primary) and/or a UART/SPI-flash loader; boot-mode pins; documented sequence; simulated end to end.
 - Harness CDC: the Wishbone/management clock vs the user clock is a real crossing: synchronisers or a single-clock
