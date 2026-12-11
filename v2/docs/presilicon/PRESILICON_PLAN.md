@@ -90,13 +90,26 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
   - CSRs: mstatus (MIE/MPIE), misa, mhartid, mvendorid/marchid/mimpid (read-only), mtvec (direct mode), mepc, mcause,
     mtval, mscratch, mie/mip (at least the timer bit), mcycle/mcycleh, minstret/minstreth.
   - Interrupt: one machine timer (mtime/mtimecmp, MMIO). Instructions: mret, wfi.
-  - Out of scope (stated in the datasheet): external interrupt controller (PLIC/CLIC) and priorities, nested interrupts,
-    U/S modes, PMP, divide.
+  - **Extended by the owner (2026-12-11, "H2T不排除，直接都做")**, all in H2T:
+    - Divide: full RV32M (div, divu, rem, remu; spec results for divide-by-zero and overflow), multi-cycle unit.
+    - U and S modes: privilege levels M/S/U, sstatus/sie/sip/stvec/sepc/scause/stval/sscratch/scounteren, mcounteren,
+      medeleg/mideleg delegation, sret, mstatus MPP/SPP/SIE/SPIE/MPRV/SUM/MXR/TW/TSR behaviour; satp = Bare only
+      (no address translation; an Sv32 MMU is left to P9, since it only matters for an OS like Linux).
+    - PMP: pmpcfg0-3 / pmpaddr0-15 (16 regions; OFF/TOR/NA4/NAPOT, L lock), checks on fetch/load/store, access faults.
+    - Interrupt controller: PLIC (priorities, threshold, claim/complete, a defined set of SoC sources: DMA/stream
+      done, errors, GPIO/UART when present) plus software interrupt (msip) and the timer.
+    - Nested interrupts: by software in M-mode (handler re-enables MIE after saving mepc/mstatus), shown by a test;
+      the hardware follows the privileged spec (CLIC hardware preemption is P9).
+  - The datasheet then lists only what is truly absent (Sv32 MMU, CLIC, hypervisor, F/D/C extensions).
 - RTL as a new core directory (the H2 core and the FPGA build stay as they are); its own ADR.
-- Acceptance: riscv-formal trap/CSR checks (plus the existing 42 instruction checks, non-vacuity, mutants);
-  riscv-arch-test rv32i privileged (M-mode) subset; Spike differential (`--isa=rv32i_zicsr --priv=m`, ecosystem build,
+- Acceptance: riscv-formal trap/CSR checks (plus the existing 42 instruction checks and the DIV/REM family,
+  non-vacuity, mutants); riscv-arch-test rv32i + M + privileged (M/S/U, PMP) suites; Spike differential
+  (`--isa=rv32im_zicsr --priv=msu`; `rv32i_zicsr --priv=m` for the M-mode-only step), ecosystem build,
   read-only, sha256 in the receipt), with the Python ISS as a second reference where it models the case; the 1.0 and
-  2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) re-run on H2T.
+  2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) re-run on H2T; directed tests for delegation, PMP
+  lock/priority, PLIC claim/complete and nested handlers.
+- Built incrementally, each step verified before the next: M-mode -> divide -> U/S + delegation -> PMP -> PLIC/nesting.
+- Area: divide, PMP and PLIC add logic; the Caravel fit (P5) is re-checked after H2T synthesis.
 - Contract: H2T changes ISA, ABI and the trap behaviour, so it gets a **new target manifest** (fv2-pynq-k4_75 and its
   evidence stay unchanged). When that contract is frozen: report with a "【影響 ecosystem】" line; the ecosystem then
   adds a new target. If H2T is also built for the FPGA, that build is part of the new manifest and is reported first.
@@ -135,9 +148,9 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ### P8 release
 - SDK/BSP/HAL: reuse the ecosystem FaultSDK (no second SDK); a silicon target there is P8 work on the ecosystem side.
 - Datasheet (every number tagged by evidence class) and limitations. Per core: H2 "illegal opcodes halt the core; no CSR
-  file, no traps"; H2T (the taped-out core): full M-mode (single privilege level), precise exceptions
-  with mtval, the CSR set of P4b, one machine timer interrupt, mret/wfi; not supported: PLIC/CLIC and interrupt
-  priorities, nested interrupts, U/S modes, PMP, divide.
+  file, no traps"; H2T (the taped-out core): RV32IM + Zicsr, M/S/U modes (satp Bare), PMP 16 regions, PLIC + timer +
+  software interrupts, precise exceptions with mtval, software-nested interrupts; not supported: Sv32 MMU, CLIC,
+  hypervisor, F/D/C.
 - First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
   (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
 - Executable bring-up scripts, not only a plan: power-on/short-open checks, boot test, scan test, CPU/AI instruction tests,
@@ -148,9 +161,10 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Every item above is done locally with free tools. Paid steps (PCB fabrication, parts, shuttle submission) are not
   done; their files are prepared to the point of ordering and stop there.
 - Owner, same day: "能做就做" (if it can be done, do it). So the roadmap's optional items are scheduled too, as P9 below.
-- Still excluded by the owner's explicit H2T scope: divide, U/S modes, PMP, PLIC/CLIC and nesting.
+- Nothing is excluded from H2T any more (owner, 2026-12-11); only the Sv32 MMU and CLIC hardware remain P9 options.
 
 ### P9 optional extensions (after P8's first complete release; each a separate variant with its own gate)
+- Sv32 MMU (TLB + page-table walker) on H2T, and CLIC hardware preemption.
 - RISC-V external debug module (JTAG DTM + DM, halt/resume/abstract register access, GDB/OpenOCD session in simulation and
   on the FPGA). Changes the contract: new manifest and a "【影響 ecosystem】" report before it enters any FPGA build.
 - Clock gating (ICG cells on idle units) with clock-gating STA checks and the power saving measured against ungated.
