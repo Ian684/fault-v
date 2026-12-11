@@ -1,0 +1,94 @@
+# Fault-V 2.0 pre-silicon engineering track (plan, 2026-12-11)
+
+Source: the user's roadmap `Fault-V_PreSilicon_Engineering_Roadmap.md` (2026-12-11, written against the public 1.0 README)
+and the user's direction "極限接近實際製造". This file maps that roadmap onto 2.0 as it stands, and orders the work.
+It adds work on top of the spec gates G9-G12; it never lowers them, and nothing here is evidence until a run under
+`v2/evidence/runs/` backs it. Evidence classes stay separate (SIM, THEORETICAL, SYNTH, ROUTED, BOARD_MEASURED,
+ASIC_ESTIMATED); a missing model makes an item BLOCKED, never a scaled guess (roadmap §3: no TT x factor as SS/FF).
+
+Rules for this track:
+- H2 (the G9 core) is the frozen baseline. DFT, harness and any RTL feature land as **variants** (H2D, H2C, ...) with
+  the 1.0/2.0 regressions re-run; the baseline is not edited to add them.
+- Downloads, paid fabrication (PCB, shuttle), board time and anything sent outside need the user's approval first.
+
+## 1. Where 2.0 already is (audited 2026-12-11, not the 1.0 README)
+
+| Roadmap item | 2.0 state | Evidence |
+|---|---|---|
+| RV32I + custom ISA, INT8 numeric contract | done; core `v1_zmmul_p` = 1.0 RV32I + Zmmul + 12 custom-0 | G2-G7 reports, `contracts/fv2-pynq-k4_75.target.json` |
+| Hardware multiply (roadmap "RV32M") | Zmmul (MUL family) done; no divide | ADR-0019 |
+| Fair baselines (roadmap Phase 2 table) | G10 registers B0-B10 incl. PicoRV32 (B4) and CV32E40P (B5/B5P) | ADR-0024..0028, frozen run in progress |
+| Formal | riscv-formal 42 PASS (bounded), engine/ring/stale-completion proofs, mutants | ADR-0017, ADR-0020, E20 |
+| Reference-model differential | independent Python ISS (Spike could not be built) | E02 doctor, `verify/isa` |
+| FPGA board | K2_50/K3_50/K4_75 12,000 windows 0 mismatch; 30-min stress | G08_REPORT |
+| Firmware/ABI/compiler | fv2-abi-v1, `runtime/fw`, `tools/fv2c.py` | ADR-0029 |
+| CSR / interrupts / exceptions | **none**: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps | `rtl/v1_zmmul_p/decoder.sv` |
+| Physical core | H2 routing in G9 (k5j: DRT 0, antenna repair running) | `asic/h2/G9_ROUTING_HANDOVER.md` |
+
+## 2. Local tool and model inventory (2026-12-11)
+
+Present: LibreLane image (OpenROAD 2026-02-17, Yosys 0.62 + eqy/sby, Magic 8.3.623, Netgen 1.5.316, KLayout,
+Verilator 5.044, Icarus); sky130A `8afc8346`: sky130_fd_sc_hd libs for ss/tt/ff (13 corners), ngspice device models
+(`libs.tech/ngspice`, corners), **SRAM macro SPICE netlist** (`sky130_sram_macros/spice/sky130_sram_2kbyte_1rw1r_32x512_8.spice`),
+SRAM mag/maglef, `sky130_ef_io` / `sky130_fd_io` pads (gpiov2 wrapped, supply, corner, filler).
+SRAM liberty: **TT 1.8 V 25 C only**.
+
+Missing (need the user's download approval): ngspice binary, OpenRAM (characteriser), AUCOHL Fault (ATPG/fault sim),
+cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck, KiCad (board), Spike retry.
+
+## 3. Work items (status: TODO unless noted; ⚠ = limited, reported as such)
+
+### P0 spec gates first
+- G9 core signoff at 1.0 parity (E41-E45), G10 report (E11, E46-E49, R01-R05). In progress.
+
+### P1 functional and equivalence (SIM / formal)
+- Verilator lint of the taped-out RTL set, waivers listed.
+- eqy: RTL vs synthesized netlist vs post-route netlist (diodes/fill/taps stripped).
+- riscv-arch-test rv32i + Zmmul subset on the RTL (needs download); Python ISS stays the differential reference.
+- Post-route gate-level simulation with SDF (std-cell ss/tt/ff; SRAM TT-only ⚠) running the real firmware + G10 windows.
+- X-propagation in 4-state GLS; reset sequencing tests; deadlock (DMA/CPU/bus) bounded proofs extended.
+- CDC/RDC: single clock and one reset domain on the core; write the argument down; the harness adds domains (P5).
+
+### P2 SRAM (the largest gap)
+- ngspice characterisation of the 2 KiB macro from its SPICE netlist: read/write delay, setup/hold, leakage, read/write
+  energy at ss_100C_1v60 / tt_025C_1v80 / ff_n40C_1v95; liberty for those corners (OpenRAM char or own scripts).
+  Cross-check the TT result against the shipped TT liberty before trusting the others. Monte Carlo only if the
+  statistical models allow; otherwise BLOCKED.
+- March C- test: firmware on the SoC (SIM, then board), plus fault-injection negative controls.
+- Optional hardware MBIST controller as a variant.
+
+### P3 timing
+- STA matrix: std-cell ss/tt/ff x RC min/nom/max with OCV derates; max-trans/cap/fanout, recovery/removal, min pulse,
+  unconstrained paths, false/multicycle audit. SRAM non-TT arcs from P2, else that corner is BLOCKED (not passed).
+
+### P4 DFT (variant H2D)
+- Scan insertion (OpenROAD `insert_dft`, sky130 sdf flops), stitching, test-mode STA, eqy normal-mode equivalence.
+- ATPG + stuck-at fault simulation (Fault), coverage with denominator and detected/untestable/aborted/excluded split;
+  transition faults if the tool supports them ⚠.
+- JTAG TAP (+ IDCODE, scan access); boundary scan only if the harness allows.
+
+### P5 full chip (variant H2C)
+- Preferred: Caravel `user_project_wrapper` (2920 x 3520 um): H2 die 2644 x 3607 must be re-floorplanned; 96 debug bits
+  to the logic analyzer; GPIO/UART pin map; harness supplies pads, ESD, seal ring, power domains, POR, clocking.
+- Alternative study only: own sky130_ef_io pad ring (1.0 Pad_ESD review numbers as the starting point).
+- Full-chip: Magic + KLayout DRC, Netgen LVS incl. SRAM SPICE, antenna, density, off-grid, XOR, ERC/latch-up/tap,
+  mpw_precheck run.
+
+### P6 power and reliability
+- SAIF from GLS -> per-workload dynamic/leakage power, logic/SRAM split; standby.
+- Static IR/EM (have); dynamic IR, SSN, crosstalk, thermal, aging: ⚠ research-grade estimates at most, stated so.
+
+### P7 package and evaluation board
+- Package/pin map from the harness choice; bond diagram, package parasitics estimate.
+- KiCad schematic + layout of a bring-up board (power/sequencing, oscillator, UART, JTAG, test points, current sense);
+  ERC/DRC, Gerber/BOM. Fabrication = user's money and decision.
+
+### P8 release
+- SDK/BSP/HAL, datasheet (every number tagged by evidence class), first-silicon bring-up plan, shmoo template,
+  FPGA rehearsal of the bring-up flow (board time from the user), release tree + SHA256, limits list.
+
+## 4. Order
+
+P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P5 -> P6 -> P7 -> P8, feeding G11 (independent audit) and
+G12 (release). The roadmap's §15 items (foundry signoff, OPC/mask, wafer, probing, ATE, silicon characterisation,
+ESD/HTOL qualification, yield) stay out of reach and are listed as such in the final report.
