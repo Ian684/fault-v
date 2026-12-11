@@ -19,10 +19,10 @@ Rules for this track:
 | Hardware multiply (roadmap "RV32M") | Zmmul (MUL family) done; no divide | ADR-0019 |
 | Fair baselines (roadmap Phase 2 table) | G10 registers B0-B10 incl. PicoRV32 (B4) and CV32E40P (B5/B5P) | ADR-0024..0028, frozen run in progress |
 | Formal | riscv-formal 42 PASS (bounded), engine/ring/stale-completion proofs, mutants | ADR-0017, ADR-0020, E20 |
-| Reference-model differential | independent Python ISS (Spike could not be built) | E02 doctor, `verify/isa` |
+| Reference-model differential | independent Python ISS; Spike 1.1.1-dev now available locally (the ecosystem's build, see TOOLS.md), not yet used in a 2.0 receipt | E02 doctor, `verify/isa` |
 | FPGA board | K2_50/K3_50/K4_75 12,000 windows 0 mismatch; 30-min stress | G08_REPORT |
 | Firmware/ABI/compiler | fv2-abi-v1, `runtime/fw`, `tools/fv2c.py` | ADR-0029 |
-| CSR / interrupts / exceptions | **none**: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps | `rtl/v1_zmmul_p/decoder.sv` |
+| CSR / interrupts / exceptions | **none**: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps. Owner's decision (2026-12-11): not in the first silicon version | `rtl/v1_zmmul_p/decoder.sv` |
 | Physical core | H2 routing in G9 (k5j: DRT 0, antenna repair running) | `asic/h2/G9_ROUTING_HANDOVER.md` |
 
 ## 2. Local tool and model inventory (2026-12-11)
@@ -34,7 +34,8 @@ SRAM mag/maglef, `sky130_ef_io` / `sky130_fd_io` pads (gpiov2 wrapped, supply, c
 SRAM liberty: **TT 1.8 V 25 C only**.
 
 Missing (need the user's download approval): ngspice binary, OpenRAM (characteriser), AUCOHL Fault (ATPG/fault sim),
-cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck, KiCad (board), Spike retry.
+cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck, KiCad (board). All approved and installed
+2026-12-11 (TOOLS.md). Spike needs no download: the ecosystem's build is used read-only.
 
 ## 3. Work items (status: TODO unless noted; ⚠ = limited, reported as such)
 
@@ -44,7 +45,8 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ### P1 functional and equivalence (SIM / formal)
 - Verilator lint of the taped-out RTL set, waivers listed.
 - eqy: RTL vs synthesized netlist vs post-route netlist (diodes/fill/taps stripped).
-- riscv-arch-test rv32i + Zmmul subset on the RTL (needs download); Python ISS stays the differential reference.
+- riscv-arch-test rv32i + Zmmul subset on the RTL; Spike (`--isa=rv32im_zicsr --priv=m --log-commits`) and the Python ISS
+  as two independent references. Spike is run read-only from the ecosystem tree; its sha256 goes in every receipt.
 - Post-route gate-level simulation with SDF (std-cell ss/tt/ff; SRAM TT-only ⚠) running the real firmware + G10 windows.
 - X-propagation in 4-state GLS; reset sequencing tests; deadlock (DMA/CPU/bus) bounded proofs extended.
 - CDC/RDC: single clock and one reset domain on the core; write the argument down; the harness adds domains (P5).
@@ -54,7 +56,8 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
   energy at ss_100C_1v60 / tt_025C_1v80 / ff_n40C_1v95; liberty for those corners (OpenRAM char or own scripts).
   Cross-check the TT result against the shipped TT liberty before trusting the others. Monte Carlo only if the
   statistical models allow; otherwise BLOCKED.
-- March C- test: firmware on the SoC (SIM, then board), plus fault-injection negative controls.
+- March C- test: firmware built with the ecosystem FaultSDK, on the SoC (SIM, then board), plus fault-injection
+  negative controls.
 - Optional hardware MBIST controller as a variant.
 
 ### P3 timing
@@ -84,10 +87,22 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
   ERC/DRC, Gerber/BOM. Fabrication = user's money and decision.
 
 ### P8 release
-- SDK/BSP/HAL, datasheet (every number tagged by evidence class), first-silicon bring-up plan, shmoo template,
-  FPGA rehearsal of the bring-up flow (board time from the user), release tree + SHA256, limits list.
+- SDK/BSP/HAL: reuse the ecosystem FaultSDK (no second SDK); a silicon target there is P8 work on the ecosystem side.
+- Datasheet (every number tagged by evidence class) and limitations, including verbatim: "illegal opcodes halt the core;
+  no CSR file, no traps". A trap-capable core is a later RTL variant with a new contract, not this track.
+- First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
+  (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
 
-## 4. Order
+## 4. Interfaces with fault-v-ecosystem (agreed 2026-12-11)
+
+- `fv2-pynq-k4_75` (ADR-0029, pinned at f7272017) is an FPGA target. H2D/H2C variants that keep functional mode unchanged
+  do not affect it. The FPGA RTL and that contract are not changed under this track without telling the ecosystem first.
+- At G9 signoff: hand the ecosystem the H2 identity (commit, GDS and netlist sha256, report path); it closes the
+  ecosystem release-check "h2" blocker.
+- When the H2C pin map is fixed: tell the ecosystem.
+- The ecosystem repo is never edited from here; its tools (Spike, FaultSDK, board runner) are used read-only.
+
+## 5. Order
 
 P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P5 -> P6 -> P7 -> P8, feeding G11 (independent audit) and
 G12 (release). The roadmap's §15 items (foundry signoff, OPC/mask, wafer, probing, ATE, silicon characterisation,
