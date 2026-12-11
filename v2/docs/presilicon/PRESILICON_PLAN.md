@@ -50,6 +50,12 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Post-route gate-level simulation with SDF (std-cell ss/tt/ff; SRAM TT-only ⚠) running the real firmware + G10 windows.
 - X-propagation in 4-state GLS; reset sequencing tests; deadlock (DMA/CPU/bus) bounded proofs extended.
 - CDC/RDC: single clock and one reset domain on the core; write the argument down; the harness adds domains (P5).
+- Constrained-random instruction and stimulus tests (cocotb + Spike/Python ISS scoreboard), functional coverage model
+  (instruction classes, custom-0 ops, hazards, stream/feed states, error paths), code coverage (statement, branch,
+  toggle, FSM; Verilator coverage) with closure targets and the uncovered items listed.
+- SRAM 1rw1r port-conflict behaviour (same-address read/write on the two ports) checked against the macro model and
+  shown unreachable or handled in the SoC.
+- Regression runner: one script that re-runs P1 suites and records receipts (local; no CI service).
 
 ### P2 SRAM (the largest gap)
 - ngspice characterisation of the 2 KiB macro from its SPICE netlist: read/write delay, setup/hold, leakage, read/write
@@ -65,6 +71,8 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ### P3 timing
 - STA matrix: std-cell ss/tt/ff x RC min/nom/max with OCV derates; max-trans/cap/fanout, recovery/removal, min pulse,
   unconstrained paths, false/multicycle audit. SRAM non-TT arcs from P2, else that corner is BLOCKED (not passed).
+- Functional-mode and test-mode (scan) STA run separately; clock-gating checks if any gating exists.
+- Multi-corner **optimisation**, not only analysis: repair setup/hold across the worst corners in P&R (ECO), then re-sign.
 
 ### P4 DFT (variant H2D)
 - Scan insertion (OpenROAD `insert_dft`, sky130 sdf flops), stitching, test-mode STA, eqy normal-mode equivalence.
@@ -101,10 +109,23 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Alternative study only: own sky130_ef_io pad ring (1.0 Pad_ESD review numbers as the starting point).
 - Full-chip: Magic + KLayout DRC, Netgen LVS incl. SRAM SPICE, antenna, density, off-grid, XOR, ERC/latch-up/tap,
   mpw_precheck run.
+- **Silicon boot path** (the FPGA's AXI word loader does not exist on silicon): load IMEM/DMEM from the Caravel management
+  core over Wishbone (primary) and/or a UART/SPI-flash loader; boot-mode pins; documented sequence; simulated end to end.
+- Harness CDC: the Wishbone/management clock vs the user clock is a real crossing: synchronisers or a single-clock
+  configuration, with a CDC review (and formal/sim checks of the handshake).
+- Full-chip simulation with the Caravel RTL and management firmware (cocotb tests of the template), RTL and gate level.
+- Harness interface timing with the Caravel STA scripts; user power domains (vccd1/vccd2) and logic-analyzer
+  enable/isolation behaviour at power-up.
+- Integration hygiene: cell/module name prefixing against Caravel clashes, GDS layer map, LEF/DEF/GDS consistency.
+- Design freeze: frozen tag, ECO procedure after freeze, re-sign rules.
 
 ### P6 power and reliability
 - SAIF from GLS -> per-workload dynamic/leakage power, logic/SRAM split; standby.
 - Static IR/EM (have); dynamic IR, SSN, crosstalk, thermal, aging: ⚠ research-grade estimates at most, stated so.
+- Peak power (worst-case activity window from GLS), power-up sequencing analysis, decoupling capacitance plan (decap
+  cells already placed + board-level), test-mode (scan shift) power.
+- Physical DFM: redundant-via insertion/count where the tools allow, fill-aware parasitic extraction (RCX after fill)
+  and re-run STA on it.
 
 ### P7 package and evaluation board
 - Package/pin map from the harness choice; bond diagram, package parasitics estimate.
@@ -119,6 +140,16 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
   priorities, nested interrupts, U/S modes, PMP, divide.
 - First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
   (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
+- Executable bring-up scripts, not only a plan: power-on/short-open checks, boot test, scan test, CPU/AI instruction tests,
+  frequency and voltage sweep driver (shmoo), current measurement, silicon acceptance criteria, failure-diagnosis tree.
+
+## 3b. Policy (owner, 2026-12-11): everything that can be done here without paying
+
+- Every item above is done locally with free tools. Paid steps (PCB fabrication, parts, shuttle submission) are not
+  done; their files are prepared to the point of ordering and stop there.
+- Not done by owner decision: divide, U/S modes, PMP, PLIC/CLIC and nesting (H2T scope). Not done because they change a
+  verified design for no manufacturing gain: pipelining, clock gating, FreeRTOS port, LBIST, test compression.
+  RISC-V external debug module: possible later, but it changes the contract; needs its own owner decision.
 
 ## 4. Interfaces with fault-v-ecosystem (agreed 2026-12-11)
 
