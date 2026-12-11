@@ -25,6 +25,13 @@ Rules for this track:
 | CSR / interrupts / exceptions | **none** in H2: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps. Owner's decision (2026-12-11, corrected the same day): add them as variant **H2T** (P4b), never in the H2 baseline | `rtl/v1_zmmul_p/decoder.sv` |
 | Physical core | H2 routing in G9 (k5j: DRT 0, antenna repair running) | `asic/h2/G9_ROUTING_HANDOVER.md` |
 
+## 1b. Progress (receipts under v2/evidence/runs/, local)
+| Date | Item | Result | Receipt |
+|---|---|---|---|
+| 2026-12-11 | P4b stage 0: H2T architecture spec v0.1 | written, sent to the ecosystem for review | `v2/spec/h2t_arch.md` (5502da2) |
+| 2026-12-11 | P1 Verilator -Wall lint of the H2 RTL set | 0 errors, 170 warnings triaged; finding: the ASIC top leaves the stream port unconnected (P5 input) | `p1_lint_20261211T090342Z_5502da2/TRIAGE.md` |
+| 2026-12-11 | P1 riscv-arch-test 3.9.1 rv32i_m/I + M, H2 RTL (xsim) vs Spike | 36 PASS; div/divu/rem/remu halt ILLEGAL as required for Zmmul; 7 NOT_RUN (beq/bge/bgeu/blt/bltu/bne/jal images exceed the 16 KiB IMEM; branches stay covered by G3 isa_diff and riscv-formal); ALU-carry mutant fails add-01/addi-01 (negative control) | `p1_archtest_20261211T091108Z_19e73cd/` |
+
 ## 2. Local tool and model inventory (2026-12-11)
 
 Present: LibreLane image (OpenROAD 2026-02-17, Yosys 0.62 + eqy/sby, Magic 8.3.623, Netgen 1.5.316, KLayout,
