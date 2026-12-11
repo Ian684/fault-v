@@ -134,3 +134,19 @@ All gates have passed. No cell has a status other than OK, NOT_APPLICABLE or REJ
   the first resume aborted when it reached that record. The fix (aaeb0af) has two parts:
   - records are now written atomically (a temporary file, then a rename);
   - an unreadable record is moved aside as `<record>.unreadable_<n>` and its cell runs again.
+
+## 8. Amendment (2026-12-12): named reruns of infrastructure failures
+
+- **What happened.** Eight records of the frozen run are `ERROR` for reasons that have nothing to do with the design
+  or the models:
+  - six cells were killed by the Windows reboot of 2026-12-12 02:30 +0800;
+  - one empty record was left by the controlled stop of 2026-12-10;
+  - one B4 cell crashed in the harness, because `run_v1.py` decoded WSL output with the Windows cp950 codec.
+  Resume does not run `ERROR` records again (§7), so they would stay `ERROR`.
+- **Fix.**
+  - `run_v1.py` and `run_frozen.py` decode tool output as UTF-8 with replacement.
+  - `run_frozen.py --rerun=<file>` runs again exactly the records named in that file, one line each:
+    "<record> <reason>". The old record is kept as `superseded_record` and the reason as `rerun_reason`.
+  - The list is `rerun_20261212.txt` in the run directory. No other record is touched.
+  - The registry, models, RTL, firmware, stream data and `analyze.py` are unchanged.
+- **Reporting.** G10_REPORT lists these eight cells with the result of their first and their second run.

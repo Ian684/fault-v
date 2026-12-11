@@ -97,6 +97,8 @@ def precheck(cfg, mpath, hop):
     return res
 
 
+RERUN, RERUN_OLD = {}, {}
+
 def run(reg, cfg, model_key, hop, unit, out):
     f = os.path.join(out, "runs", f"{cfg}_{model_key}_{hop}_{unit}.json")
     old = None
@@ -113,6 +115,9 @@ def run(reg, cfg, model_key, hop, unit, out):
             old = {"status": "RERUN"}
         if old.get("status") == "RERUN":
             old = None
+        elif os.path.basename(f) in RERUN:          # named infrastructure failure (--rerun=<list file>): run again, keep the old record
+            RERUN_OLD[f] = old
+            old = None
         elif not (old.get("status") == "ERROR" and old.get("log", "").startswith("prepare: compile")):
             return
     w = next(w for w in reg["workloads"] if w["model"] == model_key)
@@ -124,8 +129,8 @@ def run(reg, cfg, model_key, hop, unit, out):
         if st:
             rec = dict(status=st, reason=why, config=cfg, model=model_key, hop=hop, unit=unit,
                        classified_by="compile-time precheck (gate.py rule, ADR-0028 §7)")
-            if old:
-                rec["superseded_record"] = old
+            if old or f in RERUN_OLD:
+                rec["superseded_record"] = old or RERUN_OLD[f]
             dump(rec, f)
             print(cfg, model_key, hop, unit, st, why, flush=True)
             return
@@ -142,14 +147,16 @@ def run(reg, cfg, model_key, hop, unit, out):
         a = [PY, os.path.join(HERE, "run_g10.py"), cfg, mpath, str(hop), spath, str(nh), f, f"--unit={unit}"]
     if cfg == "B4":
         with B4_LOCK:
-            r = subprocess.run(a, capture_output=True, text=True)
+            r = subprocess.run(a, capture_output=True, encoding="utf-8", errors="replace")
     else:
-        r = subprocess.run(a, capture_output=True, text=True)
+        r = subprocess.run(a, capture_output=True, encoding="utf-8", errors="replace")
     if not os.path.exists(f):
         log = (r.stdout + r.stderr)[-3000:]
         dump(dict(status="REJECTED_CAPACITY" if ("region overflow" in log or "over capacity" in log) else "ERROR", log=log), f)
     rec = json.load(open(f))
     rec.update(config=cfg, model=model_key, hop=hop, unit=unit, wall_s=round(time.time() - t0), stream_samples=n)
+    if f in RERUN_OLD:
+        rec.update(superseded_record=RERUN_OLD[f], rerun_reason=RERUN[os.path.basename(f)])
     if cfg in V1 and rec.get("hops"):
         cyc = [h["cycles"] for h in rec["hops"]]
         rec.update(l2=cyc, l3=cyc, exact=rec["status"] == "OK", l2_definition="per-window cycles (preloaded stream)")
@@ -174,6 +181,11 @@ def main():
                        command=" ".join(sys.argv), started_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                        evidence_class="SIM", registry_frozen_at=reg["frozen_at_commit"]), open(meta, "w"), indent=1)
     order = json.load(open(os.path.join(HERE, "run_order.json")))["order"]
+    if "rerun" in opt:                   # lines "<record file name> <reason>"; listed records are run again (ADR-0028 §7)
+        for ln in open(opt["rerun"], encoding="utf-8"):
+            if ln.strip():
+                k, why = ln.strip().split(" ", 1)
+                RERUN[k] = why
     only = set(opt["only"].split(",")) if "only" in opt else None
     mods = set(opt["models"].split(",")) if "models" in opt else None
     order = [o for o in order if (not only or o[0] in only) and (not mods or o[1] in mods)]

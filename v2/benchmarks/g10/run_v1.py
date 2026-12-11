@@ -68,7 +68,8 @@ def wslp(p):
 
 
 def wsl(cmd):
-    return subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", "-c", cmd], capture_output=True, text=True)
+    return subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", "-c", cmd], capture_output=True,
+                          encoding="utf-8", errors="replace")  # cp950 default broke on a non-UTF-8 byte (G10 B4 record, 2026-12-11)
 
 
 def build(work, model_path, spath, hop, n, march, flags):
