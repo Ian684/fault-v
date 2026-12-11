@@ -147,9 +147,18 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 
 - Every item above is done locally with free tools. Paid steps (PCB fabrication, parts, shuttle submission) are not
   done; their files are prepared to the point of ordering and stop there.
-- Not done by owner decision: divide, U/S modes, PMP, PLIC/CLIC and nesting (H2T scope). Not done because they change a
-  verified design for no manufacturing gain: pipelining, clock gating, FreeRTOS port, LBIST, test compression.
-  RISC-V external debug module: possible later, but it changes the contract; needs its own owner decision.
+- Owner, same day: "能做就做" (if it can be done, do it). So the roadmap's optional items are scheduled too, as P9 below.
+- Still excluded by the owner's explicit H2T scope: divide, U/S modes, PMP, PLIC/CLIC and nesting.
+
+### P9 optional extensions (after P8's first complete release; each a separate variant with its own gate)
+- RISC-V external debug module (JTAG DTM + DM, halt/resume/abstract register access, GDB/OpenOCD session in simulation and
+  on the FPGA). Changes the contract: new manifest and a "【影響 ecosystem】" report before it enters any FPGA build.
+- Clock gating (ICG cells on idle units) with clock-gating STA checks and the power saving measured against ungated.
+- LBIST (LFSR/MISR) and scan test compression, coverage compared with plain scan.
+- FreeRTOS port on H2T (timer interrupt + trap), run in simulation and on the FPGA.
+- Pipelined core as a separate study core, compared on the G10 workloads; never replaces H2/H2T in this release.
+- Rule for all P9 items: none goes into the taped-out core (H2C) unless it passes the same verification as H2T and
+  the owner approves; a P9 item that fails is kept as a documented negative result.
 
 ## 4. Interfaces with fault-v-ecosystem (agreed 2026-12-11)
 
@@ -163,6 +172,6 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 
 ## 5. Order
 
-P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P4b (H2T, after G9 sign-off) -> P5 (on H2T) -> P6 -> P7 -> P8, feeding G11 (independent audit) and
+P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P4b (H2T, after G9 sign-off) -> P5 (on H2T) -> P6 -> P7 -> P8 -> P9 (optional variants), feeding G11 (independent audit) and
 G12 (release). The roadmap's §15 items (foundry signoff, OPC/mask, wafer, probing, ATE, silicon characterisation,
 ESD/HTOL qualification, yield) stay out of reach and are listed as such in the final report.
