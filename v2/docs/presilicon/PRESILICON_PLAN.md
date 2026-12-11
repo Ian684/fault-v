@@ -82,37 +82,41 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Optional MBIST controller (see P2). The DFT method is developed on H2; the taped-out insertion is done on the core the
   harness uses (H2T, P4b), with the H2D results as the method evidence.
 
-### P4b CSR and traps (variant H2T; owner's decision 2026-12-11)
+### P4b CSR, traps and privilege (variant H2T; owner's decisions 2026-12-11, final review the same day)
 - Starts after G9 sign-off; finishes before P5, because the harness (H2C) is built on H2T. Never merged into H2.
-- Scope (owner's revision 2026-12-11, replaces the earlier minimal scope): full machine mode, single privilege level.
-  - Exceptions, precise, with mtval set: illegal instruction, ecall, ebreak, instruction/load/store address misaligned,
-    load/store access fault.
-  - CSRs: mstatus (MIE/MPIE), misa, mhartid, mvendorid/marchid/mimpid (read-only), mtvec (direct mode), mepc, mcause,
-    mtval, mscratch, mie/mip (at least the timer bit), mcycle/mcycleh, minstret/minstreth.
-  - Interrupt: one machine timer (mtime/mtimecmp, MMIO). Instructions: mret, wfi.
-  - **Extended by the owner (2026-12-11, "H2T不排除，直接都做")**, all in H2T:
-    - Divide: full RV32M (div, divu, rem, remu; spec results for divide-by-zero and overflow), multi-cycle unit.
-    - U and S modes: privilege levels M/S/U, sstatus/sie/sip/stvec/sepc/scause/stval/sscratch/scounteren, mcounteren,
-      medeleg/mideleg delegation, sret, mstatus MPP/SPP/SIE/SPIE/MPRV/SUM/MXR/TW/TSR behaviour; satp = Bare only
-      (no address translation; an Sv32 MMU is left to P9, since it only matters for an OS like Linux).
-    - PMP: pmpcfg0-3 / pmpaddr0-15 (16 regions; OFF/TOR/NA4/NAPOT, L lock), checks on fetch/load/store, access faults.
-    - Interrupt controller: PLIC (priorities, threshold, claim/complete, a defined set of SoC sources: DMA/stream
-      done, errors, GPIO/UART when present) plus software interrupt (msip) and the timer.
-    - Nested interrupts: by software in M-mode (handler re-enables MIE after saving mepc/mstatus), shown by a test;
-      the hardware follows the privileged spec (CLIC hardware preemption is P9).
-  - The datasheet then lists only what is truly absent (Sv32 MMU, CLIC, hypervisor, F/D/C extensions).
-- RTL as a new core directory (the H2 core and the FPGA build stay as they are); its own ADR.
+- Scope, H2T "complete" = M-mode + U-mode + PMP + CLINT + PLIC with nesting + divide; `-march=rv32im_zicsr`.
+  - Exceptions, precise, with mtval set: illegal instruction, ecall (from M and U), ebreak, instruction/load/store
+    address misaligned, instruction/load/store access fault (PMP and bus).
+  - Privilege: M and U (mstatus MPP, MPRV; mret; wfi, TW). No S-mode (moved to P9, see below).
+  - CSRs: mstatus (MIE/MPIE/MPP/MPRV/TW), misa, mhartid, mvendorid/marchid/mimpid (read-only), mtvec (direct mode),
+    mepc, mcause, mtval, mscratch, mie/mip, mcounteren, mcycle/mcycleh, minstret/minstreth, user-readable
+    cycle/instret(h) as allowed by mcounteren.
+  - Divide: full RV32M (div, divu, rem, remu; spec results for divide-by-zero and overflow), multi-cycle unit.
+  - PMP: pmpcfg0-3 / pmpaddr0-15 (16 entries; OFF/TOR/NA4/NAPOT, L lock), checks on fetch/load/store and MPRV.
+  - CLINT: mtime/mtimecmp (machine timer interrupt) and msip (software interrupt), MMIO.
+  - PLIC: priorities, threshold, claim/complete, a defined set of SoC sources (DMA/stream done, errors, GPIO/UART
+    when present); nested interrupts by software in M-mode, shown by tests.
+  - The datasheet lists what is absent: S-mode, delegation, Sv32 MMU, CLIC, hypervisor, F/D/C.
+- **Stage 0, before any H2T RTL: the H2T architecture spec** (`v2/spec/h2t_arch.md`): CSR list with reset values and
+  access rules, trap causes and their priorities, interrupt priorities, MMIO map for CLINT/PLIC and any new peripheral,
+  PMP granularity, misa/mvendorid/marchid/mimpid values, wfi/TW behaviour, boot/reset vector. Reported with a
+  "【影響 ecosystem】" line (◎); the ecosystem starts its FaultSim/SDK models from it. Every later spec change is reported
+  again.
+- Stages, each verified before the next: **H2T-1** M-mode, exceptions, CLINT; **H2T-2** divide, U-mode, PMP;
+  **H2T-3** PLIC and nesting.
+- RTL in a new core directory under `v2/rtl/` (the H2 core and the k4_75 FPGA build stay as they are); its own ADR.
+  Each commit that touches `v2/rtl/` is reported (◎) under the standing rule.
 - Acceptance: riscv-formal trap/CSR checks (plus the existing 42 instruction checks and the DIV/REM family,
-  non-vacuity, mutants); riscv-arch-test rv32i + M + privileged (M/S/U, PMP) suites; Spike differential
-  (`--isa=rv32im_zicsr --priv=msu`; `rv32i_zicsr --priv=m` for the M-mode-only step), ecosystem build,
-  read-only, sha256 in the receipt), with the Python ISS as a second reference where it models the case; the 1.0 and
-  2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) re-run on H2T; directed tests for delegation, PMP
-  lock/priority, PLIC claim/complete and nested handlers.
-- Built incrementally, each step verified before the next: M-mode -> divide -> U/S + delegation -> PMP -> PLIC/nesting.
-- Area: divide, PMP and PLIC add logic; the Caravel fit (P5) is re-checked after H2T synthesis.
-- Contract: H2T changes ISA, ABI and the trap behaviour, so it gets a **new target manifest** (fv2-pynq-k4_75 and its
-  evidence stay unchanged). When that contract is frozen: report with a "【影響 ecosystem】" line; the ecosystem then
-  adds a new target. If H2T is also built for the FPGA, that build is part of the new manifest and is reported first.
+  non-vacuity, mutants); riscv-arch-test rv32i + M + privileged M/U + PMP suites; Spike differential
+  (`--isa=rv32im_zicsr --priv=mu`, ecosystem build, read-only, sha256 in the receipt), with the Python ISS as a second
+  reference where it models the case; the 1.0 and 2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) re-run
+  on H2T; directed tests for PMP lock/priority/MPRV, CLINT, PLIC claim/complete and nested handlers.
+- **PYNQ-Z2 FPGA build of H2T**, part of the same new manifest: check utilisation and 75 MHz timing first; if it does
+  not fit or close, lower the clock and state it in the manifest.
+- Contract: **one new target manifest for the whole of H2T** (RTL + FPGA build + spec), frozen after H2T-3, not one per
+  stage; reported with "【影響 ecosystem】" (★); the ecosystem then adds the target. fv2-pynq-k4_75 and its evidence stay
+  unchanged.
+- Area: divide, PMP, CLINT and PLIC add logic; the Caravel fit (P5) is re-checked after H2T synthesis.
 - Physical: H2T goes through the same synthesis/P&R/signoff flow as H2 (same method), before P5.
 
 ### P5 full chip (variant H2C)
@@ -148,11 +152,13 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ### P8 release
 - SDK/BSP/HAL: reuse the ecosystem FaultSDK (no second SDK); a silicon target there is P8 work on the ecosystem side.
 - Datasheet (every number tagged by evidence class) and limitations. Per core: H2 "illegal opcodes halt the core; no CSR
-  file, no traps"; H2T (the taped-out core): RV32IM + Zicsr, M/S/U modes (satp Bare), PMP 16 regions, PLIC + timer +
-  software interrupts, precise exceptions with mtval, software-nested interrupts; not supported: Sv32 MMU, CLIC,
-  hypervisor, F/D/C.
+  file, no traps"; H2T (the taped-out core): RV32IM + Zicsr, M and U modes, PMP 16 entries, CLINT (timer + software
+  interrupt) + PLIC, precise exceptions with mtval, software-nested interrupts; not supported: S-mode, delegation,
+  Sv32 MMU, CLIC, hypervisor, F/D/C.
 - First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
   (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
+- Board sessions (bring-up rehearsal and any other board run): each needs the owner's approval, a new SSH key, and the
+  owner installing the runner on the board; nothing runs on the board without all three.
 - Executable bring-up scripts, not only a plan: power-on/short-open checks, boot test, scan test, CPU/AI instruction tests,
   frequency and voltage sweep driver (shmoo), current measurement, silicon acceptance criteria, failure-diagnosis tree.
 
@@ -161,10 +167,12 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Every item above is done locally with free tools. Paid steps (PCB fabrication, parts, shuttle submission) are not
   done; their files are prepared to the point of ordering and stop there.
 - Owner, same day: "能做就做" (if it can be done, do it). So the roadmap's optional items are scheduled too, as P9 below.
-- Nothing is excluded from H2T any more (owner, 2026-12-11); only the Sv32 MMU and CLIC hardware remain P9 options.
+- H2T scope fixed by the owner's review (2026-12-11): M + U + PMP + CLINT + PLIC/nesting + divide. S-mode, delegation,
+  sret, Sv32 MMU and CLIC are P9 options (no software user without an MMU; FaultOS needs M/U only).
 
 ### P9 optional extensions (after P8's first complete release; each a separate variant with its own gate)
-- Sv32 MMU (TLB + page-table walker) on H2T, and CLIC hardware preemption.
+- S-mode with medeleg/mideleg delegation and sret, together with an Sv32 MMU (TLB + page-table walker); CLIC hardware
+  preemption. New contract (★).
 - RISC-V external debug module (JTAG DTM + DM, halt/resume/abstract register access, GDB/OpenOCD session in simulation and
   on the FPGA). Changes the contract: new manifest and a "【影響 ecosystem】" report before it enters any FPGA build.
 - Clock gating (ICG cells on idle units) with clock-gating STA checks and the power saving measured against ungated.
@@ -177,7 +185,8 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ## 4. Interfaces with fault-v-ecosystem (agreed 2026-12-11)
 
 - `fv2-pynq-k4_75` (ADR-0029, pinned at f7272017) is an FPGA target. H2D/H2C variants that keep functional mode unchanged
-  do not affect it. H2T changes the ISA/contract: new manifest, reported when frozen (P4b); the old target is untouched.
+  do not affect it. H2T changes the ISA/contract: architecture spec reported before RTL (◎), one new manifest incl. its PYNQ-Z2 build
+  frozen after H2T-3 (★); the old target is untouched.
 - March C- firmware lives in the ecosystem (P2); this track cites its receipt. The FPGA RTL and that contract are not changed under this track without telling the ecosystem first.
 - At G9 signoff: hand the ecosystem the H2 identity (commit, GDS and netlist sha256, report path); it closes the
   ecosystem release-check "h2" blocker.
@@ -189,3 +198,33 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P4b (H2T, after G9 sign-off) -> P5 (on H2T) -> P6 -> P7 -> P8 -> P9 (optional variants), feeding G11 (independent audit) and
 G12 (release). The roadmap's §15 items (foundry signoff, OPC/mask, wafer, probing, ATE, silicon characterisation,
 ESD/HTOL qualification, yield) stay out of reach and are listed as such in the final report.
+
+## 6. Ecosystem impact table (reviewed by the ecosystem owner, 2026-12-11)
+
+Legend: — no impact, nothing to report; ◎ report with "【影響 ecosystem】", fv2-pynq-k4_75 unaffected; ★ new contract /
+new target manifest.
+
+| Item | Impact |
+|---|---|
+| G9 sign-off of H2 | ◎ commit, GDS/netlist sha256, report path (closes the ecosystem "h2" blocker) |
+| G10 report; P1 lint/eqy/GLS/X-prop/reset/deadlock; arch-test and Spike/ISS differential; coverage; port conflicts | — |
+| An RTL bug found by P1 that needs a `v2/rtl/` fix | ◎ always; changes FPGA behaviour, may need a re-pin (★) |
+| P2 SRAM characterisation and liberty | — |
+| P2 March C- | ecosystem-owned; this track cites its receipt |
+| P2/P4 hardware MBIST, P4 DFT H2D (ASIC only, wraps the RTL, functional mode unchanged) | — ; ◎ if put into an FPGA build |
+| P3 STA matrix, test-mode STA, corner repair | — |
+| P4b H2T architecture spec (before H2T-1 RTL) and any later spec change | ◎ |
+| P4b H2T RTL commits under `v2/rtl/` | ◎ each commit |
+| P4b H2T contract (RTL + PYNQ-Z2 build + spec), frozen after H2T-3 | ★ one new manifest |
+| P5 Caravel harness, re-floorplan/route, full-chip DRC/LVS, precheck, CDC, full-chip sim, interface timing, power domains, naming, freeze | — |
+| P5 silicon boot path and boot pins; pin map (GPIO/UART/clock/reset/LA) | ◎ when fixed |
+| P6 power, peak, sequencing, decap, test-mode power, IR/EM, redundant vias, post-fill PEX | — |
+| P7 package, bond diagram, KiCad board (to ordering point) | — ; board connector/pin map reported with the H2C pin map |
+| P8 datasheet, limits, release tree | — |
+| P8 SDK/BSP/HAL | ecosystem work (FaultSDK silicon target) from the P5 pin map and boot interface |
+| P8 bring-up scripts and board rehearsal | — (uses the ecosystem runner read-only); each board session needs owner approval, a new key and the owner installing the runner |
+| P9 S-mode + delegation + Sv32 MMU, CLIC, external debug module | ★ |
+| P9 FreeRTOS port | ◎ (depends on the H2T contract; FaultSDK inclusion is the ecosystem's call) |
+| P9 clock gating, LBIST, compression (ASIC) | — ; ◎ if put into an FPGA build |
+| P9 pipelined study core | — ; ★ if put into an FPGA build |
+
