@@ -49,3 +49,7 @@ Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh
 Why DRT is slow late: DRT routes one worker clip (~7x7 GCells of 6.9 um) per thread and an iteration waits for the slowest clip;
 when the remaining violations sit in 2-4 clips at a congested macro corner, only 1 core works (93-100 % CPU) for 40 min - 2.7 h per
 iteration. The cure is placement (keep-outs), not more DRT iterations.
+
+**2026-12-12:** k5j eco r1 was killed by the Windows reboot at 02:30 +0800, at 387 DRC violations after about 10 h
+(the trend was 2,343 → 1,832 → 387). Rerun as r2 (`flow/eco/eco_k5j_ant2.sh`): same frozen input (sha256 b70a1c3c…)
+and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.txt`.
