@@ -76,12 +76,19 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 
 ### P4b CSR and traps (variant H2T; owner's decision 2026-12-11)
 - Starts after G9 sign-off; finishes before P5, because the harness (H2C) is built on H2T. Never merged into H2.
-- Minimal scope: illegal-instruction trap; Zicsr subset mcycle, minstret, mepc, mcause, mtvec, mstatus; one timer
-  interrupt (mtime/mtimecmp or an equivalent MMIO timer). Out of scope: U/S modes, PMP, divide.
+- Scope (owner's revision 2026-12-11, replaces the earlier minimal scope): full machine mode, single privilege level.
+  - Exceptions, precise, with mtval set: illegal instruction, ecall, ebreak, instruction/load/store address misaligned,
+    load/store access fault.
+  - CSRs: mstatus (MIE/MPIE), misa, mhartid, mvendorid/marchid/mimpid (read-only), mtvec (direct mode), mepc, mcause,
+    mtval, mscratch, mie/mip (at least the timer bit), mcycle/mcycleh, minstret/minstreth.
+  - Interrupt: one machine timer (mtime/mtimecmp, MMIO). Instructions: mret, wfi.
+  - Out of scope (stated in the datasheet): external interrupt controller (PLIC/CLIC) and priorities, nested interrupts,
+    U/S modes, PMP, divide.
 - RTL as a new core directory (the H2 core and the FPGA build stay as they are); its own ADR.
-- Verification: riscv-formal trap/CSR checks (plus the existing 42 instruction checks, non-vacuity, mutants); differential
-  run against Spike (`--isa=rv32i_zicsr --priv=m`, ecosystem build, read-only, sha256 in the receipt) and the Python ISS;
-  re-run the 1.0 and 2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) on H2T in its non-trap paths.
+- Acceptance: riscv-formal trap/CSR checks (plus the existing 42 instruction checks, non-vacuity, mutants);
+  riscv-arch-test rv32i privileged (M-mode) subset; Spike differential (`--isa=rv32i_zicsr --priv=m`, ecosystem build,
+  read-only, sha256 in the receipt), with the Python ISS as a second reference where it models the case; the 1.0 and
+  2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) re-run on H2T.
 - Contract: H2T changes ISA, ABI and the trap behaviour, so it gets a **new target manifest** (fv2-pynq-k4_75 and its
   evidence stay unchanged). When that contract is frozen: report with a "【影響 ecosystem】" line; the ecosystem then
   adds a new target. If H2T is also built for the FPGA, that build is part of the new manifest and is reported first.
@@ -107,8 +114,9 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 ### P8 release
 - SDK/BSP/HAL: reuse the ecosystem FaultSDK (no second SDK); a silicon target there is P8 work on the ecosystem side.
 - Datasheet (every number tagged by evidence class) and limitations. Per core: H2 "illegal opcodes halt the core; no CSR
-  file, no traps"; H2T (the taped-out core): M-mode only, Zicsr subset (mcycle, minstret, mepc, mcause, mtvec,
-  mstatus), illegal-instruction trap, one timer interrupt; no U/S modes, no PMP, no divide.
+  file, no traps"; H2T (the taped-out core): full M-mode (single privilege level), precise exceptions
+  with mtval, the CSR set of P4b, one machine timer interrupt, mret/wfi; not supported: PLIC/CLIC and interrupt
+  priorities, nested interrupts, U/S modes, PMP, divide.
 - First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
   (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
 
