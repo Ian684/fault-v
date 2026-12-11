@@ -12,7 +12,16 @@ if {[info exists ::env(ECO_REPAIR_ANTENNA)] && $::env(ECO_REPAIR_ANTENNA)} {
     set margin $::env(DRT_ANTENNA_REPAIR_MARGIN)
     if {[info exists ::env(ECO_ANT_MARGIN)] && $::env(ECO_ANT_MARGIN) ne ""} { set margin $::env(ECO_ANT_MARGIN) }
     puts "ECO_ANTENNA_MARGIN $margin"
-    set cumulative [repair_antennas $diode_cell -ratio_margin $margin -diode_only]
+    # ECO_ANT_MODE: diode_only (default, the original behaviour), jumper_only, or both (OpenROAD's default: jumpers, then diodes)
+    set mode diode_only
+    if {[info exists ::env(ECO_ANT_MODE)] && $::env(ECO_ANT_MODE) ne ""} { set mode $::env(ECO_ANT_MODE) }
+    puts "ECO_ANTENNA_MODE $mode"
+    switch $mode {
+        diode_only { set cumulative [repair_antennas $diode_cell -ratio_margin $margin -diode_only] }
+        jumper_only { set cumulative [repair_antennas $diode_cell -ratio_margin $margin -jumper_only] }
+        both { set cumulative [repair_antennas $diode_cell -ratio_margin $margin] }
+        default { error "ECO: bad ECO_ANT_MODE $mode" }
+    }
     global_connect
     puts "ECO_NATIVE_DIODES_INSERTED $cumulative"
 }

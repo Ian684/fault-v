@@ -23,7 +23,7 @@ PY
 sha256sum "$odb" "$clear" eco/drt_eco.tcl eco/eco_cli.py config_route.json > "eco/r$round.identity.sha256"
 set +e
 docker run --rm --name "fv2h2-eco-r$round" --user "$(id -u):$(id -g)" --memory=${FV2_MEM:-8000m} --cpus=8 \
-    -e WD="$WD" -e ECO_CLEAR_NETS="$WD/$clear" -e ECO_ITERS="$iters" -e ECO_REPAIR_ANTENNA="$ant" -e ECO_ANT_MARGIN="${ECO_ANT_MARGIN:-}" \
+    -e WD="$WD" -e ECO_CLEAR_NETS="$WD/$clear" -e ECO_ITERS="$iters" -e ECO_REPAIR_ANTENNA="$ant" -e ECO_ANT_MARGIN="${ECO_ANT_MARGIN:-}" -e ECO_ANT_MODE="${ECO_ANT_MODE:-}" \
     -v "$R:/work" -w "$WD" "$image" \
     python3 eco/eco_cli.py --pdk-root /work/pdk --pdk sky130A --scl sky130_fd_sc_hd \
     --with-initial-state "$WD/eco/state_r$round.json" --from OpenROAD.DetailedRouting --to OpenROAD.DetailedRouting \

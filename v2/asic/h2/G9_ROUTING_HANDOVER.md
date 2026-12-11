@@ -4,21 +4,23 @@ Live state of the H2 route for the next session. WSL data root: `~/fv2_asic/ppa/
 Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh` (Git Bash needs `MSYS_NO_PATHCONV=1`).
 
 ## Running now (2026-12-11)
-- **p860x590k5, eco round 5** (container `fv2h2-eco-r5`, launched detached by `flow/eco/eco_k5_ant5.sh`): diode-only antenna
-  repair at margin 0 on k5's **first-pass 0-DRC result**, then an 8-thread bounded DRT (64 iters). That result survived:
-  `runs/h2_route/06-openroad-detailedrouting/drt-run-0/fault_v_asic_top.odb` (sha256 7badfe4f..., written 2 s after the
-  empty iter-32 report, before LibreLane's antenna loop). Only the step-level `drt_iterN.odb` snapshots were overwritten;
-  the earlier "overwritten" note was wrong. Frozen copy `inputs/k5_pass1_drt0_frozen.odb`. Antenna before repair 2,030 nets;
-  10,899 diodes inserted. Log `eco/r5.log`; result `runs/h2_eco_r5/*/eco_result.json`.
-- **Plateau stop** `analysis/plateau_stop.sh p860x590k5 5` runs detached in WSL (log `eco/plateau_r5.log`, writes `eco/r5.exit`;
-  check with `pgrep -af plateau_stop`). Nothing notifies a Claude session when it fires.
+- **p860x590k5j** (container `fv2h2-p860x590k5j-route`, launched detached by `flow/route_k5j.sh`): k5's placement re-routed
+  with GRT-stage jumper-only antenna repair (3 iters, margin 10; adds no cells) and no LibreLane post-DRT antenna loop
+  (`DRT_ANTENNA_REPAIR_ITERS 0`). Pre-repair check 2,347 antenna nets. Ends with `route.exit`. Then: if DRT reaches 0,
+  `eco_ant.sh`-style diode round on what is left (its eco round needs an `eco_final.odb`; take the route's DRT output).
+- Why not post-DRT repair on k5's 0-DRC result: that result survived in
+  `p860x590k5/runs/h2_route/06-openroad-detailedrouting/drt-run-0/fault_v_asic_top.odb` (sha256 7badfe4f..., frozen as
+  `inputs/k5_pass1_drt0_frozen.odb`; only the step-level snapshots were overwritten). k5 eco r5 (diode-only, margin 0):
+  2,030 nets, 10,899 diodes, DRT 75,401 -> 19,353, then DRT-1231 "Pin _094866_/S0 does not have access point" (mux4 at
+  1154.6, 2331.0 boxed in by 6 diodes). k5 eco r6 (`ECO_ANT_MODE=both`): same 10,899 diodes, so stopped by hand
+  (`eco/r6.exit.note`): OpenROAD adds jumpers only on global routes.
 - k6 eco round 1 ended by plateau stop at iter 50 with 187 violations (2026-12-11T00:26Z): 168 nets, x 1617..1844, y 1877..2654,
   53 at the bottom-right corner of dmem banks[2] (1660, 1880), inside the existing placement keep-out (routing, not placement).
   k6 is parked; k5 r5 is the lead.
 
 ## Next steps
-1. Progress: `grep -a 'Number of violations' ~/fv2_asic/ppa/h2/p860x590k5/eco/r5.log | tail`; hotspots: `bash eco/bins_latest.sh p860x590k5 h2_eco_r5`.
-2. If round 5 ends at 0 DRC and 0 antenna: go to step 5. At 0 DRC with antenna left: another `eco_ant.sh p860x590k5 5 6`.
+1. Progress: `grep -a 'Number of violations' ~/fv2_asic/ppa/h2/p860x590k5j/logs/route.log | tail`.
+2. At 0 DRC: diode round on the remaining antenna nets (fewer diodes than r5's 10,899, so less pin-access crowding).
 3. If it plateaus: bin the violations; if they sit at macro-channel corners, add keep-outs and re-implement (`run_ko.sh`), as k4->k5->k6.
 4. If the host sleeps/reboots: `bash eco/resume_snap.sh p860x590k6 h2_eco_r1 <next round>` (resumes from the second-newest snapshot).
 5. After 0 DRC and 0 antenna: signoff (fill/RCX, 3-RC STA, KLayout DRC, LVS + negative control, IR/EM), >=3 trials, power,
@@ -37,7 +39,9 @@ Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh
 | k5 eco r1-r2 | resume pass-2 snapshot, 8 threads | 1,483 (reboot) -> 1,469 plateau; ~1,300 in 1645..1730 x 2280..2340 (banks[2] top-right corner) |
 | k5 eco r3-r4 | clear 169 nets in that box | 3,199 plateau (auto-stopped) |
 | k6 | k5 + top-corner keep-outs | eco r1 (resume of iter 9): 187 plateau at iter 50 |
-| k5 eco r5 | ant. repair (margin 0, 10,899 diodes) on pass-1 0-DRC odb | running |
+| k5 eco r5 | ant. repair (margin 0, 10,899 diodes) on pass-1 0-DRC odb | DRT-1231 in iter 2 |
+| k5 eco r6 | same, ECO_ANT_MODE=both | same diodes; stopped by hand |
+| k5j | k5 placement, GRT jumper-only antenna repair, no post-DRT loop | running |
 
 Why DRT is slow late: DRT routes one worker clip (~7x7 GCells of 6.9 um) per thread and an iteration waits for the slowest clip;
 when the remaining violations sit in 2-4 clips at a congested macro corner, only 1 core works (93-100 % CPU) for 40 min - 2.7 h per
