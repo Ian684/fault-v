@@ -22,7 +22,7 @@ Rules for this track:
 | Reference-model differential | independent Python ISS; Spike 1.1.1-dev now available locally (the ecosystem's build, see TOOLS.md), not yet used in a 2.0 receipt | E02 doctor, `verify/isa` |
 | FPGA board | K2_50/K3_50/K4_75 12,000 windows 0 mismatch; 30-min stress | G08_REPORT |
 | Firmware/ABI/compiler | fv2-abi-v1, `runtime/fw`, `tools/fv2c.py` | ADR-0029 |
-| CSR / interrupts / exceptions | **none**: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps. Owner's decision (2026-12-11): not in the first silicon version | `rtl/v1_zmmul_p/decoder.sv` |
+| CSR / interrupts / exceptions | **none** in H2: illegal opcodes go to the 1.0 fault halt; no CSR file, no traps. Owner's decision (2026-12-11, corrected the same day): add them as variant **H2T** (P4b), never in the H2 baseline | `rtl/v1_zmmul_p/decoder.sv` |
 | Physical core | H2 routing in G9 (k5j: DRT 0, antenna repair running) | `asic/h2/G9_ROUTING_HANDOVER.md` |
 
 ## 2. Local tool and model inventory (2026-12-11)
@@ -56,9 +56,11 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
   energy at ss_100C_1v60 / tt_025C_1v80 / ff_n40C_1v95; liberty for those corners (OpenRAM char or own scripts).
   Cross-check the TT result against the shipped TT liberty before trusting the others. Monte Carlo only if the
   statistical models allow; otherwise BLOCKED.
-- March C- test: firmware built with the ecosystem FaultSDK, on the SoC (SIM, then board), plus fault-injection
-  negative controls.
-- Optional hardware MBIST controller as a variant.
+- March C- test (owner's decision 2026-12-11): written and run by the ecosystem with FaultSDK
+  (`fault-v-ecosystem/examples/v2-march-c`, on FaultSim and the 2.0 RTL, with injected stuck-at / transition / coupling
+  faults as negative controls; board run in the next board session). The hardware track writes no March C- firmware of
+  its own and cites the ecosystem receipt here (commit + receipt path + hashes) when it exists.
+- Optional hardware MBIST controller: a hardware variant together with DFT (H2D, P4), separate from the March C- firmware.
 
 ### P3 timing
 - STA matrix: std-cell ss/tt/ff x RC min/nom/max with OCV derates; max-trans/cap/fanout, recovery/removal, min pulse,
@@ -69,9 +71,25 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - ATPG + stuck-at fault simulation (Fault), coverage with denominator and detected/untestable/aborted/excluded split;
   transition faults if the tool supports them ⚠.
 - JTAG TAP (+ IDCODE, scan access); boundary scan only if the harness allows.
+- Optional MBIST controller (see P2). The DFT method is developed on H2; the taped-out insertion is done on the core the
+  harness uses (H2T, P4b), with the H2D results as the method evidence.
+
+### P4b CSR and traps (variant H2T; owner's decision 2026-12-11)
+- Starts after G9 sign-off; finishes before P5, because the harness (H2C) is built on H2T. Never merged into H2.
+- Minimal scope: illegal-instruction trap; Zicsr subset mcycle, minstret, mepc, mcause, mtvec, mstatus; one timer
+  interrupt (mtime/mtimecmp or an equivalent MMIO timer). Out of scope: U/S modes, PMP, divide.
+- RTL as a new core directory (the H2 core and the FPGA build stay as they are); its own ADR.
+- Verification: riscv-formal trap/CSR checks (plus the existing 42 instruction checks, non-vacuity, mutants); differential
+  run against Spike (`--isa=rv32i_zicsr --priv=m`, ecosystem build, read-only, sha256 in the receipt) and the Python ISS;
+  re-run the 1.0 and 2.0 regressions (SoC/board testbenches, fw_v1, G2-G7 suites) on H2T in its non-trap paths.
+- Contract: H2T changes ISA, ABI and the trap behaviour, so it gets a **new target manifest** (fv2-pynq-k4_75 and its
+  evidence stay unchanged). When that contract is frozen: report with a "【影響 ecosystem】" line; the ecosystem then
+  adds a new target. If H2T is also built for the FPGA, that build is part of the new manifest and is reported first.
+- Physical: H2T goes through the same synthesis/P&R/signoff flow as H2 (same method), before P5.
 
 ### P5 full chip (variant H2C)
-- Preferred: Caravel `user_project_wrapper` (2920 x 3520 um): H2 die 2644 x 3607 must be re-floorplanned; 96 debug bits
+- Built on H2T (P4b) with the DFT insertion of P4. Preferred: Caravel `user_project_wrapper` (2920 x 3520 um): the H2 die
+  2644 x 3607 is the size reference and must be re-floorplanned; 96 debug bits
   to the logic analyzer; GPIO/UART pin map; harness supplies pads, ESD, seal ring, power domains, POR, clocking.
 - Alternative study only: own sky130_ef_io pad ring (1.0 Pad_ESD review numbers as the starting point).
 - Full-chip: Magic + KLayout DRC, Netgen LVS incl. SRAM SPICE, antenna, density, off-grid, XOR, ERC/latch-up/tap,
@@ -88,15 +106,17 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 
 ### P8 release
 - SDK/BSP/HAL: reuse the ecosystem FaultSDK (no second SDK); a silicon target there is P8 work on the ecosystem side.
-- Datasheet (every number tagged by evidence class) and limitations, including verbatim: "illegal opcodes halt the core;
-  no CSR file, no traps". A trap-capable core is a later RTL variant with a new contract, not this track.
+- Datasheet (every number tagged by evidence class) and limitations. Per core: H2 "illegal opcodes halt the core; no CSR
+  file, no traps"; H2T (the taped-out core): M-mode only, Zicsr subset (mcycle, minstret, mepc, mcause, mtvec,
+  mstatus), illegal-instruction trap, one timer interrupt; no U/S modes, no PMP, no divide.
 - First-silicon bring-up plan, shmoo template, FPGA rehearsal of the bring-up flow through the ecosystem board runner
   (`packages/fault-sdk/v2_board_run.py`; board time from the user), release tree + SHA256, limits list.
 
 ## 4. Interfaces with fault-v-ecosystem (agreed 2026-12-11)
 
 - `fv2-pynq-k4_75` (ADR-0029, pinned at f7272017) is an FPGA target. H2D/H2C variants that keep functional mode unchanged
-  do not affect it. The FPGA RTL and that contract are not changed under this track without telling the ecosystem first.
+  do not affect it. H2T changes the ISA/contract: new manifest, reported when frozen (P4b); the old target is untouched.
+- March C- firmware lives in the ecosystem (P2); this track cites its receipt. The FPGA RTL and that contract are not changed under this track without telling the ecosystem first.
 - At G9 signoff: hand the ecosystem the H2 identity (commit, GDS and netlist sha256, report path); it closes the
   ecosystem release-check "h2" blocker.
 - When the H2C pin map is fixed: tell the ecosystem.
@@ -104,6 +124,6 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 
 ## 5. Order
 
-P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P5 -> P6 -> P7 -> P8, feeding G11 (independent audit) and
+P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P4b (H2T, after G9 sign-off) -> P5 (on H2T) -> P6 -> P7 -> P8, feeding G11 (independent audit) and
 G12 (release). The roadmap's §15 items (foundry signoff, OPC/mask, wafer, probing, ATE, silicon characterisation,
 ESD/HTOL qualification, yield) stay out of reach and are listed as such in the final report.
