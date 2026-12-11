@@ -4,6 +4,8 @@ Live state of the H2 route for the next session. WSL data root: `~/fv2_asic/ppa/
 Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh` (Git Bash needs `MSYS_NO_PATHCONV=1`).
 
 ## Running now (2026-12-11)
+- **p860x590k5j eco round 1** (`flow/eco/eco_k5j_ant1.sh`, plateau watcher `p860x590k5j 1`): see the k5j rows of the history table.
+  Open issue for signoff: KLayout render saw multiple top cells in the Magic stream-out GDS (SRAM orphan cells).
 - **p860x590k5j** (container `fv2h2-p860x590k5j-route`, launched detached by `flow/route_k5j.sh`): k5's placement re-routed
   with GRT-stage jumper-only antenna repair (3 iters, margin 10; adds no cells) and no LibreLane post-DRT antenna loop
   (`DRT_ANTENNA_REPAIR_ITERS 0`). Pre-repair check 2,347 antenna nets. Ends with `route.exit`. Then: if DRT reaches 0,
@@ -41,7 +43,8 @@ Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh
 | k6 | k5 + top-corner keep-outs | eco r1 (resume of iter 9): 187 plateau at iter 50 |
 | k5 eco r5 | ant. repair (margin 0, 10,899 diodes) on pass-1 0-DRC odb | DRT-1231 in iter 2 |
 | k5 eco r6 | same, ECO_ANT_MODE=both | same diodes; stopped by hand |
-| k5j | k5 placement, GRT jumper-only antenna repair, no post-DRT loop | running |
+| k5j | k5 placement, GRT jumper-only antenna repair (2,523 -> 434 nets, ~3,800 jumpers), no post-DRT loop | **DRT 0 at iter 51** (5 h 20 min); 1,241 antenna nets after DRT; LibreLane stopped at stage 62 KLayout render ("multiple top cells", after stream-out) |
+| k5j eco r1 | diode-only, margin 0, on k5j's 0-DRC odb (sha256 b70a1c3c..., `inputs/k5j_drt0_frozen.odb`): 6,051 diodes | running (`flow/eco/eco_k5j_ant1.sh`) |
 
 Why DRT is slow late: DRT routes one worker clip (~7x7 GCells of 6.9 um) per thread and an iteration waits for the slowest clip;
 when the remaining violations sit in 2-4 clips at a congested macro corner, only 1 core works (93-100 % CPU) for 40 min - 2.7 h per
