@@ -97,3 +97,10 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
 - r3 (`flow/eco/eco_k5r_r3.sh`): first H2 use of the placement ECO (`place_eco.tcl`): pad the cells in
   1640..1715 x 2285..2365 by 2 sites, re-legalize (10 um max), incremental GRT, clear nets on moved cells, DRT with no new
   diodes, input r1 iter 30.
+- r3 result: placement ECO padded 177 cells, moved 104, cleared 194 nets (cells 131,077 unchanged). DRT 5,335 -> ... -> 738
+  -> 290 -> 289, plateau-stopped at iter 15; 289 = 254 shorts, 34 spacing, 1 cut short; 156 in 1650..1700 x 2300..2350,
+  104 in 1700..1750 x 2300..2350 (the hotspot widened). Worse than r1.
+- r4 (`flow/eco/eco_k5r_r4.sh`): resume r1 iter 30 (107) with nothing cleared, no diodes, no plateau watcher, 64 iters,
+  because r2 dropped 818 -> 372 after three flat iterations.
+- If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
+  partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
