@@ -92,3 +92,8 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
 - r2 (`flow/eco/eco_k5r_r2.sh`): input r1 iter-30 snapshot frozen as `inputs/eco_r1_drt_iter30_frozen.odb`; clears only
   the 66 nets named in the report (k5 r3 cleared a whole box of 169 nets and got worse); no new diodes; 64 iterations.
 - After DRC 0: check_antennas on the result; if antennas remain, a further diode round on that net set.
+- r2 result: 107 -> 2,637 -> ... -> 372 -> 226, plateau-stopped at iter 18. Clearing the named nets made it worse (as k5 r3).
+  Best checkpoint stays r1 iter 30 (107).
+- r3 (`flow/eco/eco_k5r_r3.sh`): first H2 use of the placement ECO (`place_eco.tcl`): pad the cells in
+  1640..1715 x 2285..2365 by 2 sites, re-legalize (10 um max), incremental GRT, clear nets on moved cells, DRT with no new
+  diodes, input r1 iter 30.
