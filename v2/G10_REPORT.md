@@ -132,7 +132,7 @@ B4 和 B5 的時脈只是核心本身的結果，沒有算進記憶體和板上�
 | B9 | 367 µs | NOT_RUN |
 | B10 | 360 µs | 234 µs |
 
-hop 256 在 16 kHz 下是 16 ms，所以全部組態都能即時處理；B10 只用掉約 1.5% 的時間預算。
+speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data.py`），hop 256 是 32 ms（ADR-0024 §3），所以全部組態都能即時處理；B10 在 76.9 MHz 只用掉約 0.73% 的時間預算。（2026-12-12 更正：原寫 16 kHz／16 ms／1.5%，由 Codex 審查指出。）
 
 ### 5.3 L4 冷開機（SIM；`benchmarks/g10/l4_cold.py` → `evidence/g10/l4_cold.json`）
 
@@ -155,7 +155,7 @@ hop 256 在 16 kHz 下是 16 ms，所以全部組態都能即時處理；B10 只
 - **狀態重用本身是前人做過的。** 軟體有 StreamiNNC、TinyDéjàVu、ACCO、Rybakov；硬體有 SOMA（FIFO 加硬體計數器）和 TCN-CUTIE（GF22 矽）。R01 的 34.5× 證明它在本平台有效，但不構成新穎性。
 - **R03 的 1.10× 與這個結論一致：** 相對於同一顆引擎上的軟體狀態管理，硬體狀態引擎只多一點點。
 - **以上界提早停止也是前人做過的。** 有 TA、WAND、Partial-Sum-Bound ET；R02 的負面結果是在本平台上的量測。
-- **Fault-V 剩下的區別**仍是 E04 的結論：可檢查的狀態有效性（epoch／invalidation、Theorem R），加上每個 hop 逐位元等於完整重算的證據。本次 1,356 筆紀錄全部 exact，正是這一點的量測。
+- **Fault-V 剩下的區別**仍是 E04 的結論：可檢查的狀態有效性（epoch／invalidation、Theorem R），加上每個 hop 的輸出都和完整重算比對過的證據（非憑證 hop 比對全部 logit 與類別；B8/B9 憑證成功的 hop 只輸出類別，logit 是佔位字，所以只比對類別）。本次 1,356 筆紀錄全部 exact，正是這一點的量測。
 - 文獻的數字來自不同製程、不同模型，本報告不和它們做數值比較。
 
 ## 6. 驗收列更新
