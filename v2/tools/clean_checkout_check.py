@@ -106,14 +106,22 @@ for f in ("INDEX.md", "g8/SHA256SUMS", "g10/SHA256SUMS"):
     base = os.path.join(cv2, "evidence", os.path.dirname(f)) if "/" in f else cv2
     for m in re.finditer(r"^([0-9a-f]{64}) \*(\S+)$", open(os.path.join(cv2, "evidence", f), encoding="utf-8").read(), re.M):
         lines.append((f, m[1], os.path.normpath(os.path.join(base, m[2]))))
-bad, eol = [], []
+bad, eol, ignored = [], [], []
 for f, h, p in lines:
+    if not os.path.exists(p):
+        # receipts may name files git ignores by design (e.g. *.backup.log): they cannot be in a clone; check them
+        # in the original working tree and list them apart, never as reproduced from git
+        rel = os.path.relpath(p, clone)
+        if subprocess.run(["git", "check-ignore", "-q", rel], cwd=REPO).returncode == 0:
+            w = os.path.join(REPO, rel)
+            (ignored if os.path.exists(w) and h in eol_variants(w).values() else bad).append((f, rel))
+            continue
     v = eol_variants(p) if os.path.exists(p) else {}
     if v.get("exact") == h:
         continue
     (eol if h in v.values() else bad).append((f, p))
 check(f"receipts: {len(lines)} hashed files in INDEX.md + g8/g10 SHA256SUMS", not bad, bad=bad[:20],
-      eol_only=len(eol), eol_files=[p for _, p in eol])
+      eol_only=len(eol), eol_files=[p for _, p in eol], gitignored_checked_in_worktree=[p for _, p in ignored])
 res["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 res["all_ok"] = all(c["ok"] for c in res["checks"])
 json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1)
