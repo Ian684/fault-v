@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.3 draft, 2026-12-12)
+# H2T architecture specification (v0.3.1 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -239,7 +239,7 @@ the bound (interrupt raised one cycle after a RUN starts, handler entry cycle re
 | Offset | Register | Reset | Notes |
 |---|---|---|---|
 | 0x0000 | msip | 0 | bit 0 drives mip.MSIP; other bits read 0 |
-| 0x4000 / 0x4004 | mtimecmp low / high | 0xFFFF_FFFF / 0xFFFF_FFFF | MTIP = (mtime >= mtimecmp), unsigned 64-bit compare |
+| 0x4000 / 0x4004 | mtimecmp low / high | 0 / 0 (MTIP = 1 after reset, §6.2) | MTIP = (mtime >= mtimecmp), unsigned 64-bit compare |
 | 0xBFF8 / 0xBFFC | mtime low / high | 0 | increments by 1 every core clock; writable |
 
 64-bit registers are accessed as two words; software updates mtimecmp high-then-low with the usual
@@ -360,6 +360,10 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   wdata, trap (cause, epc, tval), interrupt flag with its cause, every CSR written by the instruction (address and
   new value, including trap-entry writes of mepc/mcause/mtval/mstatus), mfvhalt state. The format is fixed in the
   H2T-1 ADR and reported.
+- Directed tests agreed with the ecosystem model (v0.3.1): a `wfi` stalled until an interrupt retires first, so the
+  trap has mepc = wfi + 4; mcycle, minstret and mtime wrap at 64 bits (low-word carry into the high word, and
+  all-ones + 1 = 0); a CSR write to mcycle/minstret is the value the next instruction reads (no increment for the
+  writing instruction); MTIP = 1 right after reset with mtimecmp = 0.
 - H2 regressions (1.0 and 2.0 suites) re-run on H2T unchanged: with HALT_ON_TRAP = 1 at reset, every H2 program
   (including its final `ebreak`) must behave exactly as on H2, debug outputs included.
 
@@ -382,6 +386,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.3.1: §6.1 mtimecmp reset value corrected to 0, matching §6.2 (it still said all-ones; found by the ecosystem
+model alignment); §9 adds the wfi, 64-bit wrap, counter-write and MTIP-at-reset directed tests.
 
 v0.3 (Codex review r1 of 5fc4ffa, `docs/reviews/CODEX_R1_TRIAGE.md` t1; ecosystem comments). §2 adds the 1.0 DMA and
 accelerator job-register windows, fetch from IMEM only, halt mode bit-identical to H2 (precise MMIO rejection only
