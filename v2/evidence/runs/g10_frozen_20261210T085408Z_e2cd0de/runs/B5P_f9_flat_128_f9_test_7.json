@@ -1,0 +1,181 @@
+{
+ "config": "B5P",
+ "model": "f9_flat",
+ "hop": 128,
+ "unit": "f9_test_7",
+ "march": "rv32im",
+ "fw_flags": "-DPLAIN_C",
+ "rtl": "cv32e40p:0",
+ "evidence_class": "SIM",
+ "status": "OK",
+ "hops_checked": 17,
+ "hops_ok": 17,
+ "first_end": 1183,
+ "l3_med": 221234.0,
+ "l3_slope_per_hop": -3.1758241758313885,
+ "hops": [
+  {
+   "hop": 0,
+   "cycles": 1436457,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 1,
+   "cycles": 221193,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 2,
+   "cycles": 221208,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 3,
+   "cycles": 221197,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 4,
+   "cycles": 221332,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 5,
+   "cycles": 221234,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 6,
+   "cycles": 221278,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 7,
+   "cycles": 221234,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 8,
+   "cycles": 221234,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 9,
+   "cycles": 221252,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 10,
+   "cycles": 221333,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 11,
+   "cycles": 221340,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 12,
+   "cycles": 221173,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 13,
+   "cycles": 221211,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 14,
+   "cycles": 221276,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 15,
+   "cycles": 221172,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  },
+  {
+   "hop": 16,
+   "cycles": 221221,
+   "cls": 7,
+   "ref_cls": 7,
+   "ok": true
+  }
+ ],
+ "total_cycles": 4976357,
+ "work": "v2\\benchmarks\\g10\\work\\v1_B5P_model_flat_s1_128_f9_test_7_f9_flat",
+ "wall_s": 346,
+ "stream_samples": 121991,
+ "l2": [
+  1436457,
+  221193,
+  221208,
+  221197,
+  221332,
+  221234,
+  221278,
+  221234,
+  221234,
+  221252,
+  221333,
+  221340,
+  221173,
+  221211,
+  221276,
+  221172,
+  221221
+ ],
+ "l3": [
+  1436457,
+  221193,
+  221208,
+  221197,
+  221332,
+  221234,
+  221278,
+  221234,
+  221234,
+  221252,
+  221333,
+  221340,
+  221173,
+  221211,
+  221276,
+  221172,
+  221221
+ ],
+ "exact": true,
+ "l2_definition": "per-window cycles (preloaded stream)"
+}

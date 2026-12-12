@@ -1,0 +1,208 @@
+{
+ "config": "B5",
+ "model": "pu3_flat",
+ "hop": 128,
+ "unit": "pu_test_3",
+ "march": "rv32im",
+ "fw_flags": "-DPLAIN_C -DB5_XPULP",
+ "rtl": "cv32e40p:1",
+ "evidence_class": "SIM",
+ "status": "OK",
+ "hops_checked": 20,
+ "hops_ok": 20,
+ "first_end": 1183,
+ "l3_med": 71319.0,
+ "l3_slope_per_hop": 0.11029411764551306,
+ "hops": [
+  {
+   "hop": 0,
+   "cycles": 464586,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 1,
+   "cycles": 71339,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 2,
+   "cycles": 71339,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 3,
+   "cycles": 71329,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 4,
+   "cycles": 71319,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 5,
+   "cycles": 71284,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 6,
+   "cycles": 71344,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 7,
+   "cycles": 71369,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 8,
+   "cycles": 71299,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 9,
+   "cycles": 71319,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 10,
+   "cycles": 71299,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 11,
+   "cycles": 71304,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 12,
+   "cycles": 71294,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 13,
+   "cycles": 71329,
+   "cls": 2,
+   "ref_cls": 2,
+   "ok": true
+  },
+  {
+   "hop": 14,
+   "cycles": 71354,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 15,
+   "cycles": 71274,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 16,
+   "cycles": 71334,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 17,
+   "cycles": 71329,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 18,
+   "cycles": 71334,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  },
+  {
+   "hop": 19,
+   "cycles": 71319,
+   "cls": 0,
+   "ref_cls": 0,
+   "ok": true
+  }
+ ],
+ "total_cycles": 1819709,
+ "work": "v2\\benchmarks\\g10\\work\\v1_B5_model_flat_s1_128_pu_test_3_pu3_flat",
+ "wall_s": 133,
+ "stream_samples": 64021,
+ "l2": [
+  464586,
+  71339,
+  71339,
+  71329,
+  71319,
+  71284,
+  71344,
+  71369,
+  71299,
+  71319,
+  71299,
+  71304,
+  71294,
+  71329,
+  71354,
+  71274,
+  71334,
+  71329,
+  71334,
+  71319
+ ],
+ "l3": [
+  464586,
+  71339,
+  71339,
+  71329,
+  71319,
+  71284,
+  71344,
+  71369,
+  71299,
+  71319,
+  71299,
+  71304,
+  71294,
+  71329,
+  71354,
+  71274,
+  71334,
+  71329,
+  71334,
+  71319
+ ],
+ "exact": true,
+ "l2_definition": "per-window cycles (preloaded stream)"
+}
