@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.2 draft, 2026-12-12)
+# H2T architecture specification (v0.2.1 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -94,7 +94,7 @@ a trap would restart the program, so H2T keeps H2's behaviour until software opt
 - While HALT_ON_TRAP = 1, every exception halts the core exactly as H2 does: no trap entry, **no CSR is written**
   (mepc, mcause, mtval, mstatus, privilege unchanged), the trapping instruction has no side effect (§4.1) and does not
   retire, and the H2 debug outputs are driven as on H2: `halted` = 1, `halt_cause` from the table below (the manifest
-  numbering, not mcause), `fault_pc` = pc of the instruction, `fault_addr` = the value mtval would get. The core stays
+  numbering, not mcause), `fault_pc` = pc of the instruction, `fault_addr` as H2 (table below; this is **not** mtval). The core stays
   halted until reset.
 - While HALT_ON_TRAP = 1, interrupts are never taken (mip still shows pending sources; `wfi` still wakes on
   `(mip & mie) != 0` and retires, §5).
@@ -102,18 +102,22 @@ a trap would restart the program, so H2T keeps H2's behaviour until software opt
   exceptions and interrupts trap as in §4-§5. Setting it again (`csrsi 0x7C0, 1`) returns to halt behaviour.
 - Writes take effect for the next instruction. Only M-mode can access mfvhalt (address bits [9:8] = 11).
 
-| H2T exception (mcause) | halt_cause (manifest) |
-|---|---|
-| 2 illegal instruction | 1 illegal |
-| 0 instruction address misaligned | 2 instruction_alignment |
-| 1 instruction access fault (incl. PMP) | 3 fetch_access |
-| 4 load address misaligned | 4 load_alignment |
-| 6 store address misaligned | 5 store_alignment |
-| 5 load access fault (incl. PMP) | 6 load_access |
-| 7 store access fault (incl. PMP) | 7 store_access |
-| 8 / 11 ecall (U / M) | 8 ecall |
-| 3 breakpoint | 9 ebreak |
-| — | 10 internal: reserved, not raised by H2T |
+| H2T exception (mcause) | halt_cause (manifest) | fault_addr (as H2) |
+|---|---|---|
+| 2 illegal instruction | 1 illegal | 0 |
+| 0 instruction address misaligned | 2 instruction_alignment | jump/branch target (checked when the jump/branch commits; no rd write) |
+| 1 instruction access fault (incl. PMP) | 3 fetch_access | fetch pc |
+| 4 load address misaligned | 4 load_alignment | load address |
+| 6 store address misaligned | 5 store_alignment | store address |
+| 5 load access fault (incl. PMP) | 6 load_access | load address |
+| 7 store access fault (incl. PMP) | 7 store_access | store address |
+| 8 / 11 ecall (U / M) | 8 ecall | 0 |
+| 3 breakpoint | 9 ebreak | 0 |
+| — | 10 internal: reserved, not raised by H2T | — |
+
+fault_addr follows H2 `rtl/v1_zmmul_p/control_fsm.sv` at f7272017 (`event_addr` defaults to 0 and is set only for
+alignment, fetch-access and load/store events). It differs from mtval for illegal (mtval = instruction bits) and
+ebreak (mtval = pc).
 
 So an unmodified H2 binary (which never touches mfvhalt) ends with `halted`, `halt_cause` = 9 as on H2, and the
 ecosystem runner and receipts work unchanged.
@@ -233,7 +237,7 @@ stated in the target manifest.
 | 0x00_1000 | pending[0] | bits 1..8, read-only |
 | 0x00_2000 | enable context 0 | bits 1..8 |
 | 0x20_0000 | threshold context 0 | 3 bits; a source interrupts only if priority > threshold |
-| 0x20_0004 | claim / complete context 0 | read = claim (highest priority pending enabled source, ties to the lowest id; 0 if none); write id = complete |
+| 0x20_0004 | claim / complete context 0 | read = claim: the highest-priority pending enabled source **with priority > threshold** (ties to the lowest id), 0 if none, so a claim returns non-zero exactly when MEIP is set; priority-0 sources are never claimable; write id = complete |
 
 Gateways are level-triggered: a source is pending while its level is high and it is not claimed; after complete it may
 become pending again. Sources:
@@ -284,6 +288,8 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 - Matching is by the lowest-numbered entry that matches all bytes of the access; an access that matches only some
   bytes of an entry fails. U-mode: an access with no matching entry fails. M-mode: allowed unless the matching entry
   has L = 1 and lacks the permission. With mstatus.MPRV = 1 and MPP = U, M-mode loads/stores are checked as U-mode.
+- A cfg write with R = 0 and W = 1 (reserved) stores W = 0; the other fields are written as given (as Spike). No other
+  combination is altered.
 - Locked entries (L = 1) ignore writes to their cfg and pmpaddr, and the pmpaddr of the entry below a locked TOR entry
   is also write-protected; only reset clears L.
 - Denials raise instruction/load/store access faults (§4) with mtval = address.
@@ -337,3 +343,6 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.2.1 (ecosystem follow-up on d17a9e7): halt-mode fault_addr is H2's, not mtval (§3.1 table); PLIC claim applies the
+threshold (§6.2); PMP cfg R = 0, W = 1 stores W = 0 (§7).
