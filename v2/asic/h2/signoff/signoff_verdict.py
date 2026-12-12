@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 
 ANTENNA_METRICS = ('route__antenna_violation__count', 'antenna__violating__nets')
@@ -106,7 +107,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('impl')
     parser.add_argument('tag')
-    parser.add_argument('--root', type=Path, default=Path.home() / 'fv2_asic')
+    parser.add_argument('--root', type=Path, default=Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic'))
     parser.add_argument('--step', nargs=2, action='append', default=[], metavar=('NAME', 'STATUS'),
                         help='include an orchestration step status in the verdict')
     args = parser.parse_args()

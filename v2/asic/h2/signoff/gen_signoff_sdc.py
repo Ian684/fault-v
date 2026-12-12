@@ -2,15 +2,15 @@
 - the reset_n false path ends only at the asynchronous SET_B pins of the reset synchronizer flops (H1: 3 pins);
 - each asynchronous input (uart_rx, gpio_in[0], gpio_in[1]) is false-pathed only to its first sampling flop's D pin;
 - timing_extra reports the synchronizer flop-to-flop paths and the pulse/period checks, as H1 did.
-H1 named these endpoints by hand. Here they are found structurally and the script fails unless each is unique:
-in H2 synthesis folds the loader's reset gating into the first stage, so an input reaches its first flop through
-exactly one 2-input gate + buffer (checked: the path must be purely combinational, single fanout, no other flop).
+H1 named these endpoints by hand. Here they are found structurally and the script fails unless each is unique.
+H2 synthesis folds the loader's reset gating into the first stage. The walk allows single-fanout hops
+through parsed cells with one output and rejects continuous assignments on any net it visits.
 Usage: python3 gen_signoff_sdc.py <netlist.v> <out_dir>
 """
 import re, sys, json
 from pathlib import Path
 net_path, out = Path(sys.argv[1]), Path(sys.argv[2])
-text = net_path.read_text()
+text = re.sub(r'//[^\n]*|/\*.*?\*/', ' ', net_path.read_text(), flags=re.S)
 cells = []
 for m in re.finditer(r'\n\s*(sky130_fd_sc_hd__\w+)\s+(\S+)\s*\((.*?)\);', text, re.S):
     pins = {k: v.strip() for k, v in re.findall(r'\.(\w+)\(\s*([^()]*?)\s*\)', m.group(3))}
@@ -22,29 +22,56 @@ for ref, name, pins in cells:
         if p not in OUTS and p not in ('VPWR', 'VGND', 'VPB', 'VNB'):
             loads.setdefault(n, []).append((ref, name, p))
 drv_out = {name: pins for ref, name, pins in cells}
+
+# An assign can hide a load from the cell-pin index, so reject it on a walked net.
+assigned_nets = {}
+for statement in re.findall(r'\bassign\s+([^;]+);', text):
+    for token in re.findall(r'\\\S+|[a-zA-Z_$][\w$]*(?:\s*\[\s*\d+\s*\])?', statement):
+        assigned_nets[re.sub(r'\s+', '', token.lstrip('\\'))] = statement.strip()
+
+def checked_loads(net):
+    key = re.sub(r'\s+', '', net.lstrip('\\'))
+    statement = assigned_nets.get(key) or assigned_nets.get(key.split('[', 1)[0])
+    if statement:
+        raise AssertionError(f'Unsupported alias on synchronizer net {net}: assign {statement}')
+    return loads.get(net, [])
+
 # Post-PnR netlists put input buffers after the port (e.g. input3: buf_2 A=reset_n X=net3): follow single-fanout buffers.
 rnet = 'reset_n'
+reset_nets = set()
 while True:
-    ls = [l for l in loads.get(rnet, []) if '__df' not in l[0]]
-    if not ls:
+    if rnet in reset_nets:
+        raise AssertionError(f'Reset buffer cycle at {rnet}')
+    reset_nets.add(rnet)
+    ls = checked_loads(rnet)
+    if all('__df' in ref and pin == 'SET_B' for ref, _, pin in ls):
         break
-    assert len(ls) == 1 and '__buf_' in ls[0][0] and ls[0][2] == 'A', ('reset_n fans out beyond one buffer', rnet, ls)
+    if not (len(ls) == 1 and '__buf_' in ls[0][0] and ls[0][2] == 'A'):
+        raise AssertionError(f'Reset assertion net {rnet} has unexpected loads: {ls}')
     rnet = drv_out[ls[0][1]]['X']
 reset = [(name, pins) for ref, name, pins in cells if pins.get('SET_B') == rnet and '__df' in ref]
 assert len(reset) == 3, reset
 # order the reset pipe by its D chain
 qs = {pins['Q']: name for name, pins in reset}
+if len(qs) != len(reset):
+    raise AssertionError(f'Reset synchronizer flops share Q nets: {reset}')
 first = [name for name, pins in reset if pins['D'] not in qs]; assert len(first) == 1
 chain = first
 while True:
-    q = dict(reset)[chain[-1]]['Q']; nxt = [n for n, p in reset if p['D'] == q]
+    q = dict(reset)[chain[-1]]['Q']
+    q_loads = checked_loads(q)
+    nxt = [n for n, p in reset if p['D'] == q]
+    if nxt and len(q_loads) != 1:
+        raise AssertionError(f'Reset synchronizer fork at {chain[-1]}/Q ({q}): {q_loads}')
     if not nxt: break
+    if nxt[0] in chain:
+        raise AssertionError(f'Reset synchronizer cycle: {chain} -> {nxt[0]}')
     chain += nxt
 assert len(chain) == 3, chain
 def first_flop(port):
     net, hops = port, []
     for _ in range(8):   # post-PnR: input buffer + hold delay cells + folded reset gate + buffer
-        ls = [l for l in loads.get(net, [])]
+        ls = checked_loads(net)
         assert len(ls) == 1, (port, net, ls)
         ref, name, pin = ls[0]
         if '__df' in ref:
@@ -58,8 +85,16 @@ def second_flop(f):
     # folded reset gate (single-fanout combinational stages only)
     return first_flop(drv_out[f]['Q'])[0]
 ports = {}
+endpoints = {name: f'reset stage {i}' for i, name in enumerate(chain, 1)}
 for p in ('uart_rx', 'gpio_in[0]', 'gpio_in[1]'):
-    f, hops = first_flop(p); ports[p] = dict(first=f, second=second_flop(f), path=hops)
+    f, hops = first_flop(p)
+    ports[p] = dict(first=f, second=second_flop(f), path=hops)
+    for stage in ('first', 'second'):
+        name = ports[p][stage]
+        endpoint = f'{p} {stage} stage'
+        if name in endpoints:
+            raise AssertionError(f'Shared synchronizer endpoint {name}: {endpoints[name]} and {endpoint}')
+        endpoints[name] = endpoint
 sdc = (Path(__file__).parent.parent / 'constraints.sdc').read_text().replace('set_false_path -from [get_ports reset_n]\n', '').replace(
     '# External reset assertion is asynchronous; release is synchronized internally.\n', '')
 assert 'set_false_path' not in sdc

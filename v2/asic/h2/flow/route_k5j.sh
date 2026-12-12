@@ -6,4 +6,4 @@
 F=$(cd "$(dirname "$0")" && pwd)
 bash "$F/run_route_variant.sh" p860x590k5 p860x590k5j \
   '{"GRT_ANTENNA_REPAIR_ITERS": 3, "GRT_ANTENNA_REPAIR_JUMPER_ONLY": true, "GRT_ANTENNA_REPAIR_MARGIN": 10, "DRT_ANTENNA_REPAIR_ITERS": 0}'
-echo "exit $?" > $HOME/fv2_asic/ppa/h2/p860x590k5j/route.exit
+echo "exit $?" > "${FV2_ASIC_ROOT:-$HOME/fv2_asic}/ppa/h2/p860x590k5j/route.exit"

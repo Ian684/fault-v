@@ -1,17 +1,17 @@
 """G9 H2 signoff, step 1 inputs (H1 method: W24 cand_gap90x95/signoff/prepare_post_b.py, H0 focus_post_b settings).
 
 Usage (WSL host): python3 prepare_post.py <impl> <routed state_out.json> <odb> <tag> [--dry]
-  impl    implementation directory under ~/fv2_asic/ppa/h2 (its config_route.json is the base config)
+  impl    implementation directory under the ASIC workspace's ppa/h2 (its config_route.json is the base config)
   state   the routed step's state_out.json; signoff requires clean metrics and an ODB matching <odb>
   tag     run tag; writes <impl>/signoff/<tag>/{config_post.json,state_post.json,post_input.json}
   --dry   allow an odb that is not DRC/antenna clean (pre-signoff rehearsal; recorded in post_input.json)
 Flow: FillInsertion, KLayout.StreamOut (primary GDS, OverwriteCell), KLayout.DRC (sky130 precheck deck, SRAM included,
 floating metal on), OpenROAD.CheckAntennas, OpenROAD.RCX. Nothing outside <impl>/signoff/<tag> is written.
 """
-import hashlib, json, sys
+import hashlib, json, os, sys
 from pathlib import Path
 
-R = Path.home() / 'fv2_asic'
+R = Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic')
 MACRO = 'sky130_sram_2kbyte_1rw1r_32x512_8'
 DECK = '/work/signoff_assets/sky130_core_precheck.drc'
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
