@@ -210,3 +210,4 @@ Owner approval of the audit and of Claude's judgement table: recorded in the ses
 ## EV-G10-BOARD — G10 primary-cell board run (2026-12-12, BOARD_MEASURED)
 
 `evidence/g10/board/20261212T102658Z/` (meta.json, SHA256SUMS, pair_B7_B10.json; receipts, manifests and verified.json per B10/B7/B6). Tools f09fb96, bundles f90b429. Report: G10_REPORT §5.5.
+Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-20261212T145559Z-e9875c7f (all numbers equal; 15/15 mutants caught).

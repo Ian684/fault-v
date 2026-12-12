@@ -170,6 +170,7 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 
 - **B7/B10（板上，配對 bootstrap）：1.096×，95% CI [1.093, 1.101]**，30/30 位說話者。和 SIM 的判定完全相同，所以 R03 在板上同樣是 NOT_SUPPORTED。
 - CRC、字數、輸入消耗、cycle 計數器都由 verifier 檢查；三個組態的 verdict 都是 PASS。
+- **獨立重算（ecosystem，2026-12-12，fb966dc，收據 k8-g10-board-audit-20261212T145559Z-e9875c7f）：** 只讀 76ef32f 的 git 物件，不用這邊的 verifier、verified.json 和 pair_B7_B10.json。用自己的 NumPy oracle 從 held-out WAV 重建：三個組態都是 13,312/13,312 hop 精確；B10、B7 板上 L2 和 SIM 逐 hop 相等；B7/B10 中位數和 CI 和這邊的結果位元相同。15 個 mutant 全部抓到，0 個存活。
 - 限制：B6 的收據是在 wrapper 取回步驟斷線後由 owner 手動 scp 取回（板上 exit 0，收據 13,345 行，SHA256SUMS 有記錄）；板子的系統時鐘沒有校時（顯示 2026-09-26），時間以 PC 為準。
 
 ## 6. 驗收列更新
