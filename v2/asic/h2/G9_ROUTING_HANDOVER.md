@@ -83,3 +83,12 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   setup WS +10.64 ns, max slew 3, max cap 1.
 - ECO r1 (`flow/eco/eco_k5r_ant1.sh`) uses the frozen input `inputs/k5r_drt0_frozen.odb`: diode-only, margin 0,
   64-iteration bounded DRT. `run_eco_h2.sh` gained `ECO_ROUTE_RUN` (default `h2_route`; `h2b_route` for run_h2b impls).
+
+### 2026-12-12 k5r ECO r1 result; r2 started
+- r1 (diode-only, margin 0): 1,725 antenna violations before repair, 3,576 diodes inserted. DRT went 39,173 -> 8,379 ->
+  ... -> 660 -> 364 -> 123 -> 108 -> 107; plateau-stopped at iter 31 (exit 137 = the watcher's kill, not a crash).
+- Remaining 107 (iter-30 report): 92 shorts + 15 metal spacing; met1 77, met2 22, met3 8; 66 nets. 71 in
+  1650..1700 x 2300..2350 um (dmem banks[2] top-right corner, the same hotspot as k5), 19 in 1650..1700 x 1700..1750.
+- r2 (`flow/eco/eco_k5r_r2.sh`): input r1 iter-30 snapshot frozen as `inputs/eco_r1_drt_iter30_frozen.odb`; clears only
+  the 66 nets named in the report (k5 r3 cleared a whole box of 169 nets and got worse); no new diodes; 64 iterations.
+- After DRC 0: check_antennas on the result; if antennas remain, a further diode round on that net set.
