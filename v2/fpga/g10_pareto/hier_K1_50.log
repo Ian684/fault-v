@@ -1,0 +1,45 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec 12 12:23:32 2026
+# Process ID: 20440
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g10_pareto
+# Command line: vivado.exe -mode batch -nojournal -log hier_K1_50.log -source hier.tcl -tclargs E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/proj/K1_50/K1_50.runs/impl_1/board_wrapper_routed.dcp E:\Codex\Fault_V2_Diamond\fault-v\v2\fpga\g10_pareto/util_hier12_K1_50.rpt
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g10_pareto/hier_K1_50.log
+# Journal file: 
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source hier.tcl
+# open_checkpoint [lindex $argv 0]
+Command: open_checkpoint E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/g8_board/proj/K1_50/K1_50.runs/impl_1/board_wrapper_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.031 . Memory (MB): peak = 319.102 ; gain = 0.000
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.073 . Memory (MB): peak = 818.758 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 955 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.803 . Memory (MB): peak = 1532.793 ; gain = 4.969
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.804 . Memory (MB): peak = 1532.793 ; gain = 4.969
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1532.793 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2022.2 (64-bit) build 3671981
+OpenCheckpoint Checksum | Checksum: d7421de1
+----- Checksum: PlaceDB: 3189a244 ShapeSum: 81bc193a RouteDB: 23fc6263 
+open_checkpoint: Time (s): cpu = 00:00:12 ; elapsed = 00:00:20 . Memory (MB): peak = 1534.426 ; gain = 1215.324
+# report_utilization -hierarchical -hierarchical_depth 12 -file [lindex $argv 1]
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 12 12:23:57 2026...

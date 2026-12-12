@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-05
-- **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). Next: G9.
+- **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run NOT_RUN). G9 routing in progress (antenna repair). Next: G9 sign-off, G11.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -26,7 +26,7 @@ All PASS rows are self-assessed and await independent review.
 - **E07 WAIVED** by the user (2026-12-06): INT8 drop 3.5 pp stays a reported negative result. **E04 PASS** (2026-12-06): the user downloaded 6 paywalled papers; full-text pass 2 + 3 patents moved the novelty claim to checked state validity + bit-exact evidence (hardware state reuse itself is prior art: SOMA, TCN-CUTIE; bound-based argmax stopping is prior art: TA, WAND). **E20 PASS** (2026-12-06): riscv-formal 42 PASS (bounded), MUL family inconclusive -> SIM differential, 21/21 non-vacuity, mutants caught; E09, E10, E13 moved to G10.
 - **育秀盃 package:** draft in `docs/competition/yushow24/` (proposal HTML/PDF), deadline 2026-12-31 23:59.
 - **G10 (2026-12-09):** stage-1 registration committed before any G10 measurement: ADR-0024, `benchmarks/g10/registry.json`, hash-locked `benchmarks/g10/analyze.py`. B6/B7/B8/B9 firmware still to build (tune-only exactness gate, then stage-2 freeze).
-- **G10 (2026-12-12):** frozen run complete, 1,992 records (OK 1,356, all exact; REJECTED_CAPACITY 330; NOT_APPLICABLE 306; ERROR 0; 8 named reruns per ADR-0028 §8). Pre-registered verdicts: R01 SUPPORTED (B6/B10 34.5×), R05 SUPPORTED (MAC −96%), R04 utilization 89.9% (Pareto NOT_RUN), R02 NOT_SUPPORTED (B9 0.98× of B10), R03 NOT_SUPPORTED (B7/B10 1.10×, below 1.20). G10 IN PROGRESS: Pareto table, time tables, L4, accuracy merge, board NOT_RUN. See `G10_REPORT.md`.
+- **G10 (2026-12-12): PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, G10_REPORT).** Frozen run 1,992 records (OK 1,356 all exact, ERROR 0, MISMATCH 0; 8 named reruns, ADR-0028 §8). R01 SUPPORTED (B6/B10 34.5×), R05 SUPPORTED (MAC −96%); R02 NOT_SUPPORTED (0.98×), R03 NOT_SUPPORTED (B7/B10 1.10×), R04 NOT_SUPPORTED (util 89.9% but engine larger than A0). Shortfalls: board run NOT_RUN (needs owner's board session), no equal-area comparison (E49 PARTIAL).
 - **G9:** H2 synthesized (s1), floorplan sweep picked p860x590 (smallest zero-overflow GRT; 840x570 and smaller fail GRT-0116); full route running. Live routing state and next steps: `asic/h2/G9_ROUTING_HANDOVER.md` (2026-12-09: k6 route resumed as eco r1).
 
 ## Earlier (2026-12-05, G8: FPGA board)

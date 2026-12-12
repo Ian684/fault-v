@@ -185,3 +185,6 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 - Tracked copy: `evidence/g10/` (summary.json sha256 3b9d85b7…, pairs_table.txt, meta.json, RESUMED.txt,
   rerun list, per-record sha256 in records.sha256, SHA256SUMS). Analysis: `analyze.py` sha256 19b01477… (registered).
 - Report: `G10_REPORT.md`.
+- Supplementary (2026-12-12): `evidence/g10/pareto/` (depth-12 hierarchical utilization from the G8 K1_50/K4_50 routed
+  checkpoints, with checkpoint sha256), `evidence/g10/time_tables.json` (`benchmarks/g10/time_tables.py`),
+  `evidence/g10/l4_cold.json` (`benchmarks/g10/l4_cold.py`). Verdict: ADR-0030.

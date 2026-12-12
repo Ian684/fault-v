@@ -1,0 +1,136 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Sat Dec 12 12:23:57 2026
+| Host         : DESKTOP-A7ECHDJ running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 12 -file {E:\Codex\Fault_V2_Diamond\fault-v\v2\fpga\g10_pareto/util_hier12_K1_50.rpt}
+| Design       : board_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                       Instance                       |                                     Module                                     | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| board_wrapper                                        |                                                                          (top) |       5785 |       5725 |       0 |   60 | 3207 |      0 |     18 |          9 |
+|   (board_wrapper)                                    |                                                                          (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   board_i                                            |                                                                          board |       5785 |       5725 |       0 |   60 | 3207 |      0 |     18 |          9 |
+|     (board_i)                                        |                                                                          board |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     axi_bus                                          |                                                                board_axi_bus_0 |        359 |        300 |       0 |   59 |  426 |      0 |      0 |          0 |
+|       s00_couplers                                   |                                                       s00_couplers_imp_1S6L1EO |        359 |        300 |       0 |   59 |  426 |      0 |      0 |          0 |
+|         auto_pc                                      |                                                                board_auto_pc_0 |        359 |        300 |       0 |   59 |  426 |      0 |      0 |          0 |
+|           inst                                       |          board_auto_pc_0_axi_protocol_converter_v2_1_27_axi_protocol_converter |        359 |        300 |       0 |   59 |  426 |      0 |      0 |          0 |
+|             gen_axilite.gen_b2s_conv.axilite_b2s     |                             board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s |        359 |        300 |       0 |   59 |  426 |      0 |      0 |          0 |
+|               (gen_axilite.gen_b2s_conv.axilite_b2s) |                             board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s |          1 |          1 |       0 |    0 |    1 |      0 |      0 |          0 |
+|               RD.ar_channel_0                        |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_ar_channel |         62 |         62 |       0 |    0 |   70 |      0 |      0 |          0 |
+|                 (RD.ar_channel_0)                    |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_ar_channel |          0 |          0 |       0 |    0 |   12 |      0 |      0 |          0 |
+|                 ar_cmd_fsm_0                         |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_rd_cmd_fsm |         32 |         32 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                 cmd_translator_0                     |            board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_cmd_translator_1 |         30 |         30 |       0 |    0 |   56 |      0 |      0 |          0 |
+|                   (cmd_translator_0)                 |            board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_cmd_translator_1 |          1 |          1 |       0 |    0 |    3 |      0 |      0 |          0 |
+|                   incr_cmd_0                         |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_incr_cmd_2 |         19 |         19 |       0 |    0 |   18 |      0 |      0 |          0 |
+|                   wrap_cmd_0                         |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_wrap_cmd_3 |         10 |         10 |       0 |    0 |   35 |      0 |      0 |          0 |
+|               RD.r_channel_0                         |                   board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_r_channel |         59 |         14 |       0 |   45 |   24 |      0 |      0 |          0 |
+|                 (RD.r_channel_0)                     |                   board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_r_channel |          0 |          0 |       0 |    0 |   14 |      0 |      0 |          0 |
+|                 rd_data_fifo_0                       | board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_simple_fifo__parameterized1 |         41 |          9 |       0 |   32 |    5 |      0 |      0 |          0 |
+|                 transaction_fifo_0                   | board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_simple_fifo__parameterized2 |         19 |          6 |       0 |   13 |    5 |      0 |      0 |          0 |
+|               SI_REG                                 |                  board_auto_pc_0_axi_register_slice_v2_1_27_axi_register_slice |        137 |        137 |       0 |    0 |  240 |      0 |      0 |          0 |
+|                 ar.ar_pipe                           |                 board_auto_pc_0_axi_register_slice_v2_1_27_axic_register_slice |         47 |         47 |       0 |    0 |   59 |      0 |      0 |          0 |
+|                 aw.aw_pipe                           |               board_auto_pc_0_axi_register_slice_v2_1_27_axic_register_slice_0 |         53 |         53 |       0 |    0 |   59 |      0 |      0 |          0 |
+|                 b.b_pipe                             | board_auto_pc_0_axi_register_slice_v2_1_27_axic_register_slice__parameterized1 |         10 |         10 |       0 |    0 |   30 |      0 |      0 |          0 |
+|                 r.r_pipe                             | board_auto_pc_0_axi_register_slice_v2_1_27_axic_register_slice__parameterized2 |         27 |         27 |       0 |    0 |   92 |      0 |      0 |          0 |
+|               WR.aw_channel_0                        |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_aw_channel |         71 |         71 |       0 |    0 |   74 |      0 |      0 |          0 |
+|                 (WR.aw_channel_0)                    |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_aw_channel |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|                 aw_cmd_fsm_0                         |                  board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_wr_cmd_fsm |         40 |         40 |       0 |    0 |    2 |      0 |      0 |          0 |
+|                 cmd_translator_0                     |              board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_cmd_translator |         31 |         31 |       0 |    0 |   56 |      0 |      0 |          0 |
+|                   (cmd_translator_0)                 |              board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_cmd_translator |          1 |          1 |       0 |    0 |    3 |      0 |      0 |          0 |
+|                   incr_cmd_0                         |                    board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_incr_cmd |         20 |         20 |       0 |    0 |   18 |      0 |      0 |          0 |
+|                   wrap_cmd_0                         |                    board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_wrap_cmd |         10 |         10 |       0 |    0 |   35 |      0 |      0 |          0 |
+|               WR.b_channel_0                         |                   board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_b_channel |         34 |         20 |       0 |   14 |   17 |      0 |      0 |          0 |
+|                 (WR.b_channel_0)                     |                   board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_b_channel |          8 |          8 |       0 |    0 |   13 |      0 |      0 |          0 |
+|                 bid_fifo_0                           |                 board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_simple_fifo |         21 |          9 |       0 |   12 |    2 |      0 |      0 |          0 |
+|                 bresp_fifo_0                         | board_auto_pc_0_axi_protocol_converter_v2_1_27_b2s_simple_fifo__parameterized0 |          6 |          4 |       0 |    2 |    2 |      0 |      0 |          0 |
+|     fabric_reset                                     |                                                           board_fabric_reset_0 |         17 |         16 |       0 |    1 |   33 |      0 |      0 |          0 |
+|       U0                                             |                                            board_fabric_reset_0_proc_sys_reset |         17 |         16 |       0 |    1 |   33 |      0 |      0 |          0 |
+|         (U0)                                         |                                            board_fabric_reset_0_proc_sys_reset |          0 |          0 |       0 |    0 |    1 |      0 |      0 |          0 |
+|         EXT_LPF                                      |                                                       board_fabric_reset_0_lpf |          5 |          4 |       0 |    1 |   17 |      0 |      0 |          0 |
+|           (EXT_LPF)                                  |                                                       board_fabric_reset_0_lpf |          2 |          1 |       0 |    1 |    9 |      0 |      0 |          0 |
+|           ACTIVE_LOW_AUX.ACT_LO_AUX                  |                                                  board_fabric_reset_0_cdc_sync |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|           ACTIVE_LOW_EXT.ACT_LO_EXT                  |                                                board_fabric_reset_0_cdc_sync_0 |          2 |          2 |       0 |    0 |    4 |      0 |      0 |          0 |
+|         SEQ                                          |                                              board_fabric_reset_0_sequence_psr |         12 |         12 |       0 |    0 |   15 |      0 |      0 |          0 |
+|           (SEQ)                                      |                                              board_fabric_reset_0_sequence_psr |          7 |          7 |       0 |    0 |    9 |      0 |      0 |          0 |
+|           SEQ_COUNTER                                |                                                   board_fabric_reset_0_upcnt_n |          5 |          5 |       0 |    0 |    6 |      0 |      0 |          0 |
+|     fault_v                                          |                                                                board_fault_v_0 |       5409 |       5409 |       0 |    0 | 2748 |      0 |     18 |          9 |
+|       (fault_v)                                      |                                                                board_fault_v_0 |         43 |         43 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       inst                                           |                                              board_fault_v_0_fv2_board_payload |       5366 |       5366 |       0 |    0 | 2748 |      0 |     18 |          9 |
+|         u_impl                                       |                                                 board_fault_v_0_fv2_board_impl |       5366 |       5366 |       0 |    0 | 2748 |      0 |     18 |          9 |
+|           (u_impl)                                   |                                                 board_fault_v_0_fv2_board_impl |        124 |        124 |       0 |    0 |  261 |      0 |      0 |          0 |
+|           g_soc.u_soc                                |                                                    board_fault_v_0_fault_v_soc |       5244 |       5244 |       0 |    0 | 2487 |      0 |     18 |          9 |
+|             (g_soc.u_soc)                            |                                                    board_fault_v_0_fault_v_soc |         11 |         11 |       0 |    0 |    6 |      0 |      0 |          0 |
+|             u_acc                                    |                                            board_fault_v_0_fault_v_accelerator |       1288 |       1288 |       0 |    0 |  435 |      0 |      0 |          3 |
+|               (u_acc)                                |                                            board_fault_v_0_fault_v_accelerator |         51 |         51 |       0 |    0 |  154 |      0 |      0 |          0 |
+|               u_pipe                                 |                                           board_fault_v_0_fault_v_dot_pipeline |        260 |        260 |       0 |    0 |  119 |      0 |      0 |          3 |
+|                 (u_pipe)                             |                                           board_fault_v_0_fault_v_dot_pipeline |        199 |        199 |       0 |    0 |  119 |      0 |      0 |          3 |
+|                 multipliers[0].u_multiplier          |                                               board_fault_v_0_fault_v_mul16_18 |         61 |         61 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_regs                                 |                               board_fault_v_0_fault_v_job_regs__parameterized0 |        979 |        979 |       0 |    0 |  162 |      0 |      0 |          0 |
+|             u_arb                                    |                                            board_fault_v_0_fault_v_mem_arbiter |        364 |        364 |       0 |    0 |    8 |      0 |      0 |          0 |
+|             u_cpu                                    |                                                    board_fault_v_0_fault_v_cpu |       2493 |       2493 |       0 |    0 | 1495 |      0 |      0 |          6 |
+|               (u_cpu)                                |                                                    board_fault_v_0_fault_v_cpu |        499 |        499 |       0 |    0 |  259 |      0 |      0 |          0 |
+|               u_alu                                  |                                                            board_fault_v_0_alu |        147 |        147 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_branch                               |                                                 board_fault_v_0_branch_compare |         55 |         55 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_control                              |                                                    board_fault_v_0_control_fsm |        186 |        186 |       0 |    0 |   10 |      0 |      0 |          0 |
+|               u_custom                               |                                                    board_fault_v_0_custom_exec |        833 |        833 |       0 |    0 |  202 |      0 |      0 |          6 |
+|                 (u_custom)                           |                                                    board_fault_v_0_custom_exec |        603 |        603 |       0 |    0 |  202 |      0 |      0 |          4 |
+|                 multipliers[0].u_multiplier          |                                                  board_fault_v_0_fault_v_mul16 |        152 |        152 |       0 |    0 |    0 |      0 |      0 |          1 |
+|                 multipliers[1].u_multiplier          |                                               board_fault_v_0_fault_v_mul16_17 |         78 |         78 |       0 |    0 |    0 |      0 |      0 |          1 |
+|               u_decoder                              |                                                        board_fault_v_0_decoder |         81 |         81 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_imm                                  |                                                        board_fault_v_0_imm_gen |         11 |         11 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_load                                 |                                                   board_fault_v_0_load_extract |         50 |         50 |       0 |    0 |    0 |      0 |      0 |          0 |
+|               u_pc                                   |                                                         board_fault_v_0_pc_reg |         16 |         16 |       0 |    0 |   32 |      0 |      0 |          0 |
+|               u_regfile                              |                                                        board_fault_v_0_regfile |        610 |        610 |       0 |    0 |  992 |      0 |      0 |          0 |
+|               u_store                                |                                                    board_fault_v_0_store_align |         12 |         12 |       0 |    0 |    0 |      0 |      0 |          0 |
+|             u_dma                                    |                                                    board_fault_v_0_fault_v_dma |        957 |        957 |       0 |    0 |  266 |      0 |      0 |          0 |
+|               (u_dma)                                |                                                    board_fault_v_0_fault_v_dma |         63 |         63 |       0 |    0 |  104 |      0 |      0 |          0 |
+|               u_regs                                 |                                               board_fault_v_0_fault_v_job_regs |        894 |        894 |       0 |    0 |  162 |      0 |      0 |          0 |
+|             u_dmem                                   |                                 board_fault_v_0_fault_v_memory__parameterized0 |        230 |        230 |       0 |    0 |  103 |      0 |      8 |          0 |
+|               (u_dmem)                               |                                 board_fault_v_0_fault_v_memory__parameterized0 |        102 |        102 |       0 |    0 |  103 |      0 |      0 |          0 |
+|               banks[0].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_9 |         19 |         19 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[1].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_10 |          2 |          2 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[2].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_11 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[3].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_12 |         33 |         33 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[4].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_13 |          2 |          2 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[5].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_14 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[6].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_15 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[7].u_sram                        |                           board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_16 |         69 |         69 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             u_imem                                   |                                                 board_fault_v_0_fault_v_memory |        166 |        166 |       0 |    0 |   71 |      0 |      8 |          0 |
+|               (u_imem)                               |                                                 board_fault_v_0_fault_v_memory |        139 |        139 |       0 |    0 |   71 |      0 |      0 |          0 |
+|               banks[0].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_1 |         24 |         24 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[1].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_2 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[2].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_3 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[3].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_4 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[4].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_5 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[5].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_6 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[6].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_7 |          1 |          1 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[7].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_8 |          2 |          2 |       0 |    0 |    0 |      0 |      1 |          0 |
+|             u_io                                     |                                                     board_fault_v_0_fault_v_io |         30 |         30 |       0 |    0 |   34 |      0 |      0 |          0 |
+|               (u_io)                                 |                                                     board_fault_v_0_fault_v_io |          2 |          2 |       0 |    0 |   10 |      0 |      0 |          0 |
+|               u_tx                                   |                                                        board_fault_v_0_uart_tx |         28 |         28 |       0 |    0 |   24 |      0 |      0 |          0 |
+|             u_scratch                                |                                 board_fault_v_0_fault_v_memory__parameterized1 |        146 |        146 |       0 |    0 |   69 |      0 |      2 |          0 |
+|               (u_scratch)                            |                                 board_fault_v_0_fault_v_memory__parameterized1 |         85 |         85 |       0 |    0 |   69 |      0 |      0 |          0 |
+|               banks[0].u_sram                        |                              board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8 |          5 |          5 |       0 |    0 |    0 |      0 |      1 |          0 |
+|               banks[1].u_sram                        |                            board_fault_v_0_sky130_sram_2kbyte_1rw1r_32x512_8_0 |         58 |         58 |       0 |    0 |    0 |      0 |      1 |          0 |
+|     ps7                                              |                                                                    board_ps7_0 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       inst                                           |                         board_ps7_0_processing_system7_v5_5_processing_system7 |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
++------------------------------------------------------+--------------------------------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
