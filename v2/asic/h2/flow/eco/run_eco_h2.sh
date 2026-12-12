@@ -12,9 +12,9 @@ cd "$I"
 { [ -e "runs/$tag" ] || [ -e "eco/r$round.exit" ]; } && { echo "round $round already ran"; exit 1; }
 [ -e "$odb" ] && [ -e "$clear" ] || { echo "missing $odb or $clear"; exit 1; }
 mkdir -p eco; cp "$V2F/eco/drt_eco.tcl" "$V2F/eco/eco_cli.py" eco/
-python3 - "$WD" "$odb" "eco/state_r$round.json" <<'PY'
+ECO_ROUTE_RUN=${ECO_ROUTE_RUN:-h2_route} python3 - "$WD" "$odb" "eco/state_r$round.json" <<'PY'
 import glob, json, sys
-src = glob.glob('runs/h2_route/*-openroad-detailedrouting/state_in.json')   # the route was stopped in DRT: no state_out
+src = glob.glob('runs/' + __import__('os').environ.get('ECO_ROUTE_RUN', 'h2_route') + '/*-openroad-detailedrouting/state_in.json')   # DRT step input state (ECO_ROUTE_RUN=h2b_route for run_h2b impls)
 assert len(src) == 1, src
 s = json.load(open(src[0])); s['odb'] = sys.argv[1] + '/' + sys.argv[2]
 for k in ('def', 'gds', 'klayout_gds', 'spef'): s.pop(k, None)

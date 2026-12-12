@@ -76,3 +76,10 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
 - Sliding density: SLIDING_DENSITY_COMPLETE False. Failed windows: FOM 257, LI 2, MET5 31. All global densities pass. This must be fixed before the k5r signoff.
 - The wrapper reported success despite the density failure. This is Codex r1 t2 #4; the signoff_verdict.py work on branch codex/g9-signoff-verdict makes it a FAIL.
 - k5r DRT at the time of writing: 3,734 violations after iteration 10 (120,059 at iteration 0), converging.
+
+### 2026-12-12 k5r route done; antenna ECO r1 started
+- `run_h2b.sh` chain (grt, repair, route) all exit 0. DRT reached 0 at iter 43 (120,059 at iter 0); `logs/b_route.exit` = 0.
+- Route-final metrics (pre-RCX): antenna 417 nets / 432 pins (k5j had 1,241), hold WS +0.071 ns with 0 violations,
+  setup WS +10.64 ns, max slew 3, max cap 1.
+- ECO r1 (`flow/eco/eco_k5r_ant1.sh`) uses the frozen input `inputs/k5r_drt0_frozen.odb`: diode-only, margin 0,
+  64-iteration bounded DRT. `run_eco_h2.sh` gained `ECO_ROUTE_RUN` (default `h2_route`; `h2b_route` for run_h2b impls).
