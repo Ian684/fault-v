@@ -17,14 +17,14 @@ not evidence and not the human independent review of E50. Prompts and raw output
 | 1 | 330 REJECTED_CAPACITY attributed to the 1.0 SoC / external cores; all are 2.0 cells | CONFIRMED, FIXED fb023a5 (also raised by the ecosystem) |
 | 2 | `improved()` is stricter than ADR-0024 §7. The code uses CI lower bound > threshold, the ADR uses median ≥ threshold and CI excludes 1 | CONFIRMED. Under both rules R01-R05 give identical verdicts on the frozen numbers (R01 CI [34.40, 34.63]; R02 and R03 fail both). The ecosystem's recomputation from the ADR text also matched. analyze.py is hash-locked, so the deviation is recorded in the ADR-0030 addendum and the code is not changed |
 | 3 | The verdict ignores failed pairs, the exactness blocker and missing secondary reporting | CONFIRMED in the code. Frozen run: 0 exact failures, 30/30 primary units OK, so no effect. Recorded with #2 |
-| 4 | E46/E47 explanations overstate what summary.json contains | PLANNED (G10_REPORT wording) |
+| 4 | E46/E47 explanations overstate what summary.json contains | FIXED (codex/r1-docs) |
 | 5 | The speech stream is 8 kHz, so hop 256 is 32 ms, not 16 ms | CONFIRMED (`models/speech_pilot/data.py` FS = 8000, ADR-0024 §3). FIXED in this commit: 0.73 %, not 1.5 % |
-| 6 | 34.5× omits the different input-copy boundaries of B6 and B10 | PLANNED (state the L2 boundary next to the ratio) |
-| 7 | Cross-platform ratios need their measurement boundaries | PLANNED |
+| 6 | 34.5× omits the different input-copy boundaries of B6 and B10 | FIXED (codex/r1-docs) |
+| 7 | Cross-platform ratios need their measurement boundaries | FIXED (codex/r1-docs) |
 | 8 | The bit-exact claim exceeds the output checked on certified B8/B9 hops (placeholder logits) | CONFIRMED, FIXED in this commit (G10_REPORT §5.4, CLAIM_EVIDENCE_MAP C2) |
-| 9 | l4_cold.py accepts any OUT at the derived cycle | PLANNED (check that it is the framed class word; 894/894 already cross-checked) |
-| 10 | "All" geometric means are over the 16 or 15 cells with data | PLANNED |
-| 11 | c4ad565 called the stage-2 freeze commit | PLANNED (e2cd0de sets frozen: true) |
+| 9 | l4_cold.py accepts any OUT at the derived cycle | FIXED (codex/r1-docs) |
+| 10 | "All" geometric means are over the 16 or 15 cells with data | FIXED (codex/r1-docs) |
+| 11 | c4ad565 called the stage-2 freeze commit | FIXED (codex/r1-docs) |
 
 ## t5 claims, Q&A bank and the 育秀盃 draft (16)
 
@@ -32,12 +32,12 @@ not evidence and not the human independent review of E50. Prompts and raw output
 |---|---|---|
 | 1 | The draft describes per-slot tags that the hardware does not have | CONFIRMED. A known owner correction (memory: no per-slot tags); PLANNED for the draft before submission (12/31) |
 | 2 | The 8× result is assigned to the wrong workload and evidence class | PLANNED (draft) |
-| 3 | The exactness claim on certified hops | CONFIRMED, FIXED in this commit (CLAIM_EVIDENCE_MAP); QA_BANK Q-wording PLANNED |
+| 3 | The exactness claim on certified hops | FIXED (codex/r1-docs) |
 | 4 | 16 ms hop budget is off by 2× | CONFIRMED, FIXED in this commit (report, C7); poster PLANNED |
 | 5-8, 10-14 | Coverage counts, utilization conditions, who moves data, demo wording, timing boundary, bootstrap denominator, class blur, old-work comparison, evidence rule | PLANNED (draft and documents); UNVERIFIED item by item |
 | 9 | E51 "byte-identical" overstated (regenerated files match up to line ends) | CONFIRMED, FIXED in this commit (QA_BANK Q14) |
 | 15 | SOMA upgraded to fabricated silicon | PLANNED (check the E04 review text) |
-| 16 | STATUS.md and INDEX.md summaries are stale | CONFIRMED, PLANNED |
+| 16 | STATUS.md and INDEX.md summaries are stale | FIXED (codex/r1-docs) |
 
 ## t2 G9 signoff scripts (14) and t6 tools (11)
 

@@ -8,11 +8,10 @@
 
 ## Acceptance matrix (`docs/acceptance/ACCEPTANCE.csv`, 64 rows)
 
-| | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_RUN |
-|---|---|---|---|---|---|---|
-| E (56) | 35 (E01, E02, E03 human decision, E04, E05, E06, E08, E12, E14-E40) | 3 | 1 (E07, human) | 0 | 0 | 17 |
-| R (6) | 0 | 0 | 0 | 0 | 0 | 6 |
-| O (2) | 0 | 0 | 0 | 0 | 0 | 2 |
+| | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_SUPPORTED | NOT_RUN |
+|---|---|---|---|---|---|---|---|
+| E (56) | 44 | 1 | 1 (E07, human) | 0 | 0 | 0 | 10 |
+| R (8) | 2 | 0 | 0 | 0 | 0 | 3 | 3 |
 
 All PASS rows are self-assessed and await independent review.
 

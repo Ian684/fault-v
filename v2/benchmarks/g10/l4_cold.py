@@ -2,8 +2,8 @@
 
 Not a registered claim and not part of the hash-locked analyze.py. Read-only over the frozen run:
 for every OK 2.0 record (B6-B10) it opens the run's own soc.log (record["work"]), takes the first
-F3 stamp cycle + record l2[0], and checks that an OUT word exists at exactly that cycle (log and
-record agree). Model images are preloaded in SIM (load excluded); the sensor feeds one word per
+F3 stamp cycle + record l2[0], and checks that it matches the class word after F3, F2 and K
+logits. Model images are preloaded in SIM (load excluded); the sensor feeds one word per
 cycle from reset, so L4 includes filling the first window.
 
 usage: python l4_cold.py <runs dir> <out.json>
@@ -11,6 +11,11 @@ usage: python l4_cold.py <runs dir> <out.json>
 import json, os, re, sys, statistics as st
 
 d, out = sys.argv[1], sys.argv[2]
+here = os.path.dirname(os.path.abspath(__file__))
+v2 = os.path.dirname(os.path.dirname(here))
+with open(os.path.join(here, "registry.json"), encoding="utf-8") as registry_file:
+    model_paths = json.load(registry_file)["models"]
+class_counts = {}
 cells, bad = {}, []
 for f in sorted(os.listdir(d)):
     if not f.endswith(".json"):
@@ -25,7 +30,12 @@ for f in sorted(os.listdir(d)):
     if not outs or outs[0][1] >> 24 != 0xF3:
         bad.append([f, "no stamp"]); continue
     l4 = outs[0][0] + r["l2"][0]
-    if l4 not in {c for c, _ in outs}:
+    model_path = model_paths.get(r["model"], r["model"])
+    if model_path not in class_counts:
+        with open(os.path.join(v2, model_path), encoding="utf-8") as model_file:
+            class_counts[model_path] = len(json.load(model_file)["fc2"]["bias"])
+    class_index = class_counts[model_path] + 2
+    if len(outs) <= class_index or outs[1][1] >> 24 != 0xF2 or outs[class_index][0] != l4:
         bad.append([f, "log/record disagree"]); continue
     k = (r["config"], os.path.basename(os.path.dirname(r["model"])) + "/" + os.path.basename(r["model"]), r["hop"])
     cells.setdefault(k, []).append(l4)
