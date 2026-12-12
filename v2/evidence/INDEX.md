@@ -188,3 +188,10 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 - Supplementary (2026-12-12): `evidence/g10/pareto/` (depth-12 hierarchical utilization from the G8 K1_50/K4_50 routed
   checkpoints, with checkpoint sha256), `evidence/g10/time_tables.json` (`benchmarks/g10/time_tables.py`),
   `evidence/g10/l4_cold.json` (`benchmarks/g10/l4_cold.py`). Verdict: ADR-0030.
+
+## EV-G11-E51 — clean-checkout regression (E51)
+- Run: `v2/evidence/runs/e51_clean_20261212T050315Z_045a9df/` (tool `v2/tools/clean_checkout_check.py`, commit 045a9df). result.json sha256 4bd8d180d1660d6e8c91d69b22950a527f013ad56c146e53759cb80e5b14fd8b.
+- PASS: analyze.py / time_tables.py / l4_cold.py regenerate the G10 evidence; B10 and B7 primary speech_test_00 reruns equal the
+  frozen records; 360 receipts (INDEX.md + g8/g10 SHA256SUMS) verified, 184 only up to CRLF/LF (core.autocrlf), 7 gitignored
+  g8 *.backup.log checked in the working tree. Earlier failed runs kept: e51_clean_20261212T043709Z_d97cae9,
+  e51_clean_20261212T044537Z_ca73303, e51_clean_20261212T045433Z_59a17b7. Class: SIM (reruns) + receipts. Self-run.
