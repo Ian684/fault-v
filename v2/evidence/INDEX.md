@@ -206,3 +206,7 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 | EV-G11-E50 | review | `*v2/docs/reviews/E50/codex_audit_raw.md` | `f8e9f01bb383c12e60ace9868b1153e01c779bb3f7d3947a6f5faeda5bc13432` |
 
 Owner approval of the audit and of Claude's judgement table: recorded in the session on 2026-12-12 (owner message). Reviewer independence limit: see ACCEPTANCE E50.
+
+## EV-G10-BOARD — G10 primary-cell board run (2026-12-12, BOARD_MEASURED)
+
+`evidence/g10/board/20261212T102658Z/` (meta.json, SHA256SUMS, pair_B7_B10.json; receipts, manifests and verified.json per B10/B7/B6). Tools f09fb96, bundles f90b429. Report: G10_REPORT §5.5.

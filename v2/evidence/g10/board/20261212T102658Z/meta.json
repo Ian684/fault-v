@@ -1,0 +1,29 @@
+{
+ "run": "g10_board_20261212T102658Z",
+ "evidence_class": "BOARD_MEASURED",
+ "operator": "project owner (interactive SSH/sudo passwords; no agent key)",
+ "board": "PYNQ-Z2 192.168.2.99 (host pynq; board RTC reads 2026-09-26, not synced: PC time 2026-12-12 ~17:55-18:46 +0800 is authoritative)",
+ "bitstream": "K4_50 sha256 d2ac044e3fcd8755... fclk0 50.0 MHz",
+ "tools_commit": "f09fb96 (board tooling), f90b429 (bundles)",
+ "recorded_at_commit": "f0ea5e6f90c02ccdbe1626c9a4a47551a3579970",
+ "commands": [
+  "board_run_g10.ps1 per config (B10, B7, B6)",
+  "B6 receipts fetched by hand with scp after the wrapper's fetch step lost its SSH connection (board run exit 0)",
+  "verify_g10_receipts.py <bundle> receipts.jsonl verified.json --sim-records=v2/evidence/runs/g10_frozen_20261210T085408Z_e2cd0de",
+  "verify_g10_receipts.py --pair B7/verified.json B10/verified.json"
+ ],
+ "results": {
+  "B10": "PASS, 30 units, 13,312 hops exact vs oracle, board L2 == frozen SIM L2 on 13,312/13,312 hops, warm L2 median 17,982 cycles (359.6 us)",
+  "B7": "PASS, 30 units, 13,312 hops exact, board L2 == SIM L2 13,312/13,312, warm L2 median 19,556 cycles",
+  "B6": "PASS (exactness only), 13,312 hops exact; L2 host-limited by the Python MMIO feeder (warm median 766,495 cycles), excluded from ratios by registration",
+  "pair_B7_over_B10": {
+   "median": 1.0961432459512275,
+   "ci95": [
+    1.0930184168153465,
+    1.1007372418832473
+   ],
+   "n_units": 30,
+   "n_ok": 30
+  }
+ }
+}

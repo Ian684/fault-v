@@ -158,6 +158,20 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 - **Fault-V 剩下的區別**仍是 E04 的結論：可檢查的狀態有效性（epoch／invalidation、Theorem R），加上每個 hop 的輸出都和完整重算比對過的證據（非憑證 hop 比對全部 logit 與類別；B8/B9 憑證成功的 hop 只輸出類別，logit 是佔位字，所以只比對類別）。本次 1,356 筆紀錄全部 exact，正是這一點的量測。
 - 文獻的數字來自不同製程、不同模型，本報告不和它們做數值比較。
 
+### 5.5 板上量測（BOARD_MEASURED；ADR-0024 §8；`evidence/g10/board/20261212T102658Z/`）
+
+2026-12-12 由 owner 在 PYNQ-Z2 上執行（互動輸入密碼，沒有 agent 金鑰）。bitstream 是 K4_50（sha256 d2ac044e…，fclk0 50.0 MHz），主格 `kws10_primary_flat`、hop 256、30 位測試說話者，每位說話者重新重置並開機。工具：`benchmarks/g10/board/`（f09fb96），bundle：f90b429。
+
+| 組態 | 精確（獨立 oracle 重算） | 板上 L2 = 凍結 SIM L2 | warm L2 中位數 |
+|---|---|---|---|
+| B10 | 13,312/13,312 hop | **13,312/13,312 hop，逐 cycle 相同** | 17,982 cycle（359.6 µs） |
+| B7 | 13,312/13,312 hop | **13,312/13,312 hop，逐 cycle 相同** | 19,556 cycle |
+| B6 | 13,312/13,312 hop | 不比較：B6 在讀重送窗口前就打時間戳，L2 包含等 Python 主機送資料的時間（中位數 766,495 cycle），依登錄只驗證精確 | — |
+
+- **B7/B10（板上，配對 bootstrap）：1.096×，95% CI [1.093, 1.101]**，30/30 位說話者。和 SIM 的判定完全相同，所以 R03 在板上同樣是 NOT_SUPPORTED。
+- CRC、字數、輸入消耗、cycle 計數器都由 verifier 檢查；三個組態的 verdict 都是 PASS。
+- 限制：B6 的收據是在 wrapper 取回步驟斷線後由 owner 手動 scp 取回（板上 exit 0，收據 13,345 行，SHA256SUMS 有記錄）；板子的系統時鐘沒有校時（顯示 2026-09-26），時間以 PC 為準。
+
 ## 6. 驗收列更新
 
 | ID | 狀態 | 理由 |
@@ -167,7 +181,7 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 | R03 | NOT_SUPPORTED | 預先登錄的負面結果 |
 | R04 | NOT_SUPPORTED | 利用率 89.9% 成立；相同資源下的 Pareto 不成立（§5.1） |
 | R05 | PASS（SUPPORTED） | §2 |
-| E46 | PASS（SIM） | B6–B10 全部格子、憑證與 fallback、開銷，以及失敗與拒絕紀錄都已列出；板上量測 NOT_RUN |
+| E46 | PASS（SIM + BOARD_MEASURED） | B6–B10 全部格子、憑證與 fallback、開銷，以及失敗與拒絕紀錄都已列出；B10/B7/B6 主格板上量測見 §5.5 |
 | E47 | PASS（SIM） | 3 個 warm-up hop、30 組配對、bootstrap CI、失敗留在分母、程式依 hash 可重算；L0–L3 由登錄程式計算，L4 見 §5.3 |
 | E48 | PASS | 沒有用 test 調整（G1 凍結 manifest 先於 test）；準確率、F1、混淆矩陣見 §4；類別一致 1,356/1,356 |
 | E49 | PARTIAL | cycle、共同時脈、各自時脈和定性文獻層都已完成；面積只到 FPGA LUT，沒有 ASIC 面積；B4/B5 只有核心 OOC 時脈 |
@@ -175,7 +189,7 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 
 ## 7. 尚未完成
 
-1. **板上量測（ADR-0024 §8）：** B7 和 B10（可能的話加上 B6）用 50 MHz、G8 板上邊界，在 PYNQ-Z2 上跑相同的串流和順序。這需要使用者的板子工作階段，目前為 NOT_RUN，不算通過。
+1. ~~板上量測~~：2026-12-12 完成（§5.5）。只量了主格（B10、B7、B6）；其他 cell 仍只有 SIM。
 2. E49 缺的是同面積比較：需要 B4/B5 包成 SoC 後的路由結果，或 ASIC 面積。可以在 G11 和 ASIC 階段補。
 3. **登錄了但沒有收集的指標（ADR-0024 §5，記錄為 G10 的不足，2026-12-12 由 ecosystem 指出）：**
    - L1（每個 kernel／entry job 的 cycle 數）、各記憶體區的讀寫 byte 數、stack 塗色（stack painting）量到的 stack 高水位，都沒有寫進凍結紀錄；soc.log 也只有輸出值，不重跑就無法取得。
@@ -183,4 +197,4 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
    - 若要補，只能另做一次標示為「補充、非凍結」的 SIM 量測（加計數器和 stack 塗色），不能改變任何 R01–R05 判定。
 4. f9 沒有 held-out test 準確率（§4 表格：前導領域，沒有做 test 評估）。
 
-G10 狀態：**PASS WITH DOCUMENTED SHORTFALLS**（ADR-0030）。所有預先登錄的判定已經依凍結程式得出：R01、R05 成立；R02、R03、R04 不成立，作為負面結果完整報告。板上量測為 NOT_RUN。
+G10 狀態：**PASS WITH DOCUMENTED SHORTFALLS**（ADR-0030）。所有預先登錄的判定已經依凍結程式得出：R01、R05 成立；R02、R03、R04 不成立，作為負面結果完整報告。主格板上量測（§5.5）和 SIM 逐 hop 相同。
