@@ -70,9 +70,15 @@ Covered findings: t2 #1-5, 8, 9, 11, 14; t6 #1, 3, 4, 9.
 | 3 | A byte store to 0x2000_1400 errors but still issues the command | CONFIRMED (`fv2_mmio.sv`: rsp_err is set, the dispatch is not gated). Latent: H2 halts on that error; neither repo issues byte MMIO |
 | 4-10 | cancel lost at the CERT->FC2 edge, config write lost while busy, CERT fallback flag after EPOCH, out-of-map engine address, X on partially configured entries, ALIGN-failing model accepted, CERT offsets acked on non-CERT builds | UNVERIFIED (to be reproduced by directed tests) |
 
-NEEDS DECISION (owner): fixes for #1, #2 and #9 are cheapest as fv2c compile errors (`tools/fv2c.py`, pinned). They
-would change compiler output only for models the hardware cannot run. RTL fixes belong to H2T (H4). Until then the
-findings are recorded and given to the ecosystem.
+#1, #2, #9: FIXED in fv2c by owner decision (2026-12-12). fv2c now rejects these, with tests in
+`verify/tools/test_fv2c_guards.py`:
+- CERT with H != 16;
+- frame bytes or any layer field that does not fit its sequencer width (k 16, s 8, cout 11, g 11 bits, frame bytes 8);
+- a conv0 stride that is not a multiple of 4 (ALIGN).
+
+Regression, old vs new fv2c: 63 model JSONs x 9 hops x P in {1, 4} x cert in {none, 0, 1} = 3,402 cases. The 1,196
+accepted cases are byte-identical (info and memory image), and 0 cases are newly rejected. The ecosystem's FaultCC
+rejects the same cases (72d2c10). The RTL fixes stay with H2T (H4).
 
 ## t1 H2T spec v0.2.3 (15)
 
