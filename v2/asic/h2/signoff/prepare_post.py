@@ -2,7 +2,7 @@
 
 Usage (WSL host): python3 prepare_post.py <impl> <routed state_out.json> <odb> <tag> [--dry]
   impl    implementation directory under ~/fv2_asic/ppa/h2 (its config_route.json is the base config)
-  state   the routed step's state_out.json (netlists, sdc, json_h, vh); its odb is replaced by <odb>
+  state   the routed step's state_out.json; signoff requires clean metrics and an ODB matching <odb>
   tag     run tag; writes <impl>/signoff/<tag>/{config_post.json,state_post.json,post_input.json}
   --dry   allow an odb that is not DRC/antenna clean (pre-signoff rehearsal; recorded in post_input.json)
 Flow: FillInsertion, KLayout.StreamOut (primary GDS, OverwriteCell), KLayout.DRC (sky130 precheck deck, SRAM included,
@@ -39,6 +39,21 @@ assert (R / DECK.removeprefix('/work/')).exists(), DECK
 st = json.loads(Path(state_path).read_text())
 odb_host = host(odb) if odb.startswith('/work/') else Path(odb)
 digest = sha(odb_host)
+if not dry:
+    metrics = st.get('metrics', {})
+    # CheckAntennas measures the routed nets; the route count can be inherited from GRT.
+    antenna_key = ('antenna__violating__nets' if 'antenna__violating__nets' in metrics
+                   else 'route__antenna_violation__count')
+    for key in ('route__drc_errors', antenna_key):
+        value = metrics.get(key)
+        if type(value) not in (int, float) or value != 0:
+            raise SystemExit(f'Routed state requires {key} == 0, got {value!r}')
+    state_odb = st.get('odb')
+    if not isinstance(state_odb, str) or not state_odb:
+        raise SystemExit('Routed state is missing its ODB path')
+    state_odb_host = host(state_odb) if state_odb.startswith('/work/') else Path(state_odb)
+    if digest != sha(state_odb_host):
+        raise SystemExit(f'Given ODB does not match routed state ODB: {state_odb}')
 st.update(odb=odb if odb.startswith('/work/') else f'/work/{odb_host.relative_to(R)}', metrics={})
 for k in ('gds', 'klayout_gds', 'mag_gds', 'mag', 'spef', 'def', 'sdf', 'lib'):
     st.pop(k, None)
