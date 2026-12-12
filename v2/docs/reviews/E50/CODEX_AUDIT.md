@@ -40,3 +40,17 @@ row drops (for example to PARTIAL with the limitation), or the missing evidence 
 
 C14 (no ASIC claims) is CANNOT_CHECK for Codex, because the WSL signoff files were outside its access. The repository
 records agree that G9 is not signed off.
+
+## Claude's judgement on the 9 items (owner delegated it, 2026-12-12: "if the effect is small and it is only a minor error, that is fine")
+
+| Item | Judgement | Action |
+|---|---|---|
+| E21 | Minor. The requirement says "same resource/clock tests", which the same flow, clock and resource measurement satisfy. Resources were not equalised | Limitation added; PASS kept |
+| E26 | Minor. Earlier reused rings feed only the checked last-layer frames, and Theorem R covers them | Limitation added; PASS kept |
+| E09 | Minor. The host compiler version is not recorded; the on-target builds are pinned | Limitation added; PASS kept |
+| E40 | Minor (wording). The certificate is the checker summary bound to the raw receipt | Limitation added; PASS kept |
+| E46 | Minor. The uncollected metrics were already listed in G10_REPORT §7 but not in the row | Limitation added; PASS kept |
+| E51 | Minor, plus a bug. G10 has no plot, and the primary tables are what is regenerated. The tool exited 0 on FAIL | Limitation added; exit code fixed (exits 1 on FAIL); PASS kept |
+| C3, C4, C9 | Wording overstated the scope | Claims reworded in CLAIM_EVIDENCE_MAP to the evidence's scope |
+
+No row changed status. If the owner's own review disagrees with any of these, that review overrides this table.
