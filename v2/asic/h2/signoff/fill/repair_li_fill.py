@@ -12,14 +12,18 @@ def region(layout,cell,spec):
     result.merge();return result
 li=region(fill,ft,[(67,99),(56,28)]);ce=region(base,bt,[(81,2)])
 markers=(li&ce).width_check(round(.14/u));removed=li.interacting(markers.polygons(1));good=li-removed
-assert not removed.is_empty() and ((good|removed)^li).is_empty()
+assert ((good|removed)^li).is_empty()
 assert (good&ce).width_check(round(.14/u)).is_empty() and good.width_check(round(.17/u)).is_empty()
 other={(i.layer,i.datatype):region(fill,ft,[(i.layer,i.datatype)]) for i in fill.layer_infos() if (i.layer,i.datatype) not in ((67,99),(56,28))};assert len(other)==7
-for spec in ((67,99),(56,28)):
-    idx=fill.find_layer(*spec)
-    if idx is not None:
-        for cell in fill.each_cell():cell.shapes(idx).clear()
-ft.shapes(fill.layer(67,99)).insert(good)
+if removed.is_empty():
+    print('LI fill already clean (no islands removed)',flush=True)
+# The downstream purpose converter expects the native 67/99 representation.
+if not removed.is_empty() or not region(fill,ft,[(56,28)]).is_empty():
+    for spec in ((67,99),(56,28)):
+        idx=fill.find_layer(*spec)
+        if idx is not None:
+            for cell in fill.each_cell():cell.shapes(idx).clear()
+    ft.shapes(fill.layer(67,99)).insert(good)
 for spec,previous in other.items():assert (previous^region(fill,ft,[spec])).is_empty(),spec
 fill.write(str(target))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()

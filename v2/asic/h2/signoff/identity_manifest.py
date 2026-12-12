@@ -12,7 +12,7 @@ parser.add_argument('out', type=Path)
 parser.add_argument('routed_odb')
 parser.add_argument('extra', nargs='*')
 args = parser.parse_args()
-R = Path(os.environ.get('FV2_ASIC_ROOT', Path.home() / 'fv2_asic')).absolute()
+R = Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic').absolute()
 impl = args.impl
 I = R / 'ppa/h2' / impl
 IMAGE = 'ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'

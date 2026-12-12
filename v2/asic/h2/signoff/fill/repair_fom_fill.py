@@ -20,18 +20,22 @@ implant=region(base,bt,[(93,44),(94,20)],box)
 bad_width=fom.width_check(round(.5/u)).polygons(1)
 removed=fom.interacting(bad_width)|fom.interacting(implant.sized(round(.13/u)))
 good=fom-removed;good.merge()
-assert not removed.is_empty() and (good&removed).is_empty() and ((good|removed)^fom).is_empty()
+assert (good&removed).is_empty() and ((good|removed)^fom).is_empty()
 assert good.width_check(round(.5/u)).is_empty()
 assert good.separation_check(implant,round(.13/u)).is_empty()
 assert good.space_check(round(.4/u)).is_empty()
 other={(info.layer,info.datatype):region(fill,ft,[(info.layer,info.datatype)]) for info in fill.layer_infos() if (info.layer,info.datatype) not in ((65,99),(23,28))}
 assert len(other)==7
-for spec in ((65,99),(23,28)):
-    idx=fill.find_layer(*spec)
-    if idx is not None:
-        for cell in fill.each_cell():cell.shapes(idx).clear()
-idx=fill.layer(65,99);ft.shapes(idx).insert(good)
-assert (region(fill,ft,[(65,99)])^good).is_empty()
+if removed.is_empty():
+    print('FOM fill already clean (no islands removed)',flush=True)
+# The downstream purpose converter expects the native 65/99 representation.
+if not removed.is_empty() or not region(fill,ft,[(23,28)]).is_empty():
+    for spec in ((65,99),(23,28)):
+        idx=fill.find_layer(*spec)
+        if idx is not None:
+            for cell in fill.each_cell():cell.shapes(idx).clear()
+    idx=fill.layer(65,99);ft.shapes(idx).insert(good)
+    assert (region(fill,ft,[(65,99)])^good).is_empty()
 for spec,previous in other.items():
     assert (previous^region(fill,ft,[spec])).is_empty(),spec
 fill.write(str(target))

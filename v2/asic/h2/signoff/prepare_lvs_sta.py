@@ -13,7 +13,7 @@ parser.add_argument('tag')
 parser.add_argument('--stage', choices=('sta-ir', 'lvs'))
 args = parser.parse_args()
 impl, tag = args.impl, args.tag
-R = Path(os.environ.get('FV2_ASIC_ROOT', Path.home() / 'fv2_asic'))
+R = Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic')
 I = R / 'ppa/h2' / impl
 WD = f'/work/ppa/h2/{impl}'
 S = I / 'signoff' / tag

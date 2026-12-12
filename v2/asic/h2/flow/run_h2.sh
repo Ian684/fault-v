@@ -42,6 +42,7 @@ pathlib.Path(out).write_text(json.dumps(st, indent=2) + '\n')
 PY
 }
 set_odb() {
+    if [ ! -s "$2" ]; then echo "missing handoff ODB: $2" >&2; return 1; fi
     WD="$WD" python3 - "$@" <<'PY'
 import json, sys, os
 p, odb, drop = sys.argv[1], sys.argv[2], sys.argv[3:]
@@ -50,41 +51,63 @@ for k in drop: s.pop(k, None)
 json.dump(s, open(p, 'w'), indent=2)
 PY
 }
-[ -e "logs/$stage.exit" ] && { echo "stage $stage already ran"; exit 1; }
+case "$stage" in
+floorplan) prev=; outputs=(state_floorplan.json runs/h2_floorplan) ;;
+anchor) prev=floorplan; outputs=(state_place.json inputs/anchored_floorplan.odb) ;;
+place) prev=anchor; outputs=(runs/h2_place) ;;
+late) prev=place; outputs=(state_late.json runs/h2_late) ;;
+rules) prev=late; outputs=(state_route.json inputs/standard_clock_rules.odb) ;;
+grt) prev=rules; outputs=(runs/h2_grt) ;;
+route)
+    prev=rules; outputs=(runs/h2_route)
+    # run_route_variant.sh explicitly imports an existing route state.
+    if [ -f inputs/variant.txt ] && [ -s state_route.json ]; then prev=; fi ;;
+*) echo "unknown stage $stage"; exit 2 ;;
+esac
+for output in "logs/$stage.exit" "${outputs[@]}"; do
+    if [ -e "$output" ] || [ -L "$output" ]; then
+        echo "stage $stage refuses existing output: $output" >&2
+        exit 1
+    fi
+done
+if [ -n "$prev" ]; then
+    status=$(cat "logs/$prev.exit" 2>/dev/null) || status=missing
+    if [ "$status" != 0 ]; then
+        echo "stage $stage requires successful $prev (exit: $status)" >&2
+        exit 1
+    fi
+fi
 nl=$(cat inputs/netlist_path)
 set +e
 case "$stage" in
 floorplan)
     if [ -f inputs/top.h.json ]; then printf '{"nl": "%s", "json_h": "%s/inputs/top.h.json", "metrics": {}}\n' "$nl" "$WD" > state_floorplan.json
-    else printf '{"nl": "%s", "metrics": {}}\n' "$nl" > state_floorplan.json; fi
+    else printf '{"nl": "%s", "metrics": {}}\n' "$nl" > state_floorplan.json; fi &&
     ll --with-initial-state "$WD/state_floorplan.json" --run-tag h2_floorplan config_floorplan.json > logs/floorplan.log 2>&1 ;;
 anchor)
-    odb_in="$(ls runs/h2_floorplan/final/odb/*.odb)"
-    dock openroad -exit -python anchor_inputs_h2.py "$WD/$odb_in" > logs/anchor.log 2>&1
-    rc=$?
-    [ $rc -eq 0 ] && state_of h2_floorplan state_place.json && set_odb state_place.json inputs/anchored_floorplan.odb def nl pnl vh
-    (exit $rc) ;;
+    odb_in="$(ls runs/h2_floorplan/final/odb/*.odb)" &&
+    dock openroad -exit -python anchor_inputs_h2.py "$WD/$odb_in" > logs/anchor.log 2>&1 &&
+    state_of h2_floorplan state_place.json &&
+    set_odb state_place.json inputs/anchored_floorplan.odb def nl pnl vh ;;
 place)
     ll --with-initial-state "$WD/state_place.json" --from OpenROAD.GlobalPlacement --to OpenROAD.STAMidPNR-2 \
        --run-tag h2_place config_place.json > logs/place.log 2>&1 ;;
 late)
-    state_of h2_place state_late.json
+    state_of h2_place state_late.json &&
     ll --with-initial-state "$WD/state_late.json" --run-tag h2_late config_late.json > logs/late.log 2>&1 ;;
 rules)
-    odb_in="$(ls runs/h2_late/final/odb/*.odb)"
-    dock openroad -exit -python prepare_clock_rules.py "$WD/$odb_in" > logs/rules.log 2>&1
-    rc=$?
-    [ $rc -eq 0 ] && state_of h2_late state_route.json && set_odb state_route.json inputs/standard_clock_rules.odb def
-    (exit $rc) ;;
+    odb_in="$(ls runs/h2_late/final/odb/*.odb)" &&
+    dock openroad -exit -python prepare_clock_rules.py "$WD/$odb_in" > logs/rules.log 2>&1 &&
+    state_of h2_late state_route.json &&
+    set_odb state_route.json inputs/standard_clock_rules.odb def ;;
 grt)
     ll --with-initial-state "$WD/state_route.json" --from OpenROAD.GlobalRouting --to OpenROAD.GlobalRouting \
        --run-tag h2_grt config_route.json > logs/grt.log 2>&1 ;;
 route)
     ll --with-initial-state "$WD/state_route.json" --from OpenROAD.GlobalRouting \
        --run-tag h2_route config_route.json > logs/route.log 2>&1 ;;
-*) echo "unknown stage $stage"; exit 2 ;;
 esac
 rc=$?
-printf '%s\n' "$rc" > "logs/$stage.exit"
+printf '%s\n' "$rc" > "logs/$stage.exit" || { [ "$rc" -ne 0 ] && exit "$rc"; exit 1; }
 echo "stage $stage exit=$rc"
 exit $rc

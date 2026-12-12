@@ -51,11 +51,11 @@ prepare_post, fill reuse only on a hash-matched completed manifest, exit codes t
 hashing config_route.json, state_route.json and the routed ODB.
 Covered findings: t2 #1-5, 8, 9, 11, 14; t6 #1, 3, 4, 9.
 
-- t2 #6 (run_h2.sh stale state): shared with H1. PLANNED.
+- t2 #6 (run_h2.sh stale state): FIXED (codex/r1-scripts).
 - t2 #7 (IR method narrower than H1's closure): CONFIRMED. PLANNED: port H1's VCD and SRAM-load IR plus the EM audit.
-- t2 #10 (FV2_ASIC_ROOT mixing): PLANNED.
-- t2 #12, t6 #2, t6 #6 (SDC walker shared endpoints, reset fork, alias loads): PLANNED (add distinctness and fork asserts).
-- t2 #13 (repair scripts abort on already-clean fill): PLANNED.
+- t2 #10 (FV2_ASIC_ROOT mixing): FIXED (codex/r1-scripts).
+- t2 #12, t6 #2, t6 #6 (SDC walker shared endpoints, reset fork, alias loads): FIXED (codex/r1-scripts).
+- t2 #13 (repair scripts abort on already-clean fill): FIXED (codex/r1-scripts).
 - t6 #5 (E51 depends on the original tree for soc.log): CONFIRMED, PLANNED.
 - t6 #7, #8 (LVS view checks narrower than stated): UNVERIFIED.
 - t6 #10 (no true pre-fill baseline): CONFIRMED, minor.
