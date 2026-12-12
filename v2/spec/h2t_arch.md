@@ -1,6 +1,8 @@
-# H2T architecture specification (v0.1 draft, 2026-12-11)
+# H2T architecture specification (v0.2 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
+v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
+(§6.3), additive sequencer acknowledge (§6.2), interrupt latency bound (§5.1), custom-0 state and Spike masking (§9). See §11.
 Every change after this version is reported to fault-v-ecosystem again. H2 (`rtl/v1_zmmul_p`, target `fv2-pynq-k4_75`)
 is not changed by anything here.
 
@@ -21,7 +23,7 @@ document and the RISC-V specification disagree, this document is the bug; report
 | Memory protection | PMP, 16 entries, granularity 4 bytes (G = 0) (§7) |
 | Divide | DIV, DIVU, REM, REMU (multi-cycle; spec results for /0 and overflow) |
 | Not implemented | S-mode, delegation, Sv32/satp, CLIC, hypervisor, F/D/C/A, Zifencei, debug mode/trigger module |
-| Reset | pc = 0x0000_0000, privilege M, CSR reset values of §3 |
+| Reset | pc = 0x0000_0000, privilege M, CSR reset values of §3, halt-on-trap ON (§3.1) |
 
 ## 2. Memory map (H2 map unchanged; two new regions)
 
@@ -33,9 +35,9 @@ document and the RISC-V specification disagree, this document is the bug; report
 | DMEM | 0x1000_0000 | 16 KiB | as H2 |
 | Scratchpad | 0x1001_0000 | 4 KiB | as H2 |
 | Program status | 0x2000_0000 | word | as H2 |
-| UART TX/status | 0x2000_0100 | 8 B | as H2 (`fault_v_io`) |
-| GPIO out/in | 0x2000_0200 | 8 B | as H2 |
-| Sequencer MMIO | 0x2000_1000 | 4 KiB | as H2 (abi_v1 §3) |
+| UART TX/status/RX | 0x2000_0100 | 12 B | as H2 (`fault_v_io`) at +0x0/+0x4; H2T adds RX data at +0x8 (§8) |
+| GPIO out/in/change | 0x2000_0200 | 12 B | as H2 at +0x0/+0x4; H2T adds the change flags at +0x8 (§6.3) |
+| Sequencer MMIO | 0x2000_1000 | 4 KiB | as H2 (abi_v1 §3); H2T adds two registers at new offsets (§6.2) |
 | Stream I/O | 0x2000_2000 | 16 B | as H2 (abi_v1 §4) |
 
 Any access outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of
@@ -56,7 +58,7 @@ WARL fields keep their legal value when written with an illegal one (stated per 
 | mimpid | 0xF13 | MRO | 0x0002_0001 | Fault-V 2.0 H2T revision 1 |
 | mhartid | 0xF14 | MRO | 0 | |
 | mconfigptr | 0xF15 | MRO | 0 | |
-| mstatus | 0x300 | MRW | 0x0000_1800 | MIE[3], MPIE[7], MPP[12:11] (WARL: 00 or 11; 01/10 write keeps the old value), MPRV[17], TW[21]; all other bits read 0 |
+| mstatus | 0x300 | MRW | 0x0000_1800 | MIE[3], MPIE[7], MPP[12:11] (WARL: 00 or 11; 01/10 write keeps the old value), MPRV[17], TW[21] (U-mode `wfi` illegal when 1, §5); all other bits read 0 |
 | misa | 0x301 | MRW (WARL, writes ignored) | 0x4090_1100 | MXL = 1 (32-bit), I, M, U, X (custom-0 present) |
 | mie | 0x304 | MRW | 0 | MSIE[3], MTIE[7], MEIE[11]; other bits 0 |
 | mtvec | 0x305 | MRW | 0 | BASE[31:2]; MODE[1:0] read 0 (direct only, writes to MODE ignored) |
@@ -78,9 +80,43 @@ WARL fields keep their legal value when written with an illegal one (stated per 
 | time / timeh | 0xC01 / 0xC81 | URO | | shadow of CLINT mtime; in M-mode always, in U-mode needs mcounteren.TM |
 | instret / instreth | 0xC02 / 0xC82 | URO | | shadow of minstret; in U-mode needs mcounteren.IR |
 | hpmcounter3..31(h) | 0xC03-0xC1F, 0xC83-0xC9F | URO | | read zero; in U-mode illegal (mcounteren bits read 0) |
+| mfvhalt | 0x7C0 | MRW (custom) | 0x0000_0001 | HALT_ON_TRAP[0]; other bits read 0 (§3.1) |
 
 Writing mcycle or minstret: the written value is visible to the next instruction; the CSR write itself does not
 increment minstret's new value (as Spike).
+
+### 3.1 Halt-on-trap mode (mfvhalt.HALT_ON_TRAP, ON at reset)
+
+H2 programs end with `ebreak` (`runtime/fw2/crt0.S`: `call main; ebreak`), and the H2 board runner, testbenches and
+receipts detect completion by the resulting halt (manifest `fv2-pynq-k4_75`, `end_of_program`). With mtvec = 0 at reset
+a trap would restart the program, so H2T keeps H2's behaviour until software opts in:
+
+- While HALT_ON_TRAP = 1, every exception halts the core exactly as H2 does: no trap entry, **no CSR is written**
+  (mepc, mcause, mtval, mstatus, privilege unchanged), the trapping instruction has no side effect (§4.1) and does not
+  retire, and the H2 debug outputs are driven as on H2: `halted` = 1, `halt_cause` from the table below (the manifest
+  numbering, not mcause), `fault_pc` = pc of the instruction, `fault_addr` = the value mtval would get. The core stays
+  halted until reset.
+- While HALT_ON_TRAP = 1, interrupts are never taken (mip still shows pending sources; `wfi` still wakes on
+  `(mip & mie) != 0` and retires, §5).
+- Software installs its handler (mtvec), then clears HALT_ON_TRAP with `csrci 0x7C0, 1`; from the next instruction on,
+  exceptions and interrupts trap as in §4-§5. Setting it again (`csrsi 0x7C0, 1`) returns to halt behaviour.
+- Writes take effect for the next instruction. Only M-mode can access mfvhalt (address bits [9:8] = 11).
+
+| H2T exception (mcause) | halt_cause (manifest) |
+|---|---|
+| 2 illegal instruction | 1 illegal |
+| 0 instruction address misaligned | 2 instruction_alignment |
+| 1 instruction access fault (incl. PMP) | 3 fetch_access |
+| 4 load address misaligned | 4 load_alignment |
+| 6 store address misaligned | 5 store_alignment |
+| 5 load access fault (incl. PMP) | 6 load_access |
+| 7 store access fault (incl. PMP) | 7 store_access |
+| 8 / 11 ecall (U / M) | 8 ecall |
+| 3 breakpoint | 9 ebreak |
+| — | 10 internal: reserved, not raised by H2T |
+
+So an unmodified H2 binary (which never touches mfvhalt) ends with `halted`, `halt_cause` = 9 as on H2, and the
+ecosystem runner and receipts work unchanged.
 
 ## 4. Exceptions
 
@@ -90,7 +126,7 @@ increment minstret's new value (as Spike).
 |---|---|---|---|
 | 0 | Instruction address misaligned | JAL/JALR/taken branch whose target is not 4-byte aligned; reported on the jump/branch | target address |
 | 1 | Instruction access fault | fetch from an unmapped address, a non-executable region (MMIO, CLINT, PLIC), or a PMP denial | fetch address |
-| 2 | Illegal instruction | undefined encoding, CSR rules of §3, `mret` in U-mode, `wfi` in U-mode, `wfi` with TW = 1 in U-mode | the instruction bits |
+| 2 | Illegal instruction | undefined encoding, CSR rules of §3, `mret` in U-mode, `wfi` in U-mode with mstatus.TW = 1 | the instruction bits |
 | 3 | Breakpoint | `ebreak` | pc of the ebreak |
 | 4 | Load address misaligned | LH/LHU at an odd address, LW not 4-byte aligned (no misaligned support) | load address |
 | 5 | Load access fault | unmapped, rejected by an MMIO block (§2), or PMP denial | load address |
@@ -99,7 +135,8 @@ increment minstret's new value (as Spike).
 | 8 | Environment call from U-mode | `ecall` in U-mode | 0 |
 | 11 | Environment call from M-mode | `ecall` in M-mode | 0 |
 
-mepc = pc of the trapping instruction for all exceptions. A trapping instruction has no architectural side effect:
+With HALT_ON_TRAP = 1 (§3.1) an exception halts instead of trapping; the rest of this section describes the trap
+taken when HALT_ON_TRAP = 0. mepc = pc of the trapping instruction for all exceptions. A trapping instruction has no architectural side effect:
 no register write, no memory write, no CSR write, no MMIO access issued (stores and MMIO loads are checked before the
 bus request).
 
@@ -131,16 +168,48 @@ never interrupted part-way: interrupts are taken only between instructions.
 | 0x8000_0007 | Machine timer (MTI) | CLINT mtime >= mtimecmp | mip.MTIP |
 | 0x8000_000B | Machine external (MEI) | PLIC context 0 has a claimable source above threshold | mip.MEIP |
 
-- Taken when `(mip & mie) != 0` and (mode = U, or mode = M and mstatus.MIE = 1), checked before the next instruction
+- Taken when HALT_ON_TRAP = 0, `(mip & mie) != 0` and (mode = U, or mode = M and mstatus.MIE = 1), checked before the next instruction
   starts. Priority when several are pending: MEI > MSI > MTI. mepc = pc of the next instruction not yet executed;
   mtval = 0.
 - Interrupts are level-sensitive: software clears the source (CLINT/PLIC) before `mret`.
-- `wfi`: in M-mode, stalls until `(mip & mie) != 0` (regardless of MIE), then retires; if MIE = 1 the interrupt is
-  taken right after, with mepc = pc of wfi + 4. In U-mode, `wfi` is an illegal instruction (TW has no further effect
-  here; kept as a readable bit for compatibility). mcycle keeps counting during the stall.
+- `wfi` (privileged spec with no S-mode, as Spike): in U-mode it is an illegal instruction only when mstatus.TW = 1.
+  Otherwise (M-mode, or U-mode with TW = 0) it stalls until `(mip & mie) != 0` (regardless of MIE), then retires;
+  if the interrupt is enabled for the current mode (U-mode always, M-mode when MIE = 1) it is taken right after,
+  with mepc = pc of wfi + 4. mcycle keeps counting during the stall. Spike retires `wfi` without stalling; the
+  architectural result (retire, pc + 4) is the same and the stall length is masked in the differential (§9).
+- Worst-case latency: §5.1.
 - Nested interrupts are a software convention (not hardware preemption): the handler saves mepc, mcause, mstatus,
   raises the PLIC threshold or masks mie bits, sets MIE = 1, and restores before `mret`. A test shows a higher-priority
   PLIC source preempting a lower one this way.
+
+### 5.1 Worst-case interrupt latency
+
+Interrupts are taken only between instructions, and some instructions wait on a device:
+
+- A CPU load/store to DMEM or the scratchpad waits while the sequencer owns memory (`eng_owns`, abi_v1 §1), i.e. for
+  the rest of the running sequencer job. The command store to sequencer `+0x400` waits until the sequencer accepts it
+  (also up to the rest of a job).
+- A load from stream I/O `+0x0` waits while the input FIFO is empty (abi_v1 §4): **unbounded** by the CPU. Code that
+  needs bounded latency reads `+0x4` (words available) first and loads `+0x0` only when it is non-zero.
+- Divide and custom-0 instructions are never interrupted part-way (§4.4).
+
+Bound, in core cycles, from the cycle a source raises its pending bit (mip, or the PLIC gateway) to the trap entry,
+for code that does not load from an empty stream FIFO:
+
+`L_irq <= C_job + D_max + 3`
+
+- `C_job` = cycles of the longest sequencer job that can be running when the interrupt arrives (one CONV/DENSE/CERT
+  RUN command, or an INPUT/RELEASE/EPOCH); the sequencer's own count is status word 0x02 (busy cycles), so
+  `C_job` is the largest per-command increment of that counter for the loaded model. 0 when the sequencer is idle.
+- `D_max` = latency of the longest non-interruptible instruction: the multi-cycle divide or a custom-0 op (value fixed
+  in the H2T-1 ADR together with the divider; target <= 34 cycles).
+- 3 = PLIC gateway to MEIP (1), interrupt check before the next instruction (1), trap entry to the first handler
+  fetch (1). CLINT sources (MSIP/MTIP) skip the gateway, so the same bound holds.
+
+The first handler instruction that touches DMEM (the stack is in DMEM) can again wait up to `C_job`; a handler that
+must respond within a few cycles keeps its first instructions register-only (mscratch swap) or runs while the
+sequencer is idle. The H2T-1 ADR reports measured `C_job` for every registered G10 model and a directed test that hits
+the bound (interrupt raised one cycle after a RUN starts, handler entry cycle recorded).
 
 ## 6. Interrupt controllers
 
@@ -171,16 +240,41 @@ become pending again. Sources:
 
 | id | Source | Level is high while |
 |---|---|---|
-| 1 | Sequencer done | sequencer idle with a completed command not yet acknowledged (abi_v1 §3 status) |
+| 1 | Sequencer done | sequencer `done_pending` = 1 (sequencer IRQ flags, below) |
 | 2 | Sequencer error | sequencer status error bit set |
 | 3 | Stream input FIFO below its low-water mark | stream I/O can accept input |
 | 4 | Stream output available | stream I/O has output to read |
 | 5 | UART TX idle | UART not busy |
 | 6 | UART RX data | a received byte is waiting (H2T adds a readable RX data/status pair, §8) |
-| 7 | GPIO input change | either GPIO input differs from its value at the last read of GPIO_IN |
-| 8 | Bus error | a device-side (sequencer/stream engine) bus error was latched; cleared by reading its status |
+| 7 | GPIO input change | GPIO change flags (§6.3) non-zero |
+| 8 | Bus error | sequencer `bus_err` = 1 (sequencer IRQ flags, below) |
 
-Exact register names for sources 1-4 and 8 are fixed in the H2T-3 ADR against abi_v1; any change is reported.
+Sequencer additions (**additive only**: every abi_v1 §3 offset, field and meaning is unchanged; on H2 the new write
+offset is rejected with an access error and the new status word reads 0, so no existing program uses them):
+
+| Offset | Dir | Register | Notes |
+|---|---|---|---|
+| 0x8C0 (status word 0x30) | R | sequencer IRQ flags | [0] done_pending: set when the sequencer finishes a command (busy 1 -> 0) without error; [1] bus_err: set when the sequencer's engine-side memory access is rejected (condition named in the H2T-3 ADR); other bits 0. Reading has no side effect |
+| 0x410 | W | sequencer IRQ acknowledge | write 1 to clear: bit 0 clears done_pending, bit 1 clears bus_err; 0 bits leave a flag unchanged. A flag set in the same cycle as its clear stays set |
+
+Source 2 (error) stays the abi_v1 sticky error bit, cleared only by EPOCH as on H2. Exact names for sources 3-4 are
+fixed in the H2T-3 ADR against abi_v1; any change is reported.
+
+### 6.3 No read side effects
+
+Reading any H2T register leaves all state unchanged, so a debugger, RVFI monitor or simulator read cannot change
+behaviour. Flags that interrupts depend on are cleared by an explicit write-1-to-clear:
+
+| Address | Dir | Register | Notes |
+|---|---|---|---|
+| 0x2000_0208 | R | GPIO change flags | [0] gpio_in[0] changed, [1] gpio_in[1] changed, set when the synchronized input differs from its value one cycle earlier; other bits 0 |
+| 0x2000_0208 | W | GPIO change clear | write 1 to clear each bit; a change in the same cycle keeps the bit set |
+| 0x2000_1410 / 0x2000_18C0 | W / R | sequencer IRQ acknowledge / flags | §6.2 |
+
+The only reads that change state are two that the standards or H2 already define, and debuggers must not issue them:
+the PLIC claim read (`0x0C20_0004`, PLIC specification) and the stream input pop (`0x2000_2000`, abi_v1 §4, as on H2).
+UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing any value to `0x2000_0108`
+(H2T-3 ADR).
 
 ## 7. PMP
 
@@ -198,19 +292,31 @@ Exact register names for sources 1-4 and 8 are fixed in the H2T-3 ADR against ab
 
 ## 8. Other changes against H2
 
-- Halts are replaced by traps. The H2 debug outputs (`halt_cause`, `fault_pc`, `fault_addr`) become a mirror of the
-  last trap (mcause code, mepc, mtval) plus a `trap_seen` bit, so the H2C logic-analyzer mapping keeps working.
+- Halts: while HALT_ON_TRAP = 1 (reset) exceptions halt exactly as on H2 (§3.1). After software clears it,
+  exceptions trap, and the H2 debug outputs (`halt_cause`, `fault_pc`, `fault_addr`) mirror the last trap (halt_cause
+  numbering of §3.1, mepc, mtval) with `halted` = 0 and a `trap_seen` bit, so the H2C logic-analyzer mapping keeps
+  working.
 - The program-status word (0x2000_0000) keeps its H2 meaning for testbenches and the board runner.
-- UART: H2T adds RX data (0x2000_0108, read) and RX valid in UART status bit 2, backed by the existing `fault_v_uart_rx`.
-- Custom-0 ops are legal in U-mode (they only read and write integer registers).
+- UART: H2T adds RX data (0x2000_0108: read = byte, no side effect; write = pop) and RX valid in UART status bit 2,
+  backed by the existing `fault_v_uart_rx`.
+- Custom-0 ops are legal in U-mode. They have **no hidden architectural state**: each reads its source registers and
+  writes rd only, so a context switch saves x1-x31 and the CSRs and nothing else.
 - `fence` is a no-op as in H2; `fence.i` is illegal (Zifencei not implemented; IMEM is written only by the loader).
 
 ## 9. Verification hooks (for H2T-1..3)
 
 - riscv-formal with the CSR and trap checks enabled for this CSR set; RVFI extended with trap and interrupt fields.
 - riscv-arch-test: rv32i, M, privileged M/U, PMP; Spike with `--isa=rv32im_zicsr --priv=mu` and the memory map of §2
-  (CLINT/PLIC at Spike's default bases), sha256 of the Spike binary in every receipt.
-- H2 regressions (1.0 and 2.0 suites) re-run on H2T: programs that never trap must behave exactly as on H2.
+  (CLINT/PLIC at Spike's default bases), sha256 of the Spike binary in every receipt. Arch tests install a handler and
+  clear HALT_ON_TRAP first.
+- Spike differential scope. Compared: pc, instruction, rd writes, memory writes, CSR writes, trap cause/epc/tval.
+  **Masked**: mcycle/cycle(h), time/timeh and CLINT mtime (Spike's mtime is instruction-driven), mip, and the timing of
+  interrupts and `wfi` stalls (Spike has no Fault-V interrupt sources). mfvhalt is not in Spike: the harness registers
+  it through Spike's extension interface (bit 0 only, no other effect; extension sha256 in the receipt), and a halt
+  under HALT_ON_TRAP = 1 ends the comparison at that instruction. PLIC, CLINT and interrupt behaviour is verified by
+  RVFI trap/interrupt checks and directed tests, not by Spike.
+- H2 regressions (1.0 and 2.0 suites) re-run on H2T unchanged: with HALT_ON_TRAP = 1 at reset, every H2 program
+  (including its final `ebreak`) must behave exactly as on H2, debug outputs included.
 
 ## 10. Open points to settle in the H2T-1 ADR (reported if they change anything above)
 
@@ -218,3 +324,16 @@ Exact register names for sources 1-4 and 8 are fixed in the H2T-3 ADR against ab
   response.
 - PLIC source list (§6.2) against the final sequencer/stream status bits.
 - PYNQ-Z2 clock for the H2T FPGA build (75 MHz target; lower if it does not fit or close timing).
+- `D_max` (divider latency) and measured `C_job` per registered model (§5.1); the sequencer `bus_err` condition and
+  UART RX pop register (§6.2, §6.3).
+
+## 11. Changes from v0.1 (ecosystem review of 5502da2)
+
+| # | Review item | v0.2 |
+|---|---|---|
+| Blocker | `ebreak` ends H2 programs; v0.1 trapped to mtvec = 0 and restarted | mfvhalt (0x7C0) HALT_ON_TRAP, 1 at reset: exceptions halt exactly as H2 with the manifest halt_cause numbering, no CSR writes, interrupts not taken (§3.1, §4.1, §5, §8, §9) |
+| 1 | U-mode `wfi` | illegal only when mstatus.TW = 1, otherwise as M-mode (privileged spec without S-mode, Spike) (§3, §4.1, §5) |
+| 2 | Read side effects of PLIC sources 7 and 8 | write-1-to-clear GPIO change flags and sequencer IRQ acknowledge; general no-read-side-effect rule with the two inherited exceptions named (§6.2, §6.3) |
+| 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
+| 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
+| 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
