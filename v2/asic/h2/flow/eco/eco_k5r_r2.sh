@@ -11,5 +11,5 @@ in=inputs/eco_r1_drt_iter30_frozen.odb
 cp -n $R/drt_iter30.odb $I/$in; sha256sum $R/drt_iter30.odb $I/$in
 grep -oE 'net:[^ ]+' $R/fault_v_asic_top.drc-30.rpt | sed 's/^net://' | sort -u > $I/eco/clear_r2.txt
 echo "violations $(grep -c 'violation type' $R/fault_v_asic_top.drc-30.rpt), nets $(wc -l < $I/eco/clear_r2.txt)"
-bash $A/plateau_detach.sh p860x590k5r 2
-FV2_MEM=${1:-7000m} bash $E/run_eco_h2.sh p860x590k5r 2 $in eco/clear_r2.txt 64 0
+pkill -f "plateau_stop.sh p860x590k5r 2" || true; bash $A/plateau_detach.sh p860x590k5r 2
+ECO_ROUTE_RUN=h2b_route FV2_MEM=${1:-7000m} bash $E/run_eco_h2.sh p860x590k5r 2 $in eco/clear_r2.txt 64 0
