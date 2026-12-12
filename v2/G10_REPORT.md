@@ -14,7 +14,8 @@
 - 正式執行：`evidence/runs/g10_frozen_20261210T085408Z_e2cd0de`，於 2026-12-10 08:54Z 開始，2026-12-12 完成。
 - 一共 1,992 筆紀錄：
   - OK 1,356 筆；
-  - REJECTED_CAPACITY 330 筆（ADR-0027 §2：1.0 SoC 和外部核心的 DMEM 放不下 kws10）；
+  - REJECTED_CAPACITY 330 筆，全部是 2.0 組態（B6、B8、B9、B10 各 60 筆，B7 90 筆）：kws10_primary_flat 在 hop 1024／2048，以及 B7 的 kws10_gap 在 hop 2048，模型需要 23,696 B，超過 2.0 SoC 的模型容量 18,432 B（編譯期檢查，ADR-0028 §7）；
+  - 1.0 SoC 和外部核心（B0–B5）放不下 kws10（ADR-0027 §2），這些組合在登錄表的 metadata 就已排除，沒有產生紀錄，不在 1,992 筆之內；
   - NOT_APPLICABLE 306 筆（ADR-0028 §7）；
   - ERROR 0 筆，MISMATCH 0 筆。
 - 1,356 筆 OK 的紀錄都標記 `exact=True`：每個 hop 的類別都與 oracle 完整重算的結果相同。
@@ -176,5 +177,10 @@ hop 256 在 16 kHz 下是 16 ms，所以全部組態都能即時處理；B10 只
 
 1. **板上量測（ADR-0024 §8）：** B7 和 B10（可能的話加上 B6）用 50 MHz、G8 板上邊界，在 PYNQ-Z2 上跑相同的串流和順序。這需要使用者的板子工作階段，目前為 NOT_RUN，不算通過。
 2. E49 缺的是同面積比較：需要 B4/B5 包成 SoC 後的路由結果，或 ASIC 面積。可以在 G11 和 ASIC 階段補。
+3. **登錄了但沒有收集的指標（ADR-0024 §5，記錄為 G10 的不足，2026-12-12 由 ecosystem 指出）：**
+   - L1（每個 kernel／entry job 的 cycle 數）、各記憶體區的讀寫 byte 數、stack 塗色（stack painting）量到的 stack 高水位，都沒有寫進凍結紀錄；soc.log 也只有輸出值，不重跑就無法取得。
+   - 峰值 SRAM 只有**編譯器規劃值**這一半：每筆紀錄的 `budget` 欄位（例如主格 B10 為 DMEM 14,336／16,384 B、scratchpad 3,600／4,096 B、模型合計 17,936／18,432 B）。實測的 stack 高水位沒有。
+   - 若要補，只能另做一次標示為「補充、非凍結」的 SIM 量測（加計數器和 stack 塗色），不能改變任何 R01–R05 判定。
+4. f9 沒有 held-out test 準確率（§4 表格：前導領域，沒有做 test 評估）。
 
 G10 狀態：**PASS WITH DOCUMENTED SHORTFALLS**（ADR-0030）。所有預先登錄的判定已經依凍結程式得出：R01、R05 成立；R02、R03、R04 不成立，作為負面結果完整報告。板上量測為 NOT_RUN。

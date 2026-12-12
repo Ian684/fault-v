@@ -42,3 +42,10 @@ Shortfalls:
 3. The headline hardware/software co-design claim (R03) is not supported. Most of the gain is the exact-reuse algorithm (B6→B7 31.5×), and the hardware state engine adds 1.10×.
 
 No threshold was lowered and no registered rule was changed.
+
+## Addendum (2026-12-12, after the ecosystem's independent recomputation)
+
+- The ecosystem recomputed every R01-R05 verdict from the committed raw run (3b8adbd) without analyze.py, and all of them match summary.json. Verdicts unchanged.
+- Registered but not collected (ADR-0024 §5), documented shortfalls: L1 per-job cycles, bytes read/written per memory region, stack high-water by painting. Peak SRAM exists only as the compiler plan (`budget` in each record). G10_REPORT §7 items 3-4.
+- Report wording fixed: all 330 REJECTED_CAPACITY records are 2.0 cells; the B0-B5 kws10 exclusions are registry metadata, not records.
+- `evidence/g10/` is stored byte-exact (`-text`). SHA256SUMS hashes are the CRLF bytes written on Windows, and the earlier LF-normalized blobs did not match them.

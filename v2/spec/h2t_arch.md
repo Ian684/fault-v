@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.2.2 draft, 2026-12-12)
+# H2T architecture specification (v0.2.3 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -332,7 +332,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   - Spike logs `tcontrol` on `mret` (its trigger module; H2T has none): ignored.
 - RTL retirement trace (H2T-1 deliverable, for the ecosystem model as reference): the H2T RTL testbench writes one
   record per retired or trapping instruction, RVFI-like: order, pc, insn, priv, rd/value, mem addr/rmask/wmask/rdata/
-  wdata, trap (cause, epc, tval), interrupt flag, mfvhalt state. The format is fixed in the H2T-1 ADR and reported.
+  wdata, trap (cause, epc, tval), interrupt flag with its cause, every CSR written by the instruction (address and
+  new value, including trap-entry writes of mepc/mcause/mtval/mstatus), mfvhalt state. The format is fixed in the
+  H2T-1 ADR and reported.
 - H2 regressions (1.0 and 2.0 suites) re-run on H2T unchanged: with HALT_ON_TRAP = 1 at reset, every H2 program
   (including its final `ebreak`) must behave exactly as on H2, debug outputs included.
 
@@ -355,6 +357,8 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.2.3: §9 retirement trace adds the interrupt cause and every CSR write (address, new value). No architectural change.
 
 v0.2.2 (ecosystem Spike differential): §9 Spike ISA string with zicntr, program at 0x8000_0000, known Spike
 deviations (fence.i, WARL/WLRL, tcontrol), RTL retirement trace as an H2T-1 deliverable. No architectural change.
