@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.3.1 draft, 2026-12-12)
+# H2T architecture specification (v0.3.2 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -283,6 +283,10 @@ offset is rejected with an access error and the new status word reads 0, so no e
 
 Source 2 (error) stays the abi_v1 sticky error bit, cleared only by EPOCH as on H2.
 
+Pending is live from the first cycle after reset. A source whose level is already high, such as source 5 (UART TX
+idle), is pending at once. Every enable and priority is 0 at reset, so it cannot interrupt until software enables it.
+Software that enables a source should expect an immediate claim if its level is high.
+
 Reset values of all H2T device state are 0: done_pending, bus_err, the GPIO change flags, every PLIC priority,
 enable, threshold, pending and claimed bit, CLINT msip, mtime and mtimecmp (so MTIP reads 1 after reset until software
 writes mtimecmp; mie = 0 keeps it from being taken), and the UART RX valid flag. No state survives a reset. Exact names for sources 3-4 are
@@ -329,7 +333,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   `halt_cause` = 0 and `fault_addr` = 0, so a debugger tells interrupts from exceptions by `trap_cause[31]`.
 - The program-status word (0x2000_0000) keeps its H2 meaning for testbenches and the board runner.
 - UART: H2T adds RX data (0x2000_0108: read = byte, no side effect; write = pop) and RX valid in UART status bit 2,
-  backed by the existing `fault_v_uart_rx`.
+  backed by the existing `fault_v_uart_rx` and a one-byte holding register. A read with RX valid = 0 returns 0. A byte
+  that arrives while the register is full is dropped (the held byte is kept) and sets RX overrun, UART status bit 3;
+  the pop clears it. A frame error delivers no byte (as `fault_v_uart_rx`) and sets nothing.
 - Custom-0 ops are legal in U-mode. They have **no hidden architectural state**: each reads its source registers and
   writes rd only, so a context switch saves x1-x31 and the CSRs and nothing else.
 - `fence` is a no-op as in H2; `fence.i` is illegal (Zifencei not implemented; IMEM is written only by the loader).
@@ -386,6 +392,11 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.3.2 (ecosystem questions on f8e4b24): §6.2 states that pending is live from reset (a source that is already high,
+such as UART TX idle, is pending at once); §8 defines an empty RX read (0) and RX overrun (drop the new byte, status
+bit 3, cleared by pop). The stream sources 3-4 and the exact bus_err condition stay H2T-3 ADR items; models drive them
+from an external hook until then.
 
 v0.3.1: §6.1 mtimecmp reset value corrected to 0, matching §6.2 (it still said all-ones; found by the ecosystem
 model alignment); §9 adds the wfi, 64-bit wrap, counter-write and MTIP-at-reset directed tests.
