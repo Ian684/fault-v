@@ -8,21 +8,54 @@
 # Usage (WSL): bash run_h2b.sh <impl> setup <base impl> '<route json overrides>'
 #              bash run_h2b.sh <impl> grt | repair | route
 set -uo pipefail
-F=$(cd "$(dirname "$0")" && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
+R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
 impl=$1; stage=$2; I=$R/ppa/h2/$impl; WD=/work/ppa/h2/$impl
 image='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
 if [ "$stage" = setup ]; then
-    B=$R/ppa/h2/$3; [ -e "$I" ] && { echo "$I exists"; exit 1; }
-    mkdir -p "$I/logs" "$I/inputs"
-    cp "$B/state_route.json" "$I/"; cp "$B/inputs/netlist_path" "$B/inputs/identity.sha256" "$I/inputs/"; cp -r "$B/scripts" "$I/"
-    python3 - "$B/config_route.json" "$I/config_route.json" "$4" <<'PY'
-import json, sys
-c = json.load(open(sys.argv[1])); c.update(json.loads(sys.argv[3]))
-json.dump(c, open(sys.argv[2], 'w'), indent=2); open(sys.argv[2], 'a').write('\n')
+    (
+        set -e
+        B=$R/ppa/h2/$3
+        [ ! -e "$I" ] || { echo "$I exists"; exit 1; }
+        setup_dir=$(mktemp -d -- "$I.setup.XXXXXXXX")
+        trap 'if [ -e "$setup_dir" ]; then rm -rf -- "$setup_dir"; fi' EXIT
+        mkdir "$setup_dir/logs" "$setup_dir/inputs"
+        cp "$B/state_route.json" "$setup_dir/"
+        cp "$B/inputs/netlist_path" "$setup_dir/inputs/"
+        cp -r "$B/scripts" "$setup_dir/"
+        python3 - "$B" "$setup_dir" "$4" "/work/ppa/h2/$3" <<'PY'
+import json, re, sys
+from pathlib import Path
+
+base, dest = map(Path, sys.argv[1:3])
+config = json.loads((base / 'config_route.json').read_text())
+config.update(json.loads(sys.argv[3]))
+(dest / 'config_route.json').write_text(json.dumps(config, indent=2) + '\n')
+
+# Relative entries in the inherited manifest still refer to files in the base implementation.
+manifest = Path('inputs/identity.sha256')
+entries = (base / manifest).read_text().splitlines()
+if not entries:
+    raise SystemExit(f'{base / manifest}: no checksum entries')
+with (dest / manifest).open('w') as out:
+    for line in entries:
+        match = re.fullmatch(r'([0-9a-fA-F]{64} [ *])(.+)', line)
+        if not match:
+            raise SystemExit(f'{base / manifest}: malformed checksum entry: {line!r}')
+        prefix, name = match.groups()
+        if not name.startswith('/'):
+            name = f'{sys.argv[4]}/{name}'
+        out.write(prefix + name + '\n')
 PY
-    echo "base=$3 overrides=$4 (h2b pass: grt -> repair -> route)" > "$I/inputs/variant.txt"
-    (cd "$I" && sha256sum config_route.json state_route.json >> inputs/identity.sha256)
-    exit 0
+        echo "base=$3 overrides=$4 (h2b pass: grt -> repair -> route)" > "$setup_dir/inputs/variant.txt"
+        (
+            cd "$setup_dir"
+            sha256sum config_route.json state_route.json inputs/netlist_path
+            find scripts -type f -exec sha256sum {} +
+        ) >> "$setup_dir/inputs/identity.sha256"
+        mv -Tn -- "$setup_dir" "$I"
+        [ ! -e "$setup_dir" ] || { echo "$I exists"; exit 1; }
+    )
+    exit $?
 fi
 cd "$I" || exit 2
 [ -e "logs/b_$stage.exit" ] && { echo "stage $stage already ran"; exit 1; }
@@ -62,6 +95,10 @@ json.dump(c, open('config_b_repair.json', 'w'), indent=2)
 PY
     ll --with-initial-state "$WD/state_b_repair.json" --run-tag h2b_repair config_b_repair.json > logs/b_repair.log 2>&1 ;;
 route)
+    if [ ! -f logs/b_repair.exit ] || [ "$(cat logs/b_repair.exit)" != 0 ]; then
+        echo "route requires logs/b_repair.exit to contain 0"
+        exit 3
+    fi
     state_of h2b_repair state_b_route.json || exit 3
     ll --with-initial-state "$WD/state_b_route.json" --from OpenROAD.GlobalRouting --to OpenROAD.DetailedRouting \
        --run-tag h2b_route config_route.json > logs/b_route.log 2>&1 ;;

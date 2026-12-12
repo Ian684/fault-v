@@ -2,8 +2,9 @@
 H1 copy of week25_closure/scripts/check_sliding_density.py: identical method and thresholds, but the die is read from
 the core GDS prBoundary (235/4) and cross-checked against the DEF DIEAREA instead of the hard-coded H0 die 2500x3300um
 (H1 die is 2470x3217um; the H0 extent counted empty off-die area into the top/right windows).
-H2 copy (G9): the only change is that a layer with no fill datatype in the fill GDS is measured on its base shapes
-alone (LibreLane streams no FOM/LI/POLY fill); thresholds, windows and die handling unchanged."""
+H2 copy (G9) changes: (1) a layer with no fill datatype in the fill GDS is measured on its base shapes alone
+(LibreLane streams no FOM/LI/POLY fill); (2) a failed numeric density check exits 1 after writing the report.
+Thresholds, windows and die handling are unchanged."""
 from pathlib import Path
 import hashlib,json,math,re,sys,pya
 
@@ -72,3 +73,4 @@ for name,(base_spec,fill_spec,low,high) in layers.items():
 record['all_numeric_density_checks_pass']=all(v['global_pass'] is not False and v['failed_windows']==0 for v in record['layers'].values())
 reportfile.write_text(json.dumps(record,indent=2)+'\n')
 print('SLIDING_DENSITY_COMPLETE',record['all_numeric_density_checks_pass'],flush=True)
+sys.exit(0 if record['all_numeric_density_checks_pass'] else 1)
