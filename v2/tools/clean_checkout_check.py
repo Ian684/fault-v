@@ -2,7 +2,7 @@
 
   python clean_checkout_check.py <frozen runs dir> [--cells=B10,B7]
 
-1. `git clone --no-hardlinks` of this repository at HEAD into a sibling folder (clean_<utc>, next to fault-v, so the
+1. `git clone --no-hardlinks -c core.autocrlf=false` (byte-exact checkout) of this repository at HEAD into a sibling folder (clean_<utc>, next to fault-v, so the
    data cache ../data stays where the frozen runner expects it). Nothing in the working tree is used.
 2. In the clone: analyze.py report on the frozen records -> must equal evidence/g10/summary.json byte for byte;
    time_tables.py and l4_cold.py -> must equal evidence/g10/time_tables.json and l4_cold.json.
@@ -42,7 +42,7 @@ clone = os.path.join(os.path.dirname(REPO), f"clean_{utc}")
 json.dump({"what": "E51 clean-checkout regression", "commit": head, "dirty": git("status", "--porcelain").splitlines(),
            "command": " ".join(sys.argv), "clone": clone, "frozen_runs": runs, "evidence_class": "SIM",
            "started_utc": utc}, open(os.path.join(out, "meta.json"), "w"), indent=1)
-subprocess.run(["git", "clone", "-q", "--no-hardlinks", REPO, clone], check=True)
+subprocess.run(["git", "clone", "-q", "--no-hardlinks", "-c", "core.autocrlf=false", REPO, clone], check=True)  # byte-exact blobs
 git("checkout", "-q", head, cwd=clone)
 assert git("status", "--porcelain", cwd=clone) == ""
 cv2 = os.path.join(clone, "v2")
