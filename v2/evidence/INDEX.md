@@ -196,3 +196,13 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
   frozen records; 360 receipts (INDEX.md + g8/g10 SHA256SUMS) verified, 184 only up to CRLF/LF (core.autocrlf), 7 gitignored
   g8 *.backup.log checked in the working tree. Earlier failed runs kept: e51_clean_20261212T043709Z_d97cae9,
   e51_clean_20261212T044537Z_ca73303, e51_clean_20261212T045433Z_59a17b7. Class: SIM (reruns) + receipts. Self-run.
+
+## EV-G11-E50 — E50 audit (2026-12-12)
+
+| ID | class | file | sha256 |
+|---|---|---|---|
+| EV-G11-E50 | review | `*v2/docs/reviews/E50/PACKET.md` | `43fde35e723e87e5ac33624e5a1049191140c82090f14bcd0589ae319fca90c7` |
+| EV-G11-E50 | review | `*v2/docs/reviews/E50/CODEX_AUDIT.md` | `5d55fc644ee90d62ee13e5068f5ea3bd308567a46e11b6e96580e821fede216e` |
+| EV-G11-E50 | review | `*v2/docs/reviews/E50/codex_audit_raw.md` | `f8e9f01bb383c12e60ace9868b1153e01c779bb3f7d3947a6f5faeda5bc13432` |
+
+Owner approval of the audit and of Claude's judgement table: recorded in the session on 2026-12-12 (owner message). Reviewer independence limit: see ACCEPTANCE E50.
