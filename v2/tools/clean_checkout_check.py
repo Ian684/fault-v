@@ -30,6 +30,21 @@ def sha(p):
     return h.hexdigest()
 
 
+def eol_variants(p):
+    """sha256 of the file as checked out, with LF line ends and with CRLF line ends. The repository has
+    core.autocrlf=true: CRLF files written on Windows are stored as LF blobs, while the receipts were hashed
+    on the working-tree bytes. A match through a line-end variant is reported as such (eol=True)."""
+    b = open(p, "rb").read()
+    lf = b.replace(b"\r\n", b"\n")
+    return {"exact": hashlib.sha256(b).hexdigest(), "lf": hashlib.sha256(lf).hexdigest(),
+            "crlf": hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
+
+
+def same(a, b):
+    va, vb = eol_variants(a), eol_variants(b)
+    return va["exact"] == vb["exact"], va["lf"] == vb["lf"]
+
+
 def git(*a, cwd=REPO):
     return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True).stdout.strip()
 
@@ -64,8 +79,8 @@ steps = [("analyze.py report", [PY, "analyze.py", "report", "registry.json", run
 for name, cmd, f in steps:
     r = subprocess.run(cmd, cwd=g10, capture_output=True, text=True)
     open(os.path.join(out, f + ".log"), "w").write(r.stdout + r.stderr)
-    check(name + " == evidence/g10/" + f, r.returncode == 0 and sha(os.path.join(tmp, f)) == sha(os.path.join(ev, f)),
-          rc=r.returncode, regen=sha(os.path.join(tmp, f)) if os.path.exists(os.path.join(tmp, f)) else None)
+    ex, lf = same(os.path.join(tmp, f), os.path.join(ev, f)) if os.path.exists(os.path.join(tmp, f)) else (False, False)
+    check(name + " == evidence/g10/" + f, r.returncode == 0 and lf, exact_bytes=ex, eol=lf and not ex, rc=r.returncode)
 
 reg = json.load(open(os.path.join(g10, "registry.json")))
 cache = os.path.join(os.path.dirname(REPO), "data", "derived", "test_streams")
@@ -91,8 +106,14 @@ for f in ("INDEX.md", "g8/SHA256SUMS", "g10/SHA256SUMS"):
     base = os.path.join(cv2, "evidence", os.path.dirname(f)) if "/" in f else cv2
     for m in re.finditer(r"^([0-9a-f]{64}) \*(\S+)$", open(os.path.join(cv2, "evidence", f), encoding="utf-8").read(), re.M):
         lines.append((f, m[1], os.path.normpath(os.path.join(base, m[2]))))
-bad = [(f, p) for f, h, p in lines if not os.path.exists(p) or sha(p) != h]
-check(f"receipts: {len(lines)} hashed files in INDEX.md + g8/g10 SHA256SUMS", not bad, bad=bad[:20])
+bad, eol = [], []
+for f, h, p in lines:
+    v = eol_variants(p) if os.path.exists(p) else {}
+    if v.get("exact") == h:
+        continue
+    (eol if h in v.values() else bad).append((f, p))
+check(f"receipts: {len(lines)} hashed files in INDEX.md + g8/g10 SHA256SUMS", not bad, bad=bad[:20],
+      eol_only=len(eol), eol_files=[p for _, p in eol])
 res["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 res["all_ok"] = all(c["ok"] for c in res["checks"])
 json.dump(res, open(os.path.join(out, "result.json"), "w"), indent=1)
