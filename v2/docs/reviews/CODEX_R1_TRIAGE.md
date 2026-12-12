@@ -98,5 +98,9 @@ Disputed or open:
 
 - #1: halt-on-trap at reset is non-standard. This is intended: it was agreed with the ecosystem so that H2 binaries end
   on ebreak. The spec will state the cost: firmware that forgets `csrci 0x7C0, 1` never takes an interrupt.
-- #4: whether the PLIC claim applies the threshold. v0.2.1 chose "applies"; Codex says the PLIC spec does not. This
-  is re-opened with the ecosystem against the PLIC spec text and the pinned Spike source.
+- #4: whether the PLIC claim applies the threshold. Resolved: keep "applies". The ecosystem checked the pinned Spike
+  `riscv/plic.cc`: `context_best_pending()` serves both MEIP and `context_claim()` and returns 0 when the best priority
+  <= threshold, citing PLIC spec 1.0.0 §6. Codex's finding is rejected.
+
+All other t1 items above are written into spec v0.3 (see its change note). #9 follows the ecosystem's request: halt
+mode stays bit-identical to H2, including the byte-store dispatch.

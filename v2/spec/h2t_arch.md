@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.2.3 draft, 2026-12-12)
+# H2T architecture specification (v0.3 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -35,14 +35,25 @@ document and the RISC-V specification disagree, this document is the bug; report
 | DMEM | 0x1000_0000 | 16 KiB | as H2 |
 | Scratchpad | 0x1001_0000 | 4 KiB | as H2 |
 | Program status | 0x2000_0000 | word | as H2 |
+| 1.0 DMA job registers | 0x2000_0300 | 32 B | as H2 (`fault_v_dma`, `fault_v_job_regs`) |
+| 1.0 accelerator job registers | 0x2000_0400 | 32 B | as H2 (`fault_v_accelerator`, `fault_v_job_regs`) |
 | UART TX/status/RX | 0x2000_0100 | 12 B | as H2 (`fault_v_io`) at +0x0/+0x4; H2T adds RX data at +0x8 (§8) |
 | GPIO out/in/change | 0x2000_0200 | 12 B | as H2 at +0x0/+0x4; H2T adds the change flags at +0x8 (§6.3) |
 | Sequencer MMIO | 0x2000_1000 | 4 KiB | as H2 (abi_v1 §3); H2T adds two registers at new offsets (§6.2) |
 | Stream I/O | 0x2000_2000 | 16 B | as H2 (abi_v1 §4) |
 
-Any access outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of
-a write-only one), is an **access fault** (§4), not a halt as in H2. CLINT and PLIC accept 32-bit aligned word
-accesses only; anything else is an access fault.
+Instructions are fetched from IMEM only, as on H2. A fetch from any other address (DMEM, scratchpad, MMIO, CLINT,
+PLIC, unmapped) is an instruction access fault, whatever PMP allows.
+
+**Halt mode is bit-identical to H2.** While HALT_ON_TRAP = 1 (§3.1), every access, including a rejected or narrow MMIO
+access, behaves exactly as on H2. This includes H2's side effects: a byte store to sequencer `+0x400` that H2 dispatches
+and then halts on also dispatches on H2T. **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access
+outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of a write-only
+one), is an **access fault** (§4), checked before the bus request, so nothing is dispatched.
+
+CLINT and PLIC accept 32-bit aligned word accesses only. Any other access to them, misaligned included, is a load or
+store **access fault** (cause 5/7), never a misaligned exception (cause 4/6). This is the single outcome for those
+regions.
 
 ## 3. CSRs
 
@@ -68,6 +79,8 @@ WARL fields keep their legal value when written with an illegal one (stated per 
 | mepc | 0x341 | MRW | 0 | bits [1:0] read 0 |
 | mcause | 0x342 | MRW | 0 | Interrupt[31], code[3:0] (WLRL: written values are kept as written in [31] and [3:0], others 0) |
 | mtval | 0x343 | MRW | 0 | see §4 |
+| menvcfg | 0x30A | MRW (writes ignored) | 0 | reads 0; no S-mode, so only FIOM could matter and it is fixed at 0 |
+| menvcfgh | 0x31A | MRW (writes ignored) | 0 | reads 0 |
 | mip | 0x344 | MRW | 0 | MSIP[3], MTIP[7], MEIP[11], all read-only here (set by CLINT/PLIC); writes ignored |
 | pmpcfg0..3 | 0x3A0-0x3A3 | MRW | 0 | §7 |
 | pmpaddr0..15 | 0x3B0-0x3BF | MRW | 0 | §7 |
@@ -129,12 +142,12 @@ ecosystem runner and receipts work unchanged.
 | mcause | Exception | Raised by | mtval |
 |---|---|---|---|
 | 0 | Instruction address misaligned | JAL/JALR/taken branch whose target is not 4-byte aligned; reported on the jump/branch | target address |
-| 1 | Instruction access fault | fetch from an unmapped address, a non-executable region (MMIO, CLINT, PLIC), or a PMP denial | fetch address |
+| 1 | Instruction access fault | fetch from any address outside IMEM (§2), or a PMP denial | fetch address |
 | 2 | Illegal instruction | undefined encoding, CSR rules of §3, `mret` in U-mode, `wfi` in U-mode with mstatus.TW = 1 | the instruction bits |
 | 3 | Breakpoint | `ebreak` | pc of the ebreak |
-| 4 | Load address misaligned | LH/LHU at an odd address, LW not 4-byte aligned (no misaligned support) | load address |
+| 4 | Load address misaligned | LH/LHU at an odd address, LW not 4-byte aligned (no misaligned support); not for CLINT/PLIC (§2) | load address |
 | 5 | Load access fault | unmapped, rejected by an MMIO block (§2), or PMP denial | load address |
-| 6 | Store address misaligned | SH/SW misaligned as for loads | store address |
+| 6 | Store address misaligned | SH/SW misaligned as for loads; not for CLINT/PLIC (§2) | store address |
 | 7 | Store access fault | unmapped, rejected by an MMIO block, PMP denial, or a store to IMEM from U-mode not allowed by PMP | store address |
 | 8 | Environment call from U-mode | `ecall` in U-mode | 0 |
 | 11 | Environment call from M-mode | `ecall` in M-mode | 0 |
@@ -193,6 +206,8 @@ Interrupts are taken only between instructions, and some instructions wait on a 
 - A CPU load/store to DMEM or the scratchpad waits while the sequencer owns memory (`eng_owns`, abi_v1 §1), i.e. for
   the rest of the running sequencer job. The command store to sequencer `+0x400` waits until the sequencer accepts it
   (also up to the rest of a job).
+- A store to UART TX (`0x2000_0100`) waits while the transmitter is busy (`fault_v_io`: `req_ready` is low during
+  `tx_busy`), i.e. up to one UART frame `U_tx` = 10 bit times. Code that needs bounded latency polls UART status first.
 - A load from stream I/O `+0x0` waits while the input FIFO is empty (abi_v1 §4): **unbounded** by the CPU. Code that
   needs bounded latency reads `+0x4` (words available) first and loads `+0x0` only when it is non-zero.
 - Divide and custom-0 instructions are never interrupted part-way (§4.4).
@@ -200,7 +215,9 @@ Interrupts are taken only between instructions, and some instructions wait on a 
 Bound, in core cycles, from the cycle a source raises its pending bit (mip, or the PLIC gateway) to the trap entry,
 for code that does not load from an empty stream FIFO:
 
-`L_irq <= C_job + D_max + 3`
+`L_irq <= max(C_job, U_tx) + D_max + 3`
+
+(`U_tx` = 0 for code that stores to UART TX only after reading TX idle in UART status.)
 
 - `C_job` = cycles of the longest sequencer job that can be running when the interrupt arrives (one CONV/DENSE/CERT
   RUN command, or an INPUT/RELEASE/EPOCH); the sequencer's own count is status word 0x02 (busy cycles), so
@@ -239,8 +256,11 @@ stated in the target manifest.
 | 0x20_0000 | threshold context 0 | 3 bits; a source interrupts only if priority > threshold |
 | 0x20_0004 | claim / complete context 0 | read = claim: the highest-priority pending enabled source **with priority > threshold** (ties to the lowest id), 0 if none, so a claim returns non-zero exactly when MEIP is set; priority-0 sources are never claimable; write id = complete |
 
-Gateways are level-triggered: a source is pending while its level is high and it is not claimed; after complete it may
-become pending again. Sources:
+Gateways are level-triggered: pending = level AND NOT claimed. Pending follows the level, so a source whose level
+falls before it is claimed is no longer pending (a claim then returns another source or 0). Once claimed, the source
+stays not-pending until its complete; after complete it is pending again if its level is still high. Sources 3-7 have
+no acknowledge register: the level falls when software services the device (writes input, reads output, writes TX,
+pops RX, clears the GPIO change flags). Sources:
 
 | id | Source | Level is high while |
 |---|---|---|
@@ -251,17 +271,21 @@ become pending again. Sources:
 | 5 | UART TX idle | UART not busy |
 | 6 | UART RX data | a received byte is waiting (H2T adds a readable RX data/status pair, §8) |
 | 7 | GPIO input change | GPIO change flags (§6.3) non-zero |
-| 8 | Bus error | sequencer `bus_err` = 1 (sequencer IRQ flags, below) |
+| 8 | Bus error | sequencer `bus_err` = 1 (sequencer IRQ flags, below); cleared by the 0x410 acknowledge |
 
 Sequencer additions (**additive only**: every abi_v1 §3 offset, field and meaning is unchanged; on H2 the new write
 offset is rejected with an access error and the new status word reads 0, so no existing program uses them):
 
 | Offset | Dir | Register | Notes |
 |---|---|---|---|
-| 0x8C0 (status word 0x30) | R | sequencer IRQ flags | [0] done_pending: set when the sequencer finishes a command (busy 1 -> 0) without error; [1] bus_err: set when the sequencer's engine-side memory access is rejected (condition named in the H2T-3 ADR); other bits 0. Reading has no side effect |
+| 0x8C0 (status word 0x30) | R | sequencer IRQ flags | [0] done_pending: set when any accepted command (EPOCH, INPUT, RUN, RELEASE) completes without error, including commands that never raise busy (RELEASE, a RUN with no work); [1] bus_err: set when an engine-side memory access falls outside the physical map (for example engine word >= 5120, beyond the scratchpad) and is rejected instead of acknowledged (exact condition in the H2T-3 ADR); other bits 0. Reading has no side effect |
 | 0x410 | W | sequencer IRQ acknowledge | write 1 to clear: bit 0 clears done_pending, bit 1 clears bus_err; 0 bits leave a flag unchanged. A flag set in the same cycle as its clear stays set |
 
-Source 2 (error) stays the abi_v1 sticky error bit, cleared only by EPOCH as on H2. Exact names for sources 3-4 are
+Source 2 (error) stays the abi_v1 sticky error bit, cleared only by EPOCH as on H2.
+
+Reset values of all H2T device state are 0: done_pending, bus_err, the GPIO change flags, every PLIC priority,
+enable, threshold, pending and claimed bit, CLINT msip, mtime and mtimecmp (so MTIP reads 1 after reset until software
+writes mtimecmp; mie = 0 keeps it from being taken), and the UART RX valid flag. No state survives a reset. Exact names for sources 3-4 are
 fixed in the H2T-3 ADR against abi_v1; any change is reported.
 
 ### 6.3 No read side effects
@@ -285,8 +309,8 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 - 16 entries, pmpcfg0..3 hold 8-bit cfg fields: R[0], W[1], X[2], A[4:3] (OFF, TOR, NA4, NAPOT), L[7]; bits [6:5] read 0.
 - Granularity G = 0 (4 bytes): NA4 and NAPOT down to 8 bytes are both available. pmpaddr holds address[33:2]
   (bits above 31 of the physical address are 0 on H2T).
-- Matching is by the lowest-numbered entry that matches all bytes of the access; an access that matches only some
-  bytes of an entry fails. U-mode: an access with no matching entry fails. M-mode: allowed unless the matching entry
+- Matching: the lowest-numbered entry that matches **any** byte of the access is selected. The access fails unless
+  that entry matches all of its bytes (privileged spec §3.7.1; lower entries are never skipped). U-mode: an access with no matching entry fails. M-mode: allowed unless the matching entry
   has L = 1 and lacks the permission. With mstatus.MPRV = 1 and MPP = U, M-mode loads/stores are checked as U-mode.
 - A cfg write with R = 0 and W = 1 (reserved) stores W = 0; the other fields are written as given (as Spike). No other
   combination is altered.
@@ -301,7 +325,8 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 - Halts: while HALT_ON_TRAP = 1 (reset) exceptions halt exactly as on H2 (§3.1). After software clears it,
   exceptions trap, and the H2 debug outputs (`halt_cause`, `fault_pc`, `fault_addr`) mirror the last trap (halt_cause
   numbering of §3.1, mepc, mtval) with `halted` = 0 and a `trap_seen` bit, so the H2C logic-analyzer mapping keeps
-  working.
+  working. A 32-bit `trap_cause` output carries mcause of the last trap (bit 31 set for interrupts). For an interrupt
+  `halt_cause` = 0 and `fault_addr` = 0, so a debugger tells interrupts from exceptions by `trap_cause[31]`.
 - The program-status word (0x2000_0000) keeps its H2 meaning for testbenches and the board runner.
 - UART: H2T adds RX data (0x2000_0108: read = byte, no side effect; write = pop) and RX valid in UART status bit 2,
   backed by the existing `fault_v_uart_rx`.
@@ -357,6 +382,14 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.3 (Codex review r1 of 5fc4ffa, `docs/reviews/CODEX_R1_TRIAGE.md` t1; ecosystem comments). §2 adds the 1.0 DMA and
+accelerator job-register windows, fetch from IMEM only, halt mode bit-identical to H2 (precise MMIO rejection only
+with HALT_ON_TRAP = 0), and a single access-fault outcome for CLINT/PLIC. §3 adds menvcfg/menvcfgh (read 0). §5.1
+adds UART TX blocking (`U_tx`). §6.2 defines the gateway (pending follows level), done_pending on every completed
+command, bus_err's condition and acknowledge, and reset values of all new state. §7 PMP first match by any byte.
+§8 adds the `trap_cause` output. PLIC claim keeps the threshold (pinned Spike `plic.cc` `context_best_pending()`, PLIC
+spec 1.0.0 §6). Halt-on-trap at reset stays as agreed; cost: firmware that never clears mfvhalt takes no interrupts.
 
 v0.2.3: §9 retirement trace adds the interrupt cause and every CSR write (address, new value). No architectural change.
 
