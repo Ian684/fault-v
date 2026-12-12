@@ -1,0 +1,4 @@
+Stopped at 57 records on 2026-12-10 (09:51 UTC) and resumed at commit 44b991a4d08ea9c3b29109d73bf13de952d2666e: run_frozen.py now applies the exactness gate's compile-time classification (ADR-0028 §7). Records written before the stop are kept; compile ERROR records were reclassified with superseded_record.
+Resumed again at commit aaeb0afc216834d107fdaeb29830630981dca0a2 (11:38 UTC): the first resume aborted on a truncated record left by the stop; records are now atomic (ADR-0028 §7).
+Resumed a third time at commit 4bd121bd799f17413bde1ea93b480ecfa919ef38 (11:39 UTC): the set-aside rename failed on Windows because the record was still open.
+Resumed a fourth time at commit ea9d7836d9b0e68d01b1af6ee9d6c3cabea8f352 (2026-12-12 23:29 UTC) after the Windows reboot of 02:30 +0800; eight named records run again with --rerun=rerun_20261212.txt (ADR-0028 §8).

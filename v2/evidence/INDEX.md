@@ -177,3 +177,11 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
   hops 32–256 and fault9 flat/GAP at 128). All 60 are OK; each run started from reset and matched the oracle on
   every hop.
 - B2: `evidence/runs/g10_tune_b2_20261210T063103Z_10a8b65`, which chose `0,1,1` in all 10 cells, all exact.
+
+## EV-G10-FROZEN — G10 frozen test run (ADR-0024, ADR-0028)
+
+- `evidence/runs/g10_frozen_20261210T085408Z_e2cd0de` (local, gitignored): 1,992 records, OK 1,356 (all exact),
+  REJECTED_CAPACITY 330, NOT_APPLICABLE 306, ERROR 0; 8 named reruns (ADR-0028 §8, `rerun_20261212.txt`).
+- Tracked copy: `evidence/g10/` (summary.json sha256 3b9d85b7…, pairs_table.txt, meta.json, RESUMED.txt,
+  rerun list, per-record sha256 in records.sha256, SHA256SUMS). Analysis: `analyze.py` sha256 19b01477… (registered).
+- Report: `G10_REPORT.md`.
