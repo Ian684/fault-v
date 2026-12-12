@@ -3,7 +3,7 @@
 #   sdc   gen_signoff_sdc.py on the filled netlist (reviewed SDC + timing_extra, endpoints found structurally)
 #   sta   3-RC STA (nom/min/max SPEF) with OpenSTA 3.1 (h1ref/sta310_cli.py), H1 config
 #   lvs   core / SRAM pin-interface LVS (Magic extraction + Netgen) and the shifted-pin negative control (must fail)
-#   ir    OpenROAD.IRDropReport (nom SPEF); density  KLayout.Density (H1 week25_signoff steps)
+#   ir    OpenROAD.IRDropReport (nom SPEF); density  H1 sliding-window screen (run_density.sh)
 # Usage (WSL): bash run_signoff.sh <impl> <tag>      (the post run signoff/<tag>/runs/<tag> must exist with exit 0)
 # Progress: <impl>/signoff/logs/<tag>_chain.log; last line SIGNOFF_END ...
 set -uo pipefail
@@ -34,7 +34,7 @@ if [ "$sdc" -eq 0 ] && [ "$view" -eq 0 ] && python3 "$S/prepare_lvs_sta.py" "$im
   say "lvs_bad rc=$bad"
   bash "$S/run_flow.sh" "$impl" ${tag}_ir signoff/$tag/config_ir.json signoff/$tag/state_ir.json /so/plain_cli.py 8000m 2; ir=$?
   say "ir rc=$ir"
-  bash "$S/run_flow.sh" "$impl" ${tag}_density signoff/$tag/config_density.json signoff/$tag/state_density.json /so/plain_cli.py 6000m 2; den=$?
+  bash "$S/run_density.sh" "$impl" "$tag"; den=$?   # KLayout.Density is skipped for sky130A; H1 sliding-window screen instead
   say "density rc=$den"
 fi
 say "SIGNOFF_END sdc=$sdc view=$view sta=$sta lvs=$lvs lvs_bad=$bad ir=${ir:-skipped} density=${den:-skipped}"
