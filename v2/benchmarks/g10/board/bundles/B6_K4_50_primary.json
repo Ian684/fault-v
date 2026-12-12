@@ -1,0 +1,80 @@
+{
+ "tag": "B6_K4_50_primary",
+ "cfg": "B6",
+ "build": "K4_50",
+ "build_result": {
+  "tag": "K4_50",
+  "requested_mhz": 50,
+  "actual_mhz": 50.0,
+  "core": "v1_zmmul_p",
+  "v1soc": 0,
+  "generics": [
+   "CAND_ID:4",
+   "CPU_REQ_REG:1",
+   "CPU_REQ_DEC:1"
+  ],
+  "synth_ok": 1,
+  "impl_ok": 1,
+  "vivado": 2022.2,
+  "wns": 3.874,
+  "whs": 0.023,
+  "tns": 0.0,
+  "ths": 0.0,
+  "check_timing": {
+   "input port with no input delay but user has a false path constraint. (MEDIUM)": 1,
+   "ports with no output delay but user has a false path constraint (MEDIUM)": 5
+  },
+  "drc_errors": 0,
+  "drc_critical": 0,
+  "util": {
+   "LUT": {
+    "used": 10706,
+    "pct": 20.12
+   },
+   "FF": {
+    "used": 5981,
+    "pct": 5.62
+   },
+   "BRAM": {
+    "used": 14,
+    "pct": 10.0
+   },
+   "DSP": {
+    "used": 25,
+    "pct": 11.36
+   }
+  },
+  "util_max_pct": 20.12,
+  "timing_ok": 1,
+  "pass": true,
+  "unconstrained": 0,
+  "async_exceptions": 6,
+  "sources_sha256": "0e0576a837353f317801de827f897989f30577c22fdc33e950703d5c85729a48",
+  "bit_sha256": "d2ac044e3fcd87552c8289a328df2a0929aa2d54bac6524cf28ce53db7e16d92",
+  "hwh_sha256": "4bd3ab31d53474a0f3ab45611f274b00b9e09eabeade1437fc849c086afb2ccf"
+ },
+ "model": "kws10_primary_flat",
+ "model_sha256": "478419981b90922688fd71c6d0b8df8fea6da97db3d9d63da726d26d9d686416",
+ "registry_sha256": "d5e3492685be96341dd8a85060c42f58761b38983bbb3b9804f768370a53c9b7",
+ "source_commit": "f09fb961c3691ef602f6401bf526a9bea9334774",
+ "fw_flags": "-DSTAMP -DB6_DENSE -DB6_NCH=33",
+ "rtl_params": {
+  "CPU_REQ_REG": 1,
+  "CPU_REQ_DEC": 1
+ },
+ "images_identical": true,
+ "image_check_units": [
+  "speech_test_00",
+  "speech_test_01"
+ ],
+ "sha256": {
+  "fv2.bit": "d2ac044e3fcd87552c8289a328df2a0929aa2d54bac6524cf28ce53db7e16d92",
+  "fv2.hwh": "4bd3ab31d53474a0f3ab45611f274b00b9e09eabeade1437fc849c086afb2ccf",
+  "imem.hex": "3c07b6306e1fbccf9dc6f4f017800217eb462e728ec8cd4918dc6ea726b353c5",
+  "dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+  "scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+  "stream.bin": "b54aafa6c312eaa0ff542e7f71250b5ca555438df726cba902dc7a5916145ec2",
+  "fv2_host_g10.py": "871c8c523dbdfa4882d0ce419a05606fc143e23b2248b556f0d29a1f5451d2e0",
+  "job.json": "3776da8a080e6d877dde9dafb82dfcfd48c48c87459b97edff279055f14cf452"
+ }
+}
