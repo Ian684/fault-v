@@ -20,7 +20,7 @@
 | 隨機程式差分，1.0 核心（不產生 MUL） | 30 個程式，10,177 條：**0 不符** |
 | 負控制：MULHSU 符號錯的 mutant | **被抓到**（3/5 個程式不符） |
 | 負控制：在 1.0 核心上執行 MUL | **被抓到**（在第一條 MUL 停機 ILLEGAL） |
-| 定向測試，10 項（`verify/isa/directed.py`） | **全部 PASS**：DIV／DIVU／REM／REMU、FENCE.I、CSR 都觸發 ILLEGAL；MUL 寫 x0；連續相依 MUL；MUL→store→load→MULHU；極端運算元（0x80000000、−1、0x7FFFFFFF） |
+| 定向測試，9 項（`verify/isa/directed.py`；2026-12-12 更正，原寫 10 項；load-use 序列含在 mul_chain 內） | **全部 PASS**：DIV／DIVU／REM／REMU、FENCE.I、CSR 都觸發 ILLEGAL；MUL 寫 x0；連續相依 MUL；MUL→store→load→MULHU；極端運算元（0x80000000、−1、0x7FFFFFFF） |
 
 每條 retire 指令都逐一比對 (pc, 指令, rd, 寫回值)；最後再比對 DMEM 的 64 個字和停機原因。
 

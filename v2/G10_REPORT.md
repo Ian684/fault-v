@@ -115,8 +115,8 @@ K4 的 SoC 裡還留著沒被 B10 使用的 1.0 加速器（1,286 LUT）。拿�
 | B0、B1、B2 | 50 | ROUTED | G8 K1_50 |
 | B3 | 50 | ASSUMED | 1.0 SoC + zmmul 沒有路由；ADR-0018 指出它與 C-v1 的關鍵路徑相同 |
 | B4 | 100 | SYNTH-OOC | ADR-0027 §6，只有核心，記憶體在外 |
-| B5P | 62.5 | SYNTH-OOC | 同上 |
-| B5 | 45.45 | SYNTH-OOC | 同上 |
+| B5P | 62.5 | ROUTED-OOC | 同上；`fpga/g10_cv32e40p_ooc/synth_cv32e40p.tcl` 有 place/route（2026-12-12 更正標籤） |
+| B5 | 45.45 | ROUTED-OOC | 同上 |
 | B6、B7、B10 | 76.923 | ROUTED | G8 K4_75 |
 | B8、B9 | — | NOT_RUN | SEQ_CERT=1 沒有在 FPGA 上建置 |
 
@@ -179,7 +179,7 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 2. E49 缺的是同面積比較：需要 B4/B5 包成 SoC 後的路由結果，或 ASIC 面積。可以在 G11 和 ASIC 階段補。
 3. **登錄了但沒有收集的指標（ADR-0024 §5，記錄為 G10 的不足，2026-12-12 由 ecosystem 指出）：**
    - L1（每個 kernel／entry job 的 cycle 數）、各記憶體區的讀寫 byte 數、stack 塗色（stack painting）量到的 stack 高水位，都沒有寫進凍結紀錄；soc.log 也只有輸出值，不重跑就無法取得。
-   - 峰值 SRAM 只有**編譯器規劃值**這一半：每筆紀錄的 `budget` 欄位（例如主格 B10 為 DMEM 14,336／16,384 B、scratchpad 3,600／4,096 B、模型合計 17,936／18,432 B）。實測的 stack 高水位沒有。
+   - 峰值 SRAM 只有**編譯器規劃值**這一半：每筆紀錄的 `budget` 欄位（例如主格 B10 為 DMEM 14,336／16,384 B、scratchpad 2,640／4,096 B、模型合計 16,976／18,432 B；2026-12-12 更正，原誤寫 3,600 與 17,936，由 Codex E50 審查指出）。實測的 stack 高水位沒有。
    - 若要補，只能另做一次標示為「補充、非凍結」的 SIM 量測（加計數器和 stack 塗色），不能改變任何 R01–R05 判定。
 4. f9 沒有 held-out test 準確率（§4 表格：前導領域，沒有做 test 評估）。
 

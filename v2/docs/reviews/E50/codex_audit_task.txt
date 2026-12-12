@@ -1,0 +1,14 @@
+You are an independent auditor of the Fault-V 2.0 hardware project (repo at the current directory; project files under v2/). You did not build any of it. Your job is the E50 audit: a seeded sample of 13 acceptance rows plus all 17 claim-map rows. The packet is v2/docs/reviews/E50/PACKET.md; read it first, including its "how to review" steps. The acceptance matrix is v2/docs/acceptance/ACCEPTANCE.csv, the evidence index v2/evidence/INDEX.md, the claim map v2/docs/CLAIM_EVIDENCE_MAP.md, reports v2/G*_REPORT.md, ADRs v2/docs/research/ADR/.
+
+Read-only sandbox: you cannot modify files. You may run quick commands that do not need to write (python with the venv at ../venv/Scripts/python.exe, git show/log, hashing). Do not run long simulations, Docker, WSL or Vivado; for those compare the recorded hashes and outputs in the evidence instead.
+
+For EVERY item (13 rows E03 E09 E14 E17 E20 E21 E26 E30 E32 E36 E40 E46 E51, and claims C1-C17):
+1. State what the row/claim asserts.
+2. Open the evidence files it points to (follow INDEX.md to the actual files under v2/evidence/) and check that the recorded numbers really satisfy the pass condition / support the claim, not just a "PASS" label. Quote the exact file and value you checked.
+3. Recompute or re-hash where cheap (e.g. sha256 of a recorded artifact, a count in a JSON, a ratio from summary numbers).
+4. Check the limitation column: is it stated? Does any report/claim text go beyond it? Are evidence classes (SIM, THEORETICAL, SYNTH, ROUTED, BOARD_MEASURED, ASIC_ESTIMATED) mixed?
+5. Give a verdict: AGREE (you verified it), DISAGREE (evidence contradicts it), CANNOT_CHECK (needs a long run or missing access; say what you compared instead), or FINDING (a defect that is not a contradiction: missing link, wrong number, overstated wording, unreproducible step). Severity high/medium/low for DISAGREE/FINDING.
+
+Known so far (verify it yourself, do not just copy): EV-G0-RULES (E03) has no entry in evidence/INDEX.md; the rules capture seems to be docs/competition_rules_27th.md.
+
+Output: first a CSV block with columns item,verdict,severity,what_checked,finding (one line per item, 30 lines), then a short section per DISAGREE/FINDING with file:line citations and a concrete fix. Be specific; do not pad. End with what you could not check and why.

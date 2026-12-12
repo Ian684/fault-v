@@ -6,6 +6,7 @@ Evidence classes: SIM, THEORETICAL, SYNTH, ROUTED(OOC). Nothing here is BOARD_ME
 |---|---|---|---|
 | EV-G0-BASELINE | manifest | `evidence/baseline/fault_v1_baseline_manifest.json` | `0f62403cada4e94843ca14fd847ad1f026676db049081d8bfe4d55e9fd82e49f` |
 | EV-G0-BASELINE | stdout | `evidence/baseline/w26_check_package_20261203.txt` | `5cd17545269426e0dd9dda843a61c3096f3995aa32081cf6b375d4ecf71442a7` |
+| EV-G0-RULES | capture | `docs/competition_rules_27th.md` (27th edition, captured 2026-12-03; owner decisions recorded inside; added to the index 2026-12-12 after the Codex E50 audit) | `59606bd4028fdf6a5aefc2bc1c713eaa4c7e36ce11143af478829885187ee399` |
 | EV-G0-DOCTOR | stdout | `evidence/doctor/doctor_20261203.json` | `ffb019078252c4466cd4c7a544c342f503ee9e60ae433704d7f719fdd486069e` |
 | EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/result.json` | `54ccefca3be56e5dcb5a08e327d97a58da3d6572324c42c2f6d836235105ebe9` |
 | EV-G0-PILOT | SIM | `evidence/runs/g0_pilot_20261203T074141Z_33948b0c/meta.json` | `31ddbf5ff9f31f4fb5a3624773abb502b2c4f03ffaae0541ae2772e880fa627a` |
