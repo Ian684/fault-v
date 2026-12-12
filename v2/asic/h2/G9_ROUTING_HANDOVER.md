@@ -53,3 +53,19 @@ iteration. The cure is placement (keep-outs), not more DRT iterations.
 **2026-12-12:** k5j eco r1 was killed by the Windows reboot at 02:30 +0800, at 387 DRC violations after about 10 h
 (the trend was 2,343 → 1,832 → 387). Rerun as r2 (`flow/eco/eco_k5j_ant2.sh`): same frozen input (sha256 b70a1c3c…)
 and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.txt`.
+
+**2026-12-12 (later): direction change — k5j is rehearsal-only; k5r is the signoff lead.**
+- The signoff chain (`signoff/`) ran end to end on k5j's 0-DRC odb (tag `dry_post`): KLayout precheck DRC 0 (817 rule checks),
+  LVS clean with the shifted-pin negative control detected (43 errors), IR worst 0.58 mV. But the 3-RC STA showed max RC slew
+  12,695 / cap 1,515 / hold -0.176 ns (30 paths), setup +8.31 ns; 1,510 violating drivers, mostly buf_1.
+- Cause: the H2 route stage went straight from the clock-rules state to GlobalRouting..DRT and never ran H0/H1's post-GRT
+  repair (RepairDesignPostGRT + ResizerTimingPostGRT). H1 hit the same gap (746 vs 10,053 buffers) and redid it as h1b
+  rather than a large post-route ECO. H2 does the same: `flow/run_h2b.sh` (= `run_h1b.sh`), new impl **p860x590k5r** =
+  k5 placement + k5j route overrides, stages grt -> repair -> route (DRT, no antenna loop). Chain log: PowerShell task
+  output; per-stage logs `p860x590k5r/logs/b_*.log`, exits `logs/b_*.exit`.
+- k5j eco r2 stopped by hand (`p860x590k5j/eco/r2.stopped.txt`, last DRT count 3,498).
+- Density: LibreLane's KLayout.Density is skipped for sky130A and FillInsertion adds no dummy metal/FOM (every layer below
+  its minimum in all 1,247 windows). Ported H1's W25 fill chain: `signoff/fill/run_fill.sh <impl> <tag>` (native Magic
+  fill, FOM/LI repair, die-aware sliding density, grid, full FOM, compose, BEOL interaction DRC); rehearsal on k5j dry_post.
+- Next for k5r: route 0 DRC -> diode ECO rounds (eco_k5j_ant*.sh pattern) -> RC ECO if STA needs it (H1 rc1c/rc4r/rc5
+  rules) -> `signoff/prepare_post.py` + `run_flow.sh` post -> `run_signoff.sh` -> `fill/run_fill.sh` -> filled GDS DRC.
