@@ -69,3 +69,10 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   fill, FOM/LI repair, die-aware sliding density, grid, full FOM, compose, BEOL interaction DRC); rehearsal on k5j dry_post.
 - Next for k5r: route 0 DRC -> diode ECO rounds (eco_k5j_ant*.sh pattern) -> RC ECO if STA needs it (H1 rc1c/rc4r/rc5
   rules) -> `signoff/prepare_post.py` + `run_flow.sh` post -> `run_signoff.sh` -> `fill/run_fill.sh` -> filled GDS DRC.
+
+### 2026-12-12 k5j fill rehearsal result (tag dry_post; rehearsal only)
+- Fill generation rc 0, checks rc 0, BEOL rc 0 (5,495 s, 7.0 GB).
+- BEOL deck (`fill_beol.rdb`): 155 categories, 0 items (clean).
+- Sliding density: SLIDING_DENSITY_COMPLETE False. Failed windows: FOM 257, LI 2, MET5 31. All global densities pass. This must be fixed before the k5r signoff.
+- The wrapper reported success despite the density failure. This is Codex r1 t2 #4; the signoff_verdict.py work on branch codex/g9-signoff-verdict makes it a FAIL.
+- k5r DRT at the time of writing: 3,734 violations after iteration 10 (120,059 at iteration 0), converging.
