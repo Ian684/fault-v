@@ -201,6 +201,35 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - When the H2C pin map is fixed: tell the ecosystem.
 - The ecosystem repo is never edited from here; its tools (Spike, FaultSDK, board runner) are used read-only.
 
+### 4b. Joint dependency map (agreed with the ecosystem session, 2026-12-12)
+
+Hardware deliverables (impact: — none, ◎ report with 【影響 ecosystem】, ★ new manifest):
+
+| # | Hardware deliverable | When | Impact | Must include |
+|---|---|---|---|---|
+| H0 | fv2-pynq-k4_75 at f7272017 | frozen | — (a v2/rtl bug fix: ◎, maybe ★ re-pin, asked first) | |
+| H1 | H2T arch spec (`v2/spec/h2t_arch.md`) | v0.2.2 now | ◎ each change | |
+| H2 | G9 sign-off of the H2 ASIC | days of machine time | ◎ | commit, GDS + netlist sha256, report path; **any later change of that identity (GLS/SDF, multi-corner, precheck fixes) is ◎ again** |
+| H3 | G10 board run on PYNQ-Z2 (owner session) | when the owner runs it | **◎** | receipt path and target (upgrades LAB04/INT05 to board level) |
+| H4 | H2T RTL (H2T-1..3), after G9 sign-off | weeks | ◎ each v2/rtl commit | **RTL retirement trace** (RVFI-like, h2t_arch §9) so the ecosystem model is the reference |
+| H5 | H2T contract frozen after H2T-3 | after H4 | ★ new manifest | **PYNQ bitstream sha256 + PL identity word** (root runner allow-lists by hash); explicit `-march`/`-mabi` string (`rv32im_zicsr`, ilp32) |
+| H6 | H2C full chip: pin map + bring-up interface | after H5 | ◎ | pins (UART/GPIO/clock/reset/LA) **and a boot-protocol description** (how a program reaches the chip) |
+| H7 | P6-P8 power/package/board/datasheet | later | — (board connector with H6) | |
+| H8 | P9 optional variants | last | ★/◎ | |
+
+Ecosystem parts and what they wait for:
+
+| Part | Reads | Can do now | Waits for |
+|---|---|---|---|
+| FaultSDK | manifest, abi_v1, contracts, fw2 | H0 done; trap-aware crt0 + interrupt HAL on H1 + model | H5 (H2T manifest), H6 (silicon BSP) |
+| FaultCC | fv2c.py, numeric_contract | H0 done | H5 (`-march` rv32im, any custom-0 change) |
+| FaultSim | H0, H1 | H2 and H2T models exist; Spike differential passed (ecosystem 7340e92) | H4 (RTL trace lockstep), H5 (re-pin model) |
+| FaultOS | abi_v1, fv2_seq (+0x410/0x8C0) | H0 HAL done; trap/timer/PLIC/U-mode prototypes on the model | H5 freeze, H8 FreeRTOS |
+| FaultNN | numeric_contract, theorem_R | done | nothing unless the numeric contract changes (◎, pinned file) |
+| FaultDebug | halt_cause, fault_pc/fault_addr | H0 done; mcause/mtval decode on H1 | H5, H8 (debug module) |
+| FaultLab | G6/G7/G10 evidence, G9 identity | consumes G10 now (LAB04, LAB11, INT05); G10 raw run committed byte-exact | H2 (LAB12, REL "h2" blocker), H3 (board verdicts) |
+| FaultStudio | manifests, receipts | H0 done | H5 (new target card) |
+
 ## 5. Order
 
 P0 -> P1 + P2 (parallel; P2 needs ngspice) -> P3 -> P4 -> P4b (H2T, after G9 sign-off) -> P5 (on H2T) -> P6 -> P7 -> P8 -> P9 (optional variants), feeding G11 (independent audit) and
@@ -215,7 +244,7 @@ new target manifest.
 | Item | Impact |
 |---|---|
 | G9 sign-off of H2 | ◎ commit, GDS/netlist sha256, report path (closes the ecosystem "h2" blocker) |
-| G10 report; P1 lint/eqy/GLS/X-prop/reset/deadlock; arch-test and Spike/ISS differential; coverage; port conflicts | — |
+| G10 report; P1 lint/eqy/GLS/X-prop/reset/deadlock; arch-test and Spike/ISS differential; coverage; port conflicts | — (a G10 board run: ◎, §4b H3) |
 | An RTL bug found by P1 that needs a `v2/rtl/` fix | ◎ always; changes FPGA behaviour, may need a re-pin (★) |
 | P2 SRAM characterisation and liberty | — |
 | P2 March C- | ecosystem-owned; this track cites its receipt |

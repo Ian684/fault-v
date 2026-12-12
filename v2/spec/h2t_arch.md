@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.2.1 draft, 2026-12-12)
+# H2T architecture specification (v0.2.2 draft, 2026-12-12)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -312,15 +312,27 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 ## 9. Verification hooks (for H2T-1..3)
 
 - riscv-formal with the CSR and trap checks enabled for this CSR set; RVFI extended with trap and interrupt fields.
-- riscv-arch-test: rv32i, M, privileged M/U, PMP; Spike with `--isa=rv32im_zicsr --priv=mu` and the memory map of §2
-  (CLINT/PLIC at Spike's default bases), sha256 of the Spike binary in every receipt. Arch tests install a handler and
-  clear HALT_ON_TRAP first.
+- riscv-arch-test: rv32i, M, privileged M/U, PMP; Spike with `--isa=rv32im_zicsr_zicntr --priv=mu` (Spike 5d6a5a45
+  needs zicntr for cycle/time/instret), sha256 of the Spike binary in every receipt. Spike's own CLINT, PLIC and boot ROM
+  occupy the H2T map, so Spike runs place the program at 0x8000_0000 (relocated test image); CLINT/PLIC are not
+  compared. Arch tests install a handler and clear HALT_ON_TRAP first.
 - Spike differential scope. Compared: pc, instruction, rd writes, memory writes, CSR writes, trap cause/epc/tval.
   **Masked**: mcycle/cycle(h), time/timeh and CLINT mtime (Spike's mtime is instruction-driven), mip, and the timing of
   interrupts and `wfi` stalls (Spike has no Fault-V interrupt sources). mfvhalt is not in Spike: the harness registers
   it through Spike's extension interface (bit 0 only, no other effect; extension sha256 in the receipt), and a halt
   under HALT_ON_TRAP = 1 ends the comparison at that instruction. PLIC, CLINT and interrupt behaviour is verified by
   RVFI trap/interrupt checks and directed tests, not by Spike.
+- Known Spike deviations, masked or expected in every Spike comparison (found by the ecosystem differential,
+  receipt k2-h2t-spike-20261212T060536Z-be8e11c1, Spike 5d6a5a45):
+  - `fence.i`: Spike executes it even without Zifencei in `--isa`; H2T raises illegal instruction. Tests that contain
+    it expect the divergence.
+  - WARL/WLRL choices: an mstatus.MPP write of 01/10 becomes U on Spike (H2T keeps the old value, §3); Spike's
+    mcounteren has writable bits beyond CY/TM/IR; Spike's mcause keeps bits outside [31] and [3:0]. These CSR fields
+    are compared under the H2T mask only.
+  - Spike logs `tcontrol` on `mret` (its trigger module; H2T has none): ignored.
+- RTL retirement trace (H2T-1 deliverable, for the ecosystem model as reference): the H2T RTL testbench writes one
+  record per retired or trapping instruction, RVFI-like: order, pc, insn, priv, rd/value, mem addr/rmask/wmask/rdata/
+  wdata, trap (cause, epc, tval), interrupt flag, mfvhalt state. The format is fixed in the H2T-1 ADR and reported.
 - H2 regressions (1.0 and 2.0 suites) re-run on H2T unchanged: with HALT_ON_TRAP = 1 at reset, every H2 program
   (including its final `ebreak`) must behave exactly as on H2, debug outputs included.
 
@@ -343,6 +355,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.2.2 (ecosystem Spike differential): §9 Spike ISA string with zicntr, program at 0x8000_0000, known Spike
+deviations (fence.i, WARL/WLRL, tcontrol), RTL retirement trace as an H2T-1 deliverable. No architectural change.
 
 v0.2.1 (ecosystem follow-up on d17a9e7): halt-mode fault_addr is H2's, not mtval (§3.1 table); PLIC claim applies the
 threshold (§6.2); PMP cfg R = 0, W = 1 stores W = 0 (§7).
