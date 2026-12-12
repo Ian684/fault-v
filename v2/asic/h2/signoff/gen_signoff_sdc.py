@@ -22,7 +22,15 @@ for ref, name, pins in cells:
         if p not in OUTS and p not in ('VPWR', 'VGND', 'VPB', 'VNB'):
             loads.setdefault(n, []).append((ref, name, p))
 drv_out = {name: pins for ref, name, pins in cells}
-reset = [(name, pins) for ref, name, pins in cells if pins.get('SET_B') == 'reset_n' and '__df' in ref]
+# Post-PnR netlists put input buffers after the port (e.g. input3: buf_2 A=reset_n X=net3): follow single-fanout buffers.
+rnet = 'reset_n'
+while True:
+    ls = [l for l in loads.get(rnet, []) if '__df' not in l[0]]
+    if not ls:
+        break
+    assert len(ls) == 1 and '__buf_' in ls[0][0] and ls[0][2] == 'A', ('reset_n fans out beyond one buffer', rnet, ls)
+    rnet = drv_out[ls[0][1]]['X']
+reset = [(name, pins) for ref, name, pins in cells if pins.get('SET_B') == rnet and '__df' in ref]
 assert len(reset) == 3, reset
 # order the reset pipe by its D chain
 qs = {pins['Q']: name for name, pins in reset}
@@ -35,7 +43,7 @@ while True:
 assert len(chain) == 3, chain
 def first_flop(port):
     net, hops = port, []
-    for _ in range(4):
+    for _ in range(8):   # post-PnR: input buffer + hold delay cells + folded reset gate + buffer
         ls = [l for l in loads.get(net, [])]
         assert len(ls) == 1, (port, net, ls)
         ref, name, pin = ls[0]
@@ -44,7 +52,7 @@ def first_flop(port):
         hops.append((ref, name))
         outs = [v for k, v in drv_out[name].items() if k in OUTS]; assert len(outs) == 1
         net = outs[0]
-    raise AssertionError(('no flop within 4 stages', port))
+    raise AssertionError(('no flop within 8 stages', port))
 def second_flop(f):
     # the synchronizer's second stage: the first flop's Q reaches exactly one flop D, possibly through the same kind of
     # folded reset gate (single-fanout combinational stages only)
