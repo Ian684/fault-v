@@ -1,6 +1,6 @@
 # Evidence index (G0)
 
-Evidence classes: SIM, THEORETICAL, SYNTH, ROUTED(OOC). Nothing here is BOARD_MEASURED or ASIC.
+Evidence classes include SIM, THEORETICAL, SYNTH, ROUTED(OOC), and BOARD_MEASURED (G8 and G10).
 
 | Evidence ID | Class | Artifact | SHA256 |
 |---|---|---|---|
