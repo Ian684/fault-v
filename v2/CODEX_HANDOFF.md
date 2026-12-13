@@ -53,7 +53,11 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
 
 - **rc1 fill (2026-12-14, tech c + decap cells):** sliding density 0 failed windows on every layer (FOM 185->0, LI 1->0), FOM
   geometry 24/24 tiles. BEOL fill DRC was OOM-killed at 7 GB (rc 137); rerun with `BEOL_MEM=12000m` (pattern reused): FILL_END rc=0, BEOL 0 items / 155 categories.
-  rc2 started 05:50 (`g9_rc2.sh`); after it, rerun fill on rc2 with `BEOL_MEM=12000m`.
+  rc2 (+rc2a1): DRC/antenna 0, hold +0.137, setup +8.15, max cap 0, max slew 24 (max corner; 13 nom), all on clock net
+  clknet_1_1_0_clk (clkbuf_16 already; 3.84 mm, 1.02 mm on met1/met2). rc3 (`g9_rc3.sh`, 832eb36) reroutes that net on
+  met3-met5 with no cell change (new plan class 'reroute'). If rc3 stops at antenna: `rc_antenna_tail_h2.sh rc3 4`.
+  If slew stays: split the net with clkbuf_16 per leaf pair (adds one clock stage on that branch: recheck hold).
+  After a clean round: fill on it with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m`.
 
 ### T3 Final G9 signoff so2
 - On the clean ECO result: `prepare_post.py` (not --dry) -> `run_flow.sh` post -> `run_signoff.sh` (see
