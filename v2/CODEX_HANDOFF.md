@@ -61,6 +61,9 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
   and rc1-rc3 kept stacking buf_4 at the driver. **rc4** (5c31282, `g9_rc4.sh` from rc2, tail chained): buf_4 drivers ->
   buf_6, clock net split (plan class 'split': one clkbuf_16 per side of the driver, halfway to the load group). The split
   adds one clock stage on branch clkbuf_1_1_0: hold must be rechecked; if hold fails, rc5 from rc4 adds dlygates.
+  **rc4 result:** antenna 9 -> rc4a1 0, DRC 0; hold clean (+0.137), setup +8.40, nom/min clean; max corner only: slew 12
+  (-0.028 ns) + cap 1, all on the net driven by `_119604_`. **rc5** = `bash g9_rc_next.sh rc4 rc4a1 rc5` (generic
+  launcher, 463e215; chains the antenna tail). Then: `bash g9_rc_next.sh rc5 rc5aN rc6` if still not clean.
   After a clean round: fill on it with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m`.
 
 ### T3 Final G9 signoff so2
