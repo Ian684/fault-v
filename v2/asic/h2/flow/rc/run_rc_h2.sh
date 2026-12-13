@@ -32,14 +32,17 @@ for path in "$dir" "$post" runs/h2_eco_r"$tag" eco/r"$tag".* eco/state_r"$tag".j
 done
 mkdir -p rc
 mkdir "$dir"
-frozen=inputs/k5r_so1_frozen.odb
-sta=signoff/so1/runs/so1_sta/1-openroad-staprepnr
-nl=signoff/so1/runs/so1/1-openroad-fillinsertion/fault_v_asic_top.nl.v
+# Inputs default to signoff so1 (eco round 8). A later round sets all four (paths relative to the impl directory), e.g. rc2:
+# RC_IN_ODB=inputs/rc1a2_route_frozen.odb RC_IN_STATE=runs/h2_eco_rrc1a2/01-openroad-detailedrouting/state_out.json
+# RC_IN_NL=signoff/rc1/runs/rc1/<n>-openroad-fillinsertion/fault_v_asic_top.nl.v RC_IN_STA=signoff/rc1/runs/rc1_sta/<n>-openroad-staprepnr
+frozen=${RC_IN_ODB:-inputs/k5r_so1_frozen.odb}
+sta=${RC_IN_STA:-signoff/so1/runs/so1_sta/1-openroad-staprepnr}
+nl=${RC_IN_NL:-signoff/so1/runs/so1/1-openroad-fillinsertion/fault_v_asic_top.nl.v}
 top=fault_v_asic_top
 lib=("$root"/pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
 [[ ${#lib[@]} == 1 && -s ${lib[0]} ]] || { echo "expected one TT library" >&2; exit 1; }
 state() { python3 "$src/rc_state_h2.py" "$1" "$tag" "${@:2}"; }
-state prepare "$frozen" runs/h2_eco_r8/01-openroad-detailedrouting/state_out.json \
+state prepare "$frozen" "${RC_IN_STATE:-runs/h2_eco_r8/01-openroad-detailedrouting/state_out.json}" \
     config_route.json "$nl" "${lib[0]}" "$sta"/{nom,min,max}_tt_025C_1v80/{checks,min,violator_list}.rpt
 
 dock() {
