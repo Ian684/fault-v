@@ -117,5 +117,8 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   antenna__violating__nets 0 / pins 0, 3,806 antenna cells. Routed odb sha256 d0c29632... frozen as `inputs/k5r_so1_frozen.odb`.
 - Signoff attempt 1 (`signoff/g9_k5r_so1.sh`, tag so1): prepare_post accepted it as signoff input (not dry); post flow, then
   run_signoff.sh. Remember the k5j rehearsal's sliding-density failure (FOM 257, LI 2, MET5 31 windows) may recur in fill.
+- so1 so far (2026-12-13): post exit 0 (KLayout precheck DRC 0, antenna nets/pins 0); LVS 0 errors / 0 unmatched;
+  negative control (shifted pins) fails as required (43 errors, 24 unmatched pins). SDC rc 1: the k5j-tuned walker rejected
+  k5r's PnR cells, so STA/IR were skipped; fixed in db6f046, rerun with `signoff/g9_k5r_so1_sta.sh` after the chain ends.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
