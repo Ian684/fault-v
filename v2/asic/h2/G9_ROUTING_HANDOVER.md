@@ -107,5 +107,7 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   `runs/h2_eco_r4/.../drt_iter59.odb` sha256 54073aa4.... All 7 are met1/met2 Shorts in 1663..1687 x 2306..2321 um (the same
   corner), naming 12 nets.
 - r5 (`flow/eco/eco_k5r_r5.sh`): resume iter 59, clear only those 12 nets, no diodes, no watcher, 64 iters.
+- r5 result: **DRC 0** (537 -> 202 -> ... -> 91 -> 31 -> 8 -> 0 at iter 17), `ECO_RESULT DRC=0 antenna=157 cleared=12`.
+- ant2 (`flow/eco/eco_k5r_ant2.sh`, eco round 6): diode-only, margin 0, on r5's frozen 0-DRC output, 64 iters, no watcher.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
