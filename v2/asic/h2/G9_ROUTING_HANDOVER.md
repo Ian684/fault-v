@@ -102,5 +102,10 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   104 in 1700..1750 x 2300..2350 (the hotspot widened). Worse than r1.
 - r4 (`flow/eco/eco_k5r_r4.sh`): resume r1 iter 30 (107) with nothing cleared, no diodes, no plateau watcher, 64 iters,
   because r2 dropped 818 -> 372 after three flat iterations.
+- r4 result: 107 -> 100 -> 31 -> 24 -> 19 -> 16 -> 15 -> ... -> 9 -> 7 (iter 47), flat at 7 for iters 47-59; WSL restarted
+  during iter 60 (host reboot 2026-12-13), so the task shows exit 4 but was interrupted, not failed. Best checkpoint
+  `runs/h2_eco_r4/.../drt_iter59.odb` sha256 54073aa4.... All 7 are met1/met2 Shorts in 1663..1687 x 2306..2321 um (the same
+  corner), naming 12 nets.
+- r5 (`flow/eco/eco_k5r_r5.sh`): resume iter 59, clear only those 12 nets, no diodes, no watcher, 64 iters.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
