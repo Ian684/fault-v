@@ -51,6 +51,9 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
   LI/MET1-4 0.35-0.60, MET5 0.45-0.76). There is **no FOM exception** (an earlier one was withdrawn; see handover).
 - If LI still fails 1 window (x 210, y 560 um, 0.347): try a denser LI fill variant the same way as `fill/mk_tech_c.sh`.
 
+- **rc1 fill (2026-12-14, tech c + decap cells):** sliding density 0 failed windows on every layer (FOM 185->0, LI 1->0), FOM
+  geometry 24/24 tiles. BEOL fill DRC was OOM-killed at 7 GB (rc 137); rerun with `BEOL_MEM=12000m` (pattern reused).
+
 ### T3 Final G9 signoff so2
 - On the clean ECO result: `prepare_post.py` (not --dry) -> `run_flow.sh` post -> `run_signoff.sh` (see
   `v2/asic/h2/signoff/g9_k5r_so1.sh` for the exact sequence). Verdict must be `SIGNOFF_VERDICT PASS` (`signoff/<tag>/verdict.json`).
