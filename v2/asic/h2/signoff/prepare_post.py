@@ -67,7 +67,12 @@ cfg.update({
     'KLAYOUT_DRC_RUNSET': DECK, 'KLAYOUT_DRC_THREADS': 4,
     'KLAYOUT_DRC_DEFINES': {'feol': 'true', 'beol': 'true', 'offgrid': 'true', 'floating_metal': 'true', 'seal': 'false'},
     'MAGIC_DRC_USE_GDS': True, 'MAGIC_EXT_USE_GDS': True, 'MAGIC_EXT_ABSTRACT_CELLS': [f'^{MACRO}$'],
-    'LVS_INCLUDE_MARCO_NETLISTS': True, 'DECAP_CELLS': [],
+    # Decap cells (diffusion + poly MOS caps on VPWR/VGND) take the empty row sites before plain fill cells: k5r so1 failed
+    # FOM sliding density (185 windows, min 0.288) because NSDM/PSDM block FOM dummy fill in standard-cell rows, so the
+    # rows' own diffusion is all the FOM they get (macro-excluded window min 0.205). No signal pins, so STA is unchanged.
+    'LVS_INCLUDE_MARCO_NETLISTS': True,
+    'DECAP_CELLS': ['sky130_fd_sc_hd__decap_12', 'sky130_fd_sc_hd__decap_8', 'sky130_fd_sc_hd__decap_6',
+                    'sky130_fd_sc_hd__decap_4', 'sky130_fd_sc_hd__decap_3'],
     'FILL_CELLS': ['sky130_fd_sc_hd__fill_8', 'sky130_fd_sc_hd__fill_4', 'sky130_fd_sc_hd__fill_2', 'sky130_fd_sc_hd__fill_1'],
     'ERROR_ON_KLAYOUT_DRC': False,
 })

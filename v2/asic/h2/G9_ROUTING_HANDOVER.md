@@ -129,6 +129,14 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   density 0.109, LI 0.185, MET1 0.220. A 700 um window over one macro is 58 % macro, so it reaches 0.33 only if the other
   42 % has FOM >= 0.64, above the 0.57 maximum. The FOM sliding-density rule cannot be met with this macro by any
   placement or fill; it needs the owner's decision (documented macro-intrinsic exception vs. a different SRAM).
+- **CORRECTION (same day): the two lines above are wrong.** Magic's native fill does place fill inside the macro
+  footprints where the macro is empty (fill_repaired.gds.gz: 1.49 mm2 of 65/99 FOM fill inside the 5.12 mm2 of macros,
+  and every other fill layer too), so the macro is not the binding limit. A macro-excluded FOM screen (same windows and
+  limits) gives window min 0.205 / global 0.388: the shortfall is in the standard-cell channels, where NSDM/PSDM block FOM
+  dummy fill and the rows carry only the cells' own diffusion. The owner's approval of a "macro exception" was given on
+  that wrong premise and is withdrawn; no FOM exception exists. Fix: `prepare_post.py` now inserts sky130 decap cells
+  (decap_12/8/6/4/3, MOS caps on VPWR/VGND) before plain fill cells in FillInsertion; rc1's post step uses it, then
+  run_fill.sh on rc1 measures the effect.
 - Next: (a) fill with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech` (fill/mk_tech_c.sh); (b) RC ECO port of H1 run_rc_b2.sh
   (Codex task, branch codex/rc-eco-h2, folder flow/rc/), then DRC/antenna/STA clean, then signoff so2.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
