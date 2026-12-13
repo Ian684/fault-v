@@ -1,0 +1,63 @@
+# Fault-V 2.0 handoff (for Codex or another agent)
+
+Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at every milestone.
+
+## Standing rules (read first)
+- Repo: `E:\Codex\Fault_V2_Diamond\fault-v`, branch `research/fault-v2-diamond`. Local only: **never push**.
+- Read `v2/CLAUDE.md` (session protocol), `v2/STATUS.md`, `v2/docs/acceptance/ACCEPTANCE.csv`, `v2/asic/h2/G9_ROUTING_HANDOVER.md`.
+- Never edit the pinned paths listed in `v2/CLAUDE.md` (rtl, runtime/fw2, fpga/fw_v1, verify/fw_v1, tools/fv2c.py, spec/{abi_v1,
+  numeric_contract,theorem_R,cert_theorem}.md, contracts, scripts/make_target_manifest.py, fpga/g8_board, verify/board, models,
+  reference/oracle.py; evidence/{g1,g3,g8} append-only). Never edit the ecosystem repo.
+- Never lower a threshold, margin or check to make something pass; never reword a pass condition. Keep failed runs.
+- Evidence classes stay separate: SIM, THEORETICAL, SYNTH, ROUTED, BOARD_MEASURED, ASIC_ESTIMATED.
+- Ask the owner before: sudo, board work, downloads, anything paid, eligibility questions, irreversible actions, exceptions/waivers.
+- Commits end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (owner's rule for this repo).
+- `v2/verify/b4_picorv32/pico_args.txt` is never staged.
+- EDA tools run in WSL (`wsl -d Ubuntu-D -- bash <script>`), workspace `~/fv2_asic` (= `/work` in the LibreLane container,
+  image `ghcr.io/librelane/librelane@sha256:02d50f25...`). WSL has ~15 GB RAM: run one 8 GB container at a time.
+- Owner replies in Traditional Chinese. After any commit touching `v2/asic` signoff results or pinned paths, the ecosystem
+  session wants an impact block (commit, paths, pinned yes/no, software effect).
+
+## Where things stand (2026-12-14)
+- G0-G8 PASS, G10 board PASS (SIM + BOARD_MEASURED), E50 PASS (owner decision). Acceptance: E 44 PASS / 1 PARTIAL / 1 WAIVED / 10 NOT_RUN;
+  R 2 PASS / 3 NOT_SUPPORTED / 3 NOT_RUN.
+- **G9 (H2 ASIC, impl `p860x590k5r`)**: routing DRC 0, antenna 0 (eco round 8, odb sha d0c29632). Signoff attempt so1 = FAIL:
+  KLayout DRC 0, LVS clean (+ negative control fails as required), setup clean (+8.09 ns), IR reported, fill BEOL DRC 0;
+  failing: hold 57 (WS -0.361 ns max corner), max slew 3,040 pins / 288 nets, max cap 278, sliding density FOM 185 windows /
+  LI 1 window (MET5 fixed by fill tech variant c). Details and history: `v2/asic/h2/G9_ROUTING_HANDOVER.md`.
+
+## Open tasks, in order
+
+### T1 (running when written) RC ECO round rc1
+- Started: `wsl -d Ubuntu-D -- bash /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/rc/run_rc_h2.sh rc1`.
+  Plan: 284 resizes (263 buf_1->buf_2, 4 clock roots clkbuf_8->clkbuf_16), 4 rebuffers, 19 hold endpoints, 14 skipped.
+- Output: last line `RC_CHAIN_END ...` with per-step codes; files in `~/fv2_asic/ppa/h2/p860x590k5r/rc/rc1/`,
+  route `runs/h2_eco_rrc1/`, post+STA `signoff/rc1/`. Read `v2/asic/h2/flow/rc/README.md`.
+- Done when: route DRC 0 and antenna 0; 3-RC STA has setup/hold WS >= 0 and 0 setup/hold/slew/cap/fanout violations on
+  nom/min/max. If not: next round `rc2` from rc1's result (the script currently hard-codes so1 inputs: parameterise input
+  odb/STA dirs first). If antenna > 0 after the reroute: diode rounds like `v2/asic/h2/flow/eco/eco_k5r_ant4.sh`.
+
+### T2 Fill density on the rc1 result
+- `prepare_post.py` now inserts decap cells before plain fill cells (c833b09), to raise FOM in standard-cell rows.
+- Run: `FILL_TECH=sky130A-GDS-dense-FOM-c.tech bash v2/asic/h2/signoff/fill/run_fill.sh p860x590k5r rc1` (after rc1's post).
+- Check `signoff/rc1/fill/reports/sliding_density.json`: every layer 0 failed windows (limits unchanged: FOM 0.33-0.57,
+  LI/MET1-4 0.35-0.60, MET5 0.45-0.76). There is **no FOM exception** (an earlier one was withdrawn; see handover).
+- If LI still fails 1 window (x 210, y 560 um, 0.347): try a denser LI fill variant the same way as `fill/mk_tech_c.sh`.
+
+### T3 Final G9 signoff so2
+- On the clean ECO result: `prepare_post.py` (not --dry) -> `run_flow.sh` post -> `run_signoff.sh` (see
+  `v2/asic/h2/signoff/g9_k5r_so1.sh` for the exact sequence). Verdict must be `SIGNOFF_VERDICT PASS` (`signoff/<tag>/verdict.json`).
+- Then: >= 3 trials / power / 40 and 50 MHz (E41-E45), ADR for flow deviations (keep-outs, ECO rounds, SDC walker changes,
+  decap fill, fill tech c), `v2/G09_REPORT.md`, ACCEPTANCE rows E41-E45, STATUS tallies, evidence INDEX entries.
+- Send the ecosystem session the G9 signoff impact block (commit, GDS/netlist sha256, report path).
+
+### T4 Pre-silicon plan (`v2/docs/presilicon/PRESILICON_PLAN.md`)
+- P2 SRAM: full-macro ngspice is not feasible on this machine (recorded). Optional: a column/bitcell slice testbench, reported
+  as a different netlist. March C- is ecosystem-owned.
+- P3 multi-corner STA (ss/tt/ff x RC), P4 DFT variant H2D, P4b/P5 H2T (after G9 signoff; spec `v2/spec/h2t_arch.md`),
+  P6-P9 as listed in the plan. H2T must include the RTL fixes for Codex review r1 t4 #4-#8, #10
+  (`v2/docs/reviews/CODEX_R1_TRIAGE.md`) with directed tests.
+
+### T5 Remaining acceptance rows
+- E49 PARTIAL (needs ASIC area: becomes possible after G9 signoff), R06/R07/R08 NOT_RUN, E52/E53 and competition docs wait for the owner.
+- Reminders: 金矽獎 registration 2027-01-11 (owner).
