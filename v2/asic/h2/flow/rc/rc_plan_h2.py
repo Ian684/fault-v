@@ -33,7 +33,7 @@ def plan(inv, caps):
         base, _, size = master.rpartition('_')
         if editable(master) and size.isdigit():
             family[base].append((cap, int(size), master))
-    result = dict(margin=MARGIN, resize=[], rebuffer=[], hold=[], reroute=[], skipped=[])
+    result = dict(margin=MARGIN, resize=[], rebuffer=[], hold=[], reroute=[], split=[], skipped=[])
     for r in inv['nets']:
         net = r['net']
         if len(r['drivers']) != 1 or r.get('bterm_driven') or not editable(r['drivers'][0]['master']):
@@ -60,12 +60,17 @@ def plan(inv, caps):
                    old_maxcap=caps[old], need_maxcap=need, wire_um=r.get('wire_um'),
                    sig_type=r['sig_type'], worst=r['worst'])
         if clock and not bigger:
-            # No larger clkbuf: no cell change, but clear the wire and reroute it on met3-met5 (stage C1/C2 clock guides).
-            # rc2: clknet_1_1_0_clk, 3.84 mm with 1.02 mm on met1/met2, slew 2.44 ns (limit 1.5); its sibling
-            # clknet_1_0_0_clk is 5.43 mm almost all on met3-met5 and passes.
-            result['reroute'].append(dict(row, reason='largest clkbuf already used'))
-        elif not clock and (not fit or (r.get('wire_um') or 0) > LONG_WIRE):
+            # No larger clkbuf: split the net, one clkbuf_16 per side of the driver (rc_repair_h2.tcl). rc3 tried a
+            # wire-only reroute on met3-met5 ('reroute', still accepted by the tcl): the router kept met1/met2 and the
+            # wire grew 3.84 -> 4.26 mm, slew unchanged; the 4 leaves are ~2 mm apart, so the net must be split.
+            result['split'].append(dict(row, new=HD + 'clkbuf_16'))
+        elif not clock and not (base == HD + 'buf' and int(size) >= 4) and (not fit or (r.get('wire_um') or 0) > LONG_WIRE):
+            # A buffer at the driver helps a weak logic driver. When the driver is already buf_4 or larger, another buf_4 at the
+            # same spot only adds a stage (rc1-rc3 rebuffered net6821 three times; its sinks are within ~300 um, the
+            # 2.4 mm wire is a routing detour), so a buffer driver is upsized below instead.
             result['rebuffer'].append(dict(row, new=HD + 'buf_4'))
+        elif not bigger:
+            result['skipped'].append([net, 'largest drive already used'])
         else:
             cap, _, new = fit[0] if fit else bigger[-1]
             result['resize'].append(dict(row, new=new, new_maxcap=cap))
@@ -93,6 +98,8 @@ def tcl(p):
     lines.extend(row(i, r['instance'], r['pin']) for i, r in enumerate(p['rebuffer']))
     lines.append('}\nset rc_reroute_rows {')
     lines.extend(row(r['net']) for r in p.get('reroute', []))
+    lines.append('}\nset rc_split_rows {')
+    lines.extend(row(i, r['instance'], r['pin']) for i, r in enumerate(p.get('split', [])))
     lines.append('}\nset rc_hold_rows {')
     lines.extend(row(i, h['instance'] + '/' + h['port'], h['instance'], h['port'], h['count'])
                  for i, h in enumerate(p['hold']))

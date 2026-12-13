@@ -16,7 +16,7 @@ sky130_sram_2kbyte_1rw1r_32x512_8 \\banks[0].u_sram
               for i in range(12))
 
 CAPS = maxcaps(''.join(f'cell ("{HD}{name}") {{ pin(X) {{ max_capacitance : {v}; }} }}\n'
-                       for name, v in [('buf_1', .1), ('buf_2', .2), ('buf_4', .4),
+                       for name, v in [('buf_1', .1), ('buf_2', .2), ('buf_4', .4), ('buf_8', .8),
                                        ('clkbuf_8', .8), ('clkbuf_16', 1.6)]))
 
 
@@ -83,9 +83,18 @@ Endpoint: ff1/D
         n = self.nets['clknet_1_0_0_clk']
         n['drivers'][0]['master'] = HD + 'clkbuf_16'
         p = plan(self.inv, CAPS)
-        self.assertEqual([r['net'] for r in p['reroute']], ['clknet_1_0_0_clk'])
+        self.assertEqual([r['net'] for r in p['split']], ['clknet_1_0_0_clk'])
+        self.assertFalse(p['reroute'])
         self.assertNotIn('clknet_1_0_0_clk', [r['net'] for r in p['resize']])
-        self.assertIn('set rc_reroute_rows {\n    {{clknet_1_0_0_clk}}\n}', tcl(p))
+        self.assertIn('set rc_split_rows {\n    {{0} {root} {X}}\n}', tcl(p))
+
+    def test_buffer_driver_upsized_not_rebuffered(self):
+        n = self.nets['n']
+        n['drivers'][0]['master'] = HD + 'buf_4'
+        n['wire_um'] = 2400
+        p = plan(self.inv, CAPS)
+        self.assertFalse(p['rebuffer'])
+        self.assertEqual(next(r for r in p['resize'] if r['net'] == 'n')['new'], HD + 'buf_8')
 
     def test_hold(self):
         h, = self.p['hold']
@@ -106,7 +115,7 @@ Endpoint: ff1/D
         n = self.nets['n']
         n['wire_um'] = 1201
         self.assertEqual(plan(self.inv, CAPS)['rebuffer'][0]['instance'], 'driver')
-        n.update(wire_um=20, slew_ratio=5)
+        n.update(wire_um=20, slew_ratio=9)  # need 1.15*0.1*9 > buf_8 0.8: no size fits
         self.assertEqual(plan(self.inv, CAPS)['rebuffer'][0]['new'], HD + 'buf_4')
 
     def test_unknown_pin(self):

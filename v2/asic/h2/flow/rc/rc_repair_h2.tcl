@@ -66,6 +66,45 @@ foreach row $rc_rebuffer_rows {
     }
 }
 
+# Clock split (plan 'split'): the driver keeps loads within 50 um of itself; the other loads are grouped by the side of
+# the driver they are on (x), and each group gets a clkbuf_16 halfway between the driver and the group centroid.
+if {![info exists rc_split_rows]} {set rc_split_rows {}}
+foreach row $rc_split_rows {
+    lassign $row index iname pname
+    set inst [$::block findInst $iname]
+    if {$inst eq "NULL"} {error "Missing split driver $iname"}
+    set dterm [$inst findITerm $pname]
+    set net [$dterm getNet]
+    if {[$net getSigType] ne "CLOCK" || [llength [$net getBTerms]] != 0} {error "Split net of $iname is not an internal clock net"}
+    lassign [$dterm getAvgXY] ok dx dy
+    if {!$ok} {error "Cannot locate split driver $iname"}
+    set groups [dict create]
+    foreach t [$net getITerms] {
+        if {[$t getIoType] ne "INPUT"} {continue}
+        lassign [$t getAvgXY] ok x y
+        if {!$ok} {error "Cannot locate split load"}
+        if {abs($x - $dx) < 50 * $dbu && abs($y - $dy) < 50 * $dbu} {continue}
+        set side [expr {$x >= $dx ? "e" : "w"}]
+        dict lappend groups $side [list [$t getInst] [$t getMTerm] $x $y]
+    }
+    dict for {side loads} $groups {
+        set pins {}; set sx 0.0; set sy 0.0
+        foreach l $loads {
+            lassign $l li lm x y
+            lappend pins [get_pins [format %s/%s [$li getName] [$lm getName]]]
+            set sx [expr {$sx + $x}]; set sy [expr {$sy + $y}]
+        }
+        set n [llength $loads]
+        set loc [list [expr {($dx + $sx / $n) / 2 / $dbu}] [expr {($dy + $sy / $n) / 2 / $dbu}]]
+        puts "RC_SPLIT $iname side=$side loads=$n at=$loc"
+        set b [ins_buf -buffer_cell sky130_fd_sc_hd__clkbuf_16 -load_pins $pins -location $loc \
+            -buffer_name [format %s_csplit_%s_%s $tag $index $side] -net_name [format %s_csplit_net_%s_%s $tag $index $side]]
+        set bnet [[[$::block findInst $b] findITerm X] getNet]
+        $bnet setSigType CLOCK
+        if {[llength [$bnet getITerms]] != $n + 1} {error "Split group $side of $iname did not move all its loads"}
+    }
+}
+
 foreach row $rc_hold_rows {
     lassign $row index pin_name instance_name port_name count
     set load [get_pins $pin_name]
