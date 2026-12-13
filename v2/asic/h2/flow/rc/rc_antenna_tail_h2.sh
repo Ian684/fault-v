@@ -24,12 +24,15 @@ for k in $(seq 1 "$max"); do
     in=inputs/${prev#h2_eco_r}_drc0_frozen.odb
     cp -n runs/$prev/01-openroad-detailedrouting/eco_final.odb "$in"; sha256sum "$in"
     r=${tag}a$k
+    if [[ -e eco/r$r.exit ]]; then prev=h2_eco_r$r; continue; fi   # resumed run: round already done
     ECO_ROUTE_RUN=h2b_route ECO_ANT_MODE=diode_only ECO_ANT_MARGIN=0 FV2_MEM=8000m \
         bash "$src/../eco/run_eco_h2.sh" "$impl" "$r" "$in" eco/clear_none.txt 64 1 || true
     prev=h2_eco_r$r
 done
 next route_check
 e=runs/$prev/01-openroad-detailedrouting
+# run_rc_h2.sh's route_check already wrote the hashes of its unclean stage-E route: keep them under another name.
+[[ -e $dir/route_sha256.json && ! -e $dir/route_sha256_E.json ]] && mv "$dir/route_sha256.json" "$dir/route_sha256_E.json"
 state route "$e/eco_result.json" "$e/state_out.json" "$e/$top.odb"
 next post_prep
 python3 "$so/prepare_post.py" "$impl" "$e/state_out.json" "$wd/$e/$top.odb" "$tag"
