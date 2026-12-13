@@ -113,5 +113,9 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
 - ant3 (`flow/eco/eco_k5r_ant3.sh`, eco round 7): same settings on r6's frozen output.
   Result: DRT 951 -> 141 -> ... -> 2 -> 1 -> 0 (iter 14), `ECO_RESULT DRC=0 antenna=4`.
 - ant4 (`flow/eco/eco_k5r_ant4.sh`, eco round 8): same settings on r7's frozen output.
+  Result: DRT 227 -> 29 -> 13 -> 0 (iter 3), **`ECO_RESULT DRC=0 antenna=0`**; state metrics route__drc_errors 0,
+  antenna__violating__nets 0 / pins 0, 3,806 antenna cells. Routed odb sha256 d0c29632... frozen as `inputs/k5r_so1_frozen.odb`.
+- Signoff attempt 1 (`signoff/g9_k5r_so1.sh`, tag so1): prepare_post accepted it as signoff input (not dry); post flow, then
+  run_signoff.sh. Remember the k5j rehearsal's sliding-density failure (FOM 257, LI 2, MET5 31 windows) may recur in fill.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
