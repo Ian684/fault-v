@@ -120,6 +120,15 @@ foreach net [$::block getNets] {
     if {[$net getSigType] in {POWER GROUND}} {continue}
     if {[$net getWire] eq "NULL" && [llength [$net getITerms]] + [llength [$net getBTerms]] >= 2} { dict set dirty [$net getName] 1 }
 }
+# Clock nets to reroute without a cell change (plan 'reroute'); plans made before this list existed have none.
+if {![info exists rc_reroute_rows]} {set rc_reroute_rows {}}
+foreach row $rc_reroute_rows {
+    lassign $row name
+    set net [$::block findNet $name]
+    if {$net eq "NULL" || [$net getSigType] ne "CLOCK"} {error "Reroute net $name missing or not CLOCK"}
+    if {[llength [$net getBTerms]] != 0} {error "Reroute net $name reaches a port"}
+    dict set dirty $name 1
+}
 set destroyed 0
 set f [open $::env(STEP_DIR)/dirty_nets.txt w]
 foreach name [lsort [dict keys $dirty]] {

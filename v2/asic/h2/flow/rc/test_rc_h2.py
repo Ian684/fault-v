@@ -79,6 +79,14 @@ Endpoint: ff1/D
         n['drivers'][0]['master'] = HD + 'buf_1'
         self.assertNotIn('root', tcl(plan(self.inv, CAPS)))
 
+    def test_clock_reroute(self):
+        n = self.nets['clknet_1_0_0_clk']
+        n['drivers'][0]['master'] = HD + 'clkbuf_16'
+        p = plan(self.inv, CAPS)
+        self.assertEqual([r['net'] for r in p['reroute']], ['clknet_1_0_0_clk'])
+        self.assertNotIn('clknet_1_0_0_clk', [r['net'] for r in p['resize']])
+        self.assertIn('set rc_reroute_rows {\n    {{clknet_1_0_0_clk}}\n}', tcl(p))
+
     def test_hold(self):
         h, = self.p['hold']
         self.assertEqual((h['instance'], h['port'], h['new'], h['count']),

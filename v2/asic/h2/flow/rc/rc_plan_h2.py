@@ -33,7 +33,7 @@ def plan(inv, caps):
         base, _, size = master.rpartition('_')
         if editable(master) and size.isdigit():
             family[base].append((cap, int(size), master))
-    result = dict(margin=MARGIN, resize=[], rebuffer=[], hold=[], skipped=[])
+    result = dict(margin=MARGIN, resize=[], rebuffer=[], hold=[], reroute=[], skipped=[])
     for r in inv['nets']:
         net = r['net']
         if len(r['drivers']) != 1 or r.get('bterm_driven') or not editable(r['drivers'][0]['master']):
@@ -60,7 +60,10 @@ def plan(inv, caps):
                    old_maxcap=caps[old], need_maxcap=need, wire_um=r.get('wire_um'),
                    sig_type=r['sig_type'], worst=r['worst'])
         if clock and not bigger:
-            result['skipped'].append([net, 'largest clkbuf already used'])
+            # No larger clkbuf: no cell change, but clear the wire and reroute it on met3-met5 (stage C1/C2 clock guides).
+            # rc2: clknet_1_1_0_clk, 3.84 mm with 1.02 mm on met1/met2, slew 2.44 ns (limit 1.5); its sibling
+            # clknet_1_0_0_clk is 5.43 mm almost all on met3-met5 and passes.
+            result['reroute'].append(dict(row, reason='largest clkbuf already used'))
         elif not clock and (not fit or (r.get('wire_um') or 0) > LONG_WIRE):
             result['rebuffer'].append(dict(row, new=HD + 'buf_4'))
         else:
@@ -88,6 +91,8 @@ def tcl(p):
     lines.extend(row(r['instance'], r['old'], r['new']) for r in p['resize'])
     lines.append('}\nset rc_rebuffer_rows {')
     lines.extend(row(i, r['instance'], r['pin']) for i, r in enumerate(p['rebuffer']))
+    lines.append('}\nset rc_reroute_rows {')
+    lines.extend(row(r['net']) for r in p.get('reroute', []))
     lines.append('}\nset rc_hold_rows {')
     lines.extend(row(i, h['instance'] + '/' + h['port'], h['instance'], h['port'], h['count'])
                  for i, h in enumerate(p['hold']))
