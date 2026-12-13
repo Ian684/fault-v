@@ -128,3 +128,5 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   (Codex task, branch codex/rc-eco-h2, folder flow/rc/), then DRC/antenna/STA clean, then signoff so2.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
+
+For a k5r RC ECO from the frozen so1 route, run `bash v2/asic/h2/flow/rc/run_rc_h2.sh rc1` from the repository root in WSL with a fresh round name. Check `RC_CHAIN_END` and `~/fv2_asic/ppa/h2/p860x590k5r/rc/rc1/metrics_check.json` after routing, RCX and three-corner STA. See `flow/rc/README.md` for inputs and full signoff requirements.
