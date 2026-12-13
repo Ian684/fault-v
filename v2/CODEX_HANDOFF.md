@@ -31,6 +31,9 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
 ### T1 (running when written) RC ECO round rc1
 - Started: `wsl -d Ubuntu-D -- bash /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/rc/run_rc_h2.sh rc1`.
   Plan: 284 resizes (263 buf_1->buf_2, 4 clock roots clkbuf_8->clkbuf_16), 4 rebuffers, 19 hold endpoints, 14 skipped.
+- Result: stage E route DRC 0 but antenna 74, so it stopped at route_check (exit 1; expected). Continued with
+  `bash v2/asic/h2/flow/rc/rc_antenna_tail_h2.sh rc1 4` (diode-only rounds rc1a1.., then post/sdc/STA; last line
+  `RC_TAIL_END ...`). If it was interrupted: check `eco/rrc1a*.log` and rerun the remaining steps by hand.
 - Output: last line `RC_CHAIN_END ...` with per-step codes; files in `~/fv2_asic/ppa/h2/p860x590k5r/rc/rc1/`,
   route `runs/h2_eco_rrc1/`, post+STA `signoff/rc1/`. Read `v2/asic/h2/flow/rc/README.md`.
 - Done when: route DRC 0 and antenna 0; 3-RC STA has setup/hold WS >= 0 and 0 setup/hold/slew/cap/fanout violations on
