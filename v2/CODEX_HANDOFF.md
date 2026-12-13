@@ -64,6 +64,11 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
   **rc4 result:** antenna 9 -> rc4a1 0, DRC 0; hold clean (+0.137), setup +8.40, nom/min clean; max corner only: slew 12
   (-0.028 ns) + cap 1, all on the net driven by `_119604_`. **rc5** = `bash g9_rc_next.sh rc4 rc4a1 rc5` (generic
   launcher, 463e215; chains the antenna tail). Then: `bash g9_rc_next.sh rc5 rc5aN rc6` if still not clean.
+  **rc5 result: CLEAN** (1 resize; route DRC 0 / antenna 0 without diode rounds; post + 3-RC STA metric checks all pass:
+  hold +0.137, setup +8.40, slew/cap/fanout 0). **T1 done.**
+- **so2 started** (`wsl -d Ubuntu-D -- bash /mnt/e/.../v2/asic/h2/signoff/g9_k5r_so2.sh`, db99bac): fresh post + full
+  run_signoff on rc5 (fill tech c, BEOL_MEM 12 GB). Result: `signoff/so2/verdict.json` and the last line SIGNOFF_VERDICT.
+  If it was interrupted, rerun it (inputs are frozen copies; delete nothing, failed runs stay).
   After a clean round: fill on it with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m`.
 
 ### T3 Final G9 signoff so2
