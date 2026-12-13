@@ -31,6 +31,7 @@ Rules for this track:
 | 2026-12-11 | P4b stage 0: H2T architecture spec v0.1 | written, sent to the ecosystem for review | `v2/spec/h2t_arch.md` (5502da2) |
 | 2026-12-11 | P1 Verilator -Wall lint of the H2 RTL set | 0 errors, 170 warnings triaged; finding: the ASIC top leaves the stream port unconnected (P5 input) | `p1_lint_20261211T090342Z_5502da2/TRIAGE.md` |
 | 2026-12-11 | P1 riscv-arch-test 3.9.1 rv32i_m/I + M, H2 RTL (xsim) vs Spike | 36 PASS; div/divu/rem/remu halt ILLEGAL as required for Zmmul; 7 NOT_RUN (beq/bge/bgeu/blt/bltu/bne/jal images exceed the 16 KiB IMEM; branches stay covered by G3 isa_diff and riscv-formal); ALU-carry mutant fails add-01/addi-01 (negative control) | `p1_archtest_20261211T091108Z_19e73cd/` |
+| 2026-12-13 | P2 full-macro ngspice transient (2 KiB 1rw1r, TT) | ⚠ not feasible on this host: two full runs (c3c4d6c, ea9d783) were killed by reboots after ~9 h and ~36 h with empty logs; bounded probes (60 min each: default sparse, KLU; 40 min: KLU+UIC; 40 min: PDK `spinit` = ngbehavior hsa + skywaterpdk + KLU, 4 threads) never left circuit setup (last line `option SCALE`), so not even 0.5 ns was simulated. The cross-check against the shipped TT liberty is NOT_RUN; the shipped OpenRAM liberty stays the only SRAM timing source and is reported as vendor characterisation, not our measurement. Next if revisited: a column/bitcell slice testbench (different netlist, reported as such) or a bigger machine. | `p3_sram_spice_*_ea9d783/KILLED.txt`; probe logs `~/spice_probe` (WSL) |
 
 ## 2. Local tool and model inventory (2026-12-11)
 
