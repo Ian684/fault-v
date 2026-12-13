@@ -52,7 +52,8 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
 - If LI still fails 1 window (x 210, y 560 um, 0.347): try a denser LI fill variant the same way as `fill/mk_tech_c.sh`.
 
 - **rc1 fill (2026-12-14, tech c + decap cells):** sliding density 0 failed windows on every layer (FOM 185->0, LI 1->0), FOM
-  geometry 24/24 tiles. BEOL fill DRC was OOM-killed at 7 GB (rc 137); rerun with `BEOL_MEM=12000m` (pattern reused).
+  geometry 24/24 tiles. BEOL fill DRC was OOM-killed at 7 GB (rc 137); rerun with `BEOL_MEM=12000m` (pattern reused): FILL_END rc=0, BEOL 0 items / 155 categories.
+  rc2 started 05:50 (`g9_rc2.sh`); after it, rerun fill on rc2 with `BEOL_MEM=12000m`.
 
 ### T3 Final G9 signoff so2
 - On the clean ECO result: `prepare_post.py` (not --dry) -> `run_flow.sh` post -> `run_signoff.sh` (see
