@@ -4,6 +4,7 @@
 # the GDS prBoundary instead of the H0 extent), same controls (W24 week25_closure/controls, copied to signoff_assets).
 # Input: the KLayout stream-out of signoff/<tag> (LibreLane FillInsertion adds filler cells only, no dummy metal/FOM).
 # Usage (WSL): bash run_fill.sh <impl> <tag>     Progress: <impl>/signoff/<tag>/fill/chain.log, last line FILL_END ...
+# Env FILL_TECH selects the Magic tech under signoff_assets (default H1's sky130A-GDS-dense-FOM-b.tech; mk_tech_c.sh makes -c).
 set -euo pipefail
 impl=$1; tag=$2; R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; W=/work/ppa/h2/$impl/signoff/$tag
 image='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
@@ -15,7 +16,7 @@ say() { echo "$(date -Is) $*" >> "$log"; }
 gen=skipped; chk=skipped; beol=skipped; reports=skipped
 trap 'status=$?; say "FILL_END gen=$gen chk=$chk beol=$beol reports=$reports rc=$status" || exit 1; exit "$status"' EXIT
 dock() { local n=$1 m=$2; shift 2; docker run --rm --name "fv2h2-fill-$n" --user "$(id -u):$(id -g)" --memory="$m" --cpus=2 \
-         -e PYTHONDONTWRITEBYTECODE=1 -e FILL_TECH_FILE=/work/signoff_assets/sky130A-GDS-dense-FOM-b.tech \
+         -e PYTHONDONTWRITEBYTECODE=1 -e FILL_TECH_FILE=/work/signoff_assets/${FILL_TECH:-sky130A-GDS-dense-FOM-b.tech} \
          -v "$R:/work" -v "$H:/so:ro" -w "$F" "$image" "$@"; }
 for f in sky130A-GDS-dense-FOM-b.tech sky130_fill_interaction_tiled.drc; do
     [ -e "$A/$f" ] || cp "$C/$f" "$A/$f"
@@ -23,10 +24,11 @@ done
 GDS=$W/runs/$tag/2-klayout-streamout/fault_v_asic_top.gds; DEF=$W/runs/$tag/1-openroad-fillinsertion/fault_v_asic_top.def
 source=$(sha256sum < "$R/${GDS#/work/}")
 source=${source%% *}
-say "start $impl $tag source_sha256=$source"
+say "start $impl $tag source_sha256=$source tech=${FILL_TECH:-sky130A-GDS-dense-FOM-b.tech}"
 native=$O/final_fill
 reuse=false
-if [ -s "$native/fault_v_asic_top_fill_pattern.gds.gz" ] && python3 - "$native/generation.json" "$source" <<'PY'
+tech=$(sha256sum < "$A/${FILL_TECH:-sky130A-GDS-dense-FOM-b.tech}"); tech=${tech%% *}
+if [ -s "$native/fault_v_asic_top_fill_pattern.gds.gz" ] && python3 - "$native/generation.json" "$source" "$tech" <<'PY'
 import json, math, sys
 from pathlib import Path
 
@@ -34,7 +36,7 @@ try:
     report = json.loads(Path(sys.argv[1]).read_text())
     completed = report['completed_unix']
     valid = (type(completed) in (int, float) and math.isfinite(completed) and completed > 0
-             and report['source_sha256'] == sys.argv[2])
+             and report['source_sha256'] == sys.argv[2] and report['generation_tech_sha256'] == sys.argv[3])
 except (OSError, ValueError, KeyError, TypeError):
     valid = False
 raise SystemExit(0 if valid else 1)
