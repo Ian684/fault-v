@@ -34,6 +34,10 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
 - Result: stage E route DRC 0 but antenna 74, so it stopped at route_check (exit 1; expected). Continued with
   `bash v2/asic/h2/flow/rc/rc_antenna_tail_h2.sh rc1 4` (diode-only rounds rc1a1.., then post/sdc/STA; last line
   `RC_TAIL_END ...`). If it was interrupted: check `eco/rrc1a*.log` and rerun the remaining steps by hand.
+- **rc1 result (2026-12-14):** antenna 74 -> rc1a1 5 -> rc1a2 0, DRC 0, KLayout DRC 0; 3-RC STA: hold clean (WS +0.137 ns),
+  setup +8.14 ns, max slew 85 (max corner; 13 nom), max cap 8 (max corner), fanout 0. So rc1 is not yet clean.
+- **Next: rc2** = `wsl -d Ubuntu-D -- bash /mnt/e/.../v2/asic/h2/flow/rc/g9_rc2.sh` (inputs from rc1a2 via RC_IN_*). If it stops
+  at route_check with antenna > 0: `bash rc_antenna_tail_h2.sh rc2 4`. Do not run it together with run_fill.sh (RAM).
 - Output: last line `RC_CHAIN_END ...` with per-step codes; files in `~/fv2_asic/ppa/h2/p860x590k5r/rc/rc1/`,
   route `runs/h2_eco_rrc1/`, post+STA `signoff/rc1/`. Read `v2/asic/h2/flow/rc/README.md`.
 - Done when: route DRC 0 and antenna 0; 3-RC STA has setup/hold WS >= 0 and 0 setup/hold/slew/cap/fanout violations on
