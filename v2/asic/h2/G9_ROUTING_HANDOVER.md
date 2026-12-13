@@ -120,5 +120,11 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
 - so1 so far (2026-12-13): post exit 0 (KLayout precheck DRC 0, antenna nets/pins 0); LVS 0 errors / 0 unmatched;
   negative control (shifted pins) fails as required (43 errors, 24 unmatched pins). SDC rc 1: the k5j-tuned walker rejected
   k5r's PnR cells, so STA/IR were skipped; fixed in db6f046, rerun with `signoff/g9_k5r_so1_sta.sh` after the chain ends.
+- so1 verdict (`signoff/so1/verdict.json`): FAIL. Pass: post DRC 0, antenna 0, LVS 0 / negative control 43, setup 0 vio
+  (WS +8.09/+8.46/+8.89 ns max/nom/min), fanout 0, IR reported, BEOL fill DRC 0 items, dummy grid, FOM geometry.
+  Fail: hold 57 vio (WS -0.361 max, -0.167 nom, -0.042 min), max slew 3,040 pins / 288 nets (267 driven by buf_1 with
+  ~11-12 loads; clock root clknet_1_0_0_clk slew 2.54 ns vs 1.5), max cap 278, sliding density (FOM 185, LI 1, MET5 22).
+- Next: (a) fill with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech` (fill/mk_tech_c.sh); (b) RC ECO port of H1 run_rc_b2.sh
+  (Codex task, branch codex/rc-eco-h2, folder flow/rc/), then DRC/antenna/STA clean, then signoff so2.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
