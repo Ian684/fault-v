@@ -66,6 +66,34 @@ endmodule'''))
   sky130_fd_sc_hd__dfrtp_1 hidden (.D(reset_n), .Q(hidden_q));
 endmodule'''), 'Reset assertion net reset_n has unexpected loads')
 
+    def test_reset_clkbuf_hop(self):
+        netlist = NETLIST.replace('buf_2 reset_buf (.A(reset_n), .X(reset_b))', 'buf_2 reset_buf (.A(reset_n), .X(reset_w))')
+        netlist = netlist.replace('endmodule', '''
+  sky130_fd_sc_hd__clkbuf_4 wire1 (.A(reset_w), .X(reset_b));
+endmodule''')
+        self.assertEqual(self.run_walker(netlist)['reset_chain'], ['r0', 'r1', 'r2'])
+        self.run_walker(netlist.replace('clkbuf_4 wire1', 'clkinv_4 wire1'), 'Reset assertion net reset_w has unexpected loads')
+
+    def test_reset_hold_hops(self):
+        netlist = NETLIST.replace('r1 (.D(rq0)', 'r1 (.D(rq0h)').replace('r2 (.D(rq1)', 'r2 (.D(rq1h)')
+        netlist = netlist.replace('endmodule', '''
+  sky130_fd_sc_hd__dlygate4sd3_1 hold1 (.A(rq0), .X(rq0h));
+  sky130_fd_sc_hd__dlygate4sd3_1 hold2 (.A(rq1), .X(rq1h));
+endmodule''')
+        self.assertEqual(self.run_walker(netlist)['reset_chain'], ['r0', 'r1', 'r2'])
+        forked = netlist.replace('endmodule', '''
+  sky130_fd_sc_hd__dfrtp_1 spy (.D(rq0h), .Q(spy_q));
+endmodule''')
+        self.run_walker(forked, 'Reset synchronizer fork at r0/Q')
+
+    def test_antenna_diodes_ignored(self):
+        netlist = NETLIST.replace('endmodule', '''
+  sky130_fd_sc_hd__diode_2 ANTENNA_1 (.DIODE(uart_d));
+  sky130_fd_sc_hd__diode_2 ANTENNA_2 (.DIODE(rq0));
+  sky130_fd_sc_hd__diode_2 ANTENNA_3 (.DIODE(reset_b));
+endmodule''')
+        self.assertEqual(self.run_walker(netlist)['reset_chain'], ['r0', 'r1', 'r2'])
+
     def test_alias_load(self):
         for net in ('uart_rx', 'uart_d', 'uq', 'gpio_in [ 0 ]', 'reset_b'):
             with self.subTest(net=net):

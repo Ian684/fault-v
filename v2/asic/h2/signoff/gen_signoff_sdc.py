@@ -18,6 +18,8 @@ for m in re.finditer(r'\n\s*(sky130_fd_sc_hd__\w+)\s+(\S+)\s*\((.*?)\);', text, 
 OUTS = {'X', 'Y', 'Q', 'Q_N'}
 loads = {}
 for ref, name, pins in cells:
+    if '__diode_' in ref:   # antenna diodes (one DIODE pin, no output) are not logic loads
+        continue
     for p, n in pins.items():
         if p not in OUTS and p not in ('VPWR', 'VGND', 'VPB', 'VNB'):
             loads.setdefault(n, []).append((ref, name, p))
@@ -46,7 +48,8 @@ while True:
     ls = checked_loads(rnet)
     if all('__df' in ref and pin == 'SET_B' for ref, _, pin in ls):
         break
-    if not (len(ls) == 1 and '__buf_' in ls[0][0] and ls[0][2] == 'A'):
+    # buf_* and clkbuf_* are both single-input non-inverting buffers (k5r's repair put clkbuf_4 wire9202 on the reset net)
+    if not (len(ls) == 1 and re.search(r'__(clk)?buf_\d', ls[0][0]) and ls[0][2] == 'A'):
         raise AssertionError(f'Reset assertion net {rnet} has unexpected loads: {ls}')
     rnet = drv_out[ls[0][1]]['X']
 reset = [(name, pins) for ref, name, pins in cells if pins.get('SET_B') == rnet and '__df' in ref]
@@ -55,22 +58,33 @@ assert len(reset) == 3, reset
 qs = {pins['Q']: name for name, pins in reset}
 if len(qs) != len(reset):
     raise AssertionError(f'Reset synchronizer flops share Q nets: {reset}')
-first = [name for name, pins in reset if pins['D'] not in qs]; assert len(first) == 1
+HOP = re.compile(r'__((clk)?buf_\d|dlygate\w+|dlymetal\w+)$')   # single-input non-inverting cells PnR adds (wire/hold)
+reset_names = {name for name, _ in reset}
+def next_stage(name):
+    """From a reset flop's Q, follow single-load buffer/hold-delay hops to the next reset flop's D (None at the end)."""
+    net = dict(reset)[name]['Q']
+    for _ in range(8):
+        ls = checked_loads(net)
+        stages = [n for _, n, pin in ls if n in reset_names and pin == 'D']
+        if stages:
+            if len(ls) != 1:
+                raise AssertionError(f'Reset synchronizer fork at {name}/Q ({net}): {ls}')
+            return stages[0]
+        if len(ls) != 1 or not HOP.search(ls[0][0]) or ls[0][2] != 'A':
+            return None
+        net = drv_out[ls[0][1]]['X']
+    raise AssertionError(f'Reset synchronizer path from {name} too long')
+succ = {name: next_stage(name) for name, _ in reset}
+first = [name for name, _ in reset if name not in succ.values()]; assert len(first) == 1, (first, succ)
 chain = first
-while True:
-    q = dict(reset)[chain[-1]]['Q']
-    q_loads = checked_loads(q)
-    nxt = [n for n, p in reset if p['D'] == q]
-    if nxt and len(q_loads) != 1:
-        raise AssertionError(f'Reset synchronizer fork at {chain[-1]}/Q ({q}): {q_loads}')
-    if not nxt: break
-    if nxt[0] in chain:
-        raise AssertionError(f'Reset synchronizer cycle: {chain} -> {nxt[0]}')
-    chain += nxt
+while succ[chain[-1]]:
+    if succ[chain[-1]] in chain:
+        raise AssertionError(f'Reset synchronizer cycle: {chain} -> {succ[chain[-1]]}')
+    chain.append(succ[chain[-1]])
 assert len(chain) == 3, chain
 def first_flop(port):
     net, hops = port, []
-    for _ in range(8):   # post-PnR: input buffer + hold delay cells + folded reset gate + buffer
+    for _ in range(16):  # post-PnR: input buffer, hold delay cells, wire buffers (k5r: up to 11), folded reset gate, buffer
         ls = checked_loads(net)
         assert len(ls) == 1, (port, net, ls)
         ref, name, pin = ls[0]
@@ -79,7 +93,7 @@ def first_flop(port):
         hops.append((ref, name))
         outs = [v for k, v in drv_out[name].items() if k in OUTS]; assert len(outs) == 1
         net = outs[0]
-    raise AssertionError(('no flop within 8 stages', port))
+    raise AssertionError(('no flop within 16 stages', port))
 def second_flop(f):
     # the synchronizer's second stage: the first flop's Q reaches exactly one flop D, possibly through the same kind of
     # folded reset gate (single-fanout combinational stages only)
