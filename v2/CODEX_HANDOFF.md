@@ -55,8 +55,12 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
   geometry 24/24 tiles. BEOL fill DRC was OOM-killed at 7 GB (rc 137); rerun with `BEOL_MEM=12000m` (pattern reused): FILL_END rc=0, BEOL 0 items / 155 categories.
   rc2 (+rc2a1): DRC/antenna 0, hold +0.137, setup +8.15, max cap 0, max slew 24 (max corner; 13 nom), all on clock net
   clknet_1_1_0_clk (clkbuf_16 already; 3.84 mm, 1.02 mm on met1/met2). rc3 (`g9_rc3.sh`, 832eb36) reroutes that net on
-  met3-met5 with no cell change (new plan class 'reroute'). If rc3 stops at antenna: `rc_antenna_tail_h2.sh rc3 4`.
-  If slew stays: split the net with clkbuf_16 per leaf pair (adds one clock stage on that branch: recheck hold).
+  met3-met5 with no cell change (new plan class 'reroute'). **rc3 was worse** (router kept met1/met2, wire 4.26 mm; slew 24,
+  nom 18, min 3, cap 1, hold 3 on max): discarded, rc2 stays the base. Cause of the slow convergence: the signal nets'
+  sinks are within ~300 um of the driver but the wires detour to 2.2-2.4 mm (congestion near x 1800-2000, y 2400-2750),
+  and rc1-rc3 kept stacking buf_4 at the driver. **rc4** (5c31282, `g9_rc4.sh` from rc2, tail chained): buf_4 drivers ->
+  buf_6, clock net split (plan class 'split': one clkbuf_16 per side of the driver, halfway to the load group). The split
+  adds one clock stage on branch clkbuf_1_1_0: hold must be rechecked; if hold fails, rc5 from rc4 adds dlygates.
   After a clean round: fill on it with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m`.
 
 ### T3 Final G9 signoff so2
