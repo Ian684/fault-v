@@ -124,6 +124,11 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   (WS +8.09/+8.46/+8.89 ns max/nom/min), fanout 0, IR reported, BEOL fill DRC 0 items, dummy grid, FOM geometry.
   Fail: hold 57 vio (WS -0.361 max, -0.167 nom, -0.042 min), max slew 3,040 pins / 288 nets (267 driven by buf_1 with
   ~11-12 loads; clock root clknet_1_0_0_clk slew 2.54 ns vs 1.5), max cap 278, sliding density (FOM 185, LI 1, MET5 22).
+- Fill with dense-FOM-c (2026-12-14): MET5 22 -> 0 failed windows; FOM 185 and LI 1 unchanged (identical numbers).
+  Measured the shipped macro `sky130_sram_2kbyte_1rw1r_32x512_8.gds` (klayout): 683.1 x 416.5 um, FOM (65/20+65/44)
+  density 0.109, LI 0.185, MET1 0.220. A 700 um window over one macro is 58 % macro, so it reaches 0.33 only if the other
+  42 % has FOM >= 0.64, above the 0.57 maximum. The FOM sliding-density rule cannot be met with this macro by any
+  placement or fill; it needs the owner's decision (documented macro-intrinsic exception vs. a different SRAM).
 - Next: (a) fill with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech` (fill/mk_tech_c.sh); (b) RC ECO port of H1 run_rc_b2.sh
   (Codex task, branch codex/rc-eco-h2, folder flow/rc/), then DRC/antenna/STA clean, then signoff so2.
 - If r4 does not reach 0: the corner needs a floorplan change. Candidates: diode repair that avoids the corner box, or a
