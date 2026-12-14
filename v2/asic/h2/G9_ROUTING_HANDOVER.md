@@ -143,3 +143,10 @@ and the same settings, started 07:3x +0800. Marker: `p860x590k5j/eco/r1.killed.t
   partial placement blockage at the banks[2] top-right corner and re-implementation (k6 tried full keep-outs: 187).
 
 For a k5r RC ECO from the frozen so1 route, run `bash v2/asic/h2/flow/rc/run_rc_h2.sh rc1` from the repository root in WSL with a fresh round name. Check `RC_CHAIN_END` and `~/fv2_asic/ppa/h2/p860x590k5r/rc/rc1/metrics_check.json` after routing, RCX and three-corner STA. See `flow/rc/README.md` for inputs and full signoff requirements.
+
+## 2026-12-14: H2 sign-off so2 PASS
+- RC repair rounds (flow/rc): rc1 (284 resize, 4 rebuffer, 19 hold; antenna rounds rc1a1/a2) -> rc2 -> rc3 (wire-only
+  reroute of clknet_1_1_0_clk: worse, kept as a failed run) -> rc4 from rc2 (clock split + buf_4 -> buf_6) -> rc5 (1 resize):
+  post + 3-RC STA all pass.
+- so2 (`signoff/g9_k5r_so2.sh`, fresh post + run_signoff on rc5): SIGNOFF_VERDICT PASS. Evidence `evidence/g9/so2/`,
+  decision ADR-0031, report `G09_REPORT.md`. Open G9 rows: E41, E43 (average EM), E44, E45.

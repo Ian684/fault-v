@@ -211,3 +211,4 @@ Owner approval of the audit and of Claude's judgement table: recorded in the ses
 
 `evidence/g10/board/20261212T102658Z/` (meta.json, SHA256SUMS, pair_B7_B10.json; receipts, manifests and verified.json per B10/B7/B6). Tools f09fb96, bundles f90b429. Report: G10_REPORT §5.5.
 Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-20261212T145559Z-e9875c7f (all numbers equal; 15/15 mutants caught).
+| EV-G9-SO2 | ROUTED (ASIC sign-off, not silicon) | `evidence/g9/so2/` (verdict.json, metrics/*.json, STA checks nom/min/max, SDC, fill reports; large GDS/netlist/SPEF hashes in `large_artifacts.sha256`; manifest `meta.json`) | GDS `78b6d0f9feecbf6ccdbee3b3f6b5f78266483e7045bd7c53c0908c1a331f38db`, netlist `da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c` |

@@ -1,0 +1,63 @@
+# G9 報告：H2 ASIC 實作與簽核（2026-12-14，閘門進行中）
+
+所有結果只存在本地，沒有推送。決策見 ADR-0031，證據在 `evidence/g9/so2/`（含 `meta.json` 與大型檔的 `large_artifacts.sha256`）。
+
+證據類別：ROUTED（sky130A，LibreLane/OpenROAD/KLayout/Magic/Netgen 簽核流程）。這不是矽晶量測，也不是 ASIC_ESTIMATED。
+
+## 1. 狀態
+
+| 列 | 狀態 | 說明 |
+|---|---|---|
+| E41 | NOT_RUN | 與 H1 同容量、工具/PDK/macro/SDC/netlist 身分、25 MHz 基線：雜湊已備齊（§3），比對紀錄還沒寫 |
+| E42 | **PASS** | 25 MHz TT 3-RC STA 乾淨、例外合法、DRC/LVS/antenna 乾淨（so2） |
+| E43 | PARTIAL | density/fill/connectivity/static IR/負控制都過；**平均 EM 還沒跑** |
+| E44 | NOT_RUN | ≥3 次 placement/floorplan 試驗 |
+| E45 | NOT_RUN | 功耗 activity 映射、logic/SRAM 拆分、40/50 MHz 掃描 |
+
+G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
+
+## 2. so2 結果（實作 p860x590k5r）
+
+- 晶粒 2,644 × 3,607 µm；core 面積 8.545 mm²；18 顆 `sky130_sram_2kbyte_1rw1r_32x512_8`（5.12 mm²）。
+- 標準單元 122,470 顆（面積 0.888 mm²），填充 194,777、antenna diode 3,940；總 instance 使用率 0.703。
+- 3-RC STA（TT 025C 1v80，40 ns）：
+
+| corner | setup WS | hold WS | 違規（setup/hold/slew/cap/fanout） |
+|---|---|---|---|
+| nom | +8.689 ns | +0.146 ns | 0 |
+| min | +9.113 ns | +0.157 ns | 0 |
+| max | +8.399 ns | +0.137 ns | 0 |
+
+- KLayout DRC 0；antenna 0；LVS 0 錯誤，負控制 43 錯誤（依規定必須失敗）；static IR 最差 0.585 mV。
+- Sliding density（700 µm 視窗、70 µm 步距）：FOM、POLY、LI、MET1–MET5 全部 0 個失敗視窗，門檻沒有改。
+- FOM geometry 24/24 tile、dummy grid 篩選通過；BEOL fill DRC 0 項 / 155 類。
+- 功耗（STA 預設 activity，只供參考，E45 才是正式量）：總計 41.1 mW。
+
+## 3. 身分與雜湊（sha256）
+
+| 檔案 | sha256 |
+|---|---|
+| GDS `final/gds/fault_v_asic_top.gds` | `78b6d0f9feecbf6ccdbee3b3f6b5f78266483e7045bd7c53c0908c1a331f38db` |
+| netlist `final/nl/fault_v_asic_top.nl.v` | `da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c` |
+| power netlist `final/pnl/fault_v_asic_top.pnl.v` | `e14330306c03f15636bc53fdd5822a855397378d4139336796604554ea865788` |
+| 含 fill 的 GDS `fill/final_fill/filled.gds.gz` | `a0f40f998da7a8d53e6f87967cd2e5c7137beb33818ce06973a13eb7422cb6c6` |
+| 輸入 odb（rc5 繞線） | `c90fab77e7130d6c18628de875a023bcde9a53fa37f560fcc0d8be7889ef1afb` |
+
+其餘（DEF、ODB、三個 SPEF、BEOL rdb）見 `evidence/g9/so2/large_artifacts.sha256`。大型檔留在 WSL `~/fv2_asic/ppa/h2/p860x590k5r/signoff/so2`。
+
+## 4. 怎麼走到 so2
+
+1. 完整繞線後有 short 與 417 個 antenna net：ECO 回合 r1–r5 清掉指定 net、重繞到 DRC 0，再用只插 diode 的 ant2–ant4 到 antenna 0。
+2. so1（2026-12-13）FAIL：hold 57、slew 3,040、cap 278、FOM density 185 個視窗。
+3. FOM：標準單元列裡的 NSDM/PSDM 擋住 FOM dummy fill，改在 FillInsertion 先放 decap cell，FOM 185 → 0、LI 1 → 0。
+   （先前把 FOM 當成 macro 固有限制申請例外的提議，前提錯誤：fill 其實會放進 macro 範圍內。這個提議在提交前已撤回。）
+4. 時序：RC 回合 rc1（大量 resize、hold dlygate）→ rc2 → rc3（只重繞時脈 net，變差，保留為失敗紀錄）→ rc4 從 rc2 重來
+   （時脈 net 一分為二、buf_4 繞路 net 改 upsize）→ rc5（一個 resize）全部乾淨。
+5. so2 從 rc5 重新跑完整簽核鏈，結果 PASS。
+
+## 5. 限制
+
+- 只用 TT corner 函式庫；多 PVT corner 是 PRESILICON P3。
+- 平均 EM 沒有跑（E43 因此是 PARTIAL）。
+- SRAM 用廠商特性化 liberty；完整 macro 的 ngspice 在這台機器上跑不完（PRESILICON §1b）。
+- 這是簽核流程結果，不是矽晶；任何速度或功耗數字都不能當成量測值。

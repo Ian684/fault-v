@@ -1,0 +1,1370 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+Startpoint: u_soc.u_dmem.banks[0].u_sram
+            (falling edge-triggered flip-flop clocked by core_clk)
+Endpoint: _123198_ (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                 20.000000   20.000000   clock core_clk (fall edge)
+                                  0.000000   20.000000   clock source latency
+     4    0.449843    0.000000    0.000000   20.000000 v clk (in)
+                                                         clk (net)
+                      0.030536    0.015268   20.015268 v delaybuf_0_core_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     1    0.212834    0.142451    0.231429   20.246696 v delaybuf_0_core_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         delaynet_0_core_clk (net)
+                      0.143655    0.010481   20.257177 v delaybuf_1_core_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.100195    0.082082    0.236863   20.494041 v delaybuf_1_core_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         delaynet_1_core_clk (net)
+                      0.082345    0.004100   20.498140 v delaybuf_2_core_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     1    0.176839    0.121965    0.240854   20.738995 v delaybuf_2_core_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         delaynet_2_core_clk (net)
+                      0.122578    0.006924   20.745920 v clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.259464    0.170779    0.278881   21.024799 v clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.171975    0.012045   21.036846 v clkbuf_1_0_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    21    0.990595    0.579082    0.514527   21.551373 v clkbuf_1_0_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_1_0_0_clk (net)
+                      0.582969    0.042244   21.593616 v clkbuf_leaf_5_clk/A (sky130_fd_sc_hd__clkbuf_8)
+    26    0.321523    0.324053    0.582180   22.175797 v clkbuf_leaf_5_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_leaf_5_clk (net)
+                      0.436812    0.027349   22.203144 v u_soc.u_dmem.banks[0].u_sram/clk0 (sky130_sram_2kbyte_1rw1r_32x512_8)
+     1    0.005031    0.003921    0.401569   22.604713 ^ u_soc.u_dmem.banks[0].u_sram/dout0[25] (sky130_sram_2kbyte_1rw1r_32x512_8)
+                                                         sram_out_iso_n0_25 (net)
+                      0.002941    0.000060   22.604774 ^ sram_out_iso_b0_25/A (sky130_fd_sc_hd__buf_4)
+     1    0.040361    0.118654    0.150003   22.754776 ^ sram_out_iso_b0_25/X (sky130_fd_sc_hd__buf_4)
+                                                         u_soc.u_dmem.bank_data[25] (net)
+                      0.118948    0.004796   22.759573 ^ wire9129/A (sky130_fd_sc_hd__clkbuf_4)
+     1    0.077776    0.236688    0.287921   23.047493 ^ wire9129/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net9129 (net)
+                      0.239853    0.021970   23.069464 ^ wire9128/A (sky130_fd_sc_hd__buf_4)
+     1    0.071815    0.202018    0.277268   23.346731 ^ wire9128/X (sky130_fd_sc_hd__buf_4)
+                                                         net9128 (net)
+                      0.204510    0.017994   23.364725 ^ wire9127/A (sky130_fd_sc_hd__clkbuf_4)
+     1    0.066396    0.202747    0.302078   23.666803 ^ wire9127/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net9127 (net)
+                      0.203675    0.011108   23.677912 ^ wire9126/A (sky130_fd_sc_hd__buf_4)
+     2    0.097366    0.267696    0.321410   23.999323 ^ wire9126/X (sky130_fd_sc_hd__buf_4)
+                                                         net9126 (net)
+                      0.267871    0.005665   24.004988 ^ _093092_/A0 (sky130_fd_sc_hd__mux4_2)
+     1    0.097224    0.494346    0.622938   24.627926 ^ _093092_/X (sky130_fd_sc_hd__mux4_2)
+                                                         _036359_ (net)
+                      0.494702    0.008484   24.636410 ^ wire6775/A (sky130_fd_sc_hd__clkbuf_4)
+     2    0.090015    0.271807    0.421114   25.057524 ^ wire6775/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net6775 (net)
+                      0.272303    0.008447   25.065969 ^ wire6774/A (sky130_fd_sc_hd__buf_4)
+     1    0.105096    0.290189    0.349088   25.415058 ^ wire6774/X (sky130_fd_sc_hd__buf_4)
+                                                         net6774 (net)
+                      0.291556    0.016223   25.431280 ^ _093094_/A0 (sky130_fd_sc_hd__mux2_2)
+     1    0.070302    0.363123    0.454898   25.886179 ^ _093094_/X (sky130_fd_sc_hd__mux2_2)
+                                                         _036361_ (net)
+                      0.363648    0.011385   25.897564 ^ wire6496/A (sky130_fd_sc_hd__clkbuf_4)
+     1    0.101643    0.302811    0.417677   26.315241 ^ wire6496/X (sky130_fd_sc_hd__clkbuf_4)
+                                                         net6496 (net)
+                      0.303158    0.008436   26.323677 ^ wire6495/A (sky130_fd_sc_hd__buf_4)
+     1    0.105388    0.288951    0.360613   26.684290 ^ wire6495/X (sky130_fd_sc_hd__buf_4)
+                                                         net6495 (net)
+                      0.289208    0.007130   26.691420 ^ _093096_/A0 (sky130_fd_sc_hd__mux2_2)
+     2    0.007815    0.063852    0.233571   26.924992 ^ _093096_/X (sky130_fd_sc_hd__mux2_2)
+                                                         _036363_ (net)
+                      0.063852    0.000044   26.925035 ^ _093097_/A (sky130_fd_sc_hd__buf_1)
+    10    0.072388    0.836551    0.636012   27.561049 ^ _093097_/X (sky130_fd_sc_hd__buf_1)
+                                                         _036364_ (net)
+                      0.836553    0.001181   27.562229 ^ _093550_/A (sky130_fd_sc_hd__nand2_2)
+     4    0.017810    0.200246    0.196671   27.758900 v _093550_/Y (sky130_fd_sc_hd__nand2_2)
+                                                         _036754_ (net)
+                      0.200246    0.000179   27.759079 v _093596_/B (sky130_fd_sc_hd__nor3_2)
+     3    0.014330    0.286024    0.323899   28.082979 ^ _093596_/Y (sky130_fd_sc_hd__nor3_2)
+                                                         _036799_ (net)
+                      0.286024    0.000089   28.083067 ^ _093597_/B (sky130_fd_sc_hd__nor2_2)
+     2    0.006673    0.063327    0.070882   28.153950 v _093597_/Y (sky130_fd_sc_hd__nor2_2)
+                                                         _036800_ (net)
+                      0.063327    0.000032   28.153982 v _093599_/B (sky130_fd_sc_hd__and2_2)
+     3    0.013916    0.060608    0.226121   28.380102 v _093599_/X (sky130_fd_sc_hd__and2_2)
+                                                         _036802_ (net)
+                      0.060608    0.000039   28.380142 v _093600_/B (sky130_fd_sc_hd__nor2_2)
+     2    0.010804    0.138959    0.135266   28.515408 ^ _093600_/Y (sky130_fd_sc_hd__nor2_2)
+                                                         _036803_ (net)
+                      0.138959    0.000101   28.515509 ^ _093601_/B (sky130_fd_sc_hd__nor2_2)
+     1    0.002371    0.035132    0.040099   28.555609 v _093601_/Y (sky130_fd_sc_hd__nor2_2)
+                                                         _036804_ (net)
+                      0.035132    0.000023   28.555632 v _093603_/A (sky130_fd_sc_hd__or2b_2)
+     2    0.006619    0.062723    0.296609   28.852240 v _093603_/X (sky130_fd_sc_hd__or2b_2)
+                                                         _036806_ (net)
+                      0.062723    0.000053   28.852293 v _093613_/A (sky130_fd_sc_hd__or2_2)
+     4    0.016948    0.091034    0.349871   29.202166 v _093613_/X (sky130_fd_sc_hd__or2_2)
+                                                         _036816_ (net)
+                      0.091034    0.000169   29.202333 v _093615_/C (sky130_fd_sc_hd__and3_2)
+     3    0.012780    0.061053    0.257344   29.459679 v _093615_/X (sky130_fd_sc_hd__and3_2)
+                                                         _036818_ (net)
+                      0.061079    0.000085   29.459763 v _093616_/B (sky130_fd_sc_hd__or2_2)
+     2    0.010040    0.074965    0.306184   29.765947 v _093616_/X (sky130_fd_sc_hd__or2_2)
+                                                         _036819_ (net)
+                      0.074965    0.000220   29.766167 v _093628_/A (sky130_fd_sc_hd__and2_2)
+     1    0.002318    0.035137    0.173195   29.939362 v _093628_/X (sky130_fd_sc_hd__and2_2)
+                                                         _036831_ (net)
+                      0.035137    0.000025   29.939386 v _093630_/A (sky130_fd_sc_hd__or2_2)
+     2    0.010376    0.076039    0.318590   30.257977 v _093630_/X (sky130_fd_sc_hd__or2_2)
+                                                         _036833_ (net)
+                      0.076039    0.000274   30.258249 v _093631_/C (sky130_fd_sc_hd__and3_2)
+     1    0.006187    0.045914    0.228695   30.486946 v _093631_/X (sky130_fd_sc_hd__and3_2)
+                                                         _036834_ (net)
+                      0.045914    0.000099   30.487045 v _093633_/A (sky130_fd_sc_hd__nor2_2)
+     2    0.015606    0.187823    0.188589   30.675634 ^ _093633_/Y (sky130_fd_sc_hd__nor2_2)
+                                                         _036836_ (net)
+                      0.187823    0.000114   30.675747 ^ _093635_/A (sky130_fd_sc_hd__xor2_2)
+     2    0.017330    0.243579    0.253149   30.928896 ^ _093635_/X (sky130_fd_sc_hd__xor2_2)
+                                                         _036838_ (net)
+                      0.243581    0.000579   30.929476 ^ _093637_/A (sky130_fd_sc_hd__xnor2_2)
+     2    0.012116    0.089122    0.134122   31.063597 v _093637_/Y (sky130_fd_sc_hd__xnor2_2)
+                                                         _036840_ (net)
+                      0.089122    0.000348   31.063946 v _093638_/B1 (sky130_fd_sc_hd__o21a_2)
+     3    0.013886    0.059161    0.160885   31.224831 v _093638_/X (sky130_fd_sc_hd__o21a_2)
+                                                         _036841_ (net)
+                      0.059162    0.000366   31.225195 v _093681_/A2 (sky130_fd_sc_hd__o21a_2)
+     3    0.011037    0.054219    0.220211   31.445408 v _093681_/X (sky130_fd_sc_hd__o21a_2)
+                                                         _036883_ (net)
+                      0.054219    0.000121   31.445528 v _093721_/A2 (sky130_fd_sc_hd__o21a_2)
+     3    0.010382    0.052383    0.216048   31.661575 v _093721_/X (sky130_fd_sc_hd__o21a_2)
+                                                         _036922_ (net)
+                      0.052383    0.000124   31.661699 v _093754_/A2 (sky130_fd_sc_hd__o21a_2)
+     3    0.015168    0.061874    0.227871   31.889570 v _093754_/X (sky130_fd_sc_hd__o21a_2)
+                                                         _036954_ (net)
+                      0.061876    0.000469   31.890039 v _093786_/A2 (sky130_fd_sc_hd__o21ai_2)
+     2    0.018077    0.233854    0.220677   32.110718 ^ _093786_/Y (sky130_fd_sc_hd__o21ai_2)
+                                                         _036985_ (net)
+                      0.233855    0.000288   32.111004 ^ _093827_/B (sky130_fd_sc_hd__nand2_2)
+     2    0.012994    0.079415    0.117378   32.228382 v _093827_/Y (sky130_fd_sc_hd__nand2_2)
+                                                         _037025_ (net)
+                      0.079415    0.000245   32.228626 v _093832_/C (sky130_fd_sc_hd__and3_2)
+     2    0.009866    0.054741    0.242594   32.471222 v _093832_/X (sky130_fd_sc_hd__and3_2)
+                                                         _037029_ (net)
+                      0.054741    0.000206   32.471428 v _093857_/A2 (sky130_fd_sc_hd__o21a_2)
+     3    0.011516    0.054590    0.219949   32.691376 v _093857_/X (sky130_fd_sc_hd__o21a_2)
+                                                         _037054_ (net)
+                      0.054590    0.000195   32.691570 v _093879_/A2 (sky130_fd_sc_hd__o31a_2)
+     1    0.003561    0.052578    0.321744   33.013317 v _093879_/X (sky130_fd_sc_hd__o31a_2)
+                                                         _037075_ (net)
+                      0.052578    0.000043   33.013359 v _093880_/B2 (sky130_fd_sc_hd__a22o_2)
+     1    0.002437    0.040766    0.218336   33.231693 v _093880_/X (sky130_fd_sc_hd__a22o_2)
+                                                         _003900_ (net)
+                      0.040766    0.000025   33.231720 v _123198_/D (sky130_fd_sc_hd__dfxtp_2)
+                                             33.231720   data arrival time
+
+                                 40.000000   40.000000   clock core_clk (rise edge)
+                                  0.000000   40.000000   clock source latency
+     4    0.451917    0.000000    0.000000   40.000000 ^ clk (in)
+                                                         clk (net)
+                      0.104248    0.052125   40.052128 ^ clkbuf_regs_0_core_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     1    0.008161    0.031793    0.135959   40.188084 ^ clkbuf_regs_0_core_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clk_regs (net)
+                      0.031793    0.000071   40.188156 ^ clkbuf_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.159476    0.171240    0.221974   40.410130 ^ clkbuf_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk_regs (net)
+                      0.171280    0.002146   40.412277 ^ clkbuf_1_1_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     1    0.144569    0.251965    0.314365   40.726643 ^ clkbuf_1_1_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_1_1_0_clk_regs (net)
+                      0.254498    0.020322   40.746964 ^ clkbuf_1_1_1_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.176027    0.301215    0.384233   41.131195 ^ clkbuf_1_1_1_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_1_1_1_clk_regs (net)
+                      0.301424    0.006562   41.137756 ^ clkbuf_2_3_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.099001    0.176029    0.308138   41.445896 ^ clkbuf_2_3_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_2_3_0_clk_regs (net)
+                      0.176276    0.004484   41.450378 ^ clkbuf_3_7_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     2    0.064681    0.121430    0.231463   41.681843 ^ clkbuf_3_7_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_3_7_0_clk_regs (net)
+                      0.121502    0.002721   41.684563 ^ clkbuf_4_14_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     4    0.102863    0.181675    0.258243   41.942806 ^ clkbuf_4_14_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_4_14_0_clk_regs (net)
+                      0.181680    0.000782   41.943588 ^ clkbuf_6_59_0_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+    10    0.269999    0.457154    0.460222   42.403809 ^ clkbuf_6_59_0_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_6_59_0_clk_regs (net)
+                      0.458966    0.023537   42.427345 ^ clkbuf_leaf_319_clk_regs/A (sky130_fd_sc_hd__clkbuf_8)
+     7    0.038820    0.086356    0.267764   42.695110 ^ clkbuf_leaf_319_clk_regs/X (sky130_fd_sc_hd__clkbuf_8)
+                                                         clknet_leaf_319_clk_regs (net)
+                      0.086359    0.000622   42.695732 ^ _123198_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                                 -0.250000   42.445732   clock uncertainty
+                                  0.000000   42.445732   clock reconvergence pessimism
+                                 -0.101378   42.344357   library setup time
+                                             42.344357   data required time
+---------------------------------------------------------------------------------------------
+                                             42.344357   data required time
+                                            -33.231720   data arrival time
+---------------------------------------------------------------------------------------------
+                                              9.112637   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= min_tt_025C_1v80 Corner ===================================
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 1134 unannotated drivers.
+ _126508__987/HI
+ clkload0/Y
+ clkload1/Y
+ clkload10/Y
+ clkload100/X
+ clkload101/Y
+ clkload102/Y
+ clkload103/Y
+ clkload104/Y
+ clkload105/Y
+ clkload106/Y
+ clkload107/Y
+ clkload108/X
+ clkload109/X
+ clkload11/X
+ clkload110/Y
+ clkload111/Y
+ clkload112/Y
+ clkload113/X
+ clkload114/X
+ clkload115/Y
+ clkload116/Y
+ clkload117/X
+ clkload118/X
+ clkload119/Y
+ clkload12/Y
+ clkload120/Y
+ clkload121/X
+ clkload122/X
+ clkload123/Y
+ clkload124/X
+ clkload125/X
+ clkload126/X
+ clkload127/X
+ clkload128/Y
+ clkload129/Y
+ clkload13/Y
+ clkload130/X
+ clkload131/Y
+ clkload132/X
+ clkload133/Y
+ clkload134/X
+ clkload135/Y
+ clkload136/Y
+ clkload137/Y
+ clkload138/Y
+ clkload139/Y
+ clkload14/Y
+ clkload140/X
+ clkload141/Y
+ clkload142/Y
+ clkload143/X
+ clkload144/Y
+ clkload145/X
+ clkload146/Y
+ clkload147/Y
+ clkload148/Y
+ clkload149/Y
+ clkload15/Y
+ clkload150/Y
+ clkload151/Y
+ clkload152/Y
+ clkload153/Y
+ clkload154/Y
+ clkload155/X
+ clkload156/Y
+ clkload157/Y
+ clkload158/Y
+ clkload159/Y
+ clkload16/Y
+ clkload160/X
+ clkload161/Y
+ clkload162/X
+ clkload163/X
+ clkload164/X
+ clkload165/X
+ clkload166/X
+ clkload167/Y
+ clkload168/Y
+ clkload169/X
+ clkload17/Y
+ clkload170/Y
+ clkload171/Y
+ clkload172/X
+ clkload173/X
+ clkload174/Y
+ clkload175/X
+ clkload176/Y
+ clkload177/X
+ clkload178/X
+ clkload179/X
+ clkload18/Y
+ clkload180/X
+ clkload181/X
+ clkload182/X
+ clkload183/X
+ clkload184/Y
+ clkload185/X
+ clkload186/Y
+ clkload187/X
+ clkload188/X
+ clkload189/Y
+ clkload19/Y
+ clkload190/Y
+ clkload191/Y
+ clkload192/Y
+ clkload193/Y
+ clkload194/X
+ clkload195/X
+ clkload196/Y
+ clkload197/Y
+ clkload198/X
+ clkload199/X
+ clkload2/Y
+ clkload20/Y
+ clkload200/Y
+ clkload201/X
+ clkload202/X
+ clkload203/X
+ clkload204/X
+ clkload205/X
+ clkload206/X
+ clkload207/X
+ clkload208/Y
+ clkload209/X
+ clkload21/Y
+ clkload210/X
+ clkload211/Y
+ clkload212/Y
+ clkload213/Y
+ clkload214/Y
+ clkload215/X
+ clkload216/X
+ clkload217/X
+ clkload218/X
+ clkload219/X
+ clkload22/Y
+ clkload220/X
+ clkload221/X
+ clkload222/X
+ clkload223/X
+ clkload224/X
+ clkload225/X
+ clkload226/Y
+ clkload227/Y
+ clkload228/X
+ clkload229/Y
+ clkload23/Y
+ clkload230/X
+ clkload231/X
+ clkload232/X
+ clkload233/X
+ clkload234/X
+ clkload235/Y
+ clkload236/Y
+ clkload237/Y
+ clkload238/Y
+ clkload239/Y
+ clkload24/Y
+ clkload240/X
+ clkload241/Y
+ clkload242/Y
+ clkload243/X
+ clkload244/X
+ clkload245/X
+ clkload246/Y
+ clkload247/X
+ clkload248/Y
+ clkload249/X
+ clkload25/Y
+ clkload250/Y
+ clkload251/X
+ clkload252/X
+ clkload253/X
+ clkload254/Y
+ clkload255/Y
+ clkload256/Y
+ clkload257/Y
+ clkload258/X
+ clkload259/Y
+ clkload26/Y
+ clkload260/Y
+ clkload261/X
+ clkload262/X
+ clkload263/X
+ clkload264/Y
+ clkload265/X
+ clkload266/Y
+ clkload267/X
+ clkload268/X
+ clkload269/X
+ clkload27/Y
+ clkload270/X
+ clkload271/X
+ clkload272/X
+ clkload273/X
+ clkload274/Y
+ clkload275/Y
+ clkload276/X
+ clkload277/Y
+ clkload278/Y
+ clkload279/X
+ clkload28/Y
+ clkload280/X
+ clkload281/X
+ clkload282/Y
+ clkload283/X
+ clkload284/X
+ clkload285/X
+ clkload286/Y
+ clkload287/X
+ clkload288/X
+ clkload289/Y
+ clkload29/Y
+ clkload290/X
+ clkload291/X
+ clkload292/X
+ clkload293/X
+ clkload294/X
+ clkload295/X
+ clkload296/X
+ clkload297/Y
+ clkload298/X
+ clkload299/X
+ clkload3/Y
+ clkload30/Y
+ clkload300/X
+ clkload301/Y
+ clkload302/X
+ clkload303/Y
+ clkload304/Y
+ clkload305/X
+ clkload306/X
+ clkload307/X
+ clkload308/X
+ clkload309/Y
+ clkload31/Y
+ clkload310/Y
+ clkload311/Y
+ clkload312/Y
+ clkload313/X
+ clkload314/Y
+ clkload315/X
+ clkload316/X
+ clkload317/Y
+ clkload318/Y
+ clkload319/Y
+ clkload32/Y
+ clkload320/Y
+ clkload321/X
+ clkload322/Y
+ clkload323/X
+ clkload324/X
+ clkload325/X
+ clkload326/Y
+ clkload327/X
+ clkload328/Y
+ clkload329/X
+ clkload33/Y
+ clkload330/X
+ clkload331/X
+ clkload332/X
+ clkload333/X
+ clkload334/Y
+ clkload335/X
+ clkload336/Y
+ clkload337/Y
+ clkload338/X
+ clkload339/X
+ clkload34/Y
+ clkload340/X
+ clkload341/Y
+ clkload342/X
+ clkload343/X
+ clkload344/X
+ clkload345/X
+ clkload346/X
+ clkload347/X
+ clkload348/X
+ clkload349/X
+ clkload35/Y
+ clkload350/Y
+ clkload351/Y
+ clkload352/Y
+ clkload353/X
+ clkload354/Y
+ clkload355/Y
+ clkload356/X
+ clkload357/X
+ clkload358/X
+ clkload359/X
+ clkload36/Y
+ clkload360/Y
+ clkload361/Y
+ clkload362/Y
+ clkload363/Y
+ clkload364/X
+ clkload365/X
+ clkload366/X
+ clkload367/Y
+ clkload368/X
+ clkload369/X
+ clkload37/Y
+ clkload370/X
+ clkload371/X
+ clkload372/X
+ clkload373/Y
+ clkload374/X
+ clkload375/X
+ clkload376/X
+ clkload377/X
+ clkload378/X
+ clkload379/X
+ clkload38/Y
+ clkload380/X
+ clkload381/Y
+ clkload382/X
+ clkload383/Y
+ clkload384/Y
+ clkload385/X
+ clkload386/Y
+ clkload387/X
+ clkload388/X
+ clkload389/X
+ clkload39/Y
+ clkload390/X
+ clkload391/X
+ clkload392/X
+ clkload393/X
+ clkload394/Y
+ clkload395/X
+ clkload396/Y
+ clkload397/X
+ clkload398/Y
+ clkload399/X
+ clkload4/Y
+ clkload40/Y
+ clkload400/Y
+ clkload401/X
+ clkload402/Y
+ clkload403/X
+ clkload404/Y
+ clkload405/Y
+ clkload406/X
+ clkload407/X
+ clkload408/Y
+ clkload409/Y
+ clkload41/X
+ clkload410/X
+ clkload411/X
+ clkload412/X
+ clkload413/X
+ clkload414/X
+ clkload415/X
+ clkload416/X
+ clkload417/X
+ clkload418/X
+ clkload419/X
+ clkload42/Y
+ clkload420/X
+ clkload421/X
+ clkload422/X
+ clkload423/Y
+ clkload424/X
+ clkload425/Y
+ clkload426/Y
+ clkload427/Y
+ clkload428/X
+ clkload429/Y
+ clkload43/Y
+ clkload430/X
+ clkload431/X
+ clkload432/Y
+ clkload433/Y
+ clkload434/X
+ clkload435/X
+ clkload436/X
+ clkload437/Y
+ clkload438/Y
+ clkload439/X
+ clkload44/Y
+ clkload440/X
+ clkload441/Y
+ clkload442/X
+ clkload443/Y
+ clkload444/X
+ clkload445/X
+ clkload446/X
+ clkload447/Y
+ clkload448/Y
+ clkload449/Y
+ clkload45/Y
+ clkload450/X
+ clkload451/Y
+ clkload452/Y
+ clkload453/X
+ clkload454/X
+ clkload455/X
+ clkload456/Y
+ clkload457/Y
+ clkload458/X
+ clkload459/X
+ clkload46/Y
+ clkload460/Y
+ clkload461/Y
+ clkload462/Y
+ clkload463/Y
+ clkload464/Y
+ clkload465/Y
+ clkload466/Y
+ clkload467/Y
+ clkload468/X
+ clkload469/X
+ clkload47/Y
+ clkload470/Y
+ clkload471/Y
+ clkload472/Y
+ clkload473/Y
+ clkload474/Y
+ clkload475/X
+ clkload476/X
+ clkload477/X
+ clkload478/X
+ clkload479/X
+ clkload48/Y
+ clkload480/X
+ clkload481/X
+ clkload482/X
+ clkload483/X
+ clkload484/X
+ clkload485/X
+ clkload486/Y
+ clkload487/X
+ clkload488/X
+ clkload489/X
+ clkload49/Y
+ clkload490/Y
+ clkload491/Y
+ clkload492/X
+ clkload493/Y
+ clkload494/Y
+ clkload495/X
+ clkload496/X
+ clkload497/X
+ clkload498/X
+ clkload499/X
+ clkload5/Y
+ clkload50/Y
+ clkload500/X
+ clkload501/X
+ clkload502/Y
+ clkload503/Y
+ clkload504/X
+ clkload505/X
+ clkload506/X
+ clkload507/X
+ clkload508/X
+ clkload509/Y
+ clkload51/Y
+ clkload510/X
+ clkload511/X
+ clkload512/X
+ clkload513/X
+ clkload514/Y
+ clkload515/X
+ clkload516/Y
+ clkload517/Y
+ clkload518/X
+ clkload519/X
+ clkload52/Y
+ clkload520/X
+ clkload521/X
+ clkload522/X
+ clkload523/Y
+ clkload524/X
+ clkload525/X
+ clkload526/X
+ clkload527/Y
+ clkload528/X
+ clkload529/X
+ clkload53/Y
+ clkload530/X
+ clkload531/Y
+ clkload532/Y
+ clkload533/Y
+ clkload534/Y
+ clkload535/Y
+ clkload536/X
+ clkload537/Y
+ clkload538/Y
+ clkload539/X
+ clkload54/X
+ clkload540/X
+ clkload541/X
+ clkload542/X
+ clkload543/X
+ clkload544/X
+ clkload545/Y
+ clkload546/Y
+ clkload547/X
+ clkload548/X
+ clkload549/X
+ clkload55/Y
+ clkload550/Y
+ clkload551/X
+ clkload552/X
+ clkload553/Y
+ clkload554/X
+ clkload555/X
+ clkload556/Y
+ clkload557/X
+ clkload558/Y
+ clkload559/X
+ clkload56/X
+ clkload560/X
+ clkload561/X
+ clkload562/Y
+ clkload563/Y
+ clkload564/Y
+ clkload565/Y
+ clkload566/Y
+ clkload567/Y
+ clkload568/Y
+ clkload569/Y
+ clkload57/Y
+ clkload570/Y
+ clkload571/Y
+ clkload572/X
+ clkload573/X
+ clkload574/X
+ clkload575/X
+ clkload576/X
+ clkload577/X
+ clkload578/X
+ clkload579/Y
+ clkload58/X
+ clkload580/Y
+ clkload581/X
+ clkload582/Y
+ clkload583/X
+ clkload584/Y
+ clkload585/X
+ clkload586/X
+ clkload587/X
+ clkload588/Y
+ clkload589/Y
+ clkload59/Y
+ clkload590/X
+ clkload591/X
+ clkload592/X
+ clkload593/Y
+ clkload594/Y
+ clkload595/Y
+ clkload596/X
+ clkload597/Y
+ clkload598/Y
+ clkload599/Y
+ clkload6/X
+ clkload60/Y
+ clkload600/X
+ clkload601/Y
+ clkload602/X
+ clkload603/X
+ clkload604/X
+ clkload605/X
+ clkload606/X
+ clkload607/Y
+ clkload608/Y
+ clkload609/X
+ clkload61/Y
+ clkload610/X
+ clkload611/X
+ clkload612/X
+ clkload613/Y
+ clkload614/X
+ clkload615/X
+ clkload616/X
+ clkload617/X
+ clkload618/Y
+ clkload619/X
+ clkload62/Y
+ clkload620/X
+ clkload621/X
+ clkload622/X
+ clkload623/X
+ clkload624/Y
+ clkload625/Y
+ clkload626/Y
+ clkload627/X
+ clkload628/X
+ clkload629/X
+ clkload63/Y
+ clkload630/X
+ clkload631/X
+ clkload632/X
+ clkload633/X
+ clkload634/X
+ clkload635/X
+ clkload636/Y
+ clkload637/Y
+ clkload638/Y
+ clkload639/Y
+ clkload64/Y
+ clkload640/X
+ clkload641/X
+ clkload642/X
+ clkload643/Y
+ clkload644/Y
+ clkload645/Y
+ clkload646/Y
+ clkload647/Y
+ clkload648/Y
+ clkload649/X
+ clkload65/X
+ clkload650/X
+ clkload651/X
+ clkload652/Y
+ clkload653/Y
+ clkload654/Y
+ clkload655/Y
+ clkload656/Y
+ clkload657/X
+ clkload658/Y
+ clkload659/X
+ clkload66/X
+ clkload660/X
+ clkload661/Y
+ clkload662/Y
+ clkload663/Y
+ clkload664/X
+ clkload665/X
+ clkload666/X
+ clkload667/Y
+ clkload668/X
+ clkload669/X
+ clkload67/Y
+ clkload670/X
+ clkload671/Y
+ clkload672/Y
+ clkload673/Y
+ clkload674/X
+ clkload675/X
+ clkload676/Y
+ clkload677/Y
+ clkload678/Y
+ clkload679/X
+ clkload68/X
+ clkload680/X
+ clkload681/Y
+ clkload682/Y
+ clkload683/X
+ clkload684/Y
+ clkload685/Y
+ clkload686/Y
+ clkload687/Y
+ clkload688/Y
+ clkload689/Y
+ clkload69/Y
+ clkload690/Y
+ clkload691/Y
+ clkload692/X
+ clkload693/Y
+ clkload694/Y
+ clkload695/X
+ clkload696/Y
+ clkload697/X
+ clkload698/Y
+ clkload699/X
+ clkload7/Y
+ clkload70/Y
+ clkload700/X
+ clkload701/Y
+ clkload702/X
+ clkload703/X
+ clkload704/X
+ clkload705/Y
+ clkload706/Y
+ clkload707/X
+ clkload708/Y
+ clkload709/Y
+ clkload71/Y
+ clkload710/Y
+ clkload711/Y
+ clkload712/Y
+ clkload713/Y
+ clkload714/Y
+ clkload715/Y
+ clkload716/Y
+ clkload717/Y
+ clkload718/X
+ clkload719/Y
+ clkload72/X
+ clkload720/Y
+ clkload721/Y
+ clkload722/X
+ clkload723/X
+ clkload724/X
+ clkload725/Y
+ clkload726/Y
+ clkload727/Y
+ clkload728/X
+ clkload729/X
+ clkload73/X
+ clkload730/X
+ clkload731/X
+ clkload732/X
+ clkload733/X
+ clkload734/X
+ clkload735/X
+ clkload736/X
+ clkload737/X
+ clkload738/Y
+ clkload739/X
+ clkload74/Y
+ clkload740/Y
+ clkload741/X
+ clkload742/Y
+ clkload743/Y
+ clkload744/Y
+ clkload745/Y
+ clkload746/Y
+ clkload747/Y
+ clkload748/X
+ clkload749/X
+ clkload75/X
+ clkload750/X
+ clkload751/Y
+ clkload752/Y
+ clkload753/X
+ clkload754/Y
+ clkload755/X
+ clkload756/X
+ clkload757/Y
+ clkload758/Y
+ clkload759/X
+ clkload76/Y
+ clkload760/Y
+ clkload761/Y
+ clkload762/Y
+ clkload763/Y
+ clkload764/Y
+ clkload765/Y
+ clkload766/X
+ clkload767/Y
+ clkload768/X
+ clkload769/Y
+ clkload77/Y
+ clkload770/X
+ clkload771/X
+ clkload78/Y
+ clkload79/Y
+ clkload8/Y
+ clkload80/Y
+ clkload81/Y
+ clkload82/X
+ clkload83/Y
+ clkload84/X
+ clkload85/X
+ clkload86/X
+ clkload87/X
+ clkload88/X
+ clkload89/Y
+ clkload9/Y
+ clkload90/Y
+ clkload91/Y
+ clkload92/X
+ clkload93/X
+ clkload94/X
+ clkload95/Y
+ clkload96/Y
+ clkload97/X
+ clkload98/Y
+ clkload99/Y
+ fault_v_asic_top/HI
+ fault_v_asic_top_1000/HI
+ fault_v_asic_top_1001/HI
+ fault_v_asic_top_1002/HI
+ fault_v_asic_top_1003/HI
+ fault_v_asic_top_1004/HI
+ fault_v_asic_top_1005/HI
+ fault_v_asic_top_1006/HI
+ fault_v_asic_top_1007/HI
+ fault_v_asic_top_1008/HI
+ fault_v_asic_top_1009/HI
+ fault_v_asic_top_1010/HI
+ fault_v_asic_top_1011/HI
+ fault_v_asic_top_988/HI
+ fault_v_asic_top_989/HI
+ fault_v_asic_top_990/HI
+ fault_v_asic_top_991/HI
+ fault_v_asic_top_992/HI
+ fault_v_asic_top_993/HI
+ fault_v_asic_top_994/HI
+ fault_v_asic_top_995/HI
+ fault_v_asic_top_996/HI
+ fault_v_asic_top_997/HI
+ fault_v_asic_top_998/HI
+ fault_v_asic_top_999/HI
+ u_soc.u_imem.banks\[0\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[0\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[0\].u_sram_1012/HI
+ u_soc.u_imem.banks\[0\].u_sram_1013/HI
+ u_soc.u_imem.banks\[0\].u_sram_1014/HI
+ u_soc.u_imem.banks\[0\].u_sram_1015/HI
+ u_soc.u_imem.banks\[0\].u_sram_1016/HI
+ u_soc.u_imem.banks\[0\].u_sram_1017/HI
+ u_soc.u_imem.banks\[0\].u_sram_1018/HI
+ u_soc.u_imem.banks\[0\].u_sram_1019/HI
+ u_soc.u_imem.banks\[0\].u_sram_1020/HI
+ u_soc.u_imem.banks\[0\].u_sram_1084/LO
+ u_soc.u_imem.banks\[1\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[1\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[1\].u_sram_1021/HI
+ u_soc.u_imem.banks\[1\].u_sram_1022/HI
+ u_soc.u_imem.banks\[1\].u_sram_1023/HI
+ u_soc.u_imem.banks\[1\].u_sram_1024/HI
+ u_soc.u_imem.banks\[1\].u_sram_1025/HI
+ u_soc.u_imem.banks\[1\].u_sram_1026/HI
+ u_soc.u_imem.banks\[1\].u_sram_1027/HI
+ u_soc.u_imem.banks\[1\].u_sram_1028/HI
+ u_soc.u_imem.banks\[1\].u_sram_1029/HI
+ u_soc.u_imem.banks\[1\].u_sram_1085/LO
+ u_soc.u_imem.banks\[2\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[2\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[2\].u_sram_1030/HI
+ u_soc.u_imem.banks\[2\].u_sram_1031/HI
+ u_soc.u_imem.banks\[2\].u_sram_1032/HI
+ u_soc.u_imem.banks\[2\].u_sram_1033/HI
+ u_soc.u_imem.banks\[2\].u_sram_1034/HI
+ u_soc.u_imem.banks\[2\].u_sram_1035/HI
+ u_soc.u_imem.banks\[2\].u_sram_1036/HI
+ u_soc.u_imem.banks\[2\].u_sram_1037/HI
+ u_soc.u_imem.banks\[2\].u_sram_1038/HI
+ u_soc.u_imem.banks\[2\].u_sram_1086/LO
+ u_soc.u_imem.banks\[3\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[3\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[3\].u_sram_1039/HI
+ u_soc.u_imem.banks\[3\].u_sram_1040/HI
+ u_soc.u_imem.banks\[3\].u_sram_1041/HI
+ u_soc.u_imem.banks\[3\].u_sram_1042/HI
+ u_soc.u_imem.banks\[3\].u_sram_1043/HI
+ u_soc.u_imem.banks\[3\].u_sram_1044/HI
+ u_soc.u_imem.banks\[3\].u_sram_1045/HI
+ u_soc.u_imem.banks\[3\].u_sram_1046/HI
+ u_soc.u_imem.banks\[3\].u_sram_1047/HI
+ u_soc.u_imem.banks\[3\].u_sram_1087/LO
+ u_soc.u_imem.banks\[4\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[4\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[4\].u_sram_1048/HI
+ u_soc.u_imem.banks\[4\].u_sram_1049/HI
+ u_soc.u_imem.banks\[4\].u_sram_1050/HI
+ u_soc.u_imem.banks\[4\].u_sram_1051/HI
+ u_soc.u_imem.banks\[4\].u_sram_1052/HI
+ u_soc.u_imem.banks\[4\].u_sram_1053/HI
+ u_soc.u_imem.banks\[4\].u_sram_1054/HI
+ u_soc.u_imem.banks\[4\].u_sram_1055/HI
+ u_soc.u_imem.banks\[4\].u_sram_1056/HI
+ u_soc.u_imem.banks\[4\].u_sram_1088/LO
+ u_soc.u_imem.banks\[5\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[5\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[5\].u_sram_1057/HI
+ u_soc.u_imem.banks\[5\].u_sram_1058/HI
+ u_soc.u_imem.banks\[5\].u_sram_1059/HI
+ u_soc.u_imem.banks\[5\].u_sram_1060/HI
+ u_soc.u_imem.banks\[5\].u_sram_1061/HI
+ u_soc.u_imem.banks\[5\].u_sram_1062/HI
+ u_soc.u_imem.banks\[5\].u_sram_1063/HI
+ u_soc.u_imem.banks\[5\].u_sram_1064/HI
+ u_soc.u_imem.banks\[5\].u_sram_1065/HI
+ u_soc.u_imem.banks\[5\].u_sram_1089/LO
+ u_soc.u_imem.banks\[6\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[6\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[6\].u_sram_1066/HI
+ u_soc.u_imem.banks\[6\].u_sram_1067/HI
+ u_soc.u_imem.banks\[6\].u_sram_1068/HI
+ u_soc.u_imem.banks\[6\].u_sram_1069/HI
+ u_soc.u_imem.banks\[6\].u_sram_1070/HI
+ u_soc.u_imem.banks\[6\].u_sram_1071/HI
+ u_soc.u_imem.banks\[6\].u_sram_1072/HI
+ u_soc.u_imem.banks\[6\].u_sram_1073/HI
+ u_soc.u_imem.banks\[6\].u_sram_1074/HI
+ u_soc.u_imem.banks\[6\].u_sram_1090/LO
+ u_soc.u_imem.banks\[7\].u_sram/dout1[0]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[10]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[11]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[12]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[13]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[14]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[15]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[16]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[17]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[18]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[19]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[1]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[20]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[21]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[22]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[23]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[24]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[25]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[26]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[27]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[28]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[29]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[2]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[30]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[31]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[3]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[4]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[5]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[6]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[7]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[8]
+ u_soc.u_imem.banks\[7\].u_sram/dout1[9]
+ u_soc.u_imem.banks\[7\].u_sram_1075/HI
+ u_soc.u_imem.banks\[7\].u_sram_1076/HI
+ u_soc.u_imem.banks\[7\].u_sram_1077/HI
+ u_soc.u_imem.banks\[7\].u_sram_1078/HI
+ u_soc.u_imem.banks\[7\].u_sram_1079/HI
+ u_soc.u_imem.banks\[7\].u_sram_1080/HI
+ u_soc.u_imem.banks\[7\].u_sram_1081/HI
+ u_soc.u_imem.banks\[7\].u_sram_1082/HI
+ u_soc.u_imem.banks\[7\].u_sram_1083/HI
+ u_soc.u_imem.banks\[7\].u_sram_1091/LO
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 0
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
+Warning: There is 1 input port missing set_input_delay.
+  reset_n

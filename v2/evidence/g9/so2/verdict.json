@@ -1,0 +1,316 @@
+{
+  "impl": "p860x590k5r",
+  "tag": "so2",
+  "verdict": "PASS",
+  "checks": {
+    "runs/so2/final/metrics.json": {
+      "value": "31692e54a7da5d2ccf32c090b03ea0da964afd0076200cfd50262c0c144e2e0a",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "post:klayout__drc_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna_metric_keys": {
+      "value": [
+        "route__antenna_violation__count",
+        "antenna__violating__nets"
+      ],
+      "rule": "at least one antenna count is present",
+      "pass": true
+    },
+    "post:route__antenna_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna__violating__nets": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so2_sta/final/metrics.json": {
+      "value": "5490e6b9bfa623b4b617c9b1cef2f9ce5e6357116be3582dc4a92b568a237ff0",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws": {
+      "value": 8.398647348637462,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:max_tt_025C_1v80": {
+      "value": 8.398647348637462,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:min_tt_025C_1v80": {
+      "value": 9.112636236858984,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:nom_tt_025C_1v80": {
+      "value": 8.688616294588362,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws": {
+      "value": 0.1367588303533651,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:max_tt_025C_1v80": {
+      "value": 0.1367588303533651,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:min_tt_025C_1v80": {
+      "value": 0.15659585182918687,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:nom_tt_025C_1v80": {
+      "value": 0.14619172952657092,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "runs/so2_lvs/final/metrics.json": {
+      "value": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:design__lvs_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so2_lvs_bad/final/metrics.json": {
+      "value": "4a39b002ed89dc44fdf21be0e9e269caa04b932620976ab3e728f639baa35d6a",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:design__lvs_error__count": {
+      "value": 43,
+      "rule": "> 0",
+      "pass": true
+    },
+    "runs/so2_ir/final/metrics.json": {
+      "value": "aa550db5e37510aa9e2a95a0fcb5f53e8dd6f3a50cca04ddd49fa01913f00cc0",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "ir:ir__drop__worst": {
+      "value": 0.000585,
+      "rule": "is a reported finite number",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json": {
+      "value": "1b765c447be917c4a05319edf4d9ee7a41723b7b689b4415bff85f4d1c73c262",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json": {
+      "value": "3cb7b60432670d1d84edb0e8721002b6a540b0964bbb37591c8fd2baa1ec36e3",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "fef2dd30ed8692c7da4a56c19a775240ec41150430626fb22d3f2ff59f9d5cd3",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "fdd87f2df056a13119d67c5050d8980a8c127f5223684a51f81df00a8af6ece2",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": 155,
+      "rule": "> 50",
+      "pass": true
+    },
+    "chain:post": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sdc": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:ir": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:view": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_bad": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:fill": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    }
+  },
+  "file_sha256": {
+    "runs/so2/final/metrics.json": "31692e54a7da5d2ccf32c090b03ea0da964afd0076200cfd50262c0c144e2e0a",
+    "runs/so2_sta/final/metrics.json": "5490e6b9bfa623b4b617c9b1cef2f9ce5e6357116be3582dc4a92b568a237ff0",
+    "runs/so2_lvs/final/metrics.json": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+    "runs/so2_lvs_bad/final/metrics.json": "4a39b002ed89dc44fdf21be0e9e269caa04b932620976ab3e728f639baa35d6a",
+    "runs/so2_ir/final/metrics.json": "aa550db5e37510aa9e2a95a0fcb5f53e8dd6f3a50cca04ddd49fa01913f00cc0",
+    "fill/reports/sliding_density.json": "1b765c447be917c4a05319edf4d9ee7a41723b7b689b4415bff85f4d1c73c262",
+    "fill/reports/dummy_grid.json": "3cb7b60432670d1d84edb0e8721002b6a540b0964bbb37591c8fd2baa1ec36e3",
+    "fill/reports/fom_geometry.json": "fef2dd30ed8692c7da4a56c19a775240ec41150430626fb22d3f2ff59f9d5cd3",
+    "fill/reports/fill_beol.rdb": "fdd87f2df056a13119d67c5050d8980a8c127f5223684a51f81df00a8af6ece2"
+  }
+}

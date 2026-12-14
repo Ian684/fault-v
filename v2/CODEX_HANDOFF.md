@@ -71,6 +71,9 @@ Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at
   If it was interrupted, rerun it (inputs are frozen copies; delete nothing, failed runs stay).
   After a clean round: fill on it with `FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m`.
 
+**2026-12-14: T1-T3 DONE. so2 SIGNOFF_VERDICT PASS** (evidence/g9/so2, ADR-0031, G09_REPORT; E42 PASS, E43 PARTIAL).
+Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 average EM, E44 trials, E45 power/sweep).
+
 ### T3 Final G9 signoff so2
 - On the clean ECO result: `prepare_post.py` (not --dry) -> `run_flow.sh` post -> `run_signoff.sh` (see
   `v2/asic/h2/signoff/g9_k5r_so1.sh` for the exact sequence). Verdict must be `SIGNOFF_VERDICT PASS` (`signoff/<tag>/verdict.json`).
