@@ -52,16 +52,21 @@ inherited = 0
 base = I
 variant = I / 'inputs/variant.txt'
 entry_pattern = r'([0-9a-fA-F]{64}) [ *](.+)'
-# Older variant launchers copied the base list verbatim and appended two local entries.
+# Variant launchers copied the base list verbatim and appended local entries (two for config_route/state_route; k5r
+# also re-recorded its own config_floorplan.json with the keep-outs). The copied prefix is verified in the base
+# implementation, the appended entries here, so both floorplans are checked and recorded.
 if variant.is_file() and len(entries) > 2:
     origin = re.match(r'base=([a-zA-Z0-9_-]+) overrides=', variant.read_text())
-    local = [re.fullmatch(entry_pattern, line) for line in entries[-2:]]
-    if origin and all(local) and [match[2] for match in local] == ['config_route.json', 'state_route.json']:
+    if origin:
         candidate = I.parent / origin[1]
         original = candidate / 'inputs/identity.sha256'
-        if original.is_file() and original.read_text().splitlines() == entries[:-2]:
-            inherited, base = len(entries) - 2, candidate
+        prefix = original.read_text().splitlines() if original.is_file() else []
+        local = [re.fullmatch(entry_pattern, line) for line in entries[len(prefix):]]
+        if prefix and entries[:len(prefix)] == prefix and local and all(local) \
+                and {m[2] for m in local} >= {'config_route.json', 'state_route.json'}:
+            inherited, base = len(prefix), candidate
 
+resolved = []
 for index, line in enumerate(entries):
     match = re.fullmatch(entry_pattern, line)
     if not match:
@@ -70,7 +75,16 @@ for index, line in enumerate(entries):
     path = host(name)
     if not path.is_absolute():
         path = (base if index < inherited else I) / path
+    resolved.append((index, expected, name, path))
+# A later entry for the same file supersedes an earlier one (k5 re-recorded config_floorplan.json after its keep-outs
+# were added; line 1 still holds the earlier floorplan). Only the last entry is verified; superseded ones are recorded.
+last = {file_key(path): index for index, _, _, path in resolved}
+superseded = []
+for index, expected, name, path in resolved:
     key = file_key(path)
+    if last[key] != index:
+        superseded.append({'line': index + 1, 'file': key, 'sha256': expected.lower()})
+        continue
     actual = files[key] if key in files else sha(path)
     if actual != expected.lower():
         raise SystemExit(f'{identity_path}: SHA-256 mismatch for {name}: expected {expected}, got {actual}')
@@ -93,6 +107,6 @@ pdk = re.search(r'versions/([0-9a-f]{40})', json.dumps(cfg))
 rec = {'impl': impl, 'image': IMAGE, 'pdk': 'sky130A', 'pdk_version': pdk[1] if pdk else None,
        'clock_period_ns': cfg.get('CLOCK_PERIOD'), 'design': cfg.get('DESIGN_NAME'),
        'macros': {k: len(v.get('instances', {})) for k, v in cfg.get('MACROS', {}).items()},
-       'files': dict(sorted(files.items()))}
+       'identity_superseded_entries': superseded, 'files': dict(sorted(files.items()))}
 args.out.write_text(json.dumps(rec, indent=1) + '\n')
 print('IDENTITY', impl, len(files), 'files', 'clock', rec['clock_period_ns'], 'ns', 'macros', rec['macros'])
