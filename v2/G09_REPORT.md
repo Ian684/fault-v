@@ -10,7 +10,7 @@
 |---|---|---|
 | E41 | NOT_RUN | 與 H1 同容量、工具/PDK/macro/SDC/netlist 身分、25 MHz 基線：雜湊已備齊（§3），比對紀錄還沒寫 |
 | E42 | **PASS** | 25 MHz TT 3-RC STA 乾淨、例外合法、DRC/LVS/antenna 乾淨（so2） |
-| E43 | PARTIAL | density/fill/connectivity/static IR/負控制都過；**平均 EM 還沒跑** |
+| E43 | **PASS** | density/fill/connectivity/static IR/負控制都過；平均 EM 最差只到上限的 20%（2026-12-17，§2） |
 | E44 | NOT_RUN | ≥3 次 placement/floorplan 試驗 |
 | E45 | NOT_RUN | 功耗 activity 映射、logic/SRAM 拆分、40/50 MHz 掃描 |
 
@@ -31,6 +31,9 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 - KLayout DRC 0；antenna 0；LVS 0 錯誤，負控制 43 錯誤（依規定必須失敗）；static IR 最差 0.585 mV。
 - Sliding density（700 µm 視窗、70 µm 步距）：FOM、POLY、LI、MET1–MET5 全部 0 個失敗視窗，門檻沒有改。
 - FOM geometry 24/24 tile、dummy grid 篩選通過；BEOL fill DRC 0 項 / 155 類。
+- 平均 EM（2026-12-17，`asic/h2/signoff/em/`）：psm 算出 VPWR/VGND 每段電流，用 tech LEF 的 DCCURRENTDENSITY AVERAGE 檢查，
+  而且假設每層都是最窄的電源線、每個 via 只有 1 個 cut（最壞情況）。最緊的是 met1→met2 via：0.058 mA / 0.29 mA = 20%；
+  met4 0.35 mA / 20.4 mA = 1.7%；via4 0.32 mA / 2.49 mA = 12.9%。檢查程式的負對照（超過上限）會判失敗。
 - 功耗（STA 預設 activity，只供參考，E45 才是正式量）：總計 41.1 mW。
 
 ## 3. 身分與雜湊（sha256）
@@ -58,6 +61,6 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 ## 5. 限制
 
 - 只用 TT corner 函式庫；多 PVT corner 是 PRESILICON P3。
-- 平均 EM 沒有跑（E43 因此是 PARTIAL）。
+- EM 和 IR 用的是 STA 預設的切換率；E45 做真實 activity 映射後，若功耗變高要重跑。
 - SRAM 用廠商特性化 liberty；完整 macro 的 ngspice 在這台機器上跑不完（PRESILICON §1b）。
 - 這是簽核流程結果，不是矽晶；任何速度或功耗數字都不能當成量測值。

@@ -14,3 +14,9 @@ docker run --rm --name "fv2h2-em-$tag" --user "$(id -u):$(id -g)" --memory=8000m
   ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302 \
   openroad -exit -no_splash /em/em_h2.tcl > "$S/em/em.log" 2>&1
 tail -3 "$S/em/em.log"
+# Screen: power-grid geometry from the same odb, then the conservative check against the tech LEF limits.
+docker run --rm --user "$(id -u):$(id -g)" -v "$R:/work" -v "$H:/em:ro" \
+  ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302 \
+  openroad -exit -no_splash -python /em/pdn_geometry.py "$WD/$odb" 2>&1 | grep -E '^(MINW|VIA) ' > "$S/em/pdn_geometry.txt"
+tlef=$(ls "$R"/pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef)
+python3 "$H/check_em_h2.py" "$tlef" "$S/em/pdn_geometry.txt" "$S/em/em_screen.json" "$S/em/em-VPWR.rpt" "$S/em/em-VGND.rpt"

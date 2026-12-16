@@ -1,0 +1,22 @@
+MINW ('VGND', 'met1') 0.48
+MINW ('VGND', 'met2') 0.37
+MINW ('VGND', 'met3') 0.33
+MINW ('VGND', 'met4') 3.0
+MINW ('VGND', 'met5') 3.0
+MINW ('VPWR', 'met1') 0.48
+MINW ('VPWR', 'met2') 0.37
+MINW ('VPWR', 'met3') 0.33
+MINW ('VPWR', 'met4') 3.0
+MINW ('VPWR', 'met5') 3.0
+VIA ('VGND', 'met1', 'met2', 9) 4211
+VIA ('VGND', 'met2', 'met3', 7) 4211
+VIA ('VGND', 'met3', 'met4', 7) 4211
+VIA ('VGND', 'met4', 'met5', 1) 265
+VIA ('VGND', 'met4', 'met5', 3) 80
+VIA ('VGND', 'met4', 'met5', 9) 4
+VIA ('VPWR', 'met1', 'met2', 9) 4212
+VIA ('VPWR', 'met2', 'met3', 7) 4212
+VIA ('VPWR', 'met3', 'met4', 7) 4212
+VIA ('VPWR', 'met4', 'met5', 1) 259
+VIA ('VPWR', 'met4', 'met5', 3) 80
+VIA ('VPWR', 'met4', 'met5', 9) 4
