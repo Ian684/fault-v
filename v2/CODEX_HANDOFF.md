@@ -89,5 +89,5 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (`v2/docs/reviews/CODEX_R1_TRIAGE.md`) with directed tests.
 
 ### T5 Remaining acceptance rows
-- E49 PARTIAL (needs ASIC area: becomes possible after G9 signoff), R06/R07/R08 NOT_RUN, E52/E53 and competition docs wait for the owner.
-- Reminders: 金矽獎 registration 2027-01-11 (owner).
+- E49 PARTIAL (needs ASIC area: becomes possible after G9 signoff), R06/R07/R08 NOT_RUN.
+- Competition tasks (E52/E53, forms, deadlines) are out of scope for this handoff (owner, 2026-12-17).
