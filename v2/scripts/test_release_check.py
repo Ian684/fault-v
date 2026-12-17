@@ -77,6 +77,32 @@ class ReleaseCheck(unittest.TestCase):
         self.file.write_bytes(b"ABC")
         self.assertEqual(self.cli("audit", code=1).count("sha256 mismatch"), 3)
 
+    def test_historic_data_and_git_versions(self):
+        # historic rows warn and never count; data/ resolves to <root>/../../data; path@commit reads git objects
+        data = self.root.parent.parent / "data"
+        if data.exists():
+            self.skipTest("a data folder already exists next to the temp root")
+        (data / "x").mkdir(parents=True)
+        self.addCleanup(lambda: __import__("shutil").rmtree(data))
+        (data / "x/f").write_bytes(b"abc")
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "core.autocrlf=false", "add", "sub"], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"], cwd=self.root, check=True)
+        head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=self.root, capture_output=True, text=True).stdout.strip()
+        self.file.write_bytes(b"changed")
+        bad = hashlib.sha256(b"zzz").hexdigest()
+        self.fixture(f"| EV-A | data | `data/x/f` | `{SHA}` |\n"
+                     f"| EV-A | old | `sub/a b@{head}` | `{SHA}` |\n"
+                     f"| EV-B | old | `sub/a b` | `{bad}` [historic: unverifiable] |\n")
+        out = self.cli("audit")
+        self.assertIn("WARN", out)
+        self.assertIn("2 file checks, 2 exact matches", out)
+        self.fixture_index(f"| EV-A | old | `sub/a b@{head}` | `{bad}` |\n| EV-B | x | `data/x/f` | `{bad}` |\n")
+        self.assertEqual(self.cli("audit", code=1).count("sha256 mismatch"), 2)
+
+    def fixture_index(self, index):
+        (self.root / "evidence/INDEX.md").write_text(index, encoding="utf-8")
+
     def test_reports_all_gaps(self):
         self.fixture(f"| EV-A | SIM | missing | {SHA} |\n## EV-B2\n"
                      f"| EV-A | SIM | sub/a b | bad |\n{SHA} *../outside\n"

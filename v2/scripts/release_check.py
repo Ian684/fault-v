@@ -57,7 +57,54 @@ def build(root, inputs, manifest):
     return []
 
 
+def git_version(root, name):
+    """`path@commit`: the bytes that commit checks out here (git's eol/attribute filters applied)."""
+    import subprocess
+    rel, commit = name.rsplit("@", 1)
+    if not re.fullmatch(r"[0-9a-f]{7,40}", commit):
+        raise ValueError(f"invalid commit in {name}")
+    local(root, rel)  # same path rules as a working-tree file
+    top = subprocess.run(["git", "-C", str(root), "rev-parse", "--show-prefix"], capture_output=True, text=True, check=True).stdout.strip()
+    out = []
+    for mode in ("--filters", "blob"):   # checked-out bytes (eol filters), then the bytes git stores
+        args = ["cat-file", "--filters", f"{commit}:{top}{rel}"] if mode == "--filters" else ["cat-file", "blob", f"{commit}:{top}{rel}"]
+        r = subprocess.run(["git", "-C", str(root)] + args, capture_output=True)
+        if r.returncode:
+            raise ValueError(f"not in git: {name}")
+        out.append(hashlib.sha256(r.stdout).hexdigest())
+    return out
+
+
+HISTORIC = "[historic: unverifiable]"
+DATA_PREFIXES = ("data/", "../data/")
+
+
+def data_file(root, name):
+    """Datasets live outside the repository, in <repo>/../data (never in the release archive)."""
+    rel = name.split("data/", 1)[1]
+    base = (root.parent.parent / "data").resolve()
+    path = (base / rel).resolve()
+    if not path.is_relative_to(base):
+        raise ValueError(f"outside data root: {name}")
+    return path
+
+
 def check_file(root, name, expected, size=None):
+    if name.startswith(DATA_PREFIXES):
+        try:
+            path = data_file(root, name)
+            if not path.is_file():
+                return f"missing data file: {name}"
+            actual = digest(path)
+        except (OSError, ValueError) as exc:
+            return str(exc)
+        return None if actual == expected.lower() else f"{name}: sha256 mismatch: expected {expected}, got {actual}"
+    if "@" in name:
+        try:
+            actual = git_version(root, name)
+        except (OSError, ValueError, Exception) as exc:
+            return str(exc)
+        return None if expected.lower() in actual else f"{name}: sha256 mismatch: expected {expected}, got {' / '.join(actual)}"
     try:
         path = local(root, name)
         if not path.is_file():
@@ -144,6 +191,10 @@ def audit_index(root, errors):
         match = DEFINITION.match(line)
         if match:
             ids.add(match[1] or match[2])
+        if HISTORIC in line:
+            # Kept for the record, explicitly not a release receipt; reported, never counted as a match.
+            print(f"WARN {where} historic, not verifiable: {line[:160]}")
+            continue
         short = re.findall(r"[a-fA-F0-9]{8,63}…", line)
         if short:
             errors.append(f"{where} incomplete digest(s): {', '.join(short)}")

@@ -151,14 +151,21 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 
 | ID | Class | Artifacts |
 |---|---|---|
-| EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha 1cf6acfbf9d06f79083574ec47efb051ce1d25e4c7135bccea2a1be952726b51): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal results: EV-G3-RVFI. |
+| EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha in the next row): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal results: EV-G3-RVFI. |
+| EV-G3-RVFI-EQUIV | source of the equivalence check | `rtl/v1_zmmul_p/fault_v_cpu.sv` | `1cf6acfbf9d06f79083574ec47efb051ce1d25e4c7135bccea2a1be952726b51` |
 | EV-G3-RVFI | FORMAL_BOUNDED (BMC depth 24-32, abc bmc3) | `evidence/g3/rvfi/` — riscv-formal c992aa61: 42 PASS, MUL x4 inconclusive (timeout; see EV-G4-CPU SIM), reach 21/21, mutants `mutants/`, `meta.json`, `SHA256SUMS` |
 
 ## E04 full-text pass 2 (2026-12-06)
 
 | ID | Class | Artifacts |
 |---|---|---|
-| EV-G0-LIT2 | LITERATURE (full text) | `docs/research/RELATED_WORK.md` §"E04 full-text pass 2", `docs/research/novelty_matrix.csv` P17–P26. PDFs outside git: `E:\Codex\Fault_V2_Diamond\data\papers\` with SHA256SUMS (psb 81843b449d16b3ace6d33205a2623dc71f2fabb919dd844523b1532121093610, giraldo 09394963609195f882cacd4bd0665926f71eebad390940dc8fb5581f43431e46, ultratrail 663341c5e5f07b22758f40b86783f7d2baa5358644faf461e5863499cbf51085, vocell affe66b516321274fb44ad83759a7807ac8c37ac56522a5686a40e05e565d439, fagin e51706555bbc3592c5aab763e21ef68d7d8d8838a8e8c31fc97a67e58238eb52, wand 8ca7bb3d85f4f142f1e5912b1bedbb61917ceef269a49f21b9cb6de578f8cceb). |
+| EV-G0-LIT2 | LITERATURE (full text) | `docs/research/RELATED_WORK.md` §"E04 full-text pass 2", `docs/research/novelty_matrix.csv` P17–P26. PDFs outside git: `E:\Codex\Fault_V2_Diamond\data\papers\` with SHA256SUMS (rows below). |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/wand_cikm2003.pdf` | `8ca7bb3d85f4f142f1e5912b1bedbb61917ceef269a49f21b9cb6de578f8cceb` |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/fagin_ta_pods2001.pdf` | `e51706555bbc3592c5aab763e21ef68d7d8d8838a8e8c31fc97a67e58238eb52` |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/vocell_jssc2020.pdf` | `affe66b516321274fb44ad83759a7807ac8c37ac56522a5686a40e05e565d439` |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/ultratrail_tcad2020.pdf` | `663341c5e5f07b22758f40b86783f7d2baa5358644faf461e5863499cbf51085` |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/giraldo_tvlsi2021.pdf` | `09394963609195f882cacd4bd0665926f71eebad390940dc8fb5581f43431e46` |
+| EV-G0-LIT2 | literature PDF (outside git) | `data/papers/psb_fpga_2026.pdf` | `81843b449d16b3ace6d33205a2623dc71f2fabb919dd844523b1532121093610` |
 
 ## G10 exactness gate (2026-12-10)
 
@@ -168,7 +175,7 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 
 ## EV-V2-TARGET — 2.0 board target manifest (ADR-0029, APPROVED 2026-12-10)
 
-- `v2/contracts/fv2-pynq-k4_75.target.json` (status APPROVED), hardware commit f7272017, K4_75 bit `c7637854ee5887e1a43d6dafcbabd6dcff1b5d9d77621628370f24f5c45949bf` / hwh `c3b4206e5c43b5faf366aae66001de7398297c6b532d413b645aa9bd959d3024`.
+- `v2/contracts/fv2-pynq-k4_75.target.json` (status APPROVED), hardware commit f7272017, K4_75 bit / hwh (sha256 in the contract file, fields `sha256`; files not in git).
 - `python v2/scripts/make_target_manifest.py verify` → OK (52 files, bit/HWH, recovery image). Four tamper cases
   (bit hash, a bound spec, the recovery HWH, a dropped source) each FAIL.
 
@@ -184,7 +191,7 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 - `evidence/runs/g10_frozen_20261210T085408Z_e2cd0de` (local, gitignored): 1,992 records, OK 1,356 (all exact),
   REJECTED_CAPACITY 330, NOT_APPLICABLE 306, ERROR 0; 8 named reruns (ADR-0028 §8, `rerun_20261212.txt`).
 - Tracked copy: `evidence/g10/` (summary.json sha256 3b9d85b73fa36cbfef7233ad913895a52d0e90baf0ff808a28d7aae3afd32605, pairs_table.txt, meta.json, RESUMED.txt,
-  rerun list, per-record sha256 in records.sha256, SHA256SUMS). Analysis: `analyze.py` sha256 19b01477c2eb9f07da9100211207d2bd4276ab6fff09745be87f4a3ef4be381a (registered).
+  rerun list, per-record sha256 in records.sha256, SHA256SUMS). Analysis: `benchmarks/g10/analyze.py` (registered; sha256 in the row below).
 - Report: `G10_REPORT.md`.
 - Supplementary (2026-12-12): `evidence/g10/pareto/` (depth-12 hierarchical utilization from the G8 K1_50/K4_50 routed
   checkpoints, with checkpoint sha256), `evidence/g10/time_tables.json` (`benchmarks/g10/time_tables.py`),
@@ -219,3 +226,6 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G12-RELCHK | audit (E55 release checker on main, 15 issues) | `evidence/runs/e55_audit_20261217_main/audit.txt` | `ed4df439f1c4b3c1dd49faae9379c9a146d3b989a1a6087e6b6d613d3ccba658` |
 | EV-G0-DATA | data (outside git; CWRU, 36 files, the list in use since the extension; checked 2026-12-17) | `data/cwru/SHA256SUMS` | `8f2d154e1320d4d71168ac98a32f2efcf38d59d8a5ad38249396e3641f0bde7f` |
 | EV-E49-AREA | SYNTH (sky130 hd std-cell area) + SIM cycle ratios | `evidence/e49/equal_area.json` | `e8b621dd7cdccdd8d5d535464b3623f129e561a3973d54366a35f5fe84ccf8a5` |
+
+| EV-G0-EXHAUSTIVE-R | THEORETICAL+SIM (rerun 2026-12-17, replaces the unverifiable G0 digest) | `evidence/runs/e55_exhaustive_rerun_20261217/exhaustive_reduced_result.json` | `59837e008da3003dc21c6ef237ede952c364e72b21ef2a23669cf39b4eaed1b1` |
+| EV-G10-FROZEN | registered analysis script | `benchmarks/g10/analyze.py` | `19b01477c2eb9f07da9100211207d2bd4276ab6fff09745be87f4a3ef4be381a` |
