@@ -158,7 +158,8 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Design freeze: frozen tag, ECO procedure after freeze, re-sign rules.
 
 ### P6 power and reliability
-- SAIF from GLS -> per-workload dynamic/leakage power, logic/SRAM split; standby.
+- SAIF from GLS -> per-workload dynamic/leakage power, logic/SRAM split; standby. DONE for H2 so2 / C08 (E45, 2026-12-17:
+  42.2 mW active, 40.6 mW waiting, IR/EM rerun); repeat on H2T and for more workloads.
 - Static IR/EM (have); dynamic IR, SSN, crosstalk, thermal, aging: ⚠ research-grade estimates at most, stated so.
 - Peak power (worst-case activity window from GLS), power-up sequencing analysis, decoupling capacitance plan (decap
   cells already placed + board-level), test-mode (scan shift) power.

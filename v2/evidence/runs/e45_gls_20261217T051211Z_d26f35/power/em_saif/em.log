@@ -1,0 +1,55 @@
+Annotated 275773 pin activities.
+saif        275773
+unannotated   878
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             7.29e-03   4.24e-05   6.20e-08   7.34e-03  17.4%
+Combinational          4.16e-04   1.10e-03   2.87e-07   1.52e-03   3.6%
+Clock                  3.43e-03   4.75e-03   4.80e-07   8.18e-03  19.4%
+Macro                  2.49e-02   0.00e+00   3.19e-04   2.52e-02  59.7%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  3.60e-02   5.89e-03   3.19e-04   4.22e-02 100.0%
+                          85.3%      14.0%       0.8%
++ analyze_power_grid -net VPWR -enable_em
+[INFO PSM-0040] All shapes on net VPWR are connected.
+########## IR report #################
+Net              : VPWR
+Corner           : default
+Total power      : 4.22e-02 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.32e-05 V
+Worstcase IR drop: 6.12e-04 V
+Percentage drop  : 0.03 %
+######################################
+########## EM analysis ###############
+Net                : VPWR
+Corner             : default
+Maximum current    : 3.34e-04 A
+Average current    : 1.03e-06 A
+Number of resistors: 188251
+######################################
++ analyze_power_grid -net VGND -enable_em
+[INFO PSM-0040] All shapes on net VGND are connected.
+########## IR report #################
+Net              : VGND
+Corner           : default
+Total power      : 4.22e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 4.90e-04 V
+Average voltage  : 1.30e-05 V
+Average IR drop  : 1.30e-05 V
+Worstcase IR drop: 4.90e-04 V
+Percentage drop  : 0.03 %
+######################################
+########## EM analysis ###############
+Net                : VGND
+Corner             : default
+Maximum current    : 3.48e-04 A
+Average current    : 1.03e-06 A
+Number of resistors: 187955
+######################################
+EM_TCL_DONE

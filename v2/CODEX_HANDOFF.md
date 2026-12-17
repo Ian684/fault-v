@@ -146,3 +146,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (brief: same folder, task_e45.txt; worktree E:\Codex\Fault_V2_Diamond\wt-e45, branch codex/e45). If the scratchpad is
   gone: the brief is summarised in the "Partial rows" paragraph above. After it: check the gate-level output words equal the
   RTL C08 run, then `read_saif` into `asic/h2/signoff/power/power_sweep_h2.tcl` (scope tb_gls/dut) and fill E45.
+- **E45 PASS (2026-12-17 afternoon).** Codex GLS (codex/e45, cherry-picked) on the so2 netlist: C08 24/24 words equal the RTL
+  soc.log (checked by Claude). SAIF power at 25 MHz TT: 42.2 mW per active hop (SRAM 25.2, clock 8.2, seq 7.3, comb 1.5),
+  40.6 mW waiting, 35.3 uJ/hop; IR/EM rerun with the active SAIF still PASS (0.612 mV, 20.2%). SRAM liberty power is per
+  clock (same energy for all csb/web states), so SRAM power is activity-independent: noted as a limitation.
+  Scripts: `asic/h2/signoff/power/{power_saif_h2.tcl,run_power_saif_h2.sh}`, `em/run_em_h2.sh <impl> <tag> [saif]`.
+  Acceptance now E 51 PASS / 0 PARTIAL / 1 WAIVED / 4 NOT_RUN. Triage t2 #7 closed.

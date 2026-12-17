@@ -1,0 +1,83 @@
+{
+ "evidence_class": "ROUTED + SIM activity (tool estimate, not silicon)",
+ "layout": "so2 p860x590k5r",
+ "library": "TT 025C 1v80",
+ "clock_ns": 40,
+ "windows_us": {
+  "active": 837.52,
+  "idle": 40.0
+ },
+ "mW": {
+  "active_nom": {
+   "Sequential": 7.314695,
+   "Combinational": 1.517326,
+   "Clock": 8.171909,
+   "Macro": 25.17419,
+   "Total": 42.176249999999996,
+   "unannotated": 878
+  },
+  "active_min": {
+   "Sequential": 7.311495000000001,
+   "Combinational": 1.434933,
+   "Clock": 7.897619,
+   "Macro": 25.17419,
+   "Total": 41.81658,
+   "unannotated": 878
+  },
+  "active_max": {
+   "Sequential": 7.317858,
+   "Combinational": 1.585323,
+   "Clock": 8.439191000000001,
+   "Macro": 25.17419,
+   "Total": 42.51479,
+   "unannotated": 878
+  },
+  "idle_nom": {
+   "Sequential": 7.243297,
+   "Combinational": 0.00028631420000000004,
+   "Clock": 8.171909,
+   "Macro": 25.17419,
+   "Total": 40.589,
+   "unannotated": 878
+  },
+  "idle_min": {
+   "Sequential": 7.243393,
+   "Combinational": 0.00028631420000000004,
+   "Clock": 7.897619,
+   "Macro": 25.17419,
+   "Total": 40.31495,
+   "unannotated": 878
+  },
+  "idle_max": {
+   "Sequential": 7.243657,
+   "Combinational": 0.00028631420000000004,
+   "Clock": 8.439191000000001,
+   "Macro": 25.17419,
+   "Total": 40.856719999999996,
+   "unannotated": 878
+  }
+ },
+ "energy_per_hop_uJ_nom": 35.323,
+ "workload_delta_mW_nom": 1.587,
+ "sram_note": "OpenRAM TT liberty gives the same 13.8 pJ clk0/clk1 internal energy for selected, deselected, read and write; SRAM power (25.2 mW) is therefore per clock, independent of access activity",
+ "ir_em_with_active_saif": {
+  "ir_worst_mV_VPWR": 0.612,
+  "ir_worst_mV_VGND": 0.49,
+  "em_worst_ratio": 0.2024,
+  "em_screen": "PASS",
+  "default_activity_before": {
+   "ir_worst_mV": 0.586,
+   "em_worst_ratio": 0.2003
+  }
+ },
+ "commit": "0098bce2b1918f1f7fc4e09889c6e4800f033d39",
+ "commands": [
+  "bash v2/asic/h2/signoff/power/run_power_saif_h2.sh p860x590k5r so2 <run>",
+  "bash v2/asic/h2/signoff/em/run_em_h2.sh p860x590k5r so2 <run>/active.pins.saif.gz"
+ ],
+ "inputs": {
+  "active.pins.saif.gz": "f141894618de8b0cdca208356e2baa7dd19606289fb6497d7474cbb4a8975ba8",
+  "idle.pins.saif.gz": "4fa4be60185b158e6c24b7098c76ce66d8337a15f7105b4201a2617bbb7b084b"
+ },
+ "by": "Claude"
+}

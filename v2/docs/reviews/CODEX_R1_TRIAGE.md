@@ -52,7 +52,7 @@ hashing config_route.json, state_route.json and the routed ODB.
 Covered findings: t2 #1-5, 8, 9, 11, 14; t6 #1, 3, 4, 9.
 
 - t2 #6 (run_h2.sh stale state): FIXED (codex/r1-scripts).
-- t2 #7 (IR method narrower than H1's closure): CONFIRMED. PLANNED: port H1's VCD and SRAM-load IR plus the EM audit.
+- t2 #7 (IR method narrower than H1's closure): CONFIRMED. FIXED 2026-12-17: EM audit (E43), and IR/EM rerun with workload activity from the so2 gate-level SAIF (E45; SRAM load from the TT liberty, which is per clock).
 - t2 #10 (FV2_ASIC_ROOT mixing): FIXED (codex/r1-scripts).
 - t2 #12, t6 #2, t6 #6 (SDC walker shared endpoints, reset fork, alias loads): FIXED (codex/r1-scripts).
 - t2 #13 (repair scripts abort on already-clean fill): FIXED (codex/r1-scripts).

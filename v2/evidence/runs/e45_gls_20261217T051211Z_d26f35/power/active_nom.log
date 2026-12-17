@@ -1,0 +1,38 @@
+Annotated 275773 pin activities.
+PW_SAIF active_nom
+saif        275773
+unannotated   878
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           7.272253e-03 4.238039e-05 6.200781e-08 7.314695e-03  17.3%
+Combinational        4.155468e-04 1.101493e-03 2.867692e-07 1.517326e-03   3.6%
+Clock                3.425428e-03 4.746001e-03 4.802862e-07 8.171909e-03  19.4%
+Macro                2.485512e-02 0.000000e+00 3.190681e-04 2.517419e-02  59.7%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.596704e-02 5.889862e-03 3.193477e-04 4.217625e-02 100.0%
+                            85.3%        14.0%         0.8%
+PW_SRAM_COUNT 18
+     Internal    Switching      Leakage        Total
+        Power        Power        Power        Power (Watts)
+----------------------------------------------------
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[4].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[0].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[1].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[2].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[3].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[5].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[6].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_dmem.banks[7].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[0].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[1].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[2].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[3].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[4].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[5].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[6].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_imem.banks[7].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_scratch.banks[0].u_sram
+ 1.380840e-03 0.000000e+00 1.772600e-05 1.398566e-03 u_soc.u_scratch.banks[1].u_sram
+PW_DONE active_nom

@@ -230,3 +230,5 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G0-EXHAUSTIVE-R | THEORETICAL+SIM (rerun 2026-12-17, replaces the unverifiable G0 digest) | `evidence/runs/e55_exhaustive_rerun_20261217/exhaustive_reduced_result.json` | `59837e008da3003dc21c6ef237ede952c364e72b21ef2a23669cf39b4eaed1b1` |
 | EV-G10-FROZEN | registered analysis script | `benchmarks/g10/analyze.py` | `19b01477c2eb9f07da9100211207d2bd4276ab6fff09745be87f4a3ef4be381a` |
 | EV-G12-RC1 | release candidate 2.0.0-rc1 (local; archive outside git, sha256 in meta.json of the same run) | `evidence/runs/release_2.0.0-rc1_20261217/manifest.json` | `5e903bb72b044e15f2edc8d7e27cca28fcc9276527de436c1cacc9d6f4a05040` |
+| EV-G9-E45-SAIF | ROUTED + SIM activity (so2 GLS of C08, SAIF power, IR/EM rerun) | `evidence/runs/e45_gls_20261217T051211Z_d26f35/power/summary.json` | `b123d92136a1975e363ff6f660dc75c7999f1b449020e4da45244970d258781b` |
+| EV-G9-E45-SAIF | active-window SAIF mapped to pins | `evidence/runs/e45_gls_20261217T051211Z_d26f35/active.pins.saif.gz` | `f141894618de8b0cdca208356e2baa7dd19606289fb6497d7474cbb4a8975ba8` |

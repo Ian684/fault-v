@@ -12,7 +12,7 @@
 | E42 | **PASS** | 25 MHz TT 3-RC STA 乾淨、例外合法、DRC/LVS/antenna 乾淨（so2） |
 | E43 | **PASS** | density/fill/connectivity/static IR/負控制都過；平均 EM 最差只到上限的 20%（2026-12-17，§2） |
 | E44 | PASS | H1、H2 用同一方法（只縮 SRAM 間隔，同一映像，取全域繞線零溢出中最小的）各試 4 種：H1 溢出 6047/7637/1914/0，H2 15263/1456/595/0 |
-| E45 | PARTIAL | SRAM/邏輯拆分、activity 敏感度、40/50 MHz 掃描都做了；工作負載的 activity 映射還沒做（§2b） |
+| E45 | PASS | SRAM/邏輯拆分、activity 敏感度、40/50 MHz 掃描，加上 C08 工作負載的閘級模擬 activity（§2b） |
 
 G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 
@@ -50,7 +50,19 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 | 50 MHz | −1.31 / −0.89 / −2.11 ns（max TNS −252 ns） | **沒過** |
 
   關鍵路徑是半週期路徑，所以週期每少 1 ns，slack 只少約 0.5 ns。
-- 還缺：用實際工作負載的 gate-level 模擬產生 activity，再對到最終 netlist。所以 E45 是 PARTIAL。
+- **工作負載 activity（2026-12-17）**：Codex 在最終 so2 netlist 上做功能閘級模擬（xsim，沒有 SDF），跑 C08 語音兩個 hop，
+  24 個輸出字和 RTL 跑的 soc.log 完全一樣（我另外對過），時間固定差 20 個開機週期。SAIF 對到 275,773 個 pin，
+  沒對到的 878 個都是沒接線的 pin。`evidence/runs/e45_gls_20261217T051211Z_d26f35/`，腳本 `asic/h2/signoff/power/gls/`。
+
+| 25 MHz，TT | 總計 | SRAM | 時脈 | 暫存器 | 組合邏輯 |
+|---|---|---|---|---|---|
+| 一個 hop 運算中（837.5 µs），nom RC | 42.18 mW | 25.17 | 8.17 | 7.31 | 1.52 |
+| 等待輸入（40 µs），nom RC | 40.59 mW | 25.17 | 8.17 | 7.24 | 0 |
+| 運算中，RC min / max | 41.82 / 42.52 mW | | | | |
+
+  每個 hop 約 35.3 µJ。用運算中的 activity 重跑 IR/EM：IR 最差 0.612 mV（原 0.586），EM 最緊 20.2%（原 20.0%），通過。
+- 限制：SRAM 的 OpenRAM liberty 對選取/未選取、讀/寫給的時脈能量一樣，所以佔 60% 的 SRAM 功耗不隨工作量變；只量了開機後一個 hop；
+  零延遲模擬沒有 glitch；wrapper 沒有串流腳位，testbench 在 SIO 讀取時直接送感測資料；40 MHz 沒有重新模擬 activity。
 
 ## 3. 身分與雜湊（sha256）
 
@@ -79,6 +91,6 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 - G9 簽核只用 TT。多 corner 分析（PRESILICON P3，2026-12-17）：SS 100°C 1.60 V 在 25 MHz setup −2.00 ns，45 ns（22.2 MHz）+0.50 ns，
   但 slew/cap 違規上萬（電氣限制，降頻也不會消失）；FF −40°C 1.95 V hold 只剩 +0.0018 ns；SRAM 只有 TT liberty。多 corner 的修正放在要下線的 H2T 上做。
 - OpenROAD 內建 STA 在 TT RC max 另外看到 8 個 pin 超過 max cap ≤0.0009 pF（上限 0.13 pF），簽核用的 OpenSTA 3.1 判過；已記錄，下一次實體迭代一起修。
-- EM 和 IR 用的是 STA 預設的切換率；E45 做真實 activity 映射後，若功耗變高要重跑。
+- EM 和 IR 原本用 STA 預設切換率；E45 工作負載功耗高了約 4%，已用運算中的 SAIF 重跑，仍通過（§2b）。
 - SRAM 用廠商特性化 liberty；完整 macro 的 ngspice 在這台機器上跑不完（PRESILICON §1b）。
 - 這是簽核流程結果，不是矽晶；任何速度或功耗數字都不能當成量測值。

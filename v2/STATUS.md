@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-05
-- **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9: H2 sign-off so2 SIGNOFF_VERDICT PASS 2026-12-14 (ADR-0031, G09_REPORT; E41-E44 PASS, E45 PARTIAL: workload activity mapping pending). Next: E45 activity, E55 release documents (LICENSE needs the owner), H2T-1, G11.
+- **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9: H2 sign-off so2 SIGNOFF_VERDICT PASS 2026-12-14 (ADR-0031, G09_REPORT; E41-E45 PASS; E45 workload power 42.2 mW active / 40.6 mW idle at 25 MHz from gate-level SAIF). E55 PASS (local rc1). Next: H2T-1, PRESILICON P4-P7, E54/E56, G11.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,7 +10,7 @@
 
 | | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_SUPPORTED | NOT_RUN |
 |---|---|---|---|---|---|---|---|
-| E (56) | 50 | 1 | 1 (E07, human) | 0 | 0 | 0 | 4 |
+| E (56) | 51 | 0 | 1 (E07, human) | 0 | 0 | 0 | 4 |
 | R (8) | 2 | 0 | 0 | 0 | 0 | 4 | 2 |
 
 All PASS rows are self-assessed and await independent review.

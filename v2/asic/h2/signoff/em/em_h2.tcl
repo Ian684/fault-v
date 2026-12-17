@@ -1,11 +1,13 @@
 # G9 E43 average EM, standalone OpenROAD (the LibreLane IR step builds its corner env in Python, so it cannot be replayed
 # from _env.tcl alone). Same inputs as the so2 IRDropReport step: post odb (FillInsertion), TT 025C 1v80 standard-cell and
 # SRAM liberty, signoff SDC, nom SPEF, VPWR 1.8 V / VGND 0 V. psm checks every power-grid segment and via against the tech
-# LEF DCCURRENTDENSITY AVERAGE limits (sky130 nom tlef). Env: EM_ODB EM_LIBS EM_SDC EM_SPEF EM_OUT.
+# LEF DCCURRENTDENSITY AVERAGE limits (sky130 nom tlef). Env: EM_ODB EM_LIBS EM_SDC EM_SPEF EM_OUT, optional EM_SAIF
+# (E45 workload activity from the gate-level simulation; default activity when unset).
 read_db $::env(EM_ODB)
 foreach lib $::env(EM_LIBS) { read_liberty $lib }
 read_sdc $::env(EM_SDC)
 read_spef $::env(EM_SPEF)
+if {[info exists ::env(EM_SAIF)] && $::env(EM_SAIF) ne ""} { read_saif -scope tb_gls/dut $::env(EM_SAIF); report_activity_annotation }
 report_power
 foreach {net v} {VPWR 1.8 VGND 0} {
     set_pdnsim_net_voltage -net $net -voltage $v
