@@ -1,0 +1,49 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/gls/xsim_script.tcl
+# xsim {gls} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROGRESS        5000          18           0
+PROGRESS       10000          64           0
+PROGRESS       15000          64           0
+PROGRESS       20000          64           0
+OUT 23940 f2000000
+OUT 23976 ffffff66
+OUT 24040 ffffffe2
+OUT 24110 0000007e
+OUT 24180 00000059
+OUT 24244 ffffffee
+OUT 24308 000000ab
+OUT 24378 ffffffb6
+OUT 24442 ffffff02
+OUT 24506 ffffffdc
+OUT 24570 00000035
+OUT 24622 00000005
+PROGRESS       25000          70          12
+PROGRESS       30000         128          12
+PROGRESS       35000         128          12
+PROGRESS       40000         128          12
+OUT 44884 f2000001
+OUT 44920 ffffff00
+OUT 44984 00000012
+PROGRESS       45000         128          15
+OUT 45054 00000079
+OUT 45124 00000048
+OUT 45188 ffffffc7
+OUT 45252 00000060
+OUT 45316 ffffff95
+OUT 45380 ffffff1c
+OUT 45444 fffffff1
+OUT 45508 0000005a
+OUT 45560 00000002
+WAIT 45594 128 24
+$finish called at time : 1883760 ns : File "E:/Codex/Fault_V2_Diamond/wt-e45/v2/asic/h2/signoff/power/gls/tb_gls.sv" Line 35
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:00:51 . Memory (MB): peak = 653.684 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 223572 KB (Peak: 223572 KB), Simulation CPU Usage: 51234 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 17 13:14:09 2026...

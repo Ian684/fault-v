@@ -1,0 +1,108 @@
+{
+  "commit": "2086acb1604d0ff88c3aef1aa6112e9412641032",
+  "dirty": "?? v2/asic/h2/signoff/power/gls/RESULTS.md",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2/signoff/power/gls/run_gls.py",
+  "evidence": "SIM",
+  "commands": [
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "-d",
+      "FUNCTIONAL",
+      "-d",
+      "UNIT_DELAY",
+      "primitives.v",
+      "sky130_fd_sc_hd.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "--sv",
+      "-i",
+      "E:\\Codex\\Fault_V2_Diamond\\wt-e45\\tmp0a07eea6",
+      "E:\\Codex\\Fault_V2_Diamond\\wt-e45\\v2\\asic\\h2\\signoff\\power\\gls\\tb_gls.sv"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xelab.bat",
+      "tb_gls",
+      "-s",
+      "gls",
+      "--debug",
+      "typical",
+      "--timescale",
+      "1ns/1ps"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xsim.bat",
+      "gls",
+      "-runall"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xsim.bat",
+      "gls",
+      "-tclbatch",
+      "E:/Codex/Fault_V2_Diamond/wt-e45/v2/evidence/runs/e45_gls_20261217T051211Z_d26f35/capture.tcl"
+    ],
+    [
+      "wsl",
+      "-d",
+      "Ubuntu-D",
+      "--",
+      "bash",
+      "v2/asic/h2/signoff/power/gls/check_import.sh",
+      "v2/evidence/runs/e45_gls_20261217T051211Z_d26f35"
+    ]
+  ],
+  "period_ns": 40,
+  "status": "import verified",
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\SHA256SUMS": "93e4752cf8837a8051c199858d2a76cc2bd7b151cb4364fcf0dd299888761b72",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-e45\\v2\\asic\\h2\\signoff\\power\\gls\\tb_gls.sv": "4474109916a0d3d5e31ce93cabe325bbd9b730cb48d48c57195a8badb20ea897",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-e45\\v2\\asic\\h2\\signoff\\power\\gls\\run_gls.py": "79f93d2680b93f66770e4e756f90c39debca19c28f072a7d29b45cbd7ea23ac6",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v": "da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\imem.hex": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\stream.hex": "68be6ca349e0c930c035972834a8019417214f3b5c384ba6704d778460ebde71",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\result.json": "e5735a8a323af47db65401d57ef002ae264ae3faeed2a1a2b434fe9f64f17b1a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\soc.log": "fdf310a7121b7b15913baa928aa79ccb61de33a554f87965b592a87546722b8f",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\tb_top.sv": "d8694fd2800c7bedffd56a6eac900c81d1a42789dd61d004d07186128840de0c",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-e45\\v2\\asic\\h2\\signoff\\power\\gls\\check_import.sh": "1c8f2fdbe321af34ebb5268b61776e5a85331a21e075c5c7cbe8249b607cf0b7"
+  },
+  "matching": 24,
+  "active": [
+    24622,
+    45560
+  ],
+  "idle": [
+    45594,
+    46594
+  ],
+  "sim_time_ns": 1883760,
+  "saif": {
+    "active.saif": "2800ef86253ab08e8cf64feddc0f69136baf9dde3ed126b518c7402b42db5018",
+    "idle.saif": "6656742440d20cd108c99d244e18aa544f9641f7487caa4a66a8adeefb7107a6"
+  },
+  "mapped": {
+    "active.pins.saif.gz": {
+      "sha256": "f141894618de8b0cdca208356e2baa7dd19606289fb6497d7474cbb4a8975ba8",
+      "nets": 82841,
+      "pins": 275665,
+      "instances": 86389,
+      "toggling": 31899
+    },
+    "idle.pins.saif.gz": {
+      "sha256": "4fa4be60185b158e6c24b7098c76ce66d8337a15f7105b4201a2617bbb7b084b",
+      "nets": 82841,
+      "pins": 275665,
+      "instances": 86389,
+      "toggling": 960
+    }
+  },
+  "mapper_sha256": "34bb35054238498a527114ca39421454d5c856e6e3701a9995bb8d1b7e4cd7b7",
+  "annotated": 275773,
+  "disconnected": 878
+}
