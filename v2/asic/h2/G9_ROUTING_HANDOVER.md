@@ -36,9 +36,9 @@ Run WSL scripts from PowerShell as `wsl -d Ubuntu-D -- bash /mnt/e/.../script.sh
 | k2, k3 | single / low keep-outs | 229 / aborted |
 | k4 | 10 bottom-corner keep-outs | 26 at iter 36; net-clearing ECOs worse (1,108 / ~240) |
 | k4g | GRT_MACRO_EXTENSION 2 | GRT-0116 |
-| k5 | k4 + "990 2330 1060 2445" | **DRT 0 at iter 32**; LibreLane post-DRT antenna loop (2,170 ant., 12,476 diodes) restarted DRT at 162,044, single-threaded, 2,226 when a reboot killed it; the step-level iter-32 snapshot was overwritten (the per-pass copy in drt-run-0 survived) |
+| k5 | k4 + "990 2330 1060 2445" | **DRT 0 at iter 32**; LibreLane post-DRT antenna loop (2,170 ant., 12,476 diodes) restarted DRT at 162,044, single-threaded; the last completed iterations were 2,226 -> 2,144 -> 3,981 and the next one was at 40% (3,981) when a reboot killed it (corrected 2026-12-17; WSL `KILLED_BY_REBOOT.txt` still says 2226); the step-level iter-32 snapshot was overwritten (the per-pass copy in drt-run-0 survived) |
 | k5a | k5 + GRT-stage diodes | 36,369 at iter 10, stopped by user decision |
-| k5 eco r1-r2 | resume pass-2 snapshot, 8 threads | 1,483 (reboot) -> 1,469 plateau; ~1,300 in 1645..1730 x 2280..2340 (banks[2] top-right corner) |
+| k5 eco r1-r2 | resume pass-2 snapshot, 8 threads | r1: last completed iteration 1,487, killed by a reboot while the next was at 40% with 1,483 (corrected 2026-12-17) -> r2 1,469 plateau; ~1,300 in 1645..1730 x 2280..2340 (banks[2] top-right corner) |
 | k5 eco r3-r4 | clear 169 nets in that box | 3,199 plateau (auto-stopped) |
 | k6 | k5 + top-corner keep-outs | eco r1 (resume of iter 9): 187 plateau at iter 50 |
 | k5 eco r5 | ant. repair (margin 0, 10,899 diodes) on pass-1 0-DRC odb | DRT-1231 in iter 2 |
@@ -150,3 +150,6 @@ For a k5r RC ECO from the frozen so1 route, run `bash v2/asic/h2/flow/rc/run_rc_
   post + 3-RC STA all pass.
 - so2 (`signoff/g9_k5r_so2.sh`, fresh post + run_signoff on rc5): SIGNOFF_VERDICT PASS. Evidence `evidence/g9/so2/`,
   decision ADR-0031, report `G09_REPORT.md`. Open G9 rows: E41, E43 (average EM), E44, E45.
+
+Note (2026-12-17, from the ecosystem's recomputation against the raw logs): iteration numbers in this history use two
+conventions: k4/k5/k5a give 0-based iteration positions, while k5j "iter 51" and k6 "iter 50" are pass counts.
