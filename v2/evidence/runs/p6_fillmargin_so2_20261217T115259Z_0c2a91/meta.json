@@ -1,0 +1,324 @@
+{
+ "commit": "bd0d7f6df205907532ba9fdda955c7bf0765d84c",
+ "dirty": "?? v2/asic/h2/signoff/fillmargin/\n",
+ "evidence": "ROUTED",
+ "class_note": "STA on the signed-off so2 layout with its OpenRCX SPEF; sensitivity, not extraction of fill",
+ "commands": [
+  "wsl -d Ubuntu-D -- bash v2/asic/h2/signoff/fillmargin/run_cap_scale_h2.sh p860x590k5r so2",
+  "wsl -d Ubuntu-D -- bash v2/asic/h2/signoff/fillmargin/run_net_derate_h2.sh p860x590k5r so2"
+ ],
+ "inputs": {
+  "v2\\asic\\h2\\signoff\\fillmargin\\cap_scale_h2.tcl": "25b3880d230d8687a25df2bd8d295853dbc35eb18be0e12d58fa641c2ea4b139",
+  "v2\\asic\\h2\\signoff\\fillmargin\\net_derate_h2.tcl": "c835821a8b0b4adfd7065a5d6235aa5bc8f31907ad5a8d82c9ff071fc91f2777",
+  "v2\\asic\\h2\\signoff\\fillmargin\\run_cap_scale_h2.sh": "086138816908916d0742de189ae0f3d403f480781ec66060c5833c0683379340",
+  "v2\\asic\\h2\\signoff\\fillmargin\\run_net_derate_h2.sh": "0b1b5af5dca22c078b82919cbd6a4b352fb9d5d8e2b13deee1637fea0d349275",
+  "v2\\asic\\h2\\signoff\\fillmargin\\scale_spef.awk": "fabb543b116bfb691417ef53cde46418b6565286260814b1ce7845c272192f36",
+  "odb": "61dedba830631f31a97486d802e4ffefb305e20421fdb205e9342399ce40fd25",
+  "spef_nom": "9da5111eb6bd82442284a9c02ca291090e512b5fbf9aee3d519d691358a490e7",
+  "spef_min": "de70295d104c36b612aa62b0e43ed3d0553c33a16c03cc4a955365a5ea3d56b6",
+  "spef_max": "ed5ddb446170a0decd539a471a98989a89da2fb6727f7b74d355f2299e53d725"
+ },
+ "image": "ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302",
+ "rows": [
+  {
+   "kind": "FC",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "cap_factor": "raw",
+   "setup_ws": "8.6886",
+   "hold_ws": "0.1462",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "cap_factor": "1.0",
+   "setup_ws": "8.6886",
+   "hold_ws": "0.1462",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "cap_factor": "1.1",
+   "setup_ws": "8.2647",
+   "hold_ws": "0.1232",
+   "slew_vio": "136",
+   "cap_vio": "22"
+  },
+  {
+   "kind": "FC",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "cap_factor": "1.2",
+   "setup_ws": "7.8309",
+   "hold_ws": "0.1022",
+   "slew_vio": "1199",
+   "cap_vio": "132"
+  },
+  {
+   "kind": "FC",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "cap_factor": "1.5",
+   "setup_ws": "6.5541",
+   "hold_ws": "0.0388",
+   "slew_vio": "5400",
+   "cap_vio": "578"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "cap_factor": "raw",
+   "setup_ws": "0.5014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "cap_factor": "1.0",
+   "setup_ws": "0.5014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "cap_factor": "1.1",
+   "setup_ws": "-0.2696",
+   "hold_ws": "0.5016",
+   "slew_vio": "17286",
+   "cap_vio": "1719"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "cap_factor": "1.2",
+   "setup_ws": "-1.1301",
+   "hold_ws": "0.4570",
+   "slew_vio": "19866",
+   "cap_vio": "1986"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "cap_factor": "1.5",
+   "setup_ws": "-6.1917",
+   "hold_ws": "0.3232",
+   "slew_vio": "27888",
+   "cap_vio": "2860"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "cap_factor": "raw",
+   "setup_ws": "12.8229",
+   "hold_ws": "0.0139",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "cap_factor": "1.0",
+   "setup_ws": "12.8229",
+   "hold_ws": "0.0139",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "cap_factor": "1.1",
+   "setup_ws": "12.5610",
+   "hold_ws": "-0.0009",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "cap_factor": "1.2",
+   "setup_ws": "12.2995",
+   "hold_ws": "-0.0157",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "cap_factor": "1.5",
+   "setup_ws": "11.5351",
+   "hold_ws": "-0.0603",
+   "slew_vio": "0",
+   "cap_vio": "0"
+  },
+  {
+   "kind": "FM",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "net_factor": "1.0",
+   "setup_ws": "8.6886",
+   "hold_ws": "0.1462"
+  },
+  {
+   "kind": "FM",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "net_factor": "1.1",
+   "setup_ws": "8.6660",
+   "hold_ws": "0.1452"
+  },
+  {
+   "kind": "FM",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "net_factor": "1.2",
+   "setup_ws": "8.6435",
+   "hold_ws": "0.1443"
+  },
+  {
+   "kind": "FM",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "net_factor": "1.5",
+   "setup_ws": "8.5758",
+   "hold_ws": "0.1414"
+  },
+  {
+   "kind": "FM",
+   "pvt": "tt",
+   "rc": "nom",
+   "period": "40",
+   "net_factor": "2.0",
+   "setup_ws": "8.4629",
+   "hold_ws": "0.1365"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "net_factor": "1.0",
+   "setup_ws": "0.5014",
+   "hold_ws": "0.5469"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "net_factor": "1.1",
+   "setup_ws": "0.4620",
+   "hold_ws": "0.5452"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "net_factor": "1.2",
+   "setup_ws": "0.4226",
+   "hold_ws": "0.5435"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "net_factor": "1.5",
+   "setup_ws": "0.3044",
+   "hold_ws": "0.5382"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "45",
+   "net_factor": "2.0",
+   "setup_ws": "0.1074",
+   "hold_ws": "0.5295"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "net_factor": "1.0",
+   "setup_ws": "12.8229",
+   "hold_ws": "0.0139"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "net_factor": "1.1",
+   "setup_ws": "12.8098",
+   "hold_ws": "0.0134"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "net_factor": "1.2",
+   "setup_ws": "12.7967",
+   "hold_ws": "0.0128"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "net_factor": "1.5",
+   "setup_ws": "12.7573",
+   "hold_ws": "0.0113"
+  },
+  {
+   "kind": "FM",
+   "pvt": "ff",
+   "rc": "min",
+   "period": "40",
+   "net_factor": "2.0",
+   "setup_ws": "12.6840",
+   "hold_ws": "0.0086"
+  }
+ ]
+}
