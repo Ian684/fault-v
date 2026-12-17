@@ -1,0 +1,301 @@
+{
+ "H2": {
+  "die_um2": 9536908,
+  "stdcell_um2": 888000,
+  "power_mW_active": 42.176,
+  "power_mW_idle": 40.589,
+  "source": "G09_REPORT \u00a72/\u00a72b, evidence/runs/e45_gls_20261217T051211Z_d26f35/power/summary.json (C08 SAIF)"
+ },
+ "H1": {
+  "die_um2": 7945990,
+  "stdcell_um2": 437062,
+  "power_mW_active": 33.834,
+  "power_mW_idle": 32.569,
+  "source": "W24 H0_H1_PPA_Report.md (final H1 h1c_pg_r1; power from H1 VCD, 'mixed' workload; std cells incl. tap/antenna)",
+  "report_sha256": "bf01c7801739c9d20870c78074e56d82a3b5c6059e0cb78b1a11754a4481a89b"
+ },
+ "power_ratio_H2_over_H1": 1.2466,
+ "die_area_ratio_H2_over_H1": 1.2002,
+ "baselines": {
+  "B0": {
+   "cells": [
+    {
+     "model": "pu3_flat",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 1494.1827454465906,
+     "energy_ratio": 1198.6480227959016,
+     "work_per_die_area_ratio": 1244.927722223089
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 1545.6933293042448,
+     "energy_ratio": 1239.9703173292826,
+     "work_per_die_area_ratio": 1287.845467075727
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 1636.5138951447325,
+     "energy_ratio": 1312.827464157978,
+     "work_per_die_area_ratio": 1363.51562222065
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 1763.378533421483,
+     "energy_ratio": 1414.5995186784537,
+     "work_per_die_area_ratio": 1469.217087213358
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 95.09042324721258,
+     "energy_ratio": 76.28246823184253,
+     "work_per_die_area_ratio": 79.22772791958555
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 156.50946315336301,
+     "energy_ratio": 125.5534231869045,
+     "work_per_die_area_ratio": 130.40103030478969
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 242.4996493483893,
+     "energy_ratio": 194.5355921863952,
+     "work_per_die_area_ratio": 202.0465950521708
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 341.7884113784494,
+     "energy_ratio": 274.1860088813177,
+     "work_per_die_area_ratio": 284.77230764195747
+    },
+    {
+     "model": "f9_flat",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 1291.611464270057,
+     "energy_ratio": 1036.1433583581447,
+     "work_per_die_area_ratio": 1076.14876634809
+    },
+    {
+     "model": "f9_gap",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 221.89644755920736,
+     "energy_ratio": 178.0075020561035,
+     "work_per_die_area_ratio": 184.88035675094972
+    }
+   ],
+   "cycle_ratio_geomean": 546.037,
+   "cycle_ratio_min": 95.09,
+   "cycle_ratio_max": 1763.379,
+   "energy_ratio_geomean": 438.036,
+   "energy_ratio_min": 76.282,
+   "energy_ratio_max": 1414.6,
+   "work_per_die_area_ratio_geomean": 454.949,
+   "work_per_die_area_ratio_min": 79.228,
+   "work_per_die_area_ratio_max": 1469.217
+  },
+  "B1": {
+   "cells": [
+    {
+     "model": "pu3_flat",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 32.22160941178858,
+     "energy_ratio": 25.848490440972466,
+     "work_per_die_area_ratio": 26.846498484621844
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 34.689973126000055,
+     "energy_ratio": 27.828635971763227,
+     "work_per_die_area_ratio": 28.90309726794735
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 38.379718903126246,
+     "energy_ratio": 30.788586147770612,
+     "work_per_die_area_ratio": 31.977330871499667
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 43.072278908454365,
+     "energy_ratio": 34.55300371274291,
+     "work_per_die_area_ratio": 35.88709228229834
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 5.204482158398608,
+     "energy_ratio": 4.175086526632646,
+     "work_per_die_area_ratio": 4.336286266556598
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 6.597051409365212,
+     "energy_ratio": 5.292219209608843,
+     "work_per_die_area_ratio": 5.496551348539997
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 8.570011025358324,
+     "energy_ratio": 6.8749467240130295,
+     "work_per_die_area_ratio": 7.14038783926478
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 10.87427993491931,
+     "energy_ratio": 8.723453796425927,
+     "work_per_die_area_ratio": 9.060265614397192
+    },
+    {
+     "model": "f9_flat",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 36.65387146304014,
+     "energy_ratio": 29.40409443950351,
+     "work_per_die_area_ratio": 30.539384054727417
+    },
+    {
+     "model": "f9_gap",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 8.439886418559691,
+     "energy_ratio": 6.770559490837173,
+     "work_per_die_area_ratio": 7.031970223788583
+    }
+   ],
+   "cycle_ratio_geomean": 16.835,
+   "cycle_ratio_min": 5.204,
+   "cycle_ratio_max": 43.072,
+   "energy_ratio_geomean": 13.505,
+   "energy_ratio_min": 4.175,
+   "energy_ratio_max": 34.553,
+   "work_per_die_area_ratio_geomean": 14.027,
+   "work_per_die_area_ratio_min": 4.336,
+   "work_per_die_area_ratio_max": 35.887
+  },
+  "B2": {
+   "cells": [
+    {
+     "model": "pu3_flat",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 17.511905007678138,
+     "energy_ratio": 14.048221595926169,
+     "work_per_die_area_ratio": 14.590622251148949
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 21.60711458028254,
+     "energy_ratio": 17.33343879716615,
+     "work_per_die_area_ratio": 18.002681412443035
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 27.34038940044319,
+     "energy_ratio": 21.93272797265257,
+     "work_per_die_area_ratio": 22.779548756476167
+    },
+    {
+     "model": "pu3_flat",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 33.803810886073094,
+     "energy_ratio": 27.117747949530468,
+     "work_per_die_area_ratio": 28.164761918918373
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 32,
+     "n_ok": 6,
+     "cycle_ratio": 4.892776327241079,
+     "energy_ratio": 3.925033058039517,
+     "work_per_die_area_ratio": 4.076578254555286
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 64,
+     "n_ok": 6,
+     "cycle_ratio": 6.0992284775800165,
+     "energy_ratio": 4.892860781260486,
+     "work_per_die_area_ratio": 5.08177372483472
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 128,
+     "n_ok": 6,
+     "cycle_ratio": 7.753889501408795,
+     "energy_ratio": 6.220246049664861,
+     "work_per_die_area_ratio": 6.460409226900299
+    },
+    {
+     "model": "pu3_gap",
+     "hop": 256,
+     "n_ok": 6,
+     "cycle_ratio": 9.725012092696012,
+     "energy_ratio": 7.801499884869994,
+     "work_per_die_area_ratio": 8.102715139796
+    },
+    {
+     "model": "f9_flat",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 26.46534327703444,
+     "energy_ratio": 21.230757407890344,
+     "work_per_die_area_ratio": 22.050475167201245
+    },
+    {
+     "model": "f9_gap",
+     "hop": 128,
+     "n_ok": 9,
+     "cycle_ratio": 7.918952392460126,
+     "energy_ratio": 6.352661116428678,
+     "work_per_die_area_ratio": 6.597936828263861
+    }
+   ],
+   "cycle_ratio_geomean": 13.235,
+   "cycle_ratio_min": 4.893,
+   "cycle_ratio_max": 33.804,
+   "energy_ratio_geomean": 10.617,
+   "energy_ratio_min": 3.925,
+   "energy_ratio_max": 27.118,
+   "work_per_die_area_ratio_geomean": 11.027,
+   "work_per_die_area_ratio_min": 4.077,
+   "work_per_die_area_ratio_max": 28.165
+  }
+ },
+ "note": "Evidence classes: ROUTED (areas, power at 25 MHz TT) + SIM (G10 cycle medians). Only pu3/f9 cells exist for the 1.0 SoC (speech models exceed its capacity). H1 power is from its own workload ('mixed'), not the G10 cell; B0-B2 cycles are G10 SIM with data preloaded to DMEM, B10 streams (ADR-0024). Both chips run at the same 25 MHz."
+}

@@ -234,3 +234,4 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G9-E45-SAIF | active-window SAIF mapped to pins | `evidence/runs/e45_gls_20261217T051211Z_d26f35/active.pins.saif.gz` | `f141894618de8b0cdca208356e2baa7dd19606289fb6497d7474cbb4a8975ba8` |
 | EV-G9-SO2 | independent LVS-view check (review t6 #7/#8): views aab2d2bb / 504f6041 vs GDS 78b6d0f9 | `evidence/g9/so2/verify_core_lvs_view.json` | `2281e541fc153a8ae3b3d2892218d2e076be84163d36cf504f4793fe7249b5d0` |
 | EV-G12-E51 | clean-checkout run 5 after the l4 extract fix (all six checks PASS) | `evidence/runs/e51_clean_20261217T064759Z_4e3dfd5/result.json` | `ca521d1c141f223b44d091f9ca285db511656b27d7ac734618bfd307abb4f29b` |
+| EV-R06-ASIC | ROUTED + SIM (H2 vs H1 same capacity, 25 MHz TT) | `evidence/r06/same_capacity.json` | `2fc9bcebf45317bd5fd710101b96ced403f862b2c436362d1570d3204fd97420` |
