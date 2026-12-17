@@ -31,23 +31,36 @@ def sources(target):
     return files
 
 
-def receipt(mode):
+def receipt(mode, extra=()):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     root = V2 / "evidence/runs" / f"h2t1_{mode}_{stamp}_{uuid4().hex[:6]}"
     root.mkdir(parents=True)
     print(root, flush=True)
     inputs = set(H2 + sources("h2t") + [Path(__file__), Path(run_soc.__file__)])
     inputs.update(p for p in HERE.iterdir() if p.is_file())
-    if mode in ("formal", "csr"):
+    inputs.update(extra)
+    if mode in ("arch", "isa", "fw"):
+        directory = {"arch": "p1/archtest", "isa": "isa", "fw": "fw_v1"}[mode]
+        inputs.update(p for p in (HERE.parent / directory).iterdir() if p.is_file())
+        inputs.add(V2 / "reference/iss_rv32.py")
+    if mode == "fw":
+        inputs.update(p for p in (V2 / "runtime/fw").iterdir() if p.is_file())
+        inputs.update([V2 / "reference/oracle.py", V2 / "rtl/perf/fv2_perf.sv",
+                       V2 / "models/cwru_pilot/fault9_v1/model_gap_s2.json", STREAM.with_name("f9_tune_stream.npy")])
+    if mode in ("formal", "csr", "retry"):
         inputs.update(p for p in (HERE.parent / "rvfi").iterdir() if p.is_file())
-    if mode in ("soc", "cert"):
+    if mode in ("soc", "cert", "jobs"):
         inputs.update([MODEL, STREAM, V2 / "tools/fv2c.py", V2 / "reference/oracle.py"])
         inputs.update(p for p in (V2 / "runtime/fw2").iterdir() if p.is_file())
         if mode == "cert":
             inputs.update(V2 / "benchmarks/g10" / f for f in ("run_g10.py", "fv2c_cert1.py"))
     else:
         inputs.add(HERE / "tb_h2t.sv")
-    meta = dict(evidence="SIM", command=[sys.executable, *sys.argv],
+    if mode in ("core", "trace"):
+        inputs.update(HERE.parent / "isa" / f for f in ("isa_diff.py", "directed.py"))
+        if mode == "trace":
+            inputs.add(Path(sys.argv[1]))
+    meta = dict(evidence="BMC" if mode in ("formal", "csr", "retry") else "SIM", command=[sys.executable, *sys.argv],
                 commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 dirty=subprocess.check_output(["git", "status", "--porcelain"], text=True).splitlines(),
                 sha256={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)})
@@ -109,10 +122,12 @@ def directed(root, target):
 
 if __name__ == "__main__":
     mode = sys.argv[1]
-    if mode in ("formal", "csr"):
+    if mode in ("formal", "csr", "retry"):
+        if mode == "retry" and (len(sys.argv)<3 or any(not re.fullmatch(r"(?!insn_mul)\w+_ch0", a) for a in sys.argv[2:])):
+            raise SystemExit("retry requires non-multiply check names")
         root = receipt(mode)
         subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", run_soc.wslpath(HERE / "formal.sh"),
-                        run_soc.wslpath(root), mode], check=True)
+                        run_soc.wslpath(root), mode, *(a+".sby" for a in sys.argv[2:])], check=True)
         sys.exit()
     run = {"soc": soc, "cert": cert, "directed": directed}[mode]
     root = receipt(mode)
