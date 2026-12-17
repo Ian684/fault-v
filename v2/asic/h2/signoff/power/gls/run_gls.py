@@ -130,14 +130,24 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     meta.update(status="matched", matching=24, active=[start, stop], idle=[idle, idle+1000],
                 sim_time_ns=(idle+1500)*40)
     save()
-    script = f"""run {start*40} ns
+    # Keep xsim from expanding the entire design in a single Tcl command.
+    script = """proc register_dut {} {
+    set nets [get_objects -r /tb_gls/dut/*]
+    set count [llength $nets]
+    puts "DUT objects $count"
+    for {set i 0} {$i < $count} {incr i 1000} {
+        log_saif [lrange $nets $i [expr {$i+999}]]
+        if {$i % 100000 == 0} {puts "Registered from $i"}
+    }
+}
+""" + f"""run {start*40} ns
 open_saif active.saif
-log_saif [get_objects -r /tb_gls/dut/*]
+register_dut
 run {(stop-start)*40} ns
 close_saif
 run {(idle-stop)*40} ns
 open_saif idle.saif
-log_saif [get_objects -r /tb_gls/dut/*]
+register_dut
 run 40000 ns
 close_saif
 run -all
