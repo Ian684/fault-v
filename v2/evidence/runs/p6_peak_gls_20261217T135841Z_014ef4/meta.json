@@ -1,0 +1,311 @@
+{
+  "commit": "1d01a125fa75cfb7f42e165ce84dc29300e1caed",
+  "dirty": "?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/power/peak/\n?? v2/asic/h2/sources.txt\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2/signoff/power/peak/peak_gls.py 1000",
+  "evidence": "SIM",
+  "commands": [
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "-d",
+      "FUNCTIONAL",
+      "-d",
+      "UNIT_DELAY",
+      "primitives.v",
+      "sky130_fd_sc_hd.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "--sv",
+      "-i",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\tmp44ikjhwg",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\power\\gls\\tb_gls.sv"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xelab.bat",
+      "tb_gls",
+      "-s",
+      "gls",
+      "--debug",
+      "typical",
+      "--timescale",
+      "1ns/1ps"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xsim.bat",
+      "gls",
+      "-runall"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xsim.bat",
+      "gls",
+      "-tclbatch",
+      "E:/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/p6_peak_gls_20261217T135841Z_014ef4/capture.tcl"
+    ]
+  ],
+  "period_ns": 40,
+  "status": "captured",
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\SHA256SUMS": "93e4752cf8837a8051c199858d2a76cc2bd7b151cb4364fcf0dd299888761b72",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\power\\gls\\tb_gls.sv": "74e9866ae2a7e92169b972d469b2b762ec6d5fc53981bbece8491b2b49aff89a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\power\\peak\\peak_gls.py": "fa23288fe48eff39be7376d9a9869827ebc0bab1d87b36ab914dceae905f0962",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\power\\gls\\run_gls.py": "4d9f776ff2546f2575445f783d0722ceebef87b16cb91972e27121daf83c3a82",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v": "da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\imem.hex": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\stream.hex": "68be6ca349e0c930c035972834a8019417214f3b5c384ba6704d778460ebde71",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\result.json": "e5735a8a323af47db65401d57ef002ae264ae3faeed2a1a2b434fe9f64f17b1a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\soc.log": "fdf310a7121b7b15913baa928aa79ccb61de33a554f87965b592a87546722b8f",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\tb_top.sv": "d8694fd2800c7bedffd56a6eac900c81d1a42789dd61d004d07186128840de0c"
+  },
+  "matching": 24,
+  "active": [
+    24622,
+    45560
+  ],
+  "idle": [
+    45594,
+    46594
+  ],
+  "window_cycles": 1000,
+  "windows": [
+    [
+      "w24622_25622",
+      1000
+    ],
+    [
+      "w25622_26622",
+      1000
+    ],
+    [
+      "w26622_27622",
+      1000
+    ],
+    [
+      "w27622_28622",
+      1000
+    ],
+    [
+      "w28622_29622",
+      1000
+    ],
+    [
+      "w29622_30622",
+      1000
+    ],
+    [
+      "w30622_31622",
+      1000
+    ],
+    [
+      "w31622_32622",
+      1000
+    ],
+    [
+      "w32622_33622",
+      1000
+    ],
+    [
+      "w33622_34622",
+      1000
+    ],
+    [
+      "w34622_35622",
+      1000
+    ],
+    [
+      "w35622_36622",
+      1000
+    ],
+    [
+      "w36622_37622",
+      1000
+    ],
+    [
+      "w37622_38622",
+      1000
+    ],
+    [
+      "w38622_39622",
+      1000
+    ],
+    [
+      "w39622_40622",
+      1000
+    ],
+    [
+      "w40622_41622",
+      1000
+    ],
+    [
+      "w41622_42622",
+      1000
+    ],
+    [
+      "w42622_43622",
+      1000
+    ],
+    [
+      "w43622_44622",
+      1000
+    ],
+    [
+      "w44622_45560",
+      938
+    ]
+  ],
+  "mapped": {
+    "w24622_25622": {
+      "cycles": 1000,
+      "pins_saif": "w24622_25622.pins.saif.gz",
+      "pins_sha256": "3a65e352c2f88e0afaddcc7d1e624e611f3cac925c5a4a0f9278e13c04fced1d",
+      "pins": 275665,
+      "toggling_nets": 10066
+    },
+    "w25622_26622": {
+      "cycles": 1000,
+      "pins_saif": "w25622_26622.pins.saif.gz",
+      "pins_sha256": "86e6f67647d365f2788fff4903fca6e0a2e0c2c8e5072f0be8e328bde814aa18",
+      "pins": 275665,
+      "toggling_nets": 9446
+    },
+    "w26622_27622": {
+      "cycles": 1000,
+      "pins_saif": "w26622_27622.pins.saif.gz",
+      "pins_sha256": "68b91a9903d81d830d7f99174380623b34173ab5b54f4528490b8716637ea881",
+      "pins": 275665,
+      "toggling_nets": 9244
+    },
+    "w27622_28622": {
+      "cycles": 1000,
+      "pins_saif": "w27622_28622.pins.saif.gz",
+      "pins_sha256": "81eaaaab2152933efa18f96a0870ae6bca2be4cdff42992be8cc4ba4e50f67fc",
+      "pins": 275665,
+      "toggling_nets": 9654
+    },
+    "w28622_29622": {
+      "cycles": 1000,
+      "pins_saif": "w28622_29622.pins.saif.gz",
+      "pins_sha256": "d93ad66d202b3f3831dc1359fe9f0474fbbce916fc412f2f22e26e9a75da4ea9",
+      "pins": 275665,
+      "toggling_nets": 21766
+    },
+    "w29622_30622": {
+      "cycles": 1000,
+      "pins_saif": "w29622_30622.pins.saif.gz",
+      "pins_sha256": "ed691e26516c61f11301e15565b32a19bdc017124922a36724caab88b54c9fb6",
+      "pins": 275665,
+      "toggling_nets": 13908
+    },
+    "w30622_31622": {
+      "cycles": 1000,
+      "pins_saif": "w30622_31622.pins.saif.gz",
+      "pins_sha256": "cb818578014a0fe183a6d48be29d652e627192dae04ff6a0a3fef5d42aa46b8b",
+      "pins": 275665,
+      "toggling_nets": 13325
+    },
+    "w31622_32622": {
+      "cycles": 1000,
+      "pins_saif": "w31622_32622.pins.saif.gz",
+      "pins_sha256": "897a036257bbb9c55f79f6382fe1a663d1ced644bf5753e640dc7500a3bd41cb",
+      "pins": 275665,
+      "toggling_nets": 13136
+    },
+    "w32622_33622": {
+      "cycles": 1000,
+      "pins_saif": "w32622_33622.pins.saif.gz",
+      "pins_sha256": "ebcec4fa85e20379c02aff8e93e83f903af4eb881e4619fac13f4af02fc81dcd",
+      "pins": 275665,
+      "toggling_nets": 13218
+    },
+    "w33622_34622": {
+      "cycles": 1000,
+      "pins_saif": "w33622_34622.pins.saif.gz",
+      "pins_sha256": "ae6d48f564ab12833f09b571573d8d009697874d81cecddd96cdddc5bf5e9f5b",
+      "pins": 275665,
+      "toggling_nets": 14098
+    },
+    "w34622_35622": {
+      "cycles": 1000,
+      "pins_saif": "w34622_35622.pins.saif.gz",
+      "pins_sha256": "814f06de477777b8edbbcf4761f8a7b2208cb320ca32890b8d3a970d16706263",
+      "pins": 275665,
+      "toggling_nets": 19201
+    },
+    "w35622_36622": {
+      "cycles": 1000,
+      "pins_saif": "w35622_36622.pins.saif.gz",
+      "pins_sha256": "3d5f2f20a336e3bb23f329803f276ef7cbd62b4ea428e7db1e2e14eff4e63c82",
+      "pins": 275665,
+      "toggling_nets": 13598
+    },
+    "w36622_37622": {
+      "cycles": 1000,
+      "pins_saif": "w36622_37622.pins.saif.gz",
+      "pins_sha256": "b2ad689a1fa85dfea826cfbe06248336fbdcaa0a8751ecdc48c85a572de883d3",
+      "pins": 275665,
+      "toggling_nets": 12501
+    },
+    "w37622_38622": {
+      "cycles": 1000,
+      "pins_saif": "w37622_38622.pins.saif.gz",
+      "pins_sha256": "81549119bdb5ffc5a1c1edfa116eeef8b4c2c127dff702f758594101c7506454",
+      "pins": 275665,
+      "toggling_nets": 12606
+    },
+    "w38622_39622": {
+      "cycles": 1000,
+      "pins_saif": "w38622_39622.pins.saif.gz",
+      "pins_sha256": "032afb6ab74d2a587216ae20d950393852ed71ed562ce84523f2fe999d4c412a",
+      "pins": 275665,
+      "toggling_nets": 12623
+    },
+    "w39622_40622": {
+      "cycles": 1000,
+      "pins_saif": "w39622_40622.pins.saif.gz",
+      "pins_sha256": "3c595149edeaf706b59f44b93e23cef8a14e0709361644bc56506be5e84ee6ab",
+      "pins": 275665,
+      "toggling_nets": 12083
+    },
+    "w40622_41622": {
+      "cycles": 1000,
+      "pins_saif": "w40622_41622.pins.saif.gz",
+      "pins_sha256": "60613237617093b421f9f9afe8411d946731251a572b819dec79de6f2e3253f3",
+      "pins": 275665,
+      "toggling_nets": 16665
+    },
+    "w41622_42622": {
+      "cycles": 1000,
+      "pins_saif": "w41622_42622.pins.saif.gz",
+      "pins_sha256": "607e96c752a131d272a44aad6d0956a5c363aee99bfb4e85f1b5fbc0c6c9f501",
+      "pins": 275665,
+      "toggling_nets": 20874
+    },
+    "w42622_43622": {
+      "cycles": 1000,
+      "pins_saif": "w42622_43622.pins.saif.gz",
+      "pins_sha256": "415080a1427691f542c42841e2c3e5dd6526510e0a8905952f2a2ffe3cc82315",
+      "pins": 275665,
+      "toggling_nets": 10214
+    },
+    "w43622_44622": {
+      "cycles": 1000,
+      "pins_saif": "w43622_44622.pins.saif.gz",
+      "pins_sha256": "0d81613ab1c7769d406226c299b6d5160cedc6eecbeb7feea2234c0c7b43851f",
+      "pins": 275665,
+      "toggling_nets": 10505
+    },
+    "w44622_45560": {
+      "cycles": 938,
+      "pins_saif": "w44622_45560.pins.saif.gz",
+      "pins_sha256": "04add7345b6caa6f11efc2ca9e7eea8319dc5bc3cf242ef25eedbb43e0ddd67f",
+      "pins": 275665,
+      "toggling_nets": 26627
+    }
+  }
+}
