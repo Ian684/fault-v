@@ -166,3 +166,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
 - **18:55 Codex quota hit again (resets 22:47).** Queue stopped by me. State: `h2t1c` FINISHED (wt-h2t1, commits 82f3afc..6710a9c,
   report codex_runs\h2t1c_out.md; Claude re-verifying before merge). `p1eqy` stopped part-way: wt-p1eqy has 5c2725d plus 6
   uncommitted files; resume with a continuation brief after 22:47. `p1sdf` and `p4dft` not started.
+- **H2T-1 merged (38faa34..90032da, cherry-picked from codex/h2t1).** Claude rerun before merge: core.py OK; directed h2t 6/6
+  PASS (h2 fails them as expected, no traps); soc C08 h2 = h2t 258,532 cycles, 12/12 hops; cert B9 h2 = h2t 668,298 cycles;
+  legacy 5/5 PASS. Not rerun by Claude: formal (73 checks), arch suites, fw suites (Codex receipts in evidence/runs/h2t1_*).
+  Open per ADR-0032 draft: 4 multiply proofs timed out, privileged signatures unavailable, legacy ISA test 8/9 (expects CSRRW mstatus illegal).
