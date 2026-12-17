@@ -46,8 +46,9 @@ def receipt(mode, extra=()):
     if mode == "fw":
         inputs.update(p for p in (V2 / "runtime/fw").iterdir() if p.is_file())
         inputs.update([V2 / "reference/oracle.py", V2 / "rtl/perf/fv2_perf.sv",
+                       V2 / "models/cwru_pilot/fault9_v1/model_flat_s2.json",
                        V2 / "models/cwru_pilot/fault9_v1/model_gap_s2.json", STREAM.with_name("f9_tune_stream.npy")])
-    if mode in ("formal", "csr", "retry"):
+    if mode in ("formal", "csr"):
         inputs.update(p for p in (HERE.parent / "rvfi").iterdir() if p.is_file())
     if mode in ("soc", "cert", "jobs"):
         inputs.update([MODEL, STREAM, V2 / "tools/fv2c.py", V2 / "reference/oracle.py"])
@@ -60,7 +61,7 @@ def receipt(mode, extra=()):
         inputs.update(HERE.parent / "isa" / f for f in ("isa_diff.py", "directed.py"))
         if mode == "trace":
             inputs.add(Path(sys.argv[1]))
-    meta = dict(evidence="BMC" if mode in ("formal", "csr", "retry") else "SIM", command=[sys.executable, *sys.argv],
+    meta = dict(evidence="BMC" if mode in ("formal", "csr") else "SIM", command=[sys.executable, *sys.argv],
                 commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                 dirty=subprocess.check_output(["git", "status", "--porcelain"], text=True).splitlines(),
                 sha256={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(inputs)})
@@ -122,9 +123,9 @@ def directed(root, target):
 
 if __name__ == "__main__":
     mode = sys.argv[1]
-    if mode in ("formal", "csr", "retry"):
-        if mode == "retry" and (len(sys.argv)<3 or any(not re.fullmatch(r"(?!insn_mul)\w+_ch0", a) for a in sys.argv[2:])):
-            raise SystemExit("retry requires non-multiply check names")
+    if mode in ("formal", "csr"):
+        if any(not re.fullmatch(r"\w+_ch0", a) for a in sys.argv[2:]):
+            raise SystemExit("expected check names ending in _ch0")
         root = receipt(mode)
         subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", run_soc.wslpath(HERE / "formal.sh"),
                         run_soc.wslpath(root), mode, *(a+".sby" for a in sys.argv[2:])], check=True)

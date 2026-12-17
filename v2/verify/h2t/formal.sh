@@ -25,18 +25,29 @@ sed "s/if (reset || retire_valid)/if (reset || retire_valid || state==0)/;s/\.cl
 dk python3 tap.py
 if [ "$mode" = csr ]; then dk python3 /v2/verify/h2t/formal_csr.py; fi
 dk yosys -q -l elab.log elab.ys
+if [ "$mode" = formal ]; then
+    # PC checks require exception packets. Run both via the CSR wrapper.
+    sed -i '/^pc_fwd\|^pc_bwd/d' checks.cfg
+fi
 dk python3 ../../checks/genchecks.py
 dk python3 /v2/verify/rvfi/strip_skip.py
 cp *.sv *.cfg *.ys elab.log "$out/"
 cat > pool.sh <<'EOF'
 cd checks
-for f in *.sby; do
-  while [ "$(jobs -rp | wc -l)" -ge 7 ]; do wait -n; done
-  ( timeout 300 sby -f "$f" > "$f.log" 2>&1
+mode=$1
+shift
+if [ "$#" -eq 0 ]; then set -- *.sby; fi
+jobs=3
+for f in "$@"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$jobs" ]; do wait -n; done
+  ( timeout 1200 sby -f "$f" > "$f.log" 2>&1
     echo "$f exit=$? $(grep -a 'DONE (' "$f.log" | tail -1)" | tee -a ../results.txt ) &
 done
 wait
 EOF
-dk bash pool.sh
+shift 2
+dk bash pool.sh "$mode" "$@"
 cp checks/*.log checks/*.sby results.txt "$out/"
-test "$(grep -c 'DONE (PASS' results.txt)" -eq "$(ls checks/*.sby | wc -l)"
+count=$#
+if [ "$count" = 0 ]; then count=$(ls checks/*.sby | wc -l); fi
+test "$(grep -c 'DONE (PASS' results.txt)" -eq "$count"
