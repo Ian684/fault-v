@@ -1,6 +1,6 @@
-# G9 報告：H2 ASIC 實作與簽核（2026-12-14，閘門進行中）
+# G9 報告：H2 ASIC 實作與簽核（2026-12-14 簽核；2026-12-17 閘門結案：PASS WITH DOCUMENTED SHORTFALLS，ADR-0033）
 
-所有結果只存在本地，沒有推送。決策見 ADR-0031，證據在 `evidence/g9/so2/`（含 `meta.json` 與大型檔的 `large_artifacts.sha256`）。
+所有結果只存在本地，沒有推送。流程決策見 ADR-0031，閘門判定見 ADR-0033，證據在 `evidence/g9/so2/`（含 `meta.json` 與大型檔的 `large_artifacts.sha256`）。
 
 證據類別：ROUTED（sky130A，LibreLane/OpenROAD/KLayout/Magic/Netgen 簽核流程）。這不是矽晶量測，也不是 ASIC_ESTIMATED。
 

@@ -152,3 +152,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   clock (same energy for all csb/web states), so SRAM power is activity-independent: noted as a limitation.
   Scripts: `asic/h2/signoff/power/{power_saif_h2.tcl,run_power_saif_h2.sh}`, `em/run_em_h2.sh <impl> <tag> [saif]`.
   Acceptance now E 51 PASS / 0 PARTIAL / 1 WAIVED / 4 NOT_RUN. Triage t2 #7 closed.
+- **G9 closed 2026-12-17: PASS WITH DOCUMENTED SHORTFALLS (ADR-0033).** ADR-0032 is reserved for the H2T-1 core ADR (Codex
+  task `docs/handoff/codex_task_h2t1.txt`, worktree E:\Codex\Fault_V2_Diamond\wt-h2t1, branch codex/h2t1, runner
+  `docs/handoff/codex_run.ps1`, output E:\Codex\Fault_V2_Diamond\codex_runs\h2t1_out.md). Review t6 #5/#7/#8 closed (4e3dfd5, 34976c5).
+  E51 clean-checkout rerun after the l4 extract fix started 2026-12-17 (result in evidence/runs/e51_clean_*).
