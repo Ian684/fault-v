@@ -232,3 +232,4 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G12-RC1 | release candidate 2.0.0-rc1 (local; archive outside git, sha256 in meta.json of the same run) | `evidence/runs/release_2.0.0-rc1_20261217/manifest.json` | `5e903bb72b044e15f2edc8d7e27cca28fcc9276527de436c1cacc9d6f4a05040` |
 | EV-G9-E45-SAIF | ROUTED + SIM activity (so2 GLS of C08, SAIF power, IR/EM rerun) | `evidence/runs/e45_gls_20261217T051211Z_d26f35/power/summary.json` | `b123d92136a1975e363ff6f660dc75c7999f1b449020e4da45244970d258781b` |
 | EV-G9-E45-SAIF | active-window SAIF mapped to pins | `evidence/runs/e45_gls_20261217T051211Z_d26f35/active.pins.saif.gz` | `f141894618de8b0cdca208356e2baa7dd19606289fb6497d7474cbb4a8975ba8` |
+| EV-G9-SO2 | independent LVS-view check (review t6 #7/#8): views aab2d2bb / 504f6041 vs GDS 78b6d0f9 | `evidence/g9/so2/verify_core_lvs_view.json` | `2281e541fc153a8ae3b3d2892218d2e076be84163d36cf504f4793fe7249b5d0` |

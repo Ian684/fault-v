@@ -56,8 +56,13 @@ Covered findings: t2 #1-5, 8, 9, 11, 14; t6 #1, 3, 4, 9.
 - t2 #10 (FV2_ASIC_ROOT mixing): FIXED (codex/r1-scripts).
 - t2 #12, t6 #2, t6 #6 (SDC walker shared endpoints, reset fork, alias loads): FIXED (codex/r1-scripts).
 - t2 #13 (repair scripts abort on already-clean fill): FIXED (codex/r1-scripts).
-- t6 #5 (E51 depends on the original tree for soc.log): CONFIRMED, PLANNED.
-- t6 #7, #8 (LVS view checks narrower than stated): UNVERIFIED.
+- t6 #5 (E51 depends on the original tree for soc.log): CONFIRMED. FIXED 2026-12-17 (4e3dfd5): l4_cold.py reads the committed
+  extract evidence/g10/l4_outs.json (894 records, soc.log sha256 each); regenerated l4_cold.json byte-identical.
+- t6 #7, #8 (LVS view checks narrower than stated): CONFIRMED as test gaps, VERIFIED on so2 2026-12-17 with the independent
+  `asic/h2/signoff/verify_core_lvs_view.py` (evidence/g9/so2/verify_core_lvs_view.json): #8 all 162 reachable non-SRAM cells
+  identical in geometry, labels and child-instance lists (good and bad view), none dropped; #7 the bad view moves din0[0]
+  by exactly 2 um, the moved met4 rectangle lies outside the source macro metal, and the bad-view LVS fails (43 errors,
+  24 unmatched pins). No defect in the so2 views; the verifier runs as an extra step for later views.
 - t6 #10 (no true pre-fill baseline): CONFIRMED, minor.
 - t6 #11: same as t5 #9, FIXED.
 
