@@ -120,3 +120,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   #5 busy config store now returns an error; the fixes are unconditional, which conflicts with "halt mode bit-identical to
   H2" (h2t_arch §2) for busy-config and non-CERT 0x408/0x40C stores: gate them on HALT_ON_TRAP = 0 or change §2 (report to
   the ecosystem either way). Next: H2T-1 (M-mode, exceptions, CLINT, mfvhalt, retirement trace) per h2t_arch §9.
+- Ecosystem reply on H2T-0 (2026-12-17, a recommendation, not an owner decision): impact check agrees (new files only, nothing
+  bound changed, ecosystem stays on fv2-pynq-k4_75 @ f7272017). It recommends **amending h2t_arch §2** instead of gating:
+  "halt mode is bit-identical to H2 on every program that never issues a config store while busy and never touches 0x408/0x40C
+  on a non-CERT build", with fixes unconditional and one directed test per excluded access showing H2/H2T differ only there.
+  The H2T target manifest must later carry +0x8C0 / +0x410 and bus-error codes ENGINE 4 / RANGE 2. Waiting for the owner.
