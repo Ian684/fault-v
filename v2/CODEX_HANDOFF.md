@@ -140,3 +140,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   weights non-commercial, Speech CC BY, CWRU no license); local release candidate 2.0.0-rc1 in
   E:\Codex\Fault_V2_Diamond\release\2.0.0-rc1 (not published). Use `git -c core.autocrlf=false archive` (RUNBOOK step 3).
   Acceptance now E 50 PASS / 1 PARTIAL (E45) / 1 WAIVED / 4 NOT_RUN (E52, E53 competition; E54, E56 final).
+- **Session switch 2026-12-17 ~11:10.** In flight: only E45. The Codex retry queue was started from the old session and may
+  have stopped with it. To run E45 by hand (after Codex's usage limit resets, 12:41):
+  `powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\anton\AppData\Local\Temp\claude\s\654528758631\scratchpad\codex_queue3.ps1`
+  (brief: same folder, task_e45.txt; worktree E:\Codex\Fault_V2_Diamond\wt-e45, branch codex/e45). If the scratchpad is
+  gone: the brief is summarised in the "Partial rows" paragraph above. After it: check the gate-level output words equal the
+  RTL C08 run, then `read_saif` into `asic/h2/signoff/power/power_sweep_h2.tcl` (scope tb_gls/dut) and fill E45.
