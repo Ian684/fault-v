@@ -24,9 +24,9 @@ module tb_core;
         else begin
             cycle<=cycle+1;
             if (dut.retire_valid || event_now) begin
-                $fwrite(trace,"%0d %08h %08h 3 %0d %08h %08h %h %h %08h %08h ",
+                $fwrite(trace,"%0d %08h %08h %0d %0d %08h %08h %h %h %08h %08h ",
                     order,event_now ? `CPU.event_pc : dut.retire_pc,
-                    irq || fetch_fault ? 32'b0 : dut.retire_instruction,
+                    irq || fetch_fault ? 32'b0 : dut.retire_instruction,`CSR.priv_m ? 3 : 0,
                     dut.retire_rd_addr,dut.retire_rd_data,(ld||st) ? dut.c_req_addr : 32'b0,
                     ld ? mask : 4'b0,st ? dut.c_req_wstrb : 4'b0,
                     ld ? `CPU.mdr : 32'b0,st ? dut.c_req_wdata : 32'b0);
@@ -38,7 +38,7 @@ module tb_core;
                     $fwrite(trace,"341=%08h,342=%08h,343=%08h,300=%08h",
                         `CPU.event_pc,`CPU.cause,`CPU.tval,`CSR.entry_status);
                 else if (dut.retire_valid && `CPU.mret) $fwrite(trace,"300=%08h",`CSR.return_status);
-                else if (`CSR.write_en) $fwrite(trace,"%03h=%08h",`CSR.addr,`CSR.new_value);
+                else if (`CSR.write_en) $fwrite(trace,"%03h=%08h",`CSR.addr,`CSR.written_value);
                 else $fwrite(trace,"-");
                 $fwrite(trace,"\n");
                 $display("EVENT %0d %0d %h %h %h",order,cycle,`CSR.mcycle,`CSR.minstret,dut.mtime);

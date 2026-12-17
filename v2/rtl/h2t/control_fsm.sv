@@ -2,6 +2,8 @@
 module control_fsm (
     input logic clk, rst,
     input logic csr, mret, wfi, wake, irq, halt_mode, reject_data,
+    input logic div_wait,            // H2T-2: divide in progress, hold ST_ALU_EXEC
+    input logic pmp_fetch_ok, pmp_data_ok,
     input logic [31:0] ir,
     output logic halt_event, interrupt_event,
     output fault_v_pkg::halt_cause_t event_cause,
@@ -86,7 +88,7 @@ module control_fsm (
                 if (!mem_pending) begin
                     if (interrupt_event) begin
                         halt_event=1; event_pc=pc;
-                    end else if (!halt_mode && pc>=32'h4000) begin
+                    end else if ((!halt_mode && pc>=32'h4000) || !pmp_fetch_ok) begin
                         halt_event=1; event_cause=HALT_FETCH_ACCESS;
                         event_pc=pc; event_addr=pc;
                     end else if (pc[1:0]!=2'b00) begin
@@ -145,7 +147,7 @@ module control_fsm (
             ST_MUL_A: next_state=ST_MUL_B;   // operands registered
             ST_MUL_B: next_state=ST_MUL_C;   // product stage 1
             ST_MUL_C: next_state=ST_ALU_EXEC; // product stage 2
-            ST_ALU_EXEC: begin aluout_we=1; next_state=ST_ALU_WB; end
+            ST_ALU_EXEC: if (!div_wait) begin aluout_we=1; next_state=ST_ALU_WB; end
             ST_ALU_WB: begin
                 reg_we=rd_write; pc_we=1; instr_done=1; next_state=ST_FETCH;
             end
@@ -157,7 +159,8 @@ module control_fsm (
                     if (instr_class==IC_LOAD) event_cause=HALT_LOAD_ALIGN;
                     else event_cause=HALT_STORE_ALIGN;
                 end else if (narrow_mmio || (controller && (data_misaligned || mem_size!=MEM_WORD)) ||
-                             (!halt_mode && (reject_data || (mem_addr[31:28]==2 && mem_size!=MEM_WORD)))) begin
+                             (!halt_mode && (reject_data || (mem_addr[31:28]==2 && mem_size!=MEM_WORD))) ||
+                             !pmp_data_ok) begin
                     halt_event=1; event_addr=mem_addr;
                     if (instr_class==IC_LOAD) event_cause=HALT_LOAD_ACCESS;
                     else event_cause=HALT_STORE_ACCESS;

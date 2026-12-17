@@ -19,8 +19,14 @@ dk() {
 }
 r=$v2/verify/rvfi
 sed "s|pathlib.Path(__file__).resolve().parents\[2\]|pathlib.Path('/v2')|;s|v1_zmmul_p|h2t|" "$r/make_tap_cpu.py" > tap.py
-sed 's|v1_zmmul_p/control_fsm|h2t/h2t_csr.sv /v2/rtl/h2t/control_fsm|;s|/v2/verify/rvfi/fault_v|fault_v|;s|/v2/verify/rvfi/build/fv2.v|fv2_cpu_tap_flat.v|' "$r/elab_tap.ys" > elab.ys
+sed 's|v1_zmmul_p/control_fsm|h2t/h2t_csr.sv /v2/rtl/h2t/h2t_div.sv /v2/rtl/h2t/h2t_pmp.sv /v2/rtl/h2t/control_fsm|;s|/v2/verify/rvfi/fault_v|fault_v|;s|/v2/verify/rvfi/build/fv2.v|fv2_cpu_tap_flat.v|' "$r/elab_tap.ys" > elab.ys
 cp "$r/checks.cfg" .
+# H2T-2: DIV/REM checked with riscv-formal ALTOPS (h2t_div.sv); FV_MUTANT=div adds the bit-flip mutant.
+sed -i '/^- insn_(div|divu|rem|remu)_ch0$/d;s/^`define RISCV_FORMAL_ALIGNED_MEM$/&\n`define RISCV_FORMAL_ALTOPS/' checks.cfg
+defs="-D RISCV_FORMAL_ALTOPS"
+if [ "${FV_MUTANT:-}" = div ]; then defs="$defs -D FV_MUTANT_DIV"; fi
+sed -i "s|^read_slang |read_slang $defs |" elab.ys
+grep -q RISCV_FORMAL_ALTOPS checks.cfg && grep -q "read_slang -D RISCV_FORMAL_ALTOPS" elab.ys
 sed "s/if (reset || retire_valid)/if (reset || retire_valid || state==0)/;s/\.clk(clock)/.reject_data(1'b0),.msip(1'b0),.mtip(1'b0),.meip(1'b0),.mtime(64'b0),.clk(clock)/" "$r/rvfi_wrapper.sv" > rvfi_wrapper.sv
 dk python3 tap.py
 if [ "$mode" = csr ]; then dk python3 /v2/verify/h2t/formal_csr.py; fi

@@ -141,11 +141,12 @@ class Core(unittest.TestCase):
                 self.assertEqual(r[11:18], [1,cause,28,val,0,0,0])
                 self.assertEqual(r[18], f'341=0000001c,342={cause:08x},343={val:08x},300=00001880')
                 self.assertEqual(rows[name][8][1], 512)
-                self.assertEqual(rows[name][11][18], '300=00001888')
+                # H2T-2: mret sets MPP <- U (spec §4.3); H2T-1 had MPP fixed at M (ADR-0032 deviation, now removed).
+                self.assertEqual(rows[name][11][18], '300=00000088')
                 self.assertEqual(rows[name][12][1], 32)
                 self.assertNotIn('BUS ',logs[name])
                 self.assertIn(f'DEBUG {cause:08x} {halt:x} 0000001c {val:08x}',logs[name])
-                self.assertEqual(final[name], [9,36,0,32,cause,val,0x1888,12,0])
+                self.assertEqual(final[name], [9,36,0,32,cause,val,0x0088,12,0])
 
     def test_halts(self):
         for name, (_, _, cause, val, halt) in faults.items():
@@ -162,9 +163,10 @@ class Core(unittest.TestCase):
             self.assertEqual(final[f'fetch{a}_halt'][:4], [3,a,a,0])
 
     def test_csrs(self):
-        self.assertEqual(values('legacy_csrrw'),[0x1800])
-        self.assertEqual(rows['legacy_csrrw'][0][18],'300=00001800')
-        self.assertEqual(values('csr'),[0x1888,0x888,7,0x8000000f,0xfffffffc,0x40901100,
+        # H2T-2: MPP is WARL 00/11 (spec §3), so writing 0 keeps MPP = 00; all ones sets MPP = 11, MPRV and TW.
+        self.assertEqual(values('legacy_csrrw'),[0x0000])
+        self.assertEqual(rows['legacy_csrrw'][0][18],'300=00000000')
+        self.assertEqual(values('csr'),[0x221888,0x888,7,0x8000000f,0xfffffffc,0x40901100,
                                        0x20001,0,128,0,3,7,5,MASK,0])
         self.assertEqual(values('zero'),[0]*13)
 

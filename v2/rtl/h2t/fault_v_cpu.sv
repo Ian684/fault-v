@@ -54,23 +54,44 @@ module fault_v_cpu (
     logic [31:0] wb_data,load_result,store_wdata;
     logic [3:0] store_wstrb;
 
+    // H2T-2: RV32M divide (funct7 = 1, funct3 4-7). The shared H2 decoder marks it illegal and clears its controls, so
+    // the H2T core restores the two it needs (ALU class, rd write); operands come from rs1/rs2 through a_reg/b_reg and the
+    // result replaces aluout (wb_sel stays WB_ALU, the decoder's cleared value).
+    wire is_div = ir[6:0]==7'h33 && ir[31:25]==7'h01 && ir[14];
+    instr_class_t dec_class;
+    logic dec_rd_write;
+    assign instr_class = is_div ? IC_ALU : dec_class;
+    assign rd_write = is_div || dec_rd_write;
     decoder u_decoder(.instruction(ir),.rs1_addr(rs1_addr),.rs2_addr(rs2_addr),.rd_addr(rd_addr),
-        .instr_class(instr_class),.alu_op(alu_op),.imm_sel(imm_sel),
+        .instr_class(dec_class),.alu_op(alu_op),.imm_sel(imm_sel),
         .alu_src_a(alu_src_a),.alu_src_b(alu_src_b),.branch_op(branch_op),
-        .mem_size(mem_size),.load_unsigned(load_unsigned),.rd_write(rd_write),
+        .mem_size(mem_size),.load_unsigned(load_unsigned),.rd_write(dec_rd_write),
         .wb_sel(wb_sel),.custom_op(custom_op),.illegal(decode_illegal));
     wire csr = ir[6:0]==7'h73 && ir[13:12]!=0;
     wire mret = ir==32'h30200073;
     wire wfi = ir==32'h10500073;
+    logic priv_m, data_m, tw, pmp_fetch_ok, pmp_data_ok, div_busy, div_done;
+    logic [16*8-1:0] pmp_cfg;
+    logic [16*32-1:0] pmp_addr;
+    logic [31:0] div_result;
     logic halt_event, interrupt_event, halt_mode, wake, irq, csr_illegal;
     halt_cause_t event_cause;
     logic [31:0] event_pc, event_addr, tval, mtvec, mepc, csr_data, cause;
     wire trap = halt_event && !halt_mode;
-    assign core_illegal = csr ? csr_illegal : decode_illegal && !mret && !wfi;
+    assign core_illegal = csr ? csr_illegal :
+        (decode_illegal && !mret && !wfi && !is_div) || (mret && !priv_m) || (wfi && !priv_m && tw);
 
     h2t_csr u_csr(.clk,.rst,.msip,.mtip,.meip,.mtime,.ir,.rs1_data,.csr,.mret,
         .instr_done,.trap,.interrupt_event,.event_cause,.event_pc,.tval,
-        .halt_mode,.wake,.irq,.csr_illegal,.csr_data,.mtvec,.mepc,.cause);
+        .halt_mode,.wake,.irq,.csr_illegal,.csr_data,.mtvec,.mepc,.cause,
+        .priv_m,.data_m,.tw,.pmp_cfg,.pmp_addr);
+    // PMP (§7): fetch checked as the current mode, loads/stores as the effective mode (MPRV).
+    h2t_pmp u_pmp_fetch(.cfg(pmp_cfg),.addr(pmp_addr),.a(pc),.nbytes(3'd4),.m_mode(priv_m),.perm(3'b100),.ok(pmp_fetch_ok));
+    h2t_pmp u_pmp_data(.cfg(pmp_cfg),.addr(pmp_addr),.a(aluout),
+        .nbytes(mem_size==MEM_BYTE ? 3'd1 : mem_size==MEM_HALF ? 3'd2 : 3'd4),.m_mode(data_m),
+        .perm(instr_class==IC_STORE ? 3'b010 : 3'b001),.ok(pmp_data_ok));
+    h2t_div u_div(.clk,.rst,.start(state==ST_ALU_EXEC && is_div && !div_busy && !div_done),.op(ir[13:12]),
+        .a(a_reg),.b(b_reg),.busy(div_busy),.done(div_done),.result(div_result));
     always_ff @(posedge clk) begin
         if (rst) begin trap_seen<=0; trap_cause<=0; end
         else if (trap) begin trap_seen<=1; trap_cause<=cause; end
@@ -89,6 +110,7 @@ module fault_v_cpu (
     assign rf_rs2_addr=(state==ST_CUSTOM_ACC_READ)?rd_addr:rs2_addr;
 
     control_fsm u_control(.csr,.mret,.wfi,.wake,.irq,.halt_mode,.reject_data,.ir,
+        .div_wait(is_div && !div_done),.pmp_fetch_ok,.pmp_data_ok,
         .halt_event,.interrupt_event,.event_cause,.event_pc,.event_addr,.tval,.clk(clk),.rst(rst),.instr_class(instr_class),
         .illegal(core_illegal),.rd_write(rd_write),.mem_size(mem_size),
         .custom_accumulate(custom_accumulate),.is_mul(is_mul),.custom_acc_we(custom_acc_we),
@@ -147,6 +169,7 @@ module fault_v_cpu (
             if (ab_we) begin a_reg<=rs1_data; b_reg<=rs2_data; end
             if (aluout_we) begin
                 if (instr_class==IC_JALR) aluout<={alu_result[31:1],1'b0};
+                else if (is_div) aluout<=div_result;
                 else if (is_mul) aluout<=(alu_op==ALU_MUL)?mul_p2[31:0]:mul_p2[63:32];
                 else aluout<=alu_result;
             end

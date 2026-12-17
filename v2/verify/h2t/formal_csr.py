@@ -10,7 +10,8 @@ regs = {
     'mscratch': 0x340, 'mepc': 0x341, 'mcause': 0x342, 'mtval': 0x343, 'mip': 0x344,
     'mcycle': 0xb00, 'minstret': 0xb02, 'mfvhalt': 0x7c0,
 }
-mutable = dict(mstatus=0x88, mie=0x888, mtvec=0xfffffffc, mepc=0xfffffffc, mcounteren=7,
+# H2T-2: mstatus MIE, MPIE, MPP (WARL 00/11), MPRV and TW are writable.
+mutable = dict(mstatus=0x88 | 0x1800 | 1 << 17 | 1 << 21, mie=0x888, mtvec=0xfffffffc, mepc=0xfffffffc, mcounteren=7,
                mcause=0x8000000f, mip=0x888, mfvhalt=1)
 cfg = Path('checks.cfg')
 s = cfg.read_text()
@@ -47,7 +48,7 @@ for name, addr in regs.items():
     test = name
     if addr < 0xb00 and name not in ('mscratch', 'mtval'):
         mask = 0xffffffff ^ mutable.get(name, 0)
-        const = {'misa': 0x40901100, 'mstatus': 0x1800}.get(name, 0)
+        const = {'misa': 0x40901100}.get(name, 0)
         test += f" const=32'h{const:08x}_mask=32'h{mask:08x}"
     if name == 'mfvhalt':
         lines.append('[custom_csrs]\n7c0 m ' + test)
@@ -56,7 +57,7 @@ for name, addr in regs.items():
 cfg.write_text(s.replace('[defines]', '\n'.join(lines) + '\n\n[defines]\n`define RISCV_FORMAL_MEM_FAULT'))
 
 tap = Path('fault_v_cpu_tap.sv')
-t = tap.read_text().replace('    input logic clk, rst,', '''    output logic exc, intr, entry, cw,
+t = tap.read_text().replace('    input logic clk, rst,', '''    output logic exc, intr, entry, cw, pm,
     output logic [31:0] old_csr, new_csr, src1, entry_status, epc, bad,
     output logic [3:0] reason,
     input logic clk, rst,''')
@@ -66,6 +67,7 @@ tap.write_text(t.replace('endmodule', '''
     assign entry=trap;
     assign reason=event_cause;
     assign src1=rs1_data;
+    assign pm=u_csr.priv_m;
     assign cw=u_csr.write_en;
     assign old_csr=csr_data;
     assign new_csr=u_csr.new_value;
@@ -77,18 +79,18 @@ endmodule'''))
 w = Path('rvfi_wrapper.sv')
 s = '// H2T CSR, exception and PC checks only.\nmodule rvfi_wrapper (' + w.read_text().split('module rvfi_wrapper (')[1].split('    // ---- data-memory')[0]
 s = s.replace('    fault_v_cpu_tap uut (', '''
-    wire exc,intr,entry,cw;
+    wire exc,intr,entry,cw,pm;
     wire [31:0] old_csr,new_csr,src1,entry_status,epc,bad,trap_cause;
     wire [3:0] reason;
     `rvformal_rand_reg sw,timer,reject;
     `rvformal_rand_reg [63:0] ticks;
     fault_v_cpu_tap uut (
-        .exc(exc),.intr(intr),.entry(entry),.cw(cw),.reason(reason),.trap_cause(trap_cause),
+        .exc(exc),.intr(intr),.entry(entry),.cw(cw),.pm(pm),.reason(reason),.trap_cause(trap_cause),
         .old_csr(old_csr),.new_csr(new_csr),.src1(src1),.entry_status(entry_status),.epc(epc),.bad(bad),''')
 s = s.replace(".msip(1'b0),.mtip(1'b0)", ".msip(sw),.mtip(timer)")
 s = s.replace(".reject_data(1'b0)", ".reject_data(reject)").replace(".mtime(64'b0)", ".mtime(ticks)")
 s += """
-    reg q, fault, entered, first, pending_irq, wr;
+    reg q, fault, entered, first, pending_irq, wr, mm;
     reg [63:0] ord;
     reg [31:0] insn, ip, rd, rs, oldval, val, status, tv;
     reg [4:0] dest;
@@ -102,7 +104,7 @@ s += """
             if(retire_valid || exc) pending_irq<=0;
         end
         first<=pending_irq;
-        fault<=exc; entered<=entry; why<=reason;
+        fault<=exc; entered<=entry; why<=reason; mm<=pm;
         insn<=exc && reason==3 ? 0 : retire_instruction;
         ip<=exc ? epc : retire_pc;
         dest<=retire_rd_addr; rd<=retire_rd_data; rs<=src1;
@@ -115,7 +117,7 @@ s += """
     assign rvfi_trap=fault;
     assign rvfi_intr=first;
     assign rvfi_halt=halted;
-    assign rvfi_mode=3;
+    assign rvfi_mode=mm ? 3 : 0;          // H2T-2: privilege of the retiring instruction
     assign rvfi_ixl=1;
     assign rvfi_pc_rdata=ip;
     assign rvfi_pc_wdata=pc;

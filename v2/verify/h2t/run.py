@@ -1,5 +1,6 @@
 """Paired xsim runs. From repo root: ../venv/Scripts/python.exe -B v2/verify/h2t/run.py soc|cert|directed"""
 import hashlib
+import os
 import json
 import re
 import shutil
@@ -27,13 +28,13 @@ REPLACE.update(V2 / "rtl/v1_zmmul_p" / f for f in ("control_fsm.sv", "fault_v_cp
 def sources(target):
     files = [V2 / "rtl/h2t" / p.name if target == "h2t" and p in REPLACE else p for p in H2]
     if target == "h2t":
-        files[2:2] = [V2 / "rtl/h2t" / f for f in ("h2t_csr.sv", "h2t_clint.sv")]
+        files[2:2] = [V2 / "rtl/h2t" / f for f in ("h2t_csr.sv", "h2t_clint.sv", "h2t_div.sv", "h2t_pmp.sv")]
     return files
 
 
-def receipt(mode, extra=()):
+def receipt(mode, extra=(), stage="h2t2"):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    root = V2 / "evidence/runs" / f"h2t1_{mode}_{stamp}_{uuid4().hex[:6]}"
+    root = V2 / "evidence/runs" / f"{stage}_{mode}_{stamp}_{uuid4().hex[:6]}"
     root.mkdir(parents=True)
     print(root, flush=True)
     inputs = set(H2 + sources("h2t") + [Path(__file__), Path(run_soc.__file__)])
@@ -57,7 +58,7 @@ def receipt(mode, extra=()):
             inputs.update(V2 / "benchmarks/g10" / f for f in ("run_g10.py", "fv2c_cert1.py"))
     else:
         inputs.add(HERE / "tb_h2t.sv")
-    if mode in ("core", "trace"):
+    if mode in ("core", "trace", "core2"):
         inputs.update(HERE.parent / "isa" / f for f in ("isa_diff.py", "directed.py"))
         if mode == "trace":
             inputs.add(Path(sys.argv[1]))
@@ -126,7 +127,9 @@ if __name__ == "__main__":
     if mode in ("formal", "csr"):
         if any(not re.fullmatch(r"\w+_ch0", a) for a in sys.argv[2:]):
             raise SystemExit("expected check names ending in _ch0")
-        root = receipt(mode)
+        # FV_MUTANT (passed to WSL through WSLENV) selects a formal mutant; it names the receipt.
+        mutant = os.environ.get("FV_MUTANT", "")
+        root = receipt(mode, stage="h2t2" + (f"mut{mutant}" if mutant else ""))
         subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", run_soc.wslpath(HERE / "formal.sh"),
                         run_soc.wslpath(root), mode, *(a+".sby" for a in sys.argv[2:])], check=True)
         sys.exit()
