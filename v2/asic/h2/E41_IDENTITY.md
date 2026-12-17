@@ -79,3 +79,5 @@ All 32 PDK files it names were hashed into `v2/evidence/g9/so2/pdk_identity.json
 
 Remaining open point (owner's decision, not changed here): whether "same capacity" means memory capacity (equal: 18 banks,
 36 KiB, same macro) or also the compute inventory (H2 adds the 2.0 descriptor engine, which is the H2 design itself).
+
+**Decision 2026-12-17 (owner):** "same capacity" means memory capacity. E41 is PASS; the extra 2.0 engine is the H2 design difference.

@@ -55,3 +55,7 @@ H2 identity for *every* access conflicts with changing the responses to
 busy configuration and non-CERT stores in the same mode. Resolve the scope
 of §2 for these cases before CSR integration. The paired regressions cover
 the listed programs, not universal equivalence.
+
+**Resolved 2026-12-17 (owner, on the ecosystem's recommendation):** `spec/h2t_arch.md` v0.3.3 §2 keeps these corrections
+active in both modes and lists the seven sequencer cases in which H2T differs from H2 in halt mode. No gating on
+HALT_ON_TRAP is planned.

@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.3.2 draft, 2026-12-12)
+# H2T architecture specification (v0.3.3 draft, 2026-12-17)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -45,9 +45,23 @@ document and the RISC-V specification disagree, this document is the bug; report
 Instructions are fetched from IMEM only, as on H2. A fetch from any other address (DMEM, scratchpad, MMIO, CLINT,
 PLIC, unmapped) is an instruction access fault, whatever PMP allows.
 
-**Halt mode is bit-identical to H2.** While HALT_ON_TRAP = 1 (§3.1), every access, including a rejected or narrow MMIO
-access, behaves exactly as on H2. This includes H2's side effects: a byte store to sequencer `+0x400` that H2 dispatches
-and then halts on also dispatches on H2T. **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access
+**Halt mode is bit-identical to H2, except for the sequencer corrections listed here.** While HALT_ON_TRAP = 1 (§3.1),
+every access, including a rejected or narrow MMIO access, behaves exactly as on H2. This includes H2's side effects: a byte
+store to sequencer `+0x400` that H2 dispatches and then halts on also dispatches on H2T. The sequencer corrections of Codex
+review r1 t4 (H2T-0, `rtl/h2t/README.md`) are active in both modes, so a program differs from H2 only if it does one of the
+following (each is a latent H2 defect, and no registered model, fv2c output or FaultOS path does it):
+1. a configuration store (sequencer offset below `+0x400`) while the sequencer is busy: H2 acknowledges and drops it, H2T
+   answers a bus error and writes nothing (t4 #5; with HALT_ON_TRAP = 1 the H2 CPU halts on that error);
+2. a store to `+0x408` / `+0x40C` on a build without the certificate unit: H2 acknowledges it, H2T answers the unmapped
+   error (t4 #10);
+3. a descriptor whose engine access reaches word 5120 or beyond (or a RANGE descriptor error): H2 decodes a non-existent
+   bank and acknowledges, H2T sets `bus_err` and the sticky ENGINE/RANGE error (4/2) (t4 #7);
+4. a cancel while a CERT command is in its FC2 fallback: H2 loses it, H2T aborts with a cancelled result (t4 #4);
+5. a DENSE_BUF completion after a failed CERT command or an EPOCH: H2 may publish stale logits, H2T does not (t4 #6);
+6. a run that uses a layer-table field never written since reset: undefined on H2, 0 on H2T (t4 #8);
+7. an access to the new offsets `+0x8C0` (read) / `+0x410` (write) of §6.2: unmapped error on H2, the IRQ flags on H2T.
+Check: the directed tests `verify/h2t/run.py directed` fail on H2 and pass on H2T for 1-6 (one test each), and the H2
+regressions C08 and B9 are cycle-identical on H2 and H2T (`verify/h2t/RESULTS.md`). **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access
 outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of a write-only
 one), is an **access fault** (§4), checked before the bus request, so nothing is dispatched.
 
@@ -392,6 +406,10 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 | 3 | Source 1 acknowledge | additive sequencer registers at new offsets 0x410 / 0x8C0; abi_v1 unchanged (§6.2) |
 | 4 | Interrupt latency | `L_irq <= C_job + D_max + 3`, plus the unbounded stream-pop case found while answering (§5.1) |
 | 5 | Custom-0 state, Spike masking | no hidden state (§8); differential compares/masks list (§9) |
+
+v0.3.3 (H2T-0 RTL, owner decision 2026-12-17 on the ecosystem's recommendation): §2 halt mode is bit-identical to H2
+except for the seven listed sequencer cases; the t4 corrections stay active in both modes instead of being gated on
+HALT_ON_TRAP. Test 7 (new offsets) is covered by the §6.2 flag tests of H2T-1.
 
 v0.3.2 (ecosystem questions on f8e4b24): §6.2 states that pending is live from reset (a source that is already high,
 such as UART TX idle, is pending at once); §8 defines an empty RX read (0) and RX overrun (drop the new byte, status
