@@ -1,0 +1,52 @@
+{
+  "commit": "368e10ea527ac76499ea89f4aa4af398003381f8",
+  "dirty": "?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/sdf/\n?? v2/asic/h2/sources.txt\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2/signoff/sdf/run_sdf_gls.py tt_nom 40",
+  "evidence": "SIM",
+  "commands": [
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "primitives.v",
+      "sky130_fd_sc_hd.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "--sv",
+      "-d",
+      "HALF=20.0",
+      "-i",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\tmpzcdmouy3",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\tb_sdf.sv"
+    ]
+  ],
+  "period_ns": 40.0,
+  "corner": "tt_nom",
+  "sdf": {
+    "path": "\\\\wsl.localhost\\Ubuntu-D\\home\\anton\\fv2_asic\\ppa\\h2\\p860x590k5r\\signoff\\so2\\sdf\\so2_tt_nom.sdf",
+    "sha256": "60f64d46ea31a1034980cf8b3d9a9a697d8a4e23b93ca5386935f4f034f3e903"
+  },
+  "status": "incomplete",
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\SHA256SUMS": "93e4752cf8837a8051c199858d2a76cc2bd7b151cb4364fcf0dd299888761b72",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\tb_sdf.sv": "8faea92a4799b859b7503bfa098c0868781289b1f9767e086b69e49112eddec8",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\run_sdf_gls.py": "7911e6e2ce60829cf89f19bd7003597afe889e79644b8f5734951e0c83f86d68",
+    "\\\\wsl.localhost\\Ubuntu-D\\home\\anton\\fv2_asic\\ppa\\h2\\p860x590k5r\\signoff\\so2\\sdf\\so2_tt_nom.sdf": "60f64d46ea31a1034980cf8b3d9a9a697d8a4e23b93ca5386935f4f034f3e903",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v": "da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\imem.hex": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\stream.hex": "68be6ca349e0c930c035972834a8019417214f3b5c384ba6704d778460ebde71",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\result.json": "e5735a8a323af47db65401d57ef002ae264ae3faeed2a1a2b434fe9f64f17b1a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\soc.log": "fdf310a7121b7b15913baa928aa79ccb61de33a554f87965b592a87546722b8f",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\tb_top.sv": "d8694fd2800c7bedffd56a6eac900c81d1a42789dd61d004d07186128840de0c"
+  },
+  "dropped_unused_cell_modules": {
+    "pattern": "sky130_fd_sc_hd__lpflow*",
+    "count": 136
+  }
+}

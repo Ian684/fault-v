@@ -1,0 +1,94 @@
+{
+  "commit": "57222241c1d874b8d26df05dd16e1fff0e2ca791",
+  "dirty": "M v2/CODEX_HANDOFF.md\n M v2/docs/presilicon/PRESILICON_PLAN.md\n M v2/docs/research/ADR/ADR-0032-h2t1-core.md\n M v2/rtl/h2t/README.md\n?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/sdf/\n?? v2/asic/h2/sources.txt\n?? v2/asic/h2d/\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/\n?? v2/verify/h2t/RESULTS_H2T2.md",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2/signoff/sdf/run_sdf_gls.py ss_max 45",
+  "evidence": "SIM",
+  "commands": [
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "primitives.v",
+      "sky130_fd_sc_hd.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v",
+      "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xvlog.bat",
+      "--sv",
+      "-i",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\tmpssikzli9",
+      "defs.sv",
+      "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\tb_sdf.sv"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xelab.bat",
+      "tb_gls",
+      "-s",
+      "gls",
+      "--timescale",
+      "1ns/1ps",
+      "-f",
+      "elab.f"
+    ],
+    [
+      "D:\\Xilinx\\Vivado\\2022.2\\bin\\xsim.bat",
+      "gls",
+      "-runall"
+    ]
+  ],
+  "period_ns": 45.0,
+  "corner": "ss_max",
+  "sdf": {
+    "path": "\\\\wsl.localhost\\Ubuntu-D\\home\\anton\\fv2_asic\\ppa\\h2\\p860x590k5r\\signoff\\so2\\sdf\\so2_ss_max.sdf",
+    "sha256": "f8c58cc413b17a9486414d892050126572cdb6390d86f7d28d3653c0df8b3838",
+    "sram_cell_blocks_dropped": 18,
+    "cell_blocks_kept": 82326,
+    "header_typ_filled": 3
+  },
+  "status": "FAIL",
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\SHA256SUMS": "93e4752cf8837a8051c199858d2a76cc2bd7b151cb4364fcf0dd299888761b72",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\tb_sdf.sv": "46998d6030f586e6d36d27fc1aa3a7dea180755e5e409f52a151e677a725f711",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\run_sdf_gls.py": "f4c6708a0c3af82662a79cf259fc898dfddc3721e80e4fc2b996f93359da55b1",
+    "\\\\wsl.localhost\\Ubuntu-D\\home\\anton\\fv2_asic\\ppa\\h2\\p860x590k5r\\signoff\\so2\\sdf\\so2_ss_max.sdf": "f8c58cc413b17a9486414d892050126572cdb6390d86f7d28d3653c0df8b3838",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\fault_v_asic_top.nl.v": "da1173e0ee49f369bce04445b8b6a7a19ff5c80cef998ef4dd7ce0bee63d4c0c",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\imem.hex": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\stream.hex": "68be6ca349e0c930c035972834a8019417214f3b5c384ba6704d778460ebde71",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\result.json": "e5735a8a323af47db65401d57ef002ae264ae3faeed2a1a2b434fe9f64f17b1a",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\soc.log": "fdf310a7121b7b15913baa928aa79ccb61de33a554f87965b592a87546722b8f",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_dse_C08_sp\\tb_top.sv": "d8694fd2800c7bedffd56a6eac900c81d1a42789dd61d004d07186128840de0c"
+  },
+  "dropped_unused_cell_modules": {
+    "pattern": "sky130_fd_sc_hd__lpflow*",
+    "count": 136
+  },
+  "probe": true,
+  "sdf_elab": {
+    "errors": 0,
+    "warnings": 879,
+    "annotation_lines": [
+      "WARNING: [VRFC 10-3645] port 'uart_tx' remains unconnected for this instance [E:/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/signoff/sdf/tb_sdf.sv:11]",
+      "INFO: [XSIM 43-3451] SDF backannotation process started with SDF file \"so2.sdf\", for root module \"/tb_gls/dut\".",
+      "INFO: [XSIM 43-3452] SDF backannotation was successful for SDF file \"so2.sdf\", for root module \"/tb_gls/dut\"."
+    ]
+  },
+  "timing_violations": {
+    "total": 0,
+    "by_check": {},
+    "first": []
+  },
+  "x_on_outputs": 0,
+  "words": {
+    "expected": 24,
+    "observed": 0,
+    "matching": 0
+  },
+  "fatal": [
+    "Fatal: Boot/halt          25 1 0000XX0X"
+  ],
+  "xsim_rc": 0
+}

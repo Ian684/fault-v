@@ -1,0 +1,128 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/gls/xsim_script.tcl
+# xsim {gls} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROBE t=23000 c=0 clk=1 run=x st=0000XX0X | p0 csb=1 web=1 a=xxx do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=45000 c=1 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=68000 c=1 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=90000 c=2 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=113000 c=2 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=135000 c=3 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=158000 c=3 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=180000 c=4 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=203000 c=4 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=225000 c=5 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=248000 c=5 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=270000 c=6 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=293000 c=6 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=315000 c=7 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=338000 c=7 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=360000 c=8 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=383000 c=8 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=405000 c=9 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=428000 c=9 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=450000 c=10 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=473000 c=10 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=495000 c=11 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=518000 c=11 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=540000 c=12 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=563000 c=12 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=585000 c=13 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=608000 c=13 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=630000 c=14 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=653000 c=14 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=675000 c=15 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=698000 c=15 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=720000 c=16 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=743000 c=16 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=765000 c=17 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=788000 c=17 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=810000 c=18 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=833000 c=18 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=837.0140 clk0=1 csb0=1 addr0=000
+PROBE t=855000 c=19 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=855.0000 tb_clk=0
+PINS t=858.7780 clk0=0 csb0=1 addr0=000
+PROBE t=878000 c=19 clk=1 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=877.5000 tb_clk=1
+PINS t=882.0140 clk0=1 csb0=1 addr0=000
+PROBE t=900000 c=20 clk=0 run=0 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=900.0000 tb_clk=0
+PINS t=903.7780 clk0=0 csb0=1 addr0=000
+PINS t=919.7190 clk0=0 csb0=0 addr0=000
+PROBE t=923000 c=20 clk=1 run=1 st=00000000 | p0 csb=0 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=922.5000 tb_clk=1
+PINS t=927.0140 clk0=1 csb0=0 addr0=000
+PINS t=936.5480 clk0=1 csb0=1 addr0=000
+PROBE t=945000 c=21 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=945.0000 tb_clk=0
+PINS t=948.7780 clk0=0 csb0=1 addr0=000
+PROBE t=968000 c=21 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=10004137 | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=967.5000 tb_clk=1
+PINS t=972.0140 clk0=1 csb0=1 addr0=000
+PROBE t=990000 c=22 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=990.0000 tb_clk=0
+PINS t=993.7780 clk0=0 csb0=1 addr0=000
+PROBE t=1013000 c=22 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PINS t=1012.5000 tb_clk=1
+PROBE t=1035000 c=23 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1058000 c=23 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1080000 c=24 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1103000 c=24 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1125000 c=25 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1148000 c=25 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=000 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1170000 c=26 clk=0 run=1 st=00000000 | p0 csb=0 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1193000 c=26 clk=1 run=1 st=00000000 | p0 csb=0 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1215000 c=27 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1238000 c=27 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=10004297 | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1260000 c=28 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1283000 c=28 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1305000 c=29 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1328000 c=29 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1350000 c=30 clk=0 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROBE t=1373000 c=30 clk=1 run=1 st=00000000 | p0 csb=1 web=1 a=001 do=xxxxxxxx | p1 csb=1 a=000 do=xxxxxxxx
+PROGRESS        5000          18           0
+PROGRESS       10000          64           0
+PROGRESS       15000          64           0
+PROGRESS       20000          64           0
+OUT 23940 f2000000
+OUT 23976 ffffff66
+OUT 24040 ffffffe2
+OUT 24110 0000007e
+OUT 24180 00000059
+OUT 24244 ffffffee
+OUT 24308 000000ab
+OUT 24378 ffffffb6
+OUT 24442 ffffff02
+OUT 24506 ffffffdc
+OUT 24570 00000035
+OUT 24622 00000005
+PROGRESS       25000          70          12
+PROGRESS       30000         128          12
+PROGRESS       35000         128          12
+PROGRESS       40000         128          12
+OUT 44884 f2000001
+OUT 44920 ffffff00
+OUT 44984 00000012
+PROGRESS       45000         128          15
+OUT 45054 00000079
+OUT 45124 00000048
+OUT 45188 ffffffc7
+OUT 45252 00000060
+OUT 45316 ffffff95
+OUT 45380 ffffff1c
+OUT 45444 fffffff1
+OUT 45508 0000005a
+OUT 45560 00000002
+WAIT 45594 128 24
+$finish called at time : 2119230 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/signoff/sdf/tb_sdf.sv" Line 38
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:16:24 . Memory (MB): peak = 618.340 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 259320 KB (Peak: 259320 KB), Simulation CPU Usage: 981343 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 17 20:55:32 2026...

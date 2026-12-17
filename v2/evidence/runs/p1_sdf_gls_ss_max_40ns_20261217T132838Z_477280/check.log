@@ -1,0 +1,33 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/gls/xsim_script.tcl
+# xsim {gls} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+WARNING: "E:/Codex/Fault_V2_Diamond/fault-v/tmpsc2zdwv7/sky130_fd_sc_hd.v" Line 51169: Timing violation in scope /tb_gls/dut/_124446_/TChk51169_146904 at time 24707 ps $setuphold (posedge CLK,negedge D,(0:0:0),(0:0:0),notifier,awake,awake,CLK_delayed,D_delayed) 
+WARNING: "E:/Codex/Fault_V2_Diamond/fault-v/tmpsc2zdwv7/sky130_fd_sc_hd.v" Line 51169: Timing violation in scope /tb_gls/dut/_124448_/TChk51169_146904 at time 24707 ps $setuphold (posedge CLK,negedge D,(0:0:0),(0:0:0),notifier,awake,awake,CLK_delayed,D_delayed) 
+WARNING: "E:/Codex/Fault_V2_Diamond/fault-v/tmpsc2zdwv7/sky130_fd_sc_hd.v" Line 51169: Timing violation in scope /tb_gls/dut/_124074_/TChk51169_146904 at time 24960 ps $setuphold (posedge CLK,negedge D,(0:0:0),(0:0:0),notifier,awake,awake,CLK_delayed,D_delayed) 
+WARNING: "E:/Codex/Fault_V2_Diamond/fault-v/tmpsc2zdwv7/sky130_fd_sc_hd.v" Line 51169: Timing violation in scope /tb_gls/dut/_126301_/TChk51169_146904 at time 25509 ps $setuphold (posedge CLK,negedge D,(0:0:0),(0:0:0),notifier,awake,awake,CLK_delayed,D_delayed) 
+PROGRESS        5000           0           0
+PROGRESS       10000           0           0
+PROGRESS       15000           0           0
+PROGRESS       20000           0           0
+PROGRESS       25000           0           0
+PROGRESS       30000           0           0
+PROGRESS       35000           0           0
+PROGRESS       40000           0           0
+PROGRESS       45000           0           0
+PROGRESS       50000           0           0
+PROGRESS       55000           0           0
+PROGRESS       60000           0           0
+Fatal: Timeout
+Time: 2400020 ns  Iteration: 0  Process: /tb_gls/Always51_94  Scope: tb_gls  File: E:/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/signoff/sdf/tb_sdf.sv Line: 65
+$finish called at time : 2400020 ns
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:15:26 . Memory (MB): peak = 618.500 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 258060 KB (Peak: 258060 KB), Simulation CPU Usage: 923218 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 17 21:45:40 2026...
