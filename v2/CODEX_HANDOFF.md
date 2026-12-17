@@ -91,3 +91,18 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
 ### T5 Remaining acceptance rows
 - E49 PARTIAL (needs ASIC area: becomes possible after G9 signoff), R06/R07/R08 NOT_RUN.
 - Competition tasks (E52/E53, forms, deadlines) are out of scope for this handoff (owner, 2026-12-17).
+
+## Update 2026-12-17 (latest; read this before T1-T5 above)
+- Commits: e2849a9 E43 PASS (EM screen, `asic/h2/signoff/em/`), 2f1e000 E45 PARTIAL (`signoff/power/`), 2ecbf9b + 8d69d6c
+  E44 PARTIAL (four H2 floorplan trials in `evidence/g9/floorplan_trials/`), 5bafc07 P3 analysis PARTIAL (`signoff/pvt/`).
+  Acceptance now: E 46 PASS / 3 PARTIAL (E44, E45, E49) / 1 WAIVED / 6 NOT_RUN.
+- E45: 40.6 mW at default activity (SRAM 62%), 40 MHz met (+0.90 ns worst RC), 50 MHz not (-2.11 ns). Missing for PASS:
+  workload activity (gate-level sim of a real program -> SAIF/VCD on the final netlist -> `read_saif`/`read_vcd` in
+  `power_sweep_h2.tcl`).
+- E44: missing for PASS = the same trials on H1 (same flow as `flow/sweep_fp.sh`).
+- P3: SS 25 MHz setup -2.00 ns with ~10k slew violations; FF hold +0.0018 ns; SRAM TT only. Repair belongs to H2T (P4b/P5).
+- Codex worktrees (sparse checkouts, base 5bafc07; create new ones the same way, a full checkout takes > 20 min):
+  `wt-r07` (codex/r07, R07 audit), `wt-e41s` (codex/e41s, E41 identity record), `wt-e55` (codex/e55, release tooling).
+  Task briefs were in the scratchpad (task_*.txt). Verify each branch before merging; fill ACCEPTANCE yourself.
+  A stale full worktree `wt-e41` (codex/e41) may exist: remove it with `git worktree remove --force`.
+- Next after those: H2T (P4b) with the six RTL fixes (pinned `v2/rtl/`: ecosystem impact report required), P4 DFT H2D.
