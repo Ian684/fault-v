@@ -11,7 +11,7 @@
 | E41 | NOT_RUN | 與 H1 同容量、工具/PDK/macro/SDC/netlist 身分、25 MHz 基線：雜湊已備齊（§3），比對紀錄還沒寫 |
 | E42 | **PASS** | 25 MHz TT 3-RC STA 乾淨、例外合法、DRC/LVS/antenna 乾淨（so2） |
 | E43 | **PASS** | density/fill/connectivity/static IR/負控制都過；平均 EM 最差只到上限的 20%（2026-12-17，§2） |
-| E44 | NOT_RUN | ≥3 次 placement/floorplan 試驗 |
+| E44 | PARTIAL | H2 四種晶片尺寸用同一流程試佈局：使用率 0.78/0.75/0.72/0.69，全域繞線溢出 15263/1456/595/0，只有最大的 860x590 沒溢出；H1 沒用同一流程試過 |
 | E45 | PARTIAL | SRAM/邏輯拆分、activity 敏感度、40/50 MHz 掃描都做了；工作負載的 activity 映射還沒做（§2b） |
 
 G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。

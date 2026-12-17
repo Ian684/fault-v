@@ -10,7 +10,7 @@
 
 | | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_SUPPORTED | NOT_RUN |
 |---|---|---|---|---|---|---|---|
-| E (56) | 46 | 2 | 1 (E07, human) | 0 | 0 | 0 | 7 |
+| E (56) | 46 | 3 | 1 (E07, human) | 0 | 0 | 0 | 6 |
 | R (8) | 2 | 0 | 0 | 0 | 0 | 3 | 3 |
 
 All PASS rows are self-assessed and await independent review.
@@ -26,7 +26,7 @@ All PASS rows are self-assessed and await independent review.
 - **育秀盃 package:** draft in `docs/competition/yushow24/` (proposal HTML/PDF), deadline 2026-12-31 23:59.
 - **G10 (2026-12-09):** stage-1 registration committed before any G10 measurement: ADR-0024, `benchmarks/g10/registry.json`, hash-locked `benchmarks/g10/analyze.py`. B6/B7/B8/B9 firmware still to build (tune-only exactness gate, then stage-2 freeze).
 - **G10 (2026-12-12): PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, G10_REPORT).** Frozen run 1,992 records (OK 1,356 all exact, ERROR 0, MISMATCH 0; 8 named reruns, ADR-0028 §8). R01 SUPPORTED (B6/B10 34.5×), R05 SUPPORTED (MAC −96%); R02 NOT_SUPPORTED (0.98×), R03 NOT_SUPPORTED (B7/B10 1.10×), R04 NOT_SUPPORTED (util 89.9% but engine larger than A0). Shortfalls: board run NOT_RUN (needs owner's board session), no equal-area comparison (E49 PARTIAL).
-- **G9 (in progress):** H2 impl p860x590k5r, sign-off so2 **SIGNOFF_VERDICT PASS** (2026-12-14, ADR-0031, G09_REPORT, EV-G9-SO2): 3-RC TT 25 MHz STA clean (setup +8.40 ns, hold +0.137 ns), KLayout DRC 0, antenna 0, LVS 0 (negative control 43), IR 0.585 mV, density 0 failed windows all layers, BEOL fill DRC 0. GDS sha256 78b6d0f9…, netlist da1173e0…. E43 average EM PASS 2026-12-17 (worst 20% of limit, conservative). E45 PARTIAL: SRAM 62% of 40.6 mW at default activity, 40 MHz met (+0.90 ns), 50 MHz not (-2.11 ns), workload activity mapping missing. Open: E41 identity record, E44 >=3 trials. History: `asic/h2/G9_ROUTING_HANDOVER.md`.
+- **G9 (in progress):** H2 impl p860x590k5r, sign-off so2 **SIGNOFF_VERDICT PASS** (2026-12-14, ADR-0031, G09_REPORT, EV-G9-SO2): 3-RC TT 25 MHz STA clean (setup +8.40 ns, hold +0.137 ns), KLayout DRC 0, antenna 0, LVS 0 (negative control 43), IR 0.585 mV, density 0 failed windows all layers, BEOL fill DRC 0. GDS sha256 78b6d0f9…, netlist da1173e0…. E43 average EM PASS 2026-12-17 (worst 20% of limit, conservative). E45 PARTIAL: SRAM 62% of 40.6 mW at default activity, 40 MHz met (+0.90 ns), 50 MHz not (-2.11 ns), workload activity mapping missing. E44 PARTIAL: four H2 floorplan trials (GRT overflow 15263/1456/595/0), H1 not on the same method. Open: E41 identity record. History: `asic/h2/G9_ROUTING_HANDOVER.md`.
 
 ## Earlier (2026-12-05, G8: FPGA board)
 
