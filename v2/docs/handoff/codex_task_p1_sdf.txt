@@ -1,0 +1,24 @@
+You are working in a git worktree of Fault-V 2.0. Local only: never push, never touch other branches. Owner's rule for every
+commit: end the message with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Python: ../venv/Scripts/python.exe
+(Windows, relative to the worktree root; unittest, no pytest). WSL Ubuntu-D: `wsl -d Ubuntu-D -- bash <script file>` (write a
+script file; inline quoting breaks). LibreLane image ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302
+(yosys 0.62 with slang + eqy/sby, OpenROAD, KLayout) with ~/fv2_asic mounted at /work (read the so2 data, write only under new
+directories). H2 so2 sign-off data: ~/fv2_asic/ppa/h2/p860x590k5r/signoff/so2 (runs/so2/*-openroad-fillinsertion odb/nl, rcx SPEF,
+sdc/constraints_reviewed.sdc); synthesis s1 config: v2/asic/h2/design_h2/config.json and the sources list v2/asic/h2/sources.txt.
+Do not download anything. Do not modify v2/rtl, v2/runtime/fw2, v2/tools/fv2c.py, v2/spec, v2/contracts, v2/models,
+v2/reference/oracle.py, v2/evidence/{g1,g3,g8}. Every run writes v2/evidence/runs/<name>_<utc>_<id>/ with meta.json (commit,
+dirty state, command, input sha256). Keep failed runs. Never weaken a check to make it pass; report what could not be proven.
+
+TASK: PRESILICON P1 "post-route gate-level simulation with SDF" for H2 so2.
+Start from the existing functional GLS of E45 (v2/asic/h2/signoff/power/gls/: tb_gls.sv, run_gls.py, RESULTS.md; inputs in
+E:\Codex\Fault_V2_Diamond\gls_inputs_so2 with SHA256SUMS). It runs C08 speech on the so2 netlist in xsim without timing and
+matches the RTL soc.log 24/24 words.
+1. Write SDF for so2 with OpenROAD (read the fill-insertion odb, liberty, SDC, SPEF; write_sdf) for the TT library with nom RC,
+   and also SS (sky130_fd_sc_hd__ss_100C_1v60) and FF (ff_n40C_1v95) with max/min RC, at the 40 ns sign-off clock. The SRAM has
+   only a TT liberty: use it for every corner and say so.
+2. Re-run the C08 GLS with SDF annotation in xsim (timing checks on; no FUNCTIONAL/UNIT_DELAY shortcut for the annotated run;
+   report how many SDF entries annotated and any that failed). Expected: TT and FF match the RTL words; SS at 25 MHz is known to
+   fail setup in STA (P3: -2.00 ns), so report what happens and also run SS at the 45 ns clock where STA passes.
+3. Report timing-check violations (setup/hold/width) per corner, the output-word match, and runtimes, in
+   v2/asic/h2/signoff/power/gls/RESULTS_SDF.md. X-propagation: report any X on outputs or the monitored store path.
+Small commits. Final answer: corners run, word match per corner, violations, gaps, commits.

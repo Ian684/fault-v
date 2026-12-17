@@ -1,0 +1,22 @@
+You are working in a git worktree of Fault-V 2.0. Local only: never push, never touch other branches. Owner's rule for every
+commit: end the message with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Python: ../venv/Scripts/python.exe
+(Windows, relative to the worktree root; unittest, no pytest). WSL Ubuntu-D: `wsl -d Ubuntu-D -- bash <script file>` (write a
+script file; inline quoting breaks). LibreLane image ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302
+(yosys 0.62 with slang + eqy/sby, OpenROAD, KLayout) with ~/fv2_asic mounted at /work (read the so2 data, write only under new
+directories). H2 so2 sign-off data: ~/fv2_asic/ppa/h2/p860x590k5r/signoff/so2 (runs/so2/*-openroad-fillinsertion odb/nl, rcx SPEF,
+sdc/constraints_reviewed.sdc); synthesis s1 config: v2/asic/h2/design_h2/config.json and the sources list v2/asic/h2/sources.txt.
+Do not download anything. Do not modify v2/rtl, v2/runtime/fw2, v2/tools/fv2c.py, v2/spec, v2/contracts, v2/models,
+v2/reference/oracle.py, v2/evidence/{g1,g3,g8}. Every run writes v2/evidence/runs/<name>_<utc>_<id>/ with meta.json (commit,
+dirty state, command, input sha256). Keep failed runs. Never weaken a check to make it pass; report what could not be proven.
+
+TASK: PRESILICON P1 "eqy: RTL vs synthesized netlist vs post-route netlist" for H2 (see v2/docs/presilicon/PRESILICON_PLAN.md P1).
+1. Read how H2 was synthesized (v2/asic/h2, LibreLane Yosys.Synthesis with slang, flatten, AREA 0) and find the
+   post-synthesis netlist of the H2 flow and the final so2 netlist (final/nl/fault_v_asic_top.nl.v, sha256 da1173e0...).
+2. Equivalence 1: RTL (gold, read with the same slang front end and parameters as synthesis, top fault_v_asic_top) vs the
+   post-synthesis netlist (gate), with the sky130_fd_sc_hd functional cell models from the PDK and the SRAM macro as a black
+   box on both sides. Use eqy (partitioning on matched names, sat/sby strategies); report proven, unproven and unmatched counts.
+3. Equivalence 2: post-synthesis netlist vs final so2 netlist. Strip physical-only cells (fill, decap, tap, diode, antenna)
+   with a documented list, keep timing buffers/resizes as logic. This should be provable almost completely.
+4. Negative controls: one deliberate single-gate mutation in each gate netlist must make the corresponding check fail.
+5. Scripts in v2/asic/h2/signoff/eqy/ (run script + .eqy files), results in v2/asic/h2/signoff/eqy/RESULTS.md with counts,
+   runtimes, anything left unproven and why. Small commits. Final answer: what was proven, counts, negative controls, gaps, commits.
