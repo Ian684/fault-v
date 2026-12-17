@@ -1,0 +1,24 @@
+You are working in a git worktree of Fault-V 2.0. Local only: never push, never touch other branches. Owner's rule for every
+commit: end the message with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>". Python: ../venv/Scripts/python.exe
+(Windows, relative to the worktree root; unittest, no pytest). WSL Ubuntu-D: `wsl -d Ubuntu-D -- bash <script file>` (write a
+script file; inline quoting breaks). LibreLane image ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302
+(yosys 0.62 with slang + eqy/sby, OpenROAD, KLayout) with ~/fv2_asic mounted at /work (read the so2 data, write only under new
+directories). H2 so2 sign-off data: ~/fv2_asic/ppa/h2/p860x590k5r/signoff/so2 (runs/so2/*-openroad-fillinsertion odb/nl, rcx SPEF,
+sdc/constraints_reviewed.sdc); synthesis s1 config: v2/asic/h2/design_h2/config.json and the sources list v2/asic/h2/sources.txt.
+Do not download anything. Do not modify v2/rtl, v2/runtime/fw2, v2/tools/fv2c.py, v2/spec, v2/contracts, v2/models,
+v2/reference/oracle.py, v2/evidence/{g1,g3,g8}. Every run writes v2/evidence/runs/<name>_<utc>_<id>/ with meta.json (commit,
+dirty state, command, input sha256). Keep failed runs. Never weaken a check to make it pass; report what could not be proven.
+TASK: PRESILICON P4 "DFT method on H2" (variant H2D; read v2/docs/presilicon/PRESILICON_PLAN.md P4). H2 itself stays the
+signed-off reference: build H2D as a separate implementation directory under ~/fv2_asic/ppa/h2d/ (never write into the so2
+directories) and scripts under v2/asic/h2d/.
+1. Scan insertion with OpenROAD (`scan_replace`/`insert_dft` as supported by the image's OpenROAD; check the docs with
+   `help`) on the H2 post-synthesis netlist, using sky130_fd_sc_hd scan flops; add scan_enable/scan_in/scan_out ports in a
+   wrapper of the ASIC top (functional mode unchanged); report chain count/length and the flops left out (SRAM macros are not
+   scanned: state it).
+2. Equivalence in functional mode (scan_enable = 0) between H2 and H2D netlists with eqy or yosys equiv, and a negative control.
+3. ATPG + stuck-at fault simulation with the AUCOHL Fault tool if it is installed (look in ~/fv2_tools/src/fault and the
+   images; TOOLS.md says it was approved and installed 2026-12-11); report coverage with the denominator split
+   (detected/untestable/aborted/excluded). If Fault cannot run, say exactly why and stop at step 2.
+4. Optionally place-and-route H2D with the H2 so2 floorplan settings and report test-mode STA (scan shift at a slow clock);
+   if this does not fit the time, report it as not done.
+Results in v2/asic/h2d/RESULTS.md. Small commits. Final answer: what ran, chain stats, equivalence, coverage, gaps, commits.
