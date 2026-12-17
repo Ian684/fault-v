@@ -125,3 +125,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   "halt mode is bit-identical to H2 on every program that never issues a config store while busy and never touches 0x408/0x40C
   on a non-CERT build", with fixes unconditional and one directed test per excluded access showing H2/H2T differ only there.
   The H2T target manifest must later carry +0x8C0 / +0x410 and bus-error codes ENGINE 4 / RANGE 2. Waiting for the owner.
+- **Owner decisions 2026-12-17:** (1) h2t_arch v0.3.3 §2: halt mode identical to H2 except seven listed sequencer cases, the
+  t4 fixes stay active in both modes (193bdbb; reported to the ecosystem with the full list). (2) E41 PASS: "same capacity" =
+  memory capacity. Acceptance now E 47 PASS / 4 PARTIAL (E44, E45, E49, E55) / 1 WAIVED / 4 NOT_RUN.
+  Next for H2T: H2T-1 (M-mode, exceptions, CLINT, mfvhalt, retirement trace, §6.2 flag tests incl. §2 case 7).
