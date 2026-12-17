@@ -1,0 +1,35 @@
+Task: Fault-V 2.0 acceptance row E45 (G9): "Power activity mapping ...". Missing piece: switching activity from a REAL
+workload on the FINAL signed-off H2 netlist, as a SAIF file that OpenROAD/OpenSTA can read (read_saif), so power is no
+longer computed with default activity. You produce the SAIF and the run records; Claude computes the power afterwards.
+
+Repository: this worktree (branch codex/e45, sparse; the full repo at the same commit is readable, read-only for you, at
+E:\Codex\Fault_V2_Diamond\fault-v; use `git sparse-checkout add` if you need more paths). Read v2/CLAUDE.md first.
+
+Inputs (read-only, outside the repo): E:\Codex\Fault_V2_Diamond\gls_inputs_so2\
+  fault_v_asic_top.nl.v (final so2 netlist, sha256 da1173e0..., top module fault_v_asic_top, 122k cells + 18 SRAM macros
+  named u_soc.u_{imem,dmem,scratch}.banks[i].u_sram), primitives.v + sky130_fd_sc_hd.v (PDK functional cell models),
+  sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v (SRAM model), SHA256SUMS. Verify the hashes first.
+Simulator: Vivado 2022.2 xsim on Windows, the same way v2/verify/soc/run_soc.py and v2/verify/h2t/run.py call it (VIV path
+there). xsim can write SAIF (open_saif / log_saif / close_saif in the xsim tcl).
+
+Steps:
+1. Find how a program gets into the H2 ASIC top (v2/rtl/v1_zmmul_p/fault_v_asic_top.sv, fault_v_loader.sv; the RTL
+   regression v2/verify/soc/run_soc.py builds firmware images for the C08 speech workload with v2/runtime/fw2 and
+   v2/tools/fv2c.py). Preferred: preload IMEM/DMEM SRAM contents in the testbench (hierarchical $readmemh into the SRAM
+   model instances, or the model's own init mechanism) with the SAME image the C08 RTL run uses; if the top requires the
+   UART loader, use it. State which.
+2. Testbench v2/asic/h2/signoff/power/gls/tb_gls.sv: instantiate fault_v_asic_top as `dut` under module `tb_gls`,
+   40 ns clock, reset, run the C08 program. First prove functional correctness: the gate-level run must produce the same
+   output words (UART/output stream) as the RTL C08 run for at least the hops you simulate (compare against the RTL run's
+   expected words; exact match required, report counts). If it does not match, stop and report; do not record activity.
+3. Record SAIF over a steady-state window of at least one full hop (state cycle range) after the program has started
+   computing, scope tb_gls/dut, all nets. Also record a second SAIF for an idle window (CPU waiting) if cheap.
+4. Script v2/asic/h2/signoff/power/gls/run_gls.py (one command reproduces everything), results in
+   v2/evidence/runs/e45_gls_<utc>_<id>/ with meta.json (commit, input hashes, command, cycle window, sim time),
+   the SAIF files (gzip them if > 50 MB), the output-word comparison and xsim logs (not xsim.dir).
+5. v2/asic/h2/signoff/power/gls/RESULTS.md: commands, window, comparison counts, SAIF hashes, anything not run.
+
+Rules: do not edit v2/rtl/, v2/runtime/fw2/, v2/tools/fv2c.py, v2/spec/, v2/contracts/, v2/models/, ACCEPTANCE.csv,
+STATUS.md; do not push; never fake results; if gate-level simulation is too slow, simulate fewer hops and say so.
+Commit on codex/e45 in small commits, each ending with "Co-Authored-By: Codex gpt-6.3-astra <noreply@openai.com>".
+Final answer: commits, the comparison result, the SAIF paths and hashes, the window, anything open.
