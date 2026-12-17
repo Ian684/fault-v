@@ -156,3 +156,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   task `docs/handoff/codex_task_h2t1.txt`, worktree E:\Codex\Fault_V2_Diamond\wt-h2t1, branch codex/h2t1, runner
   `docs/handoff/codex_run.ps1`, output E:\Codex\Fault_V2_Diamond\codex_runs\h2t1_out.md). Review t6 #5/#7/#8 closed (4e3dfd5, 34976c5).
   E51 clean-checkout rerun after the l4 extract fix started 2026-12-17 (result in evidence/runs/e51_clean_*).
+- **2026-12-17 evening, Codex queue** (usage limit until 17:45; runner `docs/handoff/codex_run.ps1`, outputs in
+  E:\Codex\Fault_V2_Diamond\codex_runs\<name>_out.md): 17:50 `h2t1c` (continue H2T-1 in wt-h2t1; 82f3afc + uncommitted
+  tests there), then `p1eqy` (wt-p1eqy), `p1sdf` (wt-p1sdf), then `p4dft` (wt-p4dft). Briefs: docs/handoff/codex_task_*.txt.
+  Verify each (rerun its tests, check no pinned path except v2/rtl/h2t for H2T) before cherry-picking; H2T-1 merge needs an
+  ecosystem impact block (v2/rtl/h2t, ADR-0032, trace format).
+- Done today besides: P1 split arch tests 147/147 PASS (9900036), CDC/RDC and SRAM port-conflict arguments, R06 PARTIAL
+  (ASIC same-capacity layer), R08 PASS (tracking), G9 closed (ADR-0033), E51 run 5 PASS, review t6 #5/#7/#8 closed.
