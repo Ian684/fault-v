@@ -1,0 +1,44 @@
+You are working in a git worktree of Fault-V 2.0 (branch codex/h2t1). Local only: never push, never touch other branches.
+Owner's rule for every commit: end the message with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+Python: ../venv/Scripts/python.exe (Windows, relative to the worktree root; no pytest, use unittest). Vivado xsim 2022.2 is on
+PATH (xvlog/xelab/xsim). WSL Ubuntu-D (`wsl -d Ubuntu-D -- bash <script file>`) has riscv64-unknown-elf-gcc, verilator,
+iverilog, yosys, sby, ~/fv2_tools/riscv-formal and ~/fv2_tools/src/riscv-arch-test(-3). There is no Spike here: the Spike
+differential is run by the ecosystem from your retirement trace; do not download anything.
+
+TASK: H2T-1 = stage 1 of the H2T core per v2/spec/h2t_arch.md v0.3.3 (read ALL of it first, then v2/rtl/h2t/README.md,
+v2/docs/presilicon/PRESILICON_PLAN.md "P4b"/H2T bullets, v2/verify/h2t/run.py, v2/verify/soc/run_soc.py).
+Scope of H2T-1 (H2T-2 = divide, U-mode, PMP; H2T-3 = PLIC and nesting are NOT in this task):
+ 1. M-mode CSRs of spec §3 that stage 1 needs (misa/mvendorid/marchid/mimpid/mhartid, mstatus (MIE/MPIE/MPP fixed M),
+    mtvec, mepc, mcause, mtval, mie/mip (MTIE/MTIP, MSIE/MSIP; MEIE wired for later), mscratch, mcycle/minstret(+h),
+    cycle/time/instret(+h) read-only shadows, mcounteren if in §3, and mfvhalt 0x7C0 with HALT_ON_TRAP = 1 at reset (§3.1)).
+    Zicsr instructions csrrw/s/c(+i) with the access rules of §3 (illegal on non-existent or read-only writes).
+ 2. Exceptions of §4 with cause/mtval/mepc of §4.1, priority §4.2, entry/mret §4.3, retirement §4.4; ecall, ebreak,
+    illegal instruction, misaligned/access faults as §4 lists; wfi (§5). With HALT_ON_TRAP = 1 every exception halts
+    exactly like H2 (same halt_cause numbering, no CSR writes, interrupts not taken).
+ 3. CLINT of §6.1 (msip, mtimecmp, mtime 64-bit; MTIP = 1 after reset with mtimecmp = 0) and the timer/software
+    interrupts of §5 into the core; the §5.1 latency bound is checked by a directed test where practical.
+ 4. RTL retirement trace of §9 (one record per retired or trapping instruction, fields as §9 lists), written by the H2T
+    testbench; fix the format in the ADR.
+ Put the new core in new files under v2/rtl/h2t/ (copy the H2 CPU files you change into v2/rtl/h2t/ with the same module
+ names, exactly like H2T-0 did for fv2_seq/fv2_mmio/fv2_soc, and extend sources("h2t") in v2/verify/h2t/run.py). Do NOT
+ modify any existing file under v2/rtl/ outside v2/rtl/h2t/, nor v2/runtime/fw2, v2/tools/fv2c.py, v2/spec/, v2/contracts/,
+ v2/models/, v2/reference/oracle.py, v2/evidence/{g1,g3,g8}.
+VERIFICATION (all must be run and recorded; keep failed runs):
+ a. Directed xsim tests (extend v2/verify/h2t/tb_h2t.sv or add a new bench) for every §9 directed item: wfi stalled until an
+    interrupt retires first (mepc = wfi + 4); mcycle/minstret/mtime 64-bit wrap; CSR write to mcycle/minstret is what the
+    next instruction reads; MTIP = 1 after reset with mtimecmp = 0; trap entry/mret; each exception cause; HALT_ON_TRAP 1
+    vs 0; CLINT msip/mtimecmp; and the §6.2 flag tests including §2 case 7 (new offsets +0x8C0/+0x410).
+ b. H2 regressions unchanged on H2T with HALT_ON_TRAP = 1 at reset: `run.py soc` (C08) and `run.py cert` (B9) must be
+    cycle-identical to H2 as after H2T-0, and the existing H2T-0 directed suite 6/6; plus whatever 1.0/2.0 suites the repo
+    runs on the SoC (look in v2/verify/soc, v2/verify/fw_v1, v2/verify/isa) that work with the H2T source list.
+ c. riscv-arch-test: rv32i and M (as G3 did; find how G3 ran them, e.g. v2/verify/isa or evidence/g3) plus the privileged
+    M-mode tests that need only stage-1 features, against the suite's reference signatures. Arch tests clear HALT_ON_TRAP
+    first (§9). Report every test that cannot run with the reason.
+ d. riscv-formal: the existing instruction checks still pass on the H2T core, plus csr/trap checks for the stage-1 CSR set
+    where riscv-formal supports them (find how G3 did it: evidence/g3, v2/verify/rvfi). Report anything not run.
+Every run writes v2/evidence/runs/h2t1_<check>_<utc>_<id>/ with meta.json (commit, dirty state, command, input sha256).
+DELIVERABLES: RTL under v2/rtl/h2t/; tests; v2/verify/h2t/RESULTS_H2T1.md (what ran, pass/fail counts, what did not run and
+why); an ADR draft v2/docs/research/ADR/ADR-0032-h2t1-core.md settling spec §10 points that stage 1 touches (MMIO fetch
+access fault detection point, retirement trace format) and listing every deviation from the spec (none silently); update
+v2/rtl/h2t/README.md. Commit in small steps. Do not change the spec: if the spec is wrong or ambiguous, write it in the ADR
+as an open question instead. Final answer: what was built, test counts, deviations, open questions, commit list.
