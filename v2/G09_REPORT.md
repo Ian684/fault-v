@@ -76,7 +76,9 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 
 ## 5. 限制
 
-- 只用 TT corner 函式庫；多 PVT corner 是 PRESILICON P3。
+- G9 簽核只用 TT。多 corner 分析（PRESILICON P3，2026-12-17）：SS 100°C 1.60 V 在 25 MHz setup −2.00 ns，45 ns（22.2 MHz）+0.50 ns，
+  但 slew/cap 違規上萬（電氣限制，降頻也不會消失）；FF −40°C 1.95 V hold 只剩 +0.0018 ns；SRAM 只有 TT liberty。多 corner 的修正放在要下線的 H2T 上做。
+- OpenROAD 內建 STA 在 TT RC max 另外看到 8 個 pin 超過 max cap ≤0.0009 pF（上限 0.13 pF），簽核用的 OpenSTA 3.1 判過；已記錄，下一次實體迭代一起修。
 - EM 和 IR 用的是 STA 預設的切換率；E45 做真實 activity 映射後，若功耗變高要重跑。
 - SRAM 用廠商特性化 liberty；完整 macro 的 ngspice 在這台機器上跑不完（PRESILICON §1b）。
 - 這是簽核流程結果，不是矽晶；任何速度或功耗數字都不能當成量測值。

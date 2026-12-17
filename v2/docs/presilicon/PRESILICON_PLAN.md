@@ -82,6 +82,18 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - Functional-mode and test-mode (scan) STA run separately; clock-gating checks if any gating exists.
 - Multi-corner **optimisation**, not only analysis: repair setup/hold across the worst corners in P&R (ECO), then re-sign.
 
+- **Status 2026-12-17 (analysis on H2 so2; `asic/h2/signoff/pvt/`, evidence `evidence/g9/so2/pvt/`):** std cells tt/ss/ff x
+  RC nom/min/max, SRAM TT in every corner (the macro has only a TT 1.8 V 25 C liberty, so SS/FF with SRAM are BLOCKED until P2
+  gives non-TT arcs). No OCV derates yet.
+  - TT: 25 MHz clean (setup +8.40, hold +0.137 ns). OpenROAD's built-in STA also reports 8 pins over max cap at RC max by
+    <= 0.0009 pF (limit 0.13 pF) that the sign-off OpenSTA 3.1 run (sta310) passes; recorded, to be removed in the next
+    physical iteration.
+  - SS 100C 1.60 V: 25 MHz setup -2.00 ns (TNS -39.3 ns, RC max); 22.2 MHz (45 ns) setup +0.50 ns; hold +0.55 ns;
+    max slew 8,774-14,486 and max cap 857-1,424 violations (electrical, not fixed by a lower clock).
+  - FF -40C 1.95 V: setup +12.25 ns, hold +0.0018 ns at RC max (positive but no margin).
+  - Decision: multi-corner **optimisation** (SS slew/cap repair, SS clock target, FF hold margin) is done on the taped-out
+    core H2T (P4b/P5), which is re-implemented anyway; H2 keeps its TT G9 sign-off. P3 is therefore PARTIAL.
+
 ### P4 DFT (variant H2D)
 - Scan insertion (OpenROAD `insert_dft`, sky130 sdf flops), stitching, test-mode STA, eqy normal-mode equivalence.
 - ATPG + stuck-at fault simulation (Fault), coverage with denominator and detected/untestable/aborted/excluded split;
