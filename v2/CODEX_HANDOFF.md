@@ -106,3 +106,11 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   Task briefs were in the scratchpad (task_*.txt). Verify each branch before merging; fill ACCEPTANCE yourself.
   A stale full worktree `wt-e41` (codex/e41) may exist: remove it with `git worktree remove --force`.
 - Next after those: H2T (P4b) with the six RTL fixes (pinned `v2/rtl/`: ecosystem impact report required), P4 DFT H2D.
+- Later the same day: R07 NOT_SUPPORTED (91f94b3, Codex audit `docs/reviews/R07_AUDIT.md`), E41 PARTIAL (4b1d499: all identities
+  equal incl. PDK Ciel 8afc8346; open only the owner's reading of "same capacity", memory equal vs. H2's extra 2.0 engine),
+  E55 PARTIAL (c8d0309 checker `scripts/release_check.py`, 90b4300 audit on main: 15 issues, listed in the E55 row).
+  Acceptance: E 46 PASS / 5 PARTIAL (E41, E44, E45, E49, E55) / 1 WAIVED / 4 NOT_RUN; R 2 PASS / 4 NOT_SUPPORTED / 2 NOT_RUN.
+- Running when written: Codex H2T-0 in worktree `wt-h2t0` (branch codex/h2t0, base ee7217f): the six t4 RTL fixes in a new tree
+  `v2/rtl/h2t/` with directed tests in `v2/verify/h2t/` (each must fail on H2 and pass on H2T) and an H2 regression on the H2T
+  file list. Brief: scratchpad task_h2t0.txt (summary in this paragraph). Verify: rerun the tests yourself, confirm no existing
+  `v2/rtl/` file changed, then merge and send the ecosystem impact block (new pinned path `v2/rtl/h2t/`; H2 unchanged).
