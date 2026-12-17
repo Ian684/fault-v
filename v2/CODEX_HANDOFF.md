@@ -136,3 +136,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   repo root LICENSE is MIT from 1.0). E45: Codex hit its usage limit; `codex_queue3.ps1` retries at 12:45 in worktree
   `wt-e45` (branch codex/e45, brief task_e45.txt: GLS of C08 on the so2 netlist -> SAIF; inputs in
   E:\Codex\Fault_V2_Diamond\gls_inputs_so2). Then: read_saif into power_sweep_h2.tcl, E45 row.
+- **E55 PASS** (d8d8211 docs, 2e76b0b record): LICENSE MIT (owner delegated: same as repo root) + NOTICE (Paderborn-derived
+  weights non-commercial, Speech CC BY, CWRU no license); local release candidate 2.0.0-rc1 in
+  E:\Codex\Fault_V2_Diamond\release\2.0.0-rc1 (not published). Use `git -c core.autocrlf=false archive` (RUNBOOK step 3).
+  Acceptance now E 50 PASS / 1 PARTIAL (E45) / 1 WAIVED / 4 NOT_RUN (E52, E53 competition; E54, E56 final).
