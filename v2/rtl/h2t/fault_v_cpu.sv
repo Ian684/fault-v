@@ -165,5 +165,3 @@ module fault_v_cpu (
     assign retire_rd_addr=retire_rd_we?rd_addr:5'b0;
     assign retire_rd_data=retire_rd_we?wb_data:32'b0;
 endmodule
-
-

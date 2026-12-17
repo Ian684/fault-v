@@ -191,4 +191,3 @@ def fw(root):
 if __name__ == '__main__':
     mode = sys.argv[1]
     {'arch': arch, 'isa': isa, 'fw': fw}[mode](receipt(mode))
-
