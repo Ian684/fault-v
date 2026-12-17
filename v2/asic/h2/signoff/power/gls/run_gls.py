@@ -1,4 +1,5 @@
 """Run from the sparse checkout with ../venv/Scripts/python.exe -B."""
+from map_saif import expand
 import gzip
 import shutil
 import hashlib
@@ -132,7 +133,8 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     save()
     # Keep xsim from expanding the entire design in a single Tcl command.
     script = """proc register_dut {} {
-    set nets [get_objects -r /tb_gls/dut/*]
+    current_scope /tb_gls/dut
+    set nets [get_objects *]
     set count [llength $nets]
     puts "DUT objects $count"
     for {set i 0} {$i < $count} {incr i 1000} {
@@ -171,3 +173,23 @@ quit
         save()
     meta["status"] = "captured"
     save()
+
+expand(out)
+(out / ".gitattributes").write_text("*.saif binary\n")
+# The WSL script uses read-only mounts and does not run report_power.
+cmd = ["wsl", "-d", "Ubuntu-D", "--", "bash",
+       (HERE / "check_import.sh").relative_to(ROOT).as_posix(), out.relative_to(ROOT).as_posix()]
+meta = json.loads((out / "meta.json").read_text())
+meta["commands"].append(cmd)
+meta["hashes"][str(HERE / "check_import.sh")] = sha(HERE / "check_import.sh")
+save()
+subprocess.run(cmd, check=True, cwd=ROOT)
+for kind in ("active", "idle"):
+    lines = (out / (kind + ".pins.import.log")).read_text().splitlines()
+    start = lines.index("Unannotated pins:") + 1
+    unannotated = {line.strip() for line in lines[start:] if line.startswith(" ")}
+    disconnected = {line[5:].replace("\\", "") for line in lines if line.startswith("OPEN ")}
+    assert unannotated == disconnected and len(disconnected) == 878
+    assert "Annotated 275773 pin activities." in lines
+meta.update(status="import verified", annotated=275773, disconnected=878)
+save()
