@@ -1,0 +1,25 @@
+{
+ "what": "P1 riscv-arch-test 3.9.1 rv32i_m/I: the 7 tests that exceed the 16 KiB IMEM, split into parts (split_tests.py: each part keeps header, SIGBASE lines, halt and signature sections, and a contiguous range of inst_N blocks; size-driven halving until DUT and Spike images both link), run on the H2 RTL (xsim) vs Spike signatures",
+ "commit": "919cb29 (scripts verify/p1/archtest/split_tests.py, build_split.sh committed in 2a02bfb)",
+ "suite": "riscv-arch-test 3.9.1",
+ "reference": "Spike (fault-v-ecosystem build, read-only), sha256 in spike.sha256",
+ "evidence_class": "SIM",
+ "result": {
+  "parts": 147,
+  "PASS": 147,
+  "parts_per_test": {
+   "beq-01": 21,
+   "bge-01": 23,
+   "bgeu-01": 28,
+   "blt-01": 22,
+   "bltu-01": 29,
+   "bne-01": 20,
+   "jal-01": 4
+  }
+ },
+ "not_run": "jal-01 blocks 0, 2, 3: one test case alone exceeds the 16 KiB IMEM (jump distance); 29 of 32 jal blocks ran",
+ "blocks_covered": "beq 583/583, bge 590/590, bgeu 726/726, blt 580/580, bltu 726/726, bne 584/584, jal 29/32",
+ "command": "bash v2/verify/p1/archtest/build_split.sh ~/fv2_tools/act_split (WSL); copy to E:/Codex/Fault_V2_Diamond/act_split_build; python run_dut.py <build> <this dir>",
+ "results_sha256": "8aae4bd34b342663db3a32231f6584e5f97673a58585287a88e5d01ed8adebd2",
+ "by": "Claude"
+}
