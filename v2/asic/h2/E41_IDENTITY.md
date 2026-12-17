@@ -69,3 +69,13 @@ Keep the requirement and pass condition verbatim. The command fingerprints the H
 status,evidence_id,command,artifact_hash,limitation
 PARTIAL,EV-G9-SO2;ADR-0031;v2/asic/h2/E41_IDENTITY.md,git show HEAD:v2/evidence/g9/so2/identity_manifest.json | sha256sum,sha256:f18c88cb511e0acb8ecaacd063a87d8a30e5e7aef330640216c46d891d9739d1,"ROUTED TT 25 MHz both clean. Equal 36 KiB SRAM. H2 adds a sequencer DOT4 engine. so2 PDK revision and library hash NOT_RECORDED. H1 evidence local."
 ```
+
+## Addendum 2026-12-17 (Claude): so2 PDK identity recovered
+
+The so2 sign-off run's resolved config (`runs/so2/resolved.json`, sha256 `3ba7a98f0eab1d7759213e89adcb43cc9a7cff0e1f0cc2a2f02bd742bb62300d`)
+has `PDK_ROOT = /work/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71`, `PDK = sky130A`: the same Ciel revision as H1.
+All 32 PDK files it names were hashed into `v2/evidence/g9/so2/pdk_identity.json`; `sky130_fd_sc_hd__tt_025C_1v80.lib` is
+`8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135`, identical to H1. The PDK row above is therefore **Same**.
+
+Remaining open point (owner's decision, not changed here): whether "same capacity" means memory capacity (equal: 18 banks,
+36 KiB, same macro) or also the compute inventory (H2 adds the 2.0 descriptor engine, which is the H2 design itself).
