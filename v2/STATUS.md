@@ -10,7 +10,7 @@
 
 | | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_SUPPORTED | NOT_RUN |
 |---|---|---|---|---|---|---|---|
-| E (56) | 46 | 4 | 1 (E07, human) | 0 | 0 | 0 | 5 |
+| E (56) | 46 | 5 | 1 (E07, human) | 0 | 0 | 0 | 4 |
 | R (8) | 2 | 0 | 0 | 0 | 0 | 4 | 2 |
 
 All PASS rows are self-assessed and await independent review.
