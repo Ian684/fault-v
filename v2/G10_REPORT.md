@@ -191,7 +191,7 @@ speech 串流是 8 kHz（16 kHz 的 WAV 降頻一半，`models/speech_pilot/data
 | E46 | PASS（SIM + BOARD_MEASURED） | `summary.json` 列出執行狀態計數、配對結果及暖身後的 L2 尾端統計。逐 hop 的憑證及 fallback 旗標在原始紀錄，摘要未分別統計其 L2 尾端。未收集的開銷指標見 §7，B10/B7/B6 主格板上量測見 §5.5。 |
 | E47 | PASS（SIM） | 凍結分析排除前 3 個 warm-up hop，列出主格 30 組配對的 L2 比值統計、bootstrap CI、配對總數及失敗或缺漏的單位。摘要也列出由 L0 算出的主格 R04 利用率。L1 未收集，L3 留在原始紀錄，冷開機 L4 另見 §5.3。 |
 | E48 | PASS | 沒有用 test 調整（G1 凍結 manifest 先於 test）；準確率、F1、混淆矩陣見 §4；類別一致 1,356/1,356 |
-| E49 | PARTIAL | cycle 與時間比的量測邊界見 §3、§5.1–5.2，定性文獻比較見 §5.4。面積只到 FPGA LUT，沒有 ASIC 面積，外部核心時脈限 core-only OOC。 |
+| E49 | PASS | cycle 與時間比見 §3、§5.1–5.2，定性文獻比較見 §5.4。2026-12-17 補上同製程同面積層（`asic/e49/E49_EQUAL_AREA.md`）：每單位邏輯面積的幾何平均 H2 對 B4/B5P/B5 為 10.4×/2.89×/1.77×，但 GAP 模型小 hop 有幾格輸給 CV32E40P（最低 0.52×）。面積是合成面積，外部核心沒做 P&R。 |
 | E11 | PASS | B4 和 B5 在共同工作負載上都精確；合成證據在 ADR-0027 §6 |
 
 ## 7. 尚未完成
