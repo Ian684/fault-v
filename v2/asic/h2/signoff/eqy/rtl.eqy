@@ -1,0 +1,36 @@
+[gold]
+plugin -i /nix/store/07xn6zd11qvkp8h65gwycfisr3x9hk4f-yosys-slang/share/yosys/plugins/slang.so
+read_slang --top fault_v_asic_top -DPDK_sky130A -DSCL_sky130_fd_sc_hd -D__librelane__ -D__pnr__ @FILES@
+synth -flatten -noabc -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+splitnets
+opt_clean
+check -assert
+
+[gate]
+read_liberty -ignore_miss_func -ignore_miss_dir @LIB@
+read_verilog /work/design_h2/macros/blackbox.v s1.v
+hierarchy -check -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+flatten
+opt_clean
+check -assert
+rename -hide c:* w:_*
+
+[collect fault_v_asic_top]
+group /(.*)\[0\]/ /\1\[\d+\]/
+group u_soc.u_imem.*
+group u_soc.u_dmem.*
+group u_soc.u_scratch.*
+
+[strategy sat]
+use sat
+depth 3
+
+[strategy sby]
+use sby
+engine abc pdr
+option aigsmt none
+timeout 40

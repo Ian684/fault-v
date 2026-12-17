@@ -1,0 +1,21 @@
+[gold]
+read_rtlil gold_cut.il
+rename -hide
+opt_clean
+check -assert
+
+[gate]
+read_rtlil gate_cut.il
+rename -hide
+opt_clean
+check -assert
+
+[collect fault_v_asic_top]
+@GROUPS@
+group u_soc.*
+
+[strategy sby]
+use sby
+engine abc pdr
+option aigsmt none
+timeout 60

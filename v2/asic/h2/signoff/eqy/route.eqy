@@ -1,0 +1,113 @@
+[gold]
+read_liberty -ignore_miss_func -ignore_miss_dir @LIB@
+read_verilog /work/design_h2/macros/blackbox.v s1.v
+hierarchy -check -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+select -assert-count 7292 t:sky130_fd_sc_hd__df*
+expose -evert t:sky130_fd_sc_hd__df*
+flatten
+opt_clean
+check -assert
+rename -hide
+opt
+
+[gate]
+read_liberty -ignore_miss_func -ignore_miss_dir @LIB@
+read_verilog /work/design_h2/macros/blackbox.v so2.v
+hierarchy -check -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+select -assert-count 7292 t:sky130_fd_sc_hd__df*
+expose -evert t:sky130_fd_sc_hd__df*
+flatten
+opt_clean
+check -assert
+rename -hide
+opt
+
+[collect fault_v_asic_top]
+group _1199*
+group _1200*
+group _1201*
+group _1202*
+group _1203*
+group _1204*
+group _1205*
+group _1206*
+group _1207*
+group _1208*
+group _1209*
+group _1210*
+group _1211*
+group _1212*
+group _1213*
+group _1214*
+group _1215*
+group _1216*
+group _1217*
+group _1218*
+group _1219*
+group _1220*
+group _1221*
+group _1222*
+group _1223*
+group _1224*
+group _1225*
+group _1226*
+group _1227*
+group _1228*
+group _1229*
+group _1230*
+group _1231*
+group _1232*
+group _1233*
+group _1234*
+group _1235*
+group _1236*
+group _1237*
+group _1238*
+group _1239*
+group _1240*
+group _1241*
+group _1242*
+group _1243*
+group _1244*
+group _1245*
+group _1246*
+group _1247*
+group _1248*
+group _1249*
+group _1250*
+group _1251*
+group _1252*
+group _1253*
+group _1254*
+group _1255*
+group _1256*
+group _1257*
+group _1258*
+group _1259*
+group _1260*
+group _1261*
+group _1262*
+group _1263*
+group _1264*
+group _1265*
+group _1266*
+group _1267*
+group _1268*
+group _1269*
+group _1270*
+group _1271*
+group _1272*
+group u_soc.*
+
+[strategy sat]
+use sat
+depth 3
+
+[strategy sby]
+use sby
+engine abc pdr
+timeout 25
