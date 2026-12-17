@@ -163,3 +163,6 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   ecosystem impact block (v2/rtl/h2t, ADR-0032, trace format).
 - Done today besides: P1 split arch tests 147/147 PASS (9900036), CDC/RDC and SRAM port-conflict arguments, R06 PARTIAL
   (ASIC same-capacity layer), R08 PASS (tracking), G9 closed (ADR-0033), E51 run 5 PASS, review t6 #5/#7/#8 closed.
+- **18:55 Codex quota hit again (resets 22:47).** Queue stopped by me. State: `h2t1c` FINISHED (wt-h2t1, commits 82f3afc..6710a9c,
+  report codex_runs\h2t1c_out.md; Claude re-verifying before merge). `p1eqy` stopped part-way: wt-p1eqy has 5c2725d plus 6
+  uncommitted files; resume with a continuation brief after 22:47. `p1sdf` and `p4dft` not started.
