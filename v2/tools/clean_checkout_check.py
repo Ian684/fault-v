@@ -75,7 +75,7 @@ tmp = os.path.join(out, "regen")
 os.makedirs(tmp)
 steps = [("analyze.py report", [PY, "analyze.py", "report", "registry.json", runs, os.path.join(tmp, "summary.json")], "summary.json"),
          ("time_tables.py", [PY, "time_tables.py", os.path.join(ev, "summary.json"), os.path.join(tmp, "time_tables.json")], "time_tables.json"),
-         ("l4_cold.py", [PY, "l4_cold.py", runs, os.path.join(tmp, "l4_cold.json")], "l4_cold.json")]
+         ("l4_cold.py", [PY, "l4_cold.py", runs, os.path.join(tmp, "l4_cold.json"), "--outs=" + os.path.join(ev, "l4_outs.json")], "l4_cold.json")]
 for name, cmd, f in steps:
     r = subprocess.run(cmd, cwd=g10, capture_output=True, text=True)
     open(os.path.join(out, f + ".log"), "w").write(r.stdout + r.stderr)
