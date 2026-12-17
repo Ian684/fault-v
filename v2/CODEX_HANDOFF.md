@@ -129,3 +129,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   t4 fixes stay active in both modes (193bdbb; reported to the ecosystem with the full list). (2) E41 PASS: "same capacity" =
   memory capacity. Acceptance now E 47 PASS / 4 PARTIAL (E44, E45, E49, E55) / 1 WAIVED / 4 NOT_RUN.
   Next for H2T: H2T-1 (M-mode, exceptions, CLINT, mfvhalt, retirement trace, §6.2 flag tests incl. §2 case 7).
+- **Partial rows, 2026-12-17 afternoon:** E44 PASS (cd082ff, H1 W24 trials same method/image), E49 PASS (889572b, equal-area
+  sky130 synthesis layer, `asic/e49/`), E55 audit clean except LICENSE/CHANGELOG.md/RUNBOOK.md (aba4461; checker now supports
+  `path@commit`, `data/...`, `[historic: unverifiable]`). STATUS G10 board text corrected (08c635b).
+  Waiting: owner's LICENSE choice (the earlier "CC BY-NC OK" was about using Paderborn data, not the project license; the
+  repo root LICENSE is MIT from 1.0). E45: Codex hit its usage limit; `codex_queue3.ps1` retries at 12:45 in worktree
+  `wt-e45` (branch codex/e45, brief task_e45.txt: GLS of C08 on the so2 netlist -> SAIF; inputs in
+  E:\Codex\Fault_V2_Diamond\gls_inputs_so2). Then: read_saif into power_sweep_h2.tcl, E45 row.
