@@ -21,16 +21,25 @@ H2 = list(map(Path, run_soc.rtl_files()))
 REPLACE = {V2 / "rtl" / f for f in ("soc/fv2_soc.sv", "soc/fv2_mmio.sv", "state/fv2_seq.sv")}
 
 
+REPLACE.update(V2 / "rtl/v1_zmmul_p" / f for f in ("control_fsm.sv", "fault_v_cpu.sv"))
+
+
 def sources(target):
-    return [V2 / "rtl/h2t" / p.name if target == "h2t" and p in REPLACE else p for p in H2]
+    files = [V2 / "rtl/h2t" / p.name if target == "h2t" and p in REPLACE else p for p in H2]
+    if target == "h2t":
+        files[2:2] = [V2 / "rtl/h2t" / f for f in ("h2t_csr.sv", "h2t_clint.sv")]
+    return files
 
 
 def receipt(mode):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    root = V2 / "evidence/runs" / f"h2t0_{stamp}_{uuid4().hex[:6]}"
+    root = V2 / "evidence/runs" / f"h2t1_{mode}_{stamp}_{uuid4().hex[:6]}"
     root.mkdir(parents=True)
     print(root, flush=True)
     inputs = set(H2 + sources("h2t") + [Path(__file__), Path(run_soc.__file__)])
+    inputs.update(p for p in HERE.iterdir() if p.is_file())
+    if mode in ("formal", "csr"):
+        inputs.update(p for p in (HERE.parent / "rvfi").iterdir() if p.is_file())
     if mode in ("soc", "cert"):
         inputs.update([MODEL, STREAM, V2 / "tools/fv2c.py", V2 / "reference/oracle.py"])
         inputs.update(p for p in (V2 / "runtime/fw2").iterdir() if p.is_file())
@@ -100,6 +109,11 @@ def directed(root, target):
 
 if __name__ == "__main__":
     mode = sys.argv[1]
+    if mode in ("formal", "csr"):
+        root = receipt(mode)
+        subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", run_soc.wslpath(HERE / "formal.sh"),
+                        run_soc.wslpath(root), mode], check=True)
+        sys.exit()
     run = {"soc": soc, "cert": cert, "directed": directed}[mode]
     root = receipt(mode)
     if run(root, "h2") != run(root, "h2t"):

@@ -42,6 +42,8 @@ module fault_v_soc #(
     output logic sin_ready,
     output logic sout_valid,
     output logic [31:0] sout_data,
+    output logic trap_seen,
+    output logic [31:0] trap_cause,
     output logic seq_busy
 );
     import fault_v_stream_pkg::*;
@@ -107,6 +109,17 @@ module fault_v_soc #(
     wire scratch_hit=b_req_addr>=SCRATCH_BASE && b_req_addr<SCRATCH_END;
     wire ram_req_valid=b_req_valid && !scratch_hit;
     wire sp_req_valid=b_req_valid && scratch_hit;
+    function automatic logic clint_hit(input logic [31:0] a);
+        return a[31:16]==16'h0200 && a[15:0] inside {16'h0000,16'h4000,16'h4004,16'hbff8,16'hbffc};
+    endfunction
+    logic msip,mtip;
+    wire meip=1'b0;
+    logic [63:0] mtime;
+    logic [31:0] clint_data;
+    h2t_clint u_clint(.clk,.rst,.msip,.mtip,.mtime,.rdata(clint_data),
+        .fire(dmem_req_valid && dmem_req_ready && request_target==7),
+        .wr(dmem_req_write),.off(dmem_req_addr[15:0]),.data(dmem_req_wdata));
+
     wire io_req_valid=dmem_req_valid && !bus_pending && request_target==1;
     wire dma_cfg_req_valid=dmem_req_valid && !bus_pending && request_target==2;
     wire acc_cfg_req_valid=dmem_req_valid && !bus_pending && request_target==3;
@@ -117,6 +130,7 @@ module fault_v_soc #(
         else if(sio_hit)request_target=6;
         else if(dma_hit)request_target=2;
         else if(acc_hit)request_target=3;
+        else if(clint_hit(dmem_req_addr))request_target=7;
         else if(cpu_locked)request_target=4;
         dmem_req_ready=0;dmem_rsp_valid=0;dmem_rsp_err=0;dmem_rsp_data=0;
         if(!rst && !bus_pending)case(request_target)
@@ -127,6 +141,7 @@ module fault_v_soc #(
             4:dmem_req_ready=!lock_rsp_valid;
             5:dmem_req_ready=seq_req_ready;
             6:dmem_req_ready=sio_req_ready;
+            7:dmem_req_ready=1;
             default:begin end
         endcase
         if(!rst && bus_pending)case(selected_target)
@@ -136,6 +151,7 @@ module fault_v_soc #(
             3:begin dmem_rsp_valid=acc_cfg_valid;dmem_rsp_err=acc_cfg_err;dmem_rsp_data=acc_cfg_data;end
             4:begin dmem_rsp_valid=lock_rsp_valid;dmem_rsp_err=1;end
             5:begin dmem_rsp_valid=seq_rsp_valid;dmem_rsp_err=seq_rsp_err;dmem_rsp_data=seq_rsp_data;end
+            7:begin dmem_rsp_valid=1;dmem_rsp_data=clint_data;end
             6:begin dmem_rsp_valid=sio_rsp_valid;dmem_rsp_err=sio_rsp_err;dmem_rsp_data=sio_rsp_data;end
             default:begin end
         endcase
@@ -204,6 +220,37 @@ module fault_v_soc #(
         assign dmem_req_wdata=c_req_wdata; assign dmem_req_wstrb=c_req_wstrb; assign c_req_ready=dmem_req_ready;
         assign lk_dma_q=1'b0; assign lk_acc_q=1'b0; assign hits_q=5'b0;
     end
+    // Preflight the unsliced CPU address in ST_MEM_CHECK. No downstream
+    // valid is asserted on rejection. The store aligner already drives strobes.
+    wire store_op=|c_req_wstrb;
+    wire [11:0] off=c_req_addr[11:0];
+    wire [4:0] pre_hits=cpu_hits(c_req_addr);
+    wire s_cmd_ready;
+    logic reject_data;
+    always_comb begin
+        reject_data=1;
+        if (clint_hit(c_req_addr)) reject_data=0;
+        else if (pre_hits[1]) begin
+            if (!store_op) reject_data=off<12'h800 || off>=12'hc00;
+            else if (off<12'h400) reject_data=!s_cmd_ready;
+            else reject_data=!(off inside {12'h400,12'h404,12'h410} ||
+                               (SEQ_CERT && (off==12'h408 || off==12'h40c)));
+        end else if (pre_hits[2])
+            reject_data=store_op ? off!=8 : (off!=0 && off!=4);
+        else if (pre_hits[3] || pre_hits[4])
+            reject_data=store_op && ((pre_hits[3] ? dma_busy : acc_busy) ||
+                (off[4:2]==0 ? c_req_wdata>2 : (off[4:2]<2 || off[4:2]>5)));
+        else if (pre_hits[0]) case (off)
+            12'h100: reject_data=!store_op;
+            12'h104,12'h204: reject_data=store_op;
+            12'h200: reject_data=0;
+            default: reject_data=1;
+        endcase
+        else if (c_req_addr[31:14]==18'h04000 || c_req_addr[31:12]==20'h10010 ||
+                 c_req_addr==32'h20000000)
+            reject_data=(dma_busy && lk_dma(c_req_addr)) || (acc_busy && lk_acc(c_req_addr));
+    end
+
     fault_v_cpu u_cpu(.*,.dmem_req_valid(c_req_valid),.dmem_req_ready(c_req_ready),.dmem_req_write(c_req_write),
         .dmem_req_addr(c_req_addr),.dmem_req_wdata(c_req_wdata),.dmem_req_wstrb(c_req_wstrb));
     fault_v_memory #(.BASE_ADDR(0),.READ_ONLY(1),.INIT_FILE(IMEM_FILE),.RESPONSE_DELAY(IMEM_DELAY)) u_imem(
@@ -249,7 +296,7 @@ module fault_v_soc #(
         .boot_addr(boot_addr),.boot_wdata(boot_wdata),.boot_wstrb(boot_wstrb),.boot_ready(memory_boot_ready[2]),
         .eng_owns(seq_busy),.ra_en(e_ra_en && !mem_fault && ra_sp),.rb_en(e_rb_en && !mem_fault && rb_sp),.w_en(e_w_fire && w_sp),
         .ra_addr(ra_loc),.rb_addr(rb_loc),.w_addr(w_loc),.w_data(e_w_data),.ra_data(sp_ra),.rb_data(sp_rb));
-    wire s_cfg_we,s_cmd_valid,s_cmd_ready,s_cancel,s_cert_we,s_err; wire [7:0] s_cfg_addr,s_stat_addr;
+    wire s_cfg_we,s_cmd_valid,s_cancel,s_cert_we,s_err; wire [7:0] s_cfg_addr,s_stat_addr;
     wire [31:0] s_cfg_wdata,s_cert_wdata,s_stat_rdata; wire [1:0] s_cmd_op; wire [3:0] s_cmd_id; wire [15:0] s_cmd_arg,s_cert_addr;
     wire [1:0] irq_ack;
     fv2_seq_mmio #(.W(16),.CERT_EN(SEQ_CERT)) u_seq_mmio(.irq_ack,.clk(clk),.rst(rst),.req_valid(dmem_req_valid && !bus_pending && request_target==5),
