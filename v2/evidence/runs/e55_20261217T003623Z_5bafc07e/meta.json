@@ -1,0 +1,55 @@
+{
+  "name": "e55",
+  "utc": "2026-12-17T00:36:23.371983+00:00",
+  "commit": "5bafc07e9e1a767a4fccbb9f9fc763bc56e0aec8",
+  "dirty": [
+    "?? v2/release/CHANGELOG_DRAFT.md",
+    "?? v2/release/RUNBOOK_DRAFT.md",
+    "?? v2/scripts/release_check.py",
+    "?? v2/scripts/test_release_check.py"
+  ],
+  "python": "3.12.14",
+  "core_autocrlf": "true",
+  "commands": [
+    {
+      "command": "python -B -X utf8 -m unittest -v v2/scripts/test_release_check.py",
+      "exit": 0,
+      "output": "tests.txt"
+    },
+    {
+      "command": "python -B -X utf8 v2/scripts/release_check.py audit",
+      "exit": 1,
+      "output": "audit.txt"
+    }
+  ],
+  "sha256": {
+    "v2/scripts/release_check.py": "b51bec72d99bc49cb452636fdbf8d1abac40c37b46f5cf3149399659274843b9",
+    "v2/scripts/test_release_check.py": "5c04de16b727ad382286cd156b5c5f11076f16dc4eee4ca82c8d014e428bb7c3",
+    "v2/docs/acceptance/ACCEPTANCE.csv": "8e461bf300bb6a1e10a47b7e2f90aeb5eaaa995a1c91b7e113ff86a771f8d9f2",
+    "v2/evidence/INDEX.md": "e155bde1c08273378ed74a1ba3c71541bff7e518e5e942cba6f6ba6e3c4336b1",
+    "v2/evidence/g9/so2/large_artifacts.sha256": "f5fbb28402bbb0c14ecd4986dbb57bb5108503225b2892b2fb7d9a6b4d6b064a",
+    "v2/evidence/runs/e55_20261217T003623Z_5bafc07e/tests.txt": "38d55e48a66dff15eb945c948ed8fa31a71b0c50fed7317b5ae9156b515d35af",
+    "v2/evidence/runs/e55_20261217T003623Z_5bafc07e/audit.txt": "d331e16fffa1000c4546b1eaf7b2ca72279810954bb505fc5dd27cb00312e2f3"
+  },
+  "diagnostic_only": {
+    "mismatches": 20,
+    "match_if_crlf_replaced_by_lf": [
+      "fpga/g0_ooc/util_routed_ooc.rpt",
+      "fpga/g0_ooc/vivado.log",
+      "verify/baseline_feed/feed_d1.log",
+      "verify/baseline_feed/feed_d2.log",
+      "fpga/alt1_ooc/util_fv2_dot_engine.rpt",
+      "fpga/alt1_ooc/util_fault_v_accelerator.rpt",
+      "verify/formal/g2_formal_result.txt",
+      "fpga/g3_cpu_ooc/util_pico.rpt",
+      "fpga/g3_cpu_ooc/util_v1.rpt",
+      "fpga/g3_cpu_ooc/util_zmmul.rpt",
+      "docs/reviews/E50/PACKET.md",
+      "docs/reviews/E50/CODEX_AUDIT.md",
+      "docs/reviews/E50/codex_audit_raw.md",
+      "evidence/g9/so2/power/power.log",
+      "evidence/g9/so2/pvt/pvt.log",
+      "evidence/g9/so2/pvt/pvt_45.log"
+    ]
+  }
+}
