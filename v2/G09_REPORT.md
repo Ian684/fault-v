@@ -12,7 +12,7 @@
 | E42 | **PASS** | 25 MHz TT 3-RC STA 乾淨、例外合法、DRC/LVS/antenna 乾淨（so2） |
 | E43 | **PASS** | density/fill/connectivity/static IR/負控制都過；平均 EM 最差只到上限的 20%（2026-12-17，§2） |
 | E44 | NOT_RUN | ≥3 次 placement/floorplan 試驗 |
-| E45 | NOT_RUN | 功耗 activity 映射、logic/SRAM 拆分、40/50 MHz 掃描 |
+| E45 | PARTIAL | SRAM/邏輯拆分、activity 敏感度、40/50 MHz 掃描都做了；工作負載的 activity 映射還沒做（§2b） |
 
 G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
 
@@ -35,6 +35,22 @@ G9 閘門還沒完成；H2 簽核本身（so2）是 **SIGNOFF_VERDICT PASS**。
   而且假設每層都是最窄的電源線、每個 via 只有 1 個 cut（最壞情況）。最緊的是 met1→met2 via：0.058 mA / 0.29 mA = 20%；
   met4 0.35 mA / 20.4 mA = 1.7%；via4 0.32 mA / 2.49 mA = 12.9%。檢查程式的負對照（超過上限）會判失敗。
 - 功耗（STA 預設 activity，只供參考，E45 才是正式量）：總計 41.1 mW。
+
+## 2b. E45 功耗與頻率（2026-12-17，`asic/h2/signoff/power/`，so2 版圖與 SPEF，TT）
+
+- 預設 activity、25 MHz：總計 40.6 mW；SRAM 25.2 mW（62%，18 顆 × 1.40 mW）、時脈 8.2 mW（20%）、暫存器 7.2 mW（18%）、組合邏輯約 0。
+  組合邏輯約 0 表示預設 activity 幾乎沒有資料切換，這個數字偏低，只能當下限參考。
+- 敏感度（全域 activity 0.05 / 0.1 / 0.2 / 0.3 / 0.5）：46.6 / 52.7 / 64.8 / 76.8 / 101.0 mW。
+- 頻率掃描（只改時脈週期，nom/min/max RC）：
+
+| 頻率 | setup WS nom / min / max | 結果 |
+|---|---|---|
+| 25 MHz | +8.69 / +9.11 / +8.40 ns | 過 |
+| 40 MHz | +1.19 / +1.61 / +0.90 ns | **過**（hold 不變） |
+| 50 MHz | −1.31 / −0.89 / −2.11 ns（max TNS −252 ns） | **沒過** |
+
+  關鍵路徑是半週期路徑，所以週期每少 1 ns，slack 只少約 0.5 ns。
+- 還缺：用實際工作負載的 gate-level 模擬產生 activity，再對到最終 netlist。所以 E45 是 PARTIAL。
 
 ## 3. 身分與雜湊（sha256）
 
