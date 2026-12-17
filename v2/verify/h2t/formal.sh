@@ -1,4 +1,5 @@
 #!/bin/bash
+{ # whole script in one group: bash parses it before running, so edits during a run cannot shift it
 set -euo pipefail
 out=$1
 mode=$2
@@ -21,10 +22,11 @@ r=$v2/verify/rvfi
 sed "s|pathlib.Path(__file__).resolve().parents\[2\]|pathlib.Path('/v2')|;s|v1_zmmul_p|h2t|" "$r/make_tap_cpu.py" > tap.py
 sed 's|v1_zmmul_p/control_fsm|h2t/h2t_csr.sv /v2/rtl/h2t/h2t_div.sv /v2/rtl/h2t/h2t_pmp.sv /v2/rtl/h2t/control_fsm|;s|/v2/verify/rvfi/fault_v|fault_v|;s|/v2/verify/rvfi/build/fv2.v|fv2_cpu_tap_flat.v|' "$r/elab_tap.ys" > elab.ys
 cp "$r/checks.cfg" .
-# H2T-2: DIV/REM checked with riscv-formal ALTOPS (h2t_div.sv); FV_MUTANT=div adds the bit-flip mutant.
+# H2T-2: MUL* and DIV/REM checked with riscv-formal ALTOPS (fault_v_cpu.sv, h2t_div.sv); FV_MUTANT=div|mul adds a bit-flip mutant.
 sed -i '/^- insn_(div|divu|rem|remu)_ch0$/d;s/^`define RISCV_FORMAL_ALIGNED_MEM$/&\n`define RISCV_FORMAL_ALTOPS/' checks.cfg
 defs="-D RISCV_FORMAL_ALTOPS"
 if [ "${FV_MUTANT:-}" = div ]; then defs="$defs -D FV_MUTANT_DIV"; fi
+if [ "${FV_MUTANT:-}" = mul ]; then defs="$defs -D FV_MUTANT_MUL"; fi
 sed -i "s|^read_slang |read_slang $defs |" elab.ys
 grep -q RISCV_FORMAL_ALTOPS checks.cfg && grep -q "read_slang -D RISCV_FORMAL_ALTOPS" elab.ys
 # H2T-2's indexed PMP register writes elaborate to $bwmux, which write_verilog cannot express: map it to gates first.
@@ -60,3 +62,5 @@ cp checks/*.log checks/*.sby results.txt "$out/"
 count=$#
 if [ "$count" = 0 ]; then count=$(ls checks/*.sby | wc -l); fi
 test "$(grep -c 'DONE (PASS' results.txt)" -eq "$count"
+exit
+}

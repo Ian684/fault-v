@@ -110,6 +110,19 @@ module fault_v_cpu (
         mul_a_q <= {mul_sa & a_reg[31], a_reg}; mul_b_q <= {mul_sb & b_reg[31], b_reg};
         mul_p1 <= mul_a_q * mul_b_q; mul_p2 <= mul_p1;
     end
+`ifdef RISCV_FORMAL_ALTOPS
+    // riscv-formal alternative arithmetic (insns/insn_mul*.v), as h2t_div.sv does for DIV/REM: same FSM path and
+    // latency, result (rs1 +/- rs2) ^ mask, so BMC checks control, operand routing and write-back. The products themselves
+    // are covered by the ISA random differential and the arch M suite. FV_MUTANT_MUL flips bit 0 (non-vacuity mutant).
+    wire [31:0] mul_alt = (alu_op==ALU_MUL    ? (a_reg + b_reg) ^ 32'h5876063e :
+                           alu_op==ALU_MULH   ? (a_reg + b_reg) ^ 32'hf6583fb7 :
+                           alu_op==ALU_MULHSU ? (a_reg - b_reg) ^ 32'hecfbe137 :
+                                                (a_reg + b_reg) ^ 32'h949ce5e8)
+`ifdef FV_MUTANT_MUL
+                          ^ 32'd1
+`endif
+                          ;
+`endif
     assign custom_accumulate=(custom_op==CUSTOM_DOT4ACC || custom_op==CUSTOM_MAC16);
     assign rf_rs2_addr=(state==ST_CUSTOM_ACC_READ)?rd_addr:rs2_addr;
 
@@ -174,7 +187,11 @@ module fault_v_cpu (
             if (aluout_we) begin
                 if (instr_class==IC_JALR) aluout<={alu_result[31:1],1'b0};
                 else if (is_div) aluout<=div_result;
+`ifdef RISCV_FORMAL_ALTOPS
+                else if (is_mul) aluout<=mul_alt;
+`else
                 else if (is_mul) aluout<=(alu_op==ALU_MUL)?mul_p2[31:0]:mul_p2[63:32];
+`endif
                 else aluout<=alu_result;
             end
             if (branch_taken_we) branch_taken<=branch_condition;

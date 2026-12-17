@@ -130,3 +130,51 @@ stream pop remains unbounded.
    closure remain open. No FPGA, synthesis or signoff claim.
 
 See [verification results](../../../verify/h2t/RESULTS_H2T1.md).
+
+## H2T-2 — divide, U-mode, PMP (added 2026-12-17)
+
+Implemented in `rtl/h2t/` (H2 RTL unchanged). Results: [RESULTS_H2T2.md](../../../verify/h2t/RESULTS_H2T2.md).
+This resolves staging items 1 and 5 above: MPP, MPRV and TW are real, misa's M and U are now implemented.
+
+### Decisions
+
+* **Divider.** `h2t_div.sv`, restoring division on magnitudes, two quotient bits per cycle (16 iterations), sign
+  fix-up at the end; divide by zero returns in one cycle (q = all ones, r = dividend). INT_MIN / -1 needs no special
+  case (|INT_MIN| / 1 = 2^31, negated = INT_MIN, remainder 0). The H2 decoder (shared, not edited) marks
+  funct7 = 1 / funct3 4-7 illegal and clears its controls, so the H2T core recognises the divide itself and restores
+  the ALU class and rd write. The unit starts in ST_ALU_EXEC and holds that state while busy; the result replaces
+  aluout. Unit latency 17 cycles (1 for x/0); 7-23 cycles retire to retire at the default simulation delays.
+* **D_max = 23** (the divide; custom-0 ops stay at <= 12). Target <= 34 met. MTIP raised during a divide entered
+  22 cycles later (core2 `irq_div`). The §5.1 bound becomes `max(C_job, U_tx) + 23 + 3`.
+* **Privilege.** One bit (M/U). Trap entry: MPP <- current mode, mode <- M. MRET: mode <- MPP, MIE <- MPIE,
+  MPIE <- 1, MPP <- U, MPRV <- 0 when returning to U. mstatus MPP WARL keeps the old value on 01/10. CSR access with
+  address[9:8] above the mode is illegal; in U, cycle/time/instret(h) need mcounteren CY/TM/IR and hpmcounter3-31
+  are illegal (their mcounteren bits read 0). Interrupts: enabled in U regardless of MIE (§5).
+* **PMP.** `h2t_pmp.sv`, combinational, two instances: fetch (current mode, X, 4 bytes) checked in ST_FETCH before
+  the request together with the IMEM range rule; data (effective mode: MPP when MPRV = 1 in M, R or W, 1/2/4 bytes)
+  checked in ST_MEM_CHECK as one more access-fault condition. Addresses are compared in 35 bits so pmpaddr = all ones
+  covers the whole 34-bit space without wrap. A write's stored value (`written_value`) applies bits 6:5 = 0, the
+  R = 0 W = 1 rule and the locks; the retirement trace reports that stored value.
+* With all PMP entries OFF at reset, M-mode accesses are unaffected, so halt mode keeps H2 behaviour: C08 and B9 are
+  cycle-identical (258,532 / 668,298).
+
+### Deviations and open questions
+
+1. **Trace contract v1, priv field.** It now carries the mode of the retiring instruction (3 or 0) instead of the
+   constant 3. CSR writes in `writes` use the stored value (after WARL/lock rules); for writes to unchanged locked PMP
+   registers this is the old value. The Spike consumer must run `--priv=mu`.
+2. **Misaligned vs PMP.** For loads/stores the misaligned exception wins over a PMP access fault (the privileged spec
+   leaves this order open). Fetch: interrupt, then IMEM range or PMP (cause 1), then misalignment.
+3. **Partial overlap.** The core issues only naturally aligned accesses of <= 4 bytes and every region bound is a
+   multiple of 4, so an access can never straddle a region edge on H2T. The "any byte / all bytes" rule is still
+   implemented and is covered by the unit test (pmp.py, unaligned addresses included).
+4. **custom-0 in U-mode** is legal (§8). These ops reach the accelerator directly, not through the data port, so
+   PMP does not restrict them; isolating accelerator state from U-mode needs a policy decision (open question).
+5. **PMP in halt mode.** The checks are active in both modes. In halt mode a denial halts with the same cause
+   numbering; with reset PMP state (all OFF, M-mode) nothing changes for H2 code.
+6. **Formal.** All eight M instructions use riscv-formal's ALTOPS (formal-only substitute arithmetic, same handshake
+   and latency): `h2t_div.sv` for DIV/REM and an `ifdef RISCV_FORMAL_ALTOPS` result in `fault_v_cpu.sv` for MUL*,
+   because ALTOPS switches the spec of both groups at once. Synthesis and simulation do not define it. The real
+   arithmetic is verified by simulation (div.py, ISA random differential, arch M suite). In H2T-1 the MUL checks
+   timed out under the real spec; bit-flip mutants (FV_MUTANT=mul|div) show the ALTOPS checks are not vacuous. PMP CSRs are not in the upstream
+   csrw checks (lock rules make them non-free); they are covered by directed tests.

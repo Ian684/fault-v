@@ -170,3 +170,52 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   PASS (h2 fails them as expected, no traps); soc C08 h2 = h2t 258,532 cycles, 12/12 hops; cert B9 h2 = h2t 668,298 cycles;
   legacy 5/5 PASS. Not rerun by Claude: formal (73 checks), arch suites, fw suites (Codex receipts in evidence/runs/h2t1_*).
   Open per ADR-0032 draft: 4 multiply proofs timed out, privileged signatures unavailable, legacy ISA test 8/9 (expects CSRRW mstatus illegal).
+- **Owner, evening: "codex的部分你先做吧" — Claude does the Codex tasks itself; Codex queues stopped, nothing delegated.**
+  State at 20:00:
+  - **H2T-2 (divide, U-mode, PMP) done by Claude in main** (c4f6f1a, bd0d7f6, 5722224): rtl/h2t/h2t_div.sv,
+    h2t_pmp.sv, CSR/priv/FSM changes; tests verify/h2t/core2.py (15/15), div.py (200,576 vectors), pmp.py
+    (50,000 vectors), arch M/div,divu,rem,remu PASS; C08 258,532 / B9 668,298 unchanged; CPU area 252,719 um^2
+    (H2T-1 202,870). ADR-0032 has an H2T-2 section. Running: full regression `verify/h2t/regress_h2t2.ps1`
+    and formal/csr/DIV-mutant (`run.py formal|csr`, FV_MUTANT=div). Then: RESULTS_H2T2.md, ecosystem impact block.
+    wt-h2t2 (codex/h2t2) is unused: remove it.
+  - **P1 SDF GLS**: asic/h2/signoff/sdf/ (SDF per corner from so2, xsim with SDF). SRAM CELL blocks are dropped from the
+    SDF (no specify block in the SRAM model). TT 40 ns PASS (24/24 words, 0 timing violations); FF 40, SS 40, SS 45 running.
+  - **P6 fill margin committed** (20a368d): SS/45 tolerates about +6.5 % capacitance, FF hold about +9.4 %. Owner items listed
+    in asic/h2/signoff/fillmargin/RESULTS.md.
+  - **P4 DFT (H2D)**: scan chains inserted (asic/h2d/, 8 chains, 7,292 flops); Fault ATPG OOM; Quaigh ATPG OOM at 12 GB
+    after 87 % of faults (random phase 62.93 %): rerun with more memory when the machine is idle. Scan-shift power
+    estimate from E45 activity 0.5: about 101 mW at 25 MHz (functional about 41 mW).
+  - **P1 eqy** (wt-p1eqy): equiv_h2d rerun still running; then equiv_rtl(_bad), equiv_h2d_bad; commit and cherry-pick.
+- **20:05 update (Claude stopped at usage limit).** Results since 20:00:
+  - SDF GLS: TT 40 PASS, **FF 40 PASS** (24/24, 0 violations). **SS 40 and SS 45 FAIL at cycle 25 with X on debug_status**
+    (`Fatal: Boot/halt 25 1 0000XX0X`, no timing-violation messages) -> testbench/boot issue at SS delays, not yet diagnosed.
+    Suspect: tb_sdf.sv forces `dut.net81` (loader running flop) for one negedge-to-negedge window; with SS clock-tree delay
+    that window may not cover the capturing edge. Next: dump waves around cycles 10-25 at SS, fix the tb, rerun SS 45 (STA
+    positive) and SS 40 (STA -2.0 ns, expected to show violations). Then write asic/h2/signoff/sdf/RESULTS.md and commit
+    the sdf/ scripts (not committed yet).
+  - eqy: **equiv_h2d PASS** (s1 vs H2D scan netlist with scan off: 60,181/60,181 proven, wt-p1eqy receipt
+    p1_eqy_equiv_h2d_20261217T112517Z_d188d5e). Running (br9zl4w11): equiv_h2d_bad (must fail), equiv_rtl, equiv_rtl_bad.
+  - Formal DIV mutant: engine FAIL on all 4 checks (non-vacuity shown; replay ERROR rc=16 = missing yices, as H2T-1),
+    receipt h2t2mutdiv_formal_20261217T115620Z_4efe39. Formal/csr rerun on the fixed flow running (b3lj1a8h5).
+  - H2T-2 regression (`regress_h2t2.ps1`): core2, core, div, pmp, directed, soc PASS; legacy PASS; cert/jobs/isa/fw/arch
+    still running. Fill the results into verify/h2t/RESULTS_H2T2.md (draft, uncommitted; placeholder RESULTS-PENDING)
+    and commit it with ADR-0032 H2T-2 section, rtl/h2t/README.md, PRESILICON_PLAN rows (all uncommitted).
+  - Scan flush (asic/h2d/flush_h2d.py, tb_flush.sv, uncommitted): chains 7x912 + 908 = 7,292, all bits match; rerun with
+    better random inputs running (bq3hh4eak) for the uniqueness check. Then asic/h2d/RESULTS.md (scan, flush, equiv,
+    Quaigh OOM -> rerun with ~14 GB when idle, scan-shift power ~101 mW) and commit asic/h2d/.
+  - Remove unused worktrees wt-h2t2, wt-p1sdf, wt-p4dft, wt-h2t1 when done.
+  - isa (h2t2_isa_20261217T120432Z_f291e3) rc=1 is expected, not a bug: the random ISA differential PASSES (30 programs,
+    10,174 retirements, 0 mismatches); only the frozen H2 directed cases div/divu/rem/remu fail because they expect
+    Zmmul's illegal halt, while H2T-2 now executes divide. Record as an expected H2T-2 difference in RESULTS_H2T2.md.
+  - Scan flush rerun PASS (p4_scan_flush_20261217T120134Z_c053a2); jobs PASS (h2t2_jobs_20261217T120201Z_e51809).
+    The 5th failing directed case is csrrw: the same known H2T-1 difference (H2 expects CSRRW mstatus illegal; H2T has CSRs).
+- **22:00 update (Claude).** Since 20:05:
+  - SDF GLS done, commit 23dc62f (`asic/h2/signoff/sdf/RESULTS.md`): xsim applies SDF values 1000x too small
+    (measured), fixed by scaling; TT 40 / FF 40 / SS 45 PASS, SS 40 fails with setuphold violations (positive control).
+  - H2T-2 formal done: 48/48 (MUL* now under ALTOPS via an ifdef in rtl/h2t/fault_v_cpu.sv), CSR 33/33 after fixing
+    the wrapper's HPM assertion for U-mode, MUL and DIV mutants caught. Regression 13/15 PASS, the two rc=1 are the
+    expected H2-vs-H2T differences. All in `verify/h2t/RESULTS_H2T2.md` (committed with this update).
+  - formal.sh now wraps its body in { ...; exit; } so editing it during a run cannot break that run.
+  - Still open: eqy negative controls + RTL equivalence (wt-p1eqy, running), H2D write-up and commit
+    (`asic/h2d/`: scan chains, flush PASS p4_scan_flush_20261217T120134Z_c053a2, Quaigh OOM rerun), P6 peak power,
+    worktree cleanup, owner questions (SS period, hold margin at next PnR).

@@ -137,9 +137,11 @@ s += """
     // Check the whole zero-valued HPM family with symbolic CSR address.
     wire hpm=(a>=12'h323 && a<=12'h33f) ||
              ((a[11:8]==11 || a[11:8]==12) && a[6:5]==0 && a[4:0]>=3);
+    // H2T-2: in U-mode every HPM-family access traps (mcounteren HPM bits are hardwired 0; 0x323/0xB03 are M-level).
+    // M-mode keeps the H2T-1 rule: reads return 0, writes to the read-only user counters trap.
     always @(posedge clock) if (!reset && q && op && hpm) begin
-        assert(fault == (a[11:8]==12 && (insn[13:12]==1 || insn[19:15]!=0)));
-        assert(rd==0);
+        assert(fault == (!mm || (a[11:8]==12 && (insn[13:12]==1 || insn[19:15]!=0))));
+        if(mm) assert(rd==0);
         if(wr) assert(val==0);
     end
 """

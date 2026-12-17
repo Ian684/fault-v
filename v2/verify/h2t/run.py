@@ -130,6 +130,7 @@ if __name__ == "__main__":
         # FV_MUTANT (passed to WSL through WSLENV) selects a formal mutant; it names the receipt.
         mutant = os.environ.get("FV_MUTANT", "")
         root = receipt(mode, stage="h2t2" + (f"mut{mutant}" if mutant else ""))
+        os.environ["WSLENV"] = ":".join(filter(None, [os.environ.get("WSLENV", ""), "FV_MUTANT"]))
         subprocess.run(["wsl", "-d", "Ubuntu-D", "--", "bash", run_soc.wslpath(HERE / "formal.sh"),
                         run_soc.wslpath(root), mode, *(a+".sby" for a in sys.argv[2:])], check=True)
         sys.exit()

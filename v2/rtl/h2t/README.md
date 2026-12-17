@@ -1,17 +1,20 @@
-# H2T-1 machine core, sequencer and SoC
+# H2T machine core (stages 1-2), sequencer and SoC
 
 Reset starts in M-mode with mfvhalt.HALT_ON_TRAP set. Existing firmware
 ends with EBREAK and halt_cause 9. Install a word-aligned direct mtvec
 handler before `csrci 0x7c0, 1`. Set `csrsi 0x7c0, 1` to restore halt mode.
 CLINT starts with MTIP asserted. Program mtimecmp before enabling MTIE.
 MSIP and MTIP can wake WFI even when global MIE is clear. Trap entry
-sets trap_seen and records trap_cause. Divide, U-mode, PMP, PLIC, GPIO
-change flags and UART RX are deferred. The draft misa overstates this
-stage's capabilities.
+sets trap_seen and records trap_cause.
+
+H2T-2 adds RV32M divide (`h2t_div.sv`, 17-cycle unit, D_max 23), U-mode
+(mstatus MPP/MPRV/TW, mcounteren, ecall cause 8) and 16-entry PMP
+(`h2t_pmp.sv`, pmpcfg0-3, pmpaddr0-15). PMP resets OFF, so M-mode code is
+unaffected. PLIC, nesting, GPIO change flags and UART RX remain for H2T-3.
 
 See [ADR-0032](../../docs/research/ADR/ADR-0032-h2t1-core.md) for timing,
-memory checks and the trace format. [Results and commands](../../verify/h2t/RESULTS_H2T1.md)
-include limitations. To create one trace per boot image from the repo root
+memory checks, the trace format and the H2T-2 decisions. Results and commands:
+[H2T-1](../../verify/h2t/RESULTS_H2T1.md), [H2T-2](../../verify/h2t/RESULTS_H2T2.md). To create one trace per boot image from the repo root
 
 ```powershell
 ../venv/Scripts/python.exe -B v2/verify/h2t/core.py images.txt
@@ -36,7 +39,7 @@ Module names are shared. Never compile both versions in one library.
 Order for the default simulation, relative to `v2/rtl` unless specified
 
 1. `v1_zmmul_p/fault_v_pkg.sv`, `v1_zmmul_p/a_stream_pkg.sv`,
-   `h2t/h2t_csr.sv`, `h2t/h2t_clint.sv`, then the remaining sorted
+   `h2t/h2t_csr.sv`, `h2t/h2t_clint.sv`, `h2t/h2t_div.sv`, `h2t/h2t_pmp.sv`, then the remaining sorted
    `v1_zmmul_p/*.sv` except `fault_v_soc.sv`, with the CPU substitutions above.
 2. `feed/fv2_dot_engine2.sv`, `state/fv2_ring_chk.sv`, `bounds/fv2_cert_unit.sv`.
 3. `h2t/fv2_seq.sv`, `soc/fv2_mem.sv`, `h2t/fv2_mmio.sv`, `h2t/fv2_soc.sv`.
