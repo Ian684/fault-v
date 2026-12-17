@@ -103,6 +103,10 @@ def compare(label, expected):
     record = dict(expected=expected, observed=actual, cycles=[int(c) for c, _ in rows],
                   matching=sum(a == b for a, b in zip(expected, actual)), passed=bool(ok))
     (out / (label + ".json")).write_text(json.dumps(record, indent=2) + "\n")
+    if not rows:
+        meta.update(status=label + " did not produce output")
+        save()
+        raise SystemExit("No simulator output, inspect " + str(out))
     if not ok:
         meta.update(status="comparison failed", matching=record["matching"])
         save()
@@ -140,7 +144,7 @@ run -all
 quit
 """
     (out / "capture.tcl").write_text(script)
-    run("xsim", "gls", "-tclbatch", out / "capture.tcl", log="replay")
+    run("xsim", "gls", "-tclbatch", (out / "capture.tcl").as_posix(), log="replay")
     if compare("replay", expected) != (cycles, idle):
         raise SystemExit("Replay cycle mismatch")
     meta["saif"] = {}
