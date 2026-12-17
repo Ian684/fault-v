@@ -21,6 +21,10 @@ v2/STATUS.md、v2/docs/acceptance/ACCEPTANCE.csv。用繁體中文、白話回�
 - 開發板存取已在 2026-12-13 移除（owner_revoke.sh），新 session 不要假設有板子權限。
 
 ## E45 要用的東西
+- **先確認舊佇列有沒有還在跑**（舊 session 在背景開過一份，輸出在
+  C:\Users\anton\AppData\Local\Temp\claude\s\654528758631\scratchpad\codex_e45_out.md）：
+  `Get-Process codex -ErrorAction SilentlyContinue`。還在跑就等它，不要再開第二個（Codex 一次只能一個）；
+  已經有 codex_e45_out.md 就直接驗收它。
 - 任務說明：`v2/docs/handoff/codex_task_e45.txt`；執行：`v2/docs/handoff/codex_run_e45.ps1`。
 - worktree：E:\Codex\Fault_V2_Diamond\wt-e45（分支 codex/e45，sparse checkout）。
 - 模擬輸入（repo 外，唯讀）：E:\Codex\Fault_V2_Diamond\gls_inputs_so2（最終 netlist da1173e0…、cell 模型、SRAM 模型、SHA256SUMS）。
