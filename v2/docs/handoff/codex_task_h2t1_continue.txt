@@ -1,0 +1,8 @@
+CONTINUATION of the H2T-1 task. Your previous session in this worktree stopped at the usage limit. Read
+v2/docs/handoff/codex_task_h2t1.txt (the full task and rules) first, then `git log --oneline -5` and `git status`: commit
+82f3afc ("Integrate H2T machine traps, Zicsr, CLINT and precise SoC access checks") is yours, and the uncommitted files under
+v2/verify/h2t/ (arch.sh, core.py, formal_csr.py, jobs.py, legacy.py, suites.py, tb_core.sv, edits to formal.sh and run.py)
+are your work in progress. Review them, then finish every remaining item of the task: the directed tests, the H2
+regressions (cycle-identical C08/B9 and the H2T-0 directed 6/6), the riscv-arch-test and riscv-formal runs, the retirement
+trace, RESULTS_H2T1.md, ADR-0032 draft and the README update. Same rules: keep failed runs, commit in small steps, never
+weaken a check. Final answer as specified in the task.
