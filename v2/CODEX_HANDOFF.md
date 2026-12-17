@@ -114,3 +114,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   `v2/rtl/h2t/` with directed tests in `v2/verify/h2t/` (each must fail on H2 and pass on H2T) and an H2 regression on the H2T
   file list. Brief: scratchpad task_h2t0.txt (summary in this paragraph). Verify: rerun the tests yourself, confirm no existing
   `v2/rtl/` file changed, then merge and send the ecosystem impact block (new pinned path `v2/rtl/h2t/`; H2 unchanged).
+- **H2T-0 merged** (1011c59, a675d55, e0fa72c by Codex; reruns by Claude): `v2/rtl/h2t/{fv2_seq,fv2_mmio,fv2_soc}.sv` with t4
+  #4-8, #10 fixed plus the h2t_arch §6.2 IRQ flags (0x8C0 read, 0x410 W1C); `v2/verify/h2t/run.py directed|soc|cert`.
+  Directed: H2 0/6, H2T 6/6. C08 and B9 regressions cycle-identical. Open for the H2T-1 ADR (`v2/rtl/h2t/README.md`):
+  #5 busy config store now returns an error; the fixes are unconditional, which conflicts with "halt mode bit-identical to
+  H2" (h2t_arch §2) for busy-config and non-CERT 0x408/0x40C stores: gate them on HALT_ON_TRAP = 0 or change §2 (report to
+  the ecosystem either way). Next: H2T-1 (M-mode, exceptions, CLINT, mfvhalt, retirement trace) per h2t_arch §9.
