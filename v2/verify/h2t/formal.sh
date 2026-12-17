@@ -27,6 +27,9 @@ defs="-D RISCV_FORMAL_ALTOPS"
 if [ "${FV_MUTANT:-}" = div ]; then defs="$defs -D FV_MUTANT_DIV"; fi
 sed -i "s|^read_slang |read_slang $defs |" elab.ys
 grep -q RISCV_FORMAL_ALTOPS checks.cfg && grep -q "read_slang -D RISCV_FORMAL_ALTOPS" elab.ys
+# H2T-2's indexed PMP register writes elaborate to $bwmux, which write_verilog cannot express: map it to gates first.
+sed -i 's|^write_verilog |techmap t:$bwmux; opt_clean\nwrite_verilog |' elab.ys
+grep -q 'techmap t:\$bwmux' elab.ys
 sed "s/if (reset || retire_valid)/if (reset || retire_valid || state==0)/;s/\.clk(clock)/.reject_data(1'b0),.msip(1'b0),.mtip(1'b0),.meip(1'b0),.mtime(64'b0),.clk(clock)/" "$r/rvfi_wrapper.sv" > rvfi_wrapper.sv
 dk python3 tap.py
 if [ "$mode" = csr ]; then dk python3 /v2/verify/h2t/formal_csr.py; fi
