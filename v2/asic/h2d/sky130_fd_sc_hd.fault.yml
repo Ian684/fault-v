@@ -1,0 +1,18 @@
+# Fault SCL config for sky130_fd_sc_hd (written for H2D; Fault ships none for sky130).
+dffMatches:
+  - name: sky130_fd_sc_hd__dfstp_*
+    d: D
+    q: Q
+    clk: CLK
+  # Default match should be the last element
+  - name: sky130_fd_sc_hd__dfxtp_*
+    d: D
+    q: Q
+    clk: CLK
+muxInfo:
+  name: sky130_fd_sc_hd__mux2_1
+  a: A1
+  b: A0
+  s: S
+  "y": "X"
+  invertedOutput: false
