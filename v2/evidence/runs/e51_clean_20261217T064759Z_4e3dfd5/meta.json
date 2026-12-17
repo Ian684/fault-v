@@ -1,0 +1,20 @@
+{
+ "what": "E51 clean-checkout regression",
+ "commit": "4e3dfd5d8b839a3d7aeeb478b3112c86b9e869a5",
+ "dirty": [
+  "?? v2/asic/h1flow_ref/",
+  "?? v2/asic/h1repro/",
+  "?? v2/asic/h2/flow/pin_order.cfg",
+  "?? v2/asic/h2/flow/scripts/",
+  "?? v2/asic/h2/run_synth.sh",
+  "?? v2/asic/h2/scripts/",
+  "?? v2/asic/h2/sources.txt",
+  "?? v2/asic/scripts/",
+  "?? v2/docs/competition/gsa27/"
+ ],
+ "command": "v2/tools/clean_checkout_check.py v2/evidence/runs/g10_frozen_20261210T085408Z_e2cd0de/runs --cells=B10,B7",
+ "clone": "E:\\Codex\\Fault_V2_Diamond\\clean_20261217T064759Z",
+ "frozen_runs": "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\evidence\\runs\\g10_frozen_20261210T085408Z_e2cd0de\\runs",
+ "evidence_class": "SIM",
+ "started_utc": "20261217T064759Z"
+}
