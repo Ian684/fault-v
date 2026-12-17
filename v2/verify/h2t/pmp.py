@@ -1,4 +1,4 @@
-"""H2T-2 PMP checker test against a reference model written from spec h2t_arch §7 (privileged spec 1.12 rules, G = 0).
+"""H2T-2 PMP checker test (naturally aligned 1/2/4-byte accesses, as the core issues) against a byte-level reference model written from spec h2t_arch §7 (privileged spec 1.12 rules, G = 0).
 From repo root: ../venv/Scripts/python.exe -B v2/verify/h2t/pmp.py [N]"""
 import json
 import random
@@ -64,7 +64,7 @@ def case(rng):
         a = rng.choice([lo, hi, lo - 1, hi - 1, hi - 2, hi - 3, lo + 1, lo - 2]) + rng.randrange(-2, 3)
     else:
         a = rng.getrandbits(32)
-    a &= 0xffffffff
+    a &= 0xffffffff & ~(n - 1)                       # naturally aligned: the only accesses the core issues
     return cfg, addr, a, n, rng.getrandbits(1), rng.choice([1, 2, 4])
 
 

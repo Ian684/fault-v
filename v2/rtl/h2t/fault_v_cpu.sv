@@ -85,11 +85,15 @@ module fault_v_cpu (
         .instr_done,.trap,.interrupt_event,.event_cause,.event_pc,.tval,
         .halt_mode,.wake,.irq,.csr_illegal,.csr_data,.mtvec,.mepc,.cause,
         .priv_m,.data_m,.tw,.pmp_cfg,.pmp_addr);
-    // PMP (§7): fetch checked as the current mode, loads/stores as the effective mode (MPRV).
-    h2t_pmp u_pmp_fetch(.cfg(pmp_cfg),.addr(pmp_addr),.a(pc),.nbytes(3'd4),.m_mode(priv_m),.perm(3'b100),.ok(pmp_fetch_ok));
-    h2t_pmp u_pmp_data(.cfg(pmp_cfg),.addr(pmp_addr),.a(aluout),
-        .nbytes(mem_size==MEM_BYTE ? 3'd1 : mem_size==MEM_HALF ? 3'd2 : 3'd4),.m_mode(data_m),
-        .perm(instr_class==IC_STORE ? 3'b010 : 3'b001),.ok(pmp_data_ok));
+    // PMP (§7), one checker: fetch (ST_FETCH) as the current mode, loads/stores (ST_MEM_CHECK) as the effective mode
+    // (MPRV); misaligned data accesses fault before the PMP result is used.
+    wire fetching = state==ST_FETCH;
+    logic pmp_ok;
+    h2t_pmp u_pmp(.cfg(pmp_cfg),.addr(pmp_addr),.a(fetching ? pc[31:2] : aluout[31:2]),
+        .m_mode(fetching ? priv_m : data_m),.perm(fetching ? 3'b100 : instr_class==IC_STORE ? 3'b010 : 3'b001),
+        .ok(pmp_ok));
+    assign pmp_fetch_ok = pmp_ok;
+    assign pmp_data_ok = pmp_ok;
     h2t_div u_div(.clk,.rst,.start(state==ST_ALU_EXEC && is_div && !div_busy && !div_done),.op(ir[13:12]),
         .a(a_reg),.b(b_reg),.busy(div_busy),.done(div_done),.result(div_result));
     always_ff @(posedge clk) begin
