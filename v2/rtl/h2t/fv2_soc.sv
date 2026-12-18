@@ -28,6 +28,7 @@ module fault_v_soc #(
     input logic [1:0] gpio_in,
     output logic [3:0] gpio_out,
     output logic uart_tx,
+    input  logic uart_rx = 1'b1,     // H2T-3 UART RX (idle high); the H2 ASIC top shares this pin with its boot loader
     output logic [31:0] program_status,
     output logic halted,
     output fault_v_pkg::halt_cause_t halt_cause,
@@ -60,7 +61,7 @@ module fault_v_soc #(
     logic [3:0] dmem_req_wstrb;
     logic [31:0] unused_status,scratch_unused_status;
     logic bus_pending,selected_scratch,lock_rsp_valid;
-    logic [2:0] selected_target,request_target;
+    logic [3:0] selected_target,request_target;
     wire selected_io=selected_target==1;
     logic ram_req_ready,ram_rsp_valid,ram_rsp_err,ram_rsp_ready;
     logic io_req_ready,io_rsp_valid,io_rsp_err,io_rsp_ready;
@@ -112,8 +113,14 @@ module fault_v_soc #(
     function automatic logic clint_hit(input logic [31:0] a);
         return a[31:16]==16'h0200 && a[15:0] inside {16'h0000,16'h4000,16'h4004,16'hbff8,16'hbffc};
     endfunction
-    logic msip,mtip;
-    wire meip=1'b0;
+    // H2T-3 PLIC (h2t_arch ¡±6.2): word registers only; any other address in the window is not a PLIC hit and gets
+    // the unmapped error like any unmapped address.
+    function automatic logic plic_hit(input logic [31:0] a);
+        return a[31:22]==10'h030 && a[1:0]==0 && ((a[21:6]==0 && a[5:2]<=8) ||
+               a[21:0] inside {22'h001000,22'h002000,22'h200000,22'h200004});
+    endfunction
+    logic msip,mtip,meip;
+    logic [31:0] plic_data;
     logic [63:0] mtime;
     logic [31:0] clint_data;
     h2t_clint u_clint(.clk,.rst,.msip,.mtip,.mtime,.rdata(clint_data),
@@ -131,6 +138,7 @@ module fault_v_soc #(
         else if(dma_hit)request_target=2;
         else if(acc_hit)request_target=3;
         else if(clint_hit(dmem_req_addr))request_target=7;
+        else if(plic_hit(dmem_req_addr))request_target=8;
         else if(cpu_locked)request_target=4;
         dmem_req_ready=0;dmem_rsp_valid=0;dmem_rsp_err=0;dmem_rsp_data=0;
         if(!rst && !bus_pending)case(request_target)
@@ -142,6 +150,7 @@ module fault_v_soc #(
             5:dmem_req_ready=seq_req_ready;
             6:dmem_req_ready=sio_req_ready;
             7:dmem_req_ready=1;
+            8:dmem_req_ready=1;
             default:begin end
         endcase
         if(!rst && bus_pending)case(selected_target)
@@ -152,6 +161,7 @@ module fault_v_soc #(
             4:begin dmem_rsp_valid=lock_rsp_valid;dmem_rsp_err=1;end
             5:begin dmem_rsp_valid=seq_rsp_valid;dmem_rsp_err=seq_rsp_err;dmem_rsp_data=seq_rsp_data;end
             7:begin dmem_rsp_valid=1;dmem_rsp_data=clint_data;end
+            8:begin dmem_rsp_valid=1;dmem_rsp_data=plic_data;end
             6:begin dmem_rsp_valid=sio_rsp_valid;dmem_rsp_err=sio_rsp_err;dmem_rsp_data=sio_rsp_data;end
             default:begin end
         endcase
@@ -230,6 +240,7 @@ module fault_v_soc #(
     always_comb begin
         reject_data=1;
         if (clint_hit(c_req_addr)) reject_data=0;
+        else if (plic_hit(c_req_addr)) reject_data=store_op && c_req_addr[21:0]==22'h001000;   // pending is read-only
         else if (pre_hits[1]) begin
             if (!store_op) reject_data=off<12'h800 || off>=12'hc00;
             else if (off<12'h400) reject_data=!s_cmd_ready;
@@ -243,7 +254,7 @@ module fault_v_soc #(
         else if (pre_hits[0]) case (off)
             12'h100: reject_data=!store_op;
             12'h104,12'h204: reject_data=store_op;
-            12'h200: reject_data=0;
+            12'h200,12'h108,12'h208: reject_data=0;   // 0x108 RX (R, W = pop), 0x208 GPIO change (R, W1C)
             default: reject_data=1;
         endcase
         else if (c_req_addr[31:14]==18'h04000 || c_req_addr[31:12]==20'h10010 ||
@@ -298,7 +309,8 @@ module fault_v_soc #(
         .ra_addr(ra_loc),.rb_addr(rb_loc),.w_addr(w_loc),.w_data(e_w_data),.ra_data(sp_ra),.rb_data(sp_rb));
     wire s_cfg_we,s_cmd_valid,s_cancel,s_cert_we,s_err; wire [7:0] s_cfg_addr,s_stat_addr;
     wire [31:0] s_cfg_wdata,s_cert_wdata,s_stat_rdata; wire [1:0] s_cmd_op; wire [3:0] s_cmd_id; wire [15:0] s_cmd_arg,s_cert_addr;
-    wire [1:0] irq_ack;
+    wire [1:0] irq_ack,seq_irq;
+    logic sin_avail,tx_idle,rx_valid; logic [1:0] gpio_chg;
     fv2_seq_mmio #(.W(16),.CERT_EN(SEQ_CERT)) u_seq_mmio(.irq_ack,.clk(clk),.rst(rst),.req_valid(dmem_req_valid && !bus_pending && request_target==5),
         .req_write(dmem_req_write),.req_ready(seq_req_ready),.req_addr(dmem_req_addr),.req_wdata(dmem_req_wdata),
         .req_wstrb(dmem_req_wstrb),.rsp_valid(seq_rsp_valid),.rsp_ready(!rst && bus_pending && selected_target==5 && dmem_rsp_ready),
@@ -311,15 +323,24 @@ module fault_v_soc #(
         .cmd_op(s_cmd_op),.cmd_id(s_cmd_id),.cmd_arg(s_cmd_arg),.cancel(s_cancel),.cert_we(s_cert_we),
         .cert_addr(s_cert_addr),.cert_wdata(s_cert_wdata),.stat_addr(s_stat_addr),.stat_rdata(s_stat_rdata),
         .busy(seq_busy),.err(s_err),.ra_en(e_ra_en),.ra_addr(e_ra_addr),.ra_data(e_ra_data),.rb_en(e_rb_en),
-        .rb_addr(e_rb_addr),.rb_data(e_rb_data),.w_valid(e_w_valid),.w_ready(e_w_ready),.w_addr(e_w_addr),.w_data(e_w_data));
+        .rb_addr(e_rb_addr),.rb_data(e_rb_data),.w_valid(e_w_valid),.w_ready(e_w_ready),.w_addr(e_w_addr),.w_data(e_w_data),
+        .irq_flags(seq_irq));
     fv2_stream_io u_sio(.clk(clk),.rst(rst),.req_valid(dmem_req_valid && !bus_pending && request_target==6),
         .req_write(dmem_req_write),.req_ready(sio_req_ready),.req_addr(dmem_req_addr),.req_wdata(dmem_req_wdata),
         .req_wstrb(dmem_req_wstrb),.rsp_valid(sio_rsp_valid),.rsp_ready(!rst && bus_pending && selected_target==6 && dmem_rsp_ready),
         .rsp_data(sio_rsp_data),.rsp_err(sio_rsp_err),.sin_valid(sin_valid),.sin_data(sin_data),.sin_ready(sin_ready),
-        .sout_valid(sout_valid),.sout_data(sout_data));
+        .sout_valid(sout_valid),.sout_data(sout_data),.sin_avail(sin_avail));
     fault_v_io #(.UART_CLKS_PER_BIT(UART_CLKS_PER_BIT)) u_io(
         .clk(clk),.rst(rst),.req_valid(io_req_valid),.req_ready(io_req_ready),
         .req_write(dmem_req_write),.req_addr(dmem_req_addr),.req_wdata(dmem_req_wdata),.req_wstrb(dmem_req_wstrb),
         .rsp_valid(io_rsp_valid),.rsp_ready(io_rsp_ready),.rsp_data(io_rsp_data),.rsp_err(io_rsp_err),
-        .gpio_in(gpio_in),.gpio_out(gpio_out),.uart_tx(uart_tx));
+        .gpio_in(gpio_in),.gpio_out(gpio_out),.uart_tx(uart_tx),.uart_rx(uart_rx),.tx_idle(tx_idle),.rx_valid(rx_valid),
+        .gpio_chg(gpio_chg));
+    // PLIC sources (h2t_arch ¡±6.2; 3 and 4 as fixed in the H2T-3 ADR): 1 sequencer done_pending, 2 sequencer sticky
+    // error, 3 stream input words available, 4 stream output ready (always 1: the output port has no back-pressure,
+    // abi_v1 ¡±4), 5 UART TX idle, 6 UART RX valid, 7 GPIO change flags non-zero, 8 sequencer bus_err.
+    wire [8:1] plic_src={seq_irq[1],|gpio_chg,rx_valid,tx_idle,1'b1,sin_avail,s_err,seq_irq[0]};
+    h2t_plic u_plic(.clk,.rst,.src(plic_src),.meip,.rdata(plic_data),
+        .fire(dmem_req_valid && dmem_req_ready && request_target==8),
+        .wr(dmem_req_write),.off(dmem_req_addr[21:0]),.data(dmem_req_wdata));
 endmodule

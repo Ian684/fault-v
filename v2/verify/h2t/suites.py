@@ -162,8 +162,9 @@ def fw(root):
                 files[i] = root/file.name
                 files[i].write_text(file.read_text().replace("sin_valid = 1'b0,", "sin_valid,")
                                     .replace("sin_data = 32'd0,", "sin_data,")
+                                    .replace("uart_rx = 1'b1,", "uart_rx,")
                                     .replace("repeat (maxcyc) @(posedge clk);", "wait (cycle >= maxcyc);")
-                                    .replace('.gpio_in(2', ".sin_valid(1'b0), .sin_data(32'd0), .gpio_in(2"))
+                                    .replace('.gpio_in(2', ".sin_valid(1'b0), .sin_data(32'd0), .uart_rx(1'b1), .gpio_in(2"))
         wsl(root, HERE/'firmware.sh', *map(run_soc.wslpath, files))
         real_run = subprocess.run
 

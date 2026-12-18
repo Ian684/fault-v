@@ -22,17 +22,18 @@ H2 = list(map(Path, run_soc.rtl_files()))
 REPLACE = {V2 / "rtl" / f for f in ("soc/fv2_soc.sv", "soc/fv2_mmio.sv", "state/fv2_seq.sv")}
 
 
-REPLACE.update(V2 / "rtl/v1_zmmul_p" / f for f in ("control_fsm.sv", "fault_v_cpu.sv"))
+REPLACE.update(V2 / "rtl/v1_zmmul_p" / f for f in ("control_fsm.sv", "fault_v_cpu.sv", "fault_v_io.sv"))
 
 
 def sources(target):
     files = [V2 / "rtl/h2t" / p.name if target == "h2t" and p in REPLACE else p for p in H2]
     if target == "h2t":
-        files[2:2] = [V2 / "rtl/h2t" / f for f in ("h2t_csr.sv", "h2t_clint.sv", "h2t_div.sv", "h2t_pmp.sv")]
+        files[2:2] = [V2 / "rtl/h2t" / f for f in ("h2t_csr.sv", "h2t_clint.sv", "h2t_plic.sv", "h2t_div.sv", "h2t_pmp.sv")]
     return files
 
 
 def receipt(mode, extra=(), stage="h2t2"):
+    stage = os.environ.get("H2T_STAGE") or stage   # regress_h2t3.ps1 names every receipt h2t3_*
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     root = V2 / "evidence/runs" / f"{stage}_{mode}_{stamp}_{uuid4().hex[:6]}"
     root.mkdir(parents=True)

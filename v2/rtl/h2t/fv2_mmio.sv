@@ -96,13 +96,15 @@ module fv2_stream_io #(parameter int DEPTH = 64) (
     input  logic [31:0] sin_data,
     output logic        sin_ready,
     output logic        sout_valid,
-    output logic [31:0] sout_data
+    output logic [31:0] sout_data,
+    output logic        sin_avail          // H2T-3 PLIC source 3: input FIFO holds at least one word
 );
     localparam int AWD = $clog2(DEPTH);
     logic [31:0] fifo [DEPTH];
     logic [AWD:0] cnt; logic [AWD-1:0] rp, wp;
     logic pend_pop;
     assign sin_ready = cnt < DEPTH;
+    assign sin_avail = cnt != 0;
     wire push = sin_valid && sin_ready;
     wire pop = pend_pop && cnt != 0;
     assign req_ready = !rst && !rsp_valid && !pend_pop;

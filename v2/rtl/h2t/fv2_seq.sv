@@ -77,7 +77,8 @@ module fv2_seq #(
     output logic            w_valid,
     input  logic            w_ready,
     output logic [AW-1:0]   w_addr,
-    output logic [31:0]     w_data
+    output logic [31:0]     w_data,
+    output logic [1:0]      irq_flags        // H2T-3 PLIC sources 8/1: {bus_err, done_pending} (status word 0x30)
 );
     typedef enum logic [3:0] {S_IDLE, S_FILL, S_POS1, S_POS2, S_START, S_WAIT, S_DENSE, S_ERR, S_CHK, S_CINIT, S_CDRAIN, S_ABORTW, S_INCHK} st_t;
     localparam logic [1:0] K_CONV = 0, K_DRING = 1, K_DBUF = 2, K_CERT = 3;
@@ -140,6 +141,7 @@ module fv2_seq #(
     logic [W-1:0]  hi [NR], rd_lo [NR];
     logic [W-2:0]  slot_hi [NR];
     logic inited, err_r, done_pending, bus_err;
+    assign irq_flags = {bus_err, done_pending};
     logic [2:0] cause;
     logic [2:0] eng_cause_r;
     logic [15:0] epoch_id;

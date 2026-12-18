@@ -10,11 +10,16 @@ sets trap_seen and records trap_cause.
 H2T-2 adds RV32M divide (`h2t_div.sv`, 17-cycle unit, D_max 23), U-mode
 (mstatus MPP/MPRV/TW, mcounteren, ecall cause 8) and 16-entry PMP
 (`h2t_pmp.sv`, pmpcfg0-3, pmpaddr0-15). PMP resets OFF, so M-mode code is
-unaffected. PLIC, nesting, GPIO change flags and UART RX remain for H2T-3.
+unaffected.
+
+H2T-3 adds the PLIC (`h2t_plic.sv`, 8 sources, base 0x0C00_0000), machine external
+interrupts (mcause 0x8000000B), UART RX (0x2000_0108, status bits 2-3) and GPIO change
+flags (0x2000_0208, W1C) in an H2T copy of `fault_v_io.sv`, and a `uart_rx` SoC port
+(default idle). Nesting is the software convention of spec §5. Spec v0.3.4.
 
 See [ADR-0032](../../docs/research/ADR/ADR-0032-h2t1-core.md) for timing,
 memory checks, the trace format and the H2T-2 decisions. Results and commands:
-[H2T-1](../../verify/h2t/RESULTS_H2T1.md), [H2T-2](../../verify/h2t/RESULTS_H2T2.md). To create one trace per boot image from the repo root
+[H2T-1](../../verify/h2t/RESULTS_H2T1.md), [H2T-2](../../verify/h2t/RESULTS_H2T2.md), [H2T-3](../../verify/h2t/RESULTS_H2T3.md). To create one trace per boot image from the repo root
 
 ```powershell
 ../venv/Scripts/python.exe -B v2/verify/h2t/core.py images.txt
@@ -25,13 +30,14 @@ Use [example/images.txt](../../verify/h2t/example/images.txt) for a short
 replay with checked-in timer, memory and illegal-instruction traces.
 
 Use `sources("h2t")` in `v2/verify/h2t/run.py`. It starts from the ordered
-`v2/verify/soc/run_soc.py::rtl_files()` list and replaces five paths.
+`v2/verify/soc/run_soc.py::rtl_files()` list and replaces six paths.
 Module names are shared. Never compile both versions in one library.
 
 | Omit under v2/rtl | Use under v2/rtl |
 |---|---|
 | v1_zmmul_p/control_fsm.sv | h2t/control_fsm.sv |
 | v1_zmmul_p/fault_v_cpu.sv | h2t/fault_v_cpu.sv |
+| v1_zmmul_p/fault_v_io.sv | h2t/fault_v_io.sv |
 | state/fv2_seq.sv | h2t/fv2_seq.sv |
 | soc/fv2_mmio.sv | h2t/fv2_mmio.sv |
 | soc/fv2_soc.sv | h2t/fv2_soc.sv |
@@ -39,7 +45,7 @@ Module names are shared. Never compile both versions in one library.
 Order for the default simulation, relative to `v2/rtl` unless specified
 
 1. `v1_zmmul_p/fault_v_pkg.sv`, `v1_zmmul_p/a_stream_pkg.sv`,
-   `h2t/h2t_csr.sv`, `h2t/h2t_clint.sv`, `h2t/h2t_div.sv`, `h2t/h2t_pmp.sv`, then the remaining sorted
+   `h2t/h2t_csr.sv`, `h2t/h2t_clint.sv`, `h2t/h2t_plic.sv`, `h2t/h2t_div.sv`, `h2t/h2t_pmp.sv`, then the remaining sorted
    `v1_zmmul_p/*.sv` except `fault_v_soc.sv`, with the CPU substitutions above.
 2. `feed/fv2_dot_engine2.sv`, `state/fv2_ring_chk.sv`, `bounds/fv2_cert_unit.sv`.
 3. `h2t/fv2_seq.sv`, `soc/fv2_mem.sv`, `h2t/fv2_mmio.sv`, `h2t/fv2_soc.sv`.

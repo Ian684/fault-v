@@ -1,0 +1,32 @@
+﻿REGRESS rc=0 secs=30 cmd=v2/verify/h2t/core3.py receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_core3_20261218T043245Z_033bab
+ | OK |  | 
+REGRESS rc=0 secs=24 cmd=v2/verify/h2t/core2.py receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_core2_20261218T043315Z_63e452
+ | OK |  | 
+REGRESS rc=0 secs=42 cmd=v2/verify/h2t/core.py receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_core_20261218T043339Z_7da06e
+ | OK |  | 
+REGRESS rc=0 secs=16 cmd=v2/verify/h2t/div.py 200000 receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_div_20261218T043421Z_496860
+E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_div_20261218T043421Z_496860 | {'count': 200576, 'errors': 0, 'max_latency_cycles': 17, 'random': 200000, 'verdict': 'PASS'} | 
+REGRESS rc=0 secs=14 cmd=v2/verify/h2t/pmp.py 50000 receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_pmp_20261218T043437Z_b1ac8b
+E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_pmp_20261218T043437Z_b1ac8b | {'vectors': 50000, 'simulated': 50000, 'mismatches': 0, 'first_mismatches': [], 'denied': 20627, 'allowed': 29373, 'verdict': 'PASS'} | 
+REGRESS rc=0 secs=44 cmd=v2/verify/h2t/run.py directed receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_directed_20261218T043451Z_3d239d
+h2 [('10', 'FAIL'), ('4', 'FAIL'), ('5', 'FAIL'), ('6', 'FAIL'), ('7', 'FAIL'), ('8', 'FAIL')] | h2t [('10', 'PASS'), ('4', 'PASS'), ('5', 'PASS'), ('6', 'PASS'), ('7', 'PASS'), ('8', 'PASS')] | PASS directed | 
+REGRESS rc=0 secs=60 cmd=v2/verify/h2t/run.py soc receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_soc_20261218T043535Z_2a08c3
+{"name": "h2t", "verdict": "PASS", "hops_checked": 12, "hops_ok": 12, "steady_cycles_per_hop": 21412, "errors": [], "seq_errors": [], "timeout": false, "halt": []} | h2t {'cycles': 258532, 'seq_busy': 175283, 'retired': 37588, 'hops': 12} 144 | PASS soc | 
+REGRESS rc=0 secs=71 cmd=v2/verify/h2t/run.py cert receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_cert_20261218T043635Z_6adde8
+{"config": "B9", "status": "OK", "hops_checked": 12, "hops_ok": 12, "l2_med": 17479.0, "l0_med": 15372.0} | h2t 12 END cycles=668298 seq_busy=184859 retired=96442 hops=12 | PASS cert | 
+REGRESS rc=0 secs=380 cmd=v2/verify/h2t/legacy.py receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_legacy_20261218T043746Z_aaac41
+tb_asic_streams PASS | stream_mode0.csv equal G4, rows different from G3 63 | stream_mode1.csv equal G4, rows different from G3 63 | 
+REGRESS rc=0 secs=177 cmd=v2/verify/h2t/jobs.py receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_jobs_20261218T044406Z_08a573
+{"name": "pu3_gap", "verdict": "PASS", "hops_checked": 12, "hops_ok": 12, "steady_cycles_per_hop": 68510, "errors": [], "seq_errors": [], "timeout": false, "halt": []} | {"name": "f9_flat", "verdict": "PASS", "hops_checked": 12, "hops_ok": 12, "steady_cycles_per_hop": 10630, "errors": [], "seq_errors": [], "timeout": false, "halt": []} | {"name": "f9_gap", "verdict": "PASS", "hops_checked": 12, "hops_ok": 12, "steady_cycles_per_hop": 75294, "errors": [], "seq_errors": [], "timeout": false, "halt": []} | 
+REGRESS rc=1 secs=175 cmd=v2/verify/h2t/suites.py isa receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_isa_20261218T044702Z_e7275f
+ "verdict": "FAIL" | } | {"programs": 30, "retired_compared": 10174, "mul_retired": 1226, "mismatches": 0, "first_mismatch": null, "rtl": "rtl\\h2t", "seed": 2, "mul": true, "verdict": "PASS"} | 
+REGRESS rc=1 secs=6 cmd=v2/verify/h2t/suites.py fw verilator receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_fw_20261218T044957Z_3a3742
+2_Diamond/fault-v/final/design/macros/model.v', '/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/rtl/perf/fv2_perf.sv', '/mnt/ | e/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/h2t3_fw_20261218T044957Z_3a3742/tb_fw.sv']' returned non-zero exit st | atus 1. | 
+REGRESS rc=1 secs=4 cmd=v2/verify/h2t/suites.py fw verilator g1_flat receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_fw_20261218T045003Z_6277b1
+2_Diamond/fault-v/final/design/macros/model.v', '/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/rtl/perf/fv2_perf.sv', '/mnt/ | e/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/h2t3_fw_20261218T045003Z_6277b1/tb_fw.sv']' returned non-zero exit st | atus 1. | 
+REGRESS rc=1 secs=4 cmd=v2/verify/h2t/suites.py fw verilator g1_gap receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_fw_20261218T045008Z_71ce31
+2_Diamond/fault-v/final/design/macros/model.v', '/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/rtl/perf/fv2_perf.sv', '/mnt/ | e/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/h2t3_fw_20261218T045008Z_71ce31/tb_fw.sv']' returned non-zero exit st | atus 1. | 
+REGRESS rc=1 secs=335 cmd=v2/verify/h2t/suites.py arch receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_arch_20261218T045012Z_57ae35
+privilege/misalign-sh-01 NO_REFERENCE | privilege/misalign-sw-01 NO_REFERENCE | privilege/misalign2-jalr-01 NO_REFERENCE | 
+REGRESS rc=0 secs=726 cmd=v2/verify/h2t/suites.py arch split receipt=E:\Codex\Fault_V2_Diamond\fault-v\v2\evidence\runs\h2t3_arch_20261218T045547Z_dfc2a7
+split/jal-01_b16-31 PASS | split/jal-01_b4-7 PASS | split/jal-01_b8-15 PASS | 

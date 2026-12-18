@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.3.3 draft, 2026-12-17)
+# H2T architecture specification (v0.3.4 draft, 2026-12-18)
 
 Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -59,7 +59,9 @@ following (each is a latent H2 defect, and no registered model, fv2c output or F
 4. a cancel while a CERT command is in its FC2 fallback: H2 loses it, H2T aborts with a cancelled result (t4 #4);
 5. a DENSE_BUF completion after a failed CERT command or an EPOCH: H2 may publish stale logits, H2T does not (t4 #6);
 6. a run that uses a layer-table field never written since reset: undefined on H2, 0 on H2T (t4 #8);
-7. an access to the new offsets `+0x8C0` (read) / `+0x410` (write) of §6.2: unmapped error on H2, the IRQ flags on H2T.
+7. an access to the new offsets `+0x8C0` (read) / `+0x410` (write) of §6.2: unmapped error on H2, the IRQ flags on H2T;
+8. an access to any other register H2 does not have (CLINT, PLIC, UART RX `0x2000_0108`, GPIO change flags
+   `0x2000_0208`): unmapped error on H2 (a halt), the register on H2T, in both modes.
 Check: the directed tests `verify/h2t/run.py directed` fail on H2 and pass on H2T for 1-6 (one test each), and the H2
 regressions C08 and B9 are cycle-identical on H2 and H2T (`verify/h2t/RESULTS.md`). **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access
 outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of a write-only
@@ -280,8 +282,8 @@ pops RX, clears the GPIO change flags). Sources:
 |---|---|---|
 | 1 | Sequencer done | sequencer `done_pending` = 1 (sequencer IRQ flags, below) |
 | 2 | Sequencer error | sequencer status error bit set |
-| 3 | Stream input FIFO below its low-water mark | stream I/O can accept input |
-| 4 | Stream output available | stream I/O has output to read |
+| 3 | Stream input available | the stream input FIFO holds at least one word (`+0x4` words available > 0), so a load from `+0x0` does not wait |
+| 4 | Stream output ready | always 1: the output port (`+0x8`) has no back-pressure in abi_v1 §4, so a store never waits |
 | 5 | UART TX idle | UART not busy |
 | 6 | UART RX data | a received byte is waiting (H2T adds a readable RX data/status pair, §8) |
 | 7 | GPIO input change | GPIO change flags (§6.3) non-zero |
@@ -303,8 +305,8 @@ Software that enables a source should expect an immediate claim if its level is 
 
 Reset values of all H2T device state are 0: done_pending, bus_err, the GPIO change flags, every PLIC priority,
 enable, threshold, pending and claimed bit, CLINT msip, mtime and mtimecmp (so MTIP reads 1 after reset until software
-writes mtimecmp; mie = 0 keeps it from being taken), and the UART RX valid flag. No state survives a reset. Exact names for sources 3-4 are
-fixed in the H2T-3 ADR against abi_v1; any change is reported.
+writes mtimecmp; mie = 0 keeps it from being taken), and the UART RX valid flag. No state survives a reset. Sources 3-4
+were fixed in v0.3.4 (H2T-3 ADR, ADR-0032).
 
 ### 6.3 No read side effects
 
@@ -314,7 +316,7 @@ behaviour. Flags that interrupts depend on are cleared by an explicit write-1-to
 | Address | Dir | Register | Notes |
 |---|---|---|---|
 | 0x2000_0208 | R | GPIO change flags | [0] gpio_in[0] changed, [1] gpio_in[1] changed, set when the synchronized input differs from its value one cycle earlier; other bits 0 |
-| 0x2000_0208 | W | GPIO change clear | write 1 to clear each bit; a change in the same cycle keeps the bit set |
+| 0x2000_0208 | W | GPIO change clear | write 1 to clear each bit; a change in the same cycle keeps the bit set. No change is flagged in the first 3 cycles after reset (the input synchronizer is filling), so a pin already high at reset is not a change |
 | 0x2000_1410 / 0x2000_18C0 | W / R | sequencer IRQ acknowledge / flags | §6.2 |
 
 The only reads that change state are two that the standards or H2 already define, and debuggers must not issue them:
@@ -349,7 +351,8 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 - UART: H2T adds RX data (0x2000_0108: read = byte, no side effect; write = pop) and RX valid in UART status bit 2,
   backed by the existing `fault_v_uart_rx` and a one-byte holding register. A read with RX valid = 0 returns 0. A byte
   that arrives while the register is full is dropped (the held byte is kept) and sets RX overrun, UART status bit 3;
-  the pop clears it. A frame error delivers no byte (as `fault_v_uart_rx`) and sets nothing.
+  the pop clears it; a byte that arrives in the same cycle as the pop is held. A frame error delivers no byte (as
+  `fault_v_uart_rx`) and sets nothing. On the ASIC the RX pin is the boot loader's `uart_rx`, shared after boot.
 - Custom-0 ops are legal in U-mode. They have **no hidden architectural state**: each reads its source registers and
   writes rd only, so a context switch saves x1-x31 and the CSRs and nothing else.
 - `fence` is a no-op as in H2; `fence.i` is illegal (Zifencei not implemented; IMEM is written only by the loader).
@@ -391,12 +394,17 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
 
 - Whether instruction access faults on MMIO fetches are detected at decode of the address (planned) or on the bus
   response.
-- PLIC source list (§6.2) against the final sequencer/stream status bits.
+- PLIC source list (§6.2) against the final sequencer/stream status bits. **Settled in v0.3.4** (sources 3-4).
 - PYNQ-Z2 clock for the H2T FPGA build (75 MHz target; lower if it does not fit or close timing).
 - `D_max` (divider latency) and measured `C_job` per registered model (§5.1); the sequencer `bus_err` condition and
   UART RX pop register (§6.2, §6.3).
 
 ## 11. Changes from v0.1 (ecosystem review of 5502da2)
+
+v0.3.4 (H2T-3 RTL, 2026-12-18): §6.2 sources 3-4 defined from the CPU's side (stream input available; stream output
+ready, always 1) instead of the sensor's side, which no CPU handler can act on; §2 item 8 lists the new H2T
+registers as a halt-mode difference (H2 answers them with the unmapped error); §6.3 GPIO change flags ignore the
+first 3 cycles after reset; §8 RX pop and arrival in the same cycle hold the new byte. Reported to fault-v-ecosystem.
 
 | # | Review item | v0.2 |
 |---|---|---|

@@ -178,3 +178,44 @@ This resolves staging items 1 and 5 above: MPP, MPRV and TW are real, misa's M a
    arithmetic is verified by simulation (div.py, ISA random differential, arch M suite). In H2T-1 the MUL checks
    timed out under the real spec; bit-flip mutants (FV_MUTANT=mul|div) show the ALTOPS checks are not vacuous. PMP CSRs are not in the upstream
    csrw checks (lock rules make them non-free); they are covered by directed tests.
+
+## H2T-3 — PLIC, external interrupts, nesting, UART RX, GPIO change flags (added 2026-12-18)
+
+Implemented in `rtl/h2t/` (H2 RTL unchanged): `h2t_plic.sv` (new), `fault_v_io.sv` (new, replaces
+`v1_zmmul_p/fault_v_io.sv` in the H2T source list), `fv2_soc.sv`, `fv2_seq.sv` (flags port), `fv2_mmio.sv` (stream
+input-available port). Spec h2t_arch v0.3.4. Results: [RESULTS_H2T3.md](../../../verify/h2t/RESULTS_H2T3.md).
+
+### Decisions
+
+* **PLIC.** 8 level-triggered sources, one context, standard offsets; pending = level AND NOT claimed; the claim read
+  returns the highest priority above the threshold with ties to the lowest id, marks it claimed and is the only access
+  with a side effect; a complete write clears claimed for ids 1-8 (others ignored). MEIP = any eligible source, so a
+  claim returns non-zero exactly when MEIP is set. Priority 0 never interrupts; priority[0] reads 0, writes ignored.
+  Only the listed word registers are PLIC hits; other offsets in the window are unmapped (store/load access fault in
+  trap mode). The pending word is read-only (a store faults). The CPU already enforced word-only access to
+  0x0C00_0000-0x0FFF_FFFF (cause 5/7, §2). PLIC gateway to MEIP is combinational (0 of the 3 budgeted cycles used).
+* **Sources 3/4 (spec v0.3.4).** 3 = stream input holds at least one word, 4 = stream output ready (constant 1:
+  `+0x8` has no back-pressure). The v0.3.3 wording described the sensor side, which a CPU handler cannot act on.
+* **Halt mode.** The new registers (PLIC, UART RX 0x108, GPIO change 0x208) answer in both modes, like CLINT since
+  H2T-1; on H2 they are the unmapped error. Listed as §2 item 8. No registered model, fv2c output or FaultOS path
+  touches them on H2.
+* **UART RX.** `fault_v_uart_rx` (2-flop synchroniser, frame error drops the byte) feeds a one-byte holding register;
+  status bit 2 valid, bit 3 overrun; 0x108 read has no side effect, any full-word write pops and clears overrun; a
+  byte arriving in the pop cycle is held. The SoC gets a `uart_rx` port (default 1, idle), so all existing benches and
+  the H2 ASIC top compile unchanged; H2C connects it to the boot loader's pin.
+* **GPIO change flags.** 2-flop synchroniser plus one-cycle history; set wins over the W1C clear; the first 3 cycles
+  after reset flag nothing, so a pin already high at reset is not a change.
+* **Nesting** is the software convention of §5 (save mepc/mstatus, raise the threshold, set MIE). Directed test
+  `nest`: a priority-3 source preempts the priority-1 handler and both return correctly.
+
+### Deviations and open questions
+
+1. Source 8 (bus_err) is wired like source 1 from the same flags word, but no directed test raises an engine range
+   fault through the PLIC; bus_err itself is covered by the H2T-0 directed test 7 (t4 #7).
+2. The formal (riscv-formal) checks are CPU-only and already had a free `meip` input; H2T-3 adds no CPU logic, so they
+   were not rerun.
+3. Ecosystem Spike differential of trace v1 (information from the ecosystem session, 2026-12-18, evidence
+   h2t-trace-20261218T041335Z-1ca5b3f1, ecosystem ADR 0040): 12 programs / 170 retirements match. Its three findings:
+   misa (RTL 0x40901100 sets U and X for the implemented U-mode and the custom-0 extension; the Spike build reports
+   0x40001100) stays an RTL decision, masked in the differential; MTIP pending at reset matches §6.2 (mtimecmp = 0);
+   the timer example needs Spike in direct mtvec mode. No change here.

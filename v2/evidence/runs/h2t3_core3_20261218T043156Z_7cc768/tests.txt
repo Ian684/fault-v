@@ -1,0 +1,33 @@
+test_gpio (__main__.Stage3.test_gpio) ... ok
+test_mei (__main__.Stage3.test_mei) ... ok
+test_nest (__main__.Stage3.test_nest) ... ok
+test_plic_regs (__main__.Stage3.test_plic_regs) ... ok
+test_prio (__main__.Stage3.test_prio) ... FAIL
+test_seq (__main__.Stage3.test_seq) ... ok
+test_sio (__main__.Stage3.test_sio) ... ok
+test_uart_ovr (__main__.Stage3.test_uart_ovr) ... ok
+test_uart_rx (__main__.Stage3.test_uart_rx) ... ok
+
+======================================================================
+FAIL: test_prio (__main__.Stage3.test_prio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Codex\Fault_V2_Diamond\fault-v\v2\verify\h2t\core3.py", line 161, in test_prio
+    self.assertEqual(values('prio'), [5, 4, 0, 5, 0, 0x80, 0x880, 4])
+AssertionError: Lists differ: [5, 4, 0, 5, 0, 128, 2176, 5] != [5, 4, 0, 5, 0, 128, 2176, 4]
+
+First differing element 7:
+5
+4
+
+- [5, 4, 0, 5, 0, 128, 2176, 5]
+?                            ^
+
++ [5, 4, 0, 5, 0, 128, 2176, 4]
+?                            ^
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+FAILED (failures=1)
