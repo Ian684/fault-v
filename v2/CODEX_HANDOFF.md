@@ -261,3 +261,15 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   netlist h2c_s2 (congestion check only); resynthesize as h2c_s3 (run_synth_h2c.sh, H2C_PORTS default 245) for the
   real H2C implementation. Owner question from Codex: boot-mode pin vs UART-default software select.
 
+- **2026-12-18 late (Claude).** Done / in flight:
+  - H2T-4: regression found C08/B9 cycle mismatch; cause = `wire fill_word = ... fw < rwords(fr)` (function reading module
+    state in a continuous assignment is not re-evaluated in xsim). Fixed in wt-h2t4 6d82475 (index r_words[fr]); C08
+    258,532 / B9 668,298 equal to H2 again; g1_flat PASS on rerun. Full `regress_h2t4.ps1` rerun in progress (log
+    scratchpad/regress_h2t4b.log). Then: RESULTS_H2T4.md, merge into main, report ◎. H2's own copy of the pattern
+    (`w_valid`) was checked: C08 identical with and without it (h2t4_probe_h2_wvalid_*), no H2 change.
+  - H2C global route (c7e74dd): H2 floorplan congests (kept), Caravel-fit 2903x3506 routes with 0 overflow.
+    Full flow with the bridge netlist h2c_s3 running as `h2c_c3b` (pin_order adds wbs_* on S, 90ba8c3; h2c_c3 failed
+    on the missing pins, kept). Next after route: signoff (DRC/LVS/STA corners) as for H2, then Caravel wrapper GDS.
+  - P4 on H2C (0b8f931): scan insertion `v2/asic/h2c/dft/run_scan_h2c.sh 8` = 8 chains (7x1412 + 1407 = 11,291 cells,
+    all flops), netlist sha 3b4a0ff2...; flush test `flush_h2c.py` running.
+  - Codex: wt-p8ds (H2C datasheet, codex_task_p8_datasheet_h2t.txt), wt-p1cov (P1 coverage, codex_task_p1_coverage.txt).
