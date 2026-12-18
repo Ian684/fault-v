@@ -1,0 +1,27 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p1close (branch p1-closure) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/verify/coverage/COVERAGE_H2T.md (you wrote it) and its receipt
+v2/evidence/runs/p1_cov_h2t_20261218T123939Z_7b5c7e/ (functional.md, unhit.csv, code.md); v2/verify/h2t/core3.py and
+tb_core3.sv (how directed tests are built and checked); v2/spec/h2t_arch.md.
+
+Task: close the highest-risk coverage gaps with NEW directed tests (do not edit v2/rtl/, it is pinned; do not change
+existing tests' expectations):
+1. PMP: the 7 missing mode x access x outcome crosses (incl. locked entries, TOR with entry 0, NAPOT edge sizes,
+   partial-overlap access that must fault).
+2. PLIC source 8 (whatever h2t_arch maps it to) - raise, claim, complete.
+3. FENCE / FENCE.I (whatever the spec says they do: NOP or illegal) retire and do not corrupt state.
+4. Sequencer: the four unhit error causes and the engine error paths reachable from software, abort handling;
+   check each sets the documented cause and clears on EPOCH.
+5. Custom-0 nonzero operand corners (sign extremes, saturation) using the oracle the existing tests use.
+6. As many of the high-count CSR read/write bins as cheap: a loop test that reads every implemented CSR in M and U
+   and checks value/illegal per spec.
+Put tests in a new file v2/verify/h2t/core5.py (+ any bench changes in a NEW tb file if needed) and add it to the
+coverage runner v2/verify/coverage/run_cov_h2t.sh / prepare.py. Every test must check a spec-derived expectation; if
+the spec is ambiguous or the RTL disagrees with the spec, do not "fix" the test to match: write it up in
+COVERAGE_H2T.md as a FINDING with the exact program, observed vs expected.
+Then rerun the coverage (WSL: `bash v2/verify/coverage/run_cov_h2t.sh`, memory < 4 GB, < 30 min) and update
+COVERAGE_H2T.md with before/after tables. Also run `../venv/Scripts/python.exe -B v2/verify/h2t/core5.py` and the old
+core/core2/core3 to show nothing broke.
+
+Commit on branch p1-closure (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: tests added, findings,
+before/after coverage numbers with receipts.
