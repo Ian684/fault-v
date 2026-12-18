@@ -141,3 +141,11 @@ Unhit CSR addresses in hexadecimal, inclusive ranges
 * Require 100% of reachable functional bins, including each legal CSR direction, PMP cross, error and recovery case. Require all reachable CPU and sequencer states and all reviewed legal transitions, including abort and trap returns. Transition coverage remains to be instrumented.
 * Aim for at least 95% line points, 90% branch outcomes and 85% toggles across in-scope RTL, with 100% of reachable protection and trap decision outcomes. Review remaining holes by source and configuration. Retain raw totals and record any owner-approved exclusion with a reason and evidence before computing adjusted results.
 * Require clean scoreboards for credited workloads. Keep CERT-on evidence separate and add explicit numerical and recovery scoreboards before declaring closure.
+
+## Rerun on main with H2T-4 merged (Claude, 2026-12-18)
+
+Commit f39171f (core5 cherry-picked onto main after the H2T-4 merge): core5 11/11 PASS on the H2T-4 RTL; coverage
+`p1_cov_h2t_20261218T130536Z_34dd3c`: line 462/587 (78.7 %), branch 412/586 (70.3 %), toggle 9,832/21,307 (46.1 %).
+Totals grow by 9 line / 16 branch points because H2T-4 added the context-register logic to `fv2_seq`, which this runner
+does not exercise: core4 (save/restore, EPOCH mask) needs the CERT-enabled bench and a data section, so it is not in
+`prepare.py` yet. Open item: add core4 (and the two CERT-only sequencer states) with a SEQ_CERT=1 coverage build.
