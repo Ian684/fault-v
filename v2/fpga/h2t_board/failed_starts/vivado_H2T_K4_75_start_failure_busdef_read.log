@@ -1,0 +1,69 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Sat Dec 19 00:02:26 2026
+# Process ID: 29508
+# Current directory: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/wd/H2T_K4_75
+# Command line: vivado.exe -mode batch -nojournal -log E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/vivado_H2T_K4_75.log -source E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/build_h2t.tcl -tclargs H2T_K4_75 75 v1_zmmul_p CAND_ID:4 CPU_REQ_REG:1 CPU_REQ_DEC:1
+# Log file: E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/vivado_H2T_K4_75.log
+# Journal file: 
+# Running On: DESKTOP-A7ECHDJ, OS: Windows, CPU Frequency: 3800 MHz, CPU Physical cores: 16, Host memory: 33397 MB
+#-----------------------------------------------------------
+source E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/build_h2t.tcl
+# set tag   [lindex $argv 0]
+# set mhz   [lindex $argv 1]
+# set core  [lindex $argv 2]
+# set gens  [lrange $argv 3 end]
+# set here  [file dirname [file normalize [info script]]]
+# set g8    [file normalize $here/../g8_board]
+# set R     [file normalize $here/../../rtl]
+# set out   $here/out/$tag
+# file mkdir $out
+# set_param general.maxThreads 2
+# set v1 0
+# if {[string match v1:* $core]} { set v1 1; set cdir [file normalize $R/[string range $core 3 end]] } else { set cdir $R/$core }
+# set files [list $cdir/fault_v_pkg.sv $cdir/a_stream_pkg.sv]
+# foreach f [lsort [glob $cdir/*.sv]] {
+#   if {[file tail $f] ni {fault_v_pkg.sv a_stream_pkg.sv fault_v_soc.sv fault_v_asic_top.sv}} { lappend files $f }
+# }
+# if {$v1} {
+#   lappend files $cdir/fault_v_soc.sv
+# } else {
+#   foreach f {feed/fv2_dot_engine2.sv state/fv2_ring_chk.sv bounds/fv2_cert_unit.sv state/fv2_seq.sv soc/fv2_mem.sv
+#              soc/fv2_mmio.sv soc/fv2_soc.sv} { lappend files $R/$f }
+# }
+# lappend files $R/fpga/sky130_sram_fpga.sv $R/board/fv2_board_impl.sv
+# set h2t {}
+# foreach f $files {
+#   set alt $R/h2t/[file tail $f]
+#   if {[file exists $alt]} { lappend h2t $alt } else { lappend h2t $f }
+# }
+# foreach m {h2t_csr.sv h2t_clint.sv h2t_plic.sv h2t_div.sv h2t_pmp.sv} { lappend h2t $R/h2t/$m }
+# set files $h2t
+# puts "H2T sources: $files"
+H2T sources: E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_pkg.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/a_stream_pkg.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/alu.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/branch_compare.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/control_fsm.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/custom_exec.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/decoder.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_accelerator.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/fault_v_cpu.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dma.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_dot_pipeline.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/fault_v_io.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_job_regs.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_loader.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_mem_arbiter.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_memory.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/fault_v_uart_rx.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/imm_gen.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/load_extract.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/pc_reg.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/regfile.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/store_align.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/v1_zmmul_p/uart_tx.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/feed/fv2_dot_engine2.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/state/fv2_ring_chk.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/bounds/fv2_cert_unit.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/fv2_seq.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/soc/fv2_mem.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/fv2_mmio.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/fv2_soc.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/fpga/sky130_sram_fpga.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/board/fv2_board_impl.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/h2t_csr.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/h2t_clint.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/h2t_plic.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/h2t_div.sv E:/Codex/Fault_V2_Diamond/fault-v/v2/rtl/h2t/h2t_pmp.sv
+# set shell $R/board/fv2_board_payload.v
+# create_project $tag $here/proj/$tag -part xc7z020clg400-1 -force
+create_project: Time (s): cpu = 00:00:04 ; elapsed = 00:00:13 . Memory (MB): peak = 383.039 ; gain = 64.031
+# set_property target_language Verilog [current_project]
+# add_files $files
+# set_property file_type SystemVerilog [get_files *.sv]
+# add_files $shell
+# add_files -fileset constrs_1 $g8/pynq_z2_g8.xdc
+# update_compile_order -fileset sources_1
+# create_bd_design board
+couldn't read file "D:/Xilinx/Vivado/2022.2/data/rsb/busdef/gt_outclk/busdef.tcl": no such file or directory
+ERROR: [BD 41-69] Error sourcing TCL script: couldn't read file "D:/Xilinx/Vivado/2022.2/data/rsb/busdef/gt_outclk/busdef.tcl": no such file or directory
+    while executing
+"source -notrace {D:/Xilinx/Vivado/2022.2/data/rsb/busdef/gt_outclk/busdef.tcl} "
+    (in namespace eval "::xilinx.com_signal_gt_outclk_1.0" script line 1)
+    invoked from within
+"namespace eval ::xilinx.com_signal_gt_outclk_1.0 { source -notrace {D:/Xilinx/Vivado/2022.2/data/rsb/busdef/gt_outclk/busdef.tcl} }"
+Wrote  : <E:\Codex\Fault_V2_Diamond\fault-v\v2\fpga\h2t_board\proj\H2T_K4_75\H2T_K4_75.srcs\sources_1\bd\board\board.bd> 
+ERROR: [Common 17-39] 'create_bd_design' failed due to earlier errors.
+
+    while executing
+"create_bd_design board"
+    (file "E:/Codex/Fault_V2_Diamond/fault-v/v2/fpga/h2t_board/build_h2t.tcl" line 59)
+INFO: [Common 17-206] Exiting Vivado at Sat Dec 19 00:02:48 2026...
