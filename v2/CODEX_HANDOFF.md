@@ -293,3 +293,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   only. Final H2C: resynthesize (run_synth_h2c.sh, tag h2c_s4) with current rtl/h2t, rerun gate-level tests, then PnR.
   eqy: h2d_bad negative control done (7,292 unproven = the broken flops, as intended, 30 h); equiv_rtl running.
   Owner decisions open: H2T target manifest at 62.5 MHz (★, new board target), boot-mode pin, P7 TO VERIFY items.
+- **2026-12-19 later (Claude):** H2C resynthesized on current RTL (h2c_s4, e6ab15b: 0.942 mm2, 11,334 flops, TT +12.64);
+  RTL + gate-level H2C tests PASS on it (929eab3); scan on h2c_s4 11,334 cells, flush PASS (3371349). h2c_c4 (h2c_s4,
+  Caravel-fit 2904x3507, no keep-outs) global route 0 overflow (b686051); detailed route running
+  (`run_h2c.sh h2c_c4 route`). h2c_c3b (stale h2c_s3) detailed route stopped at iteration 4 (~50k violations), kept.
+  For reference H2's routes: only k5j (with keep-outs) reached 0 violations (25 iterations); k5a/k4/p860x590 were
+  OOM-killed (exit 137), k6 ended at 12,973. If h2c_c4 does not converge: add H2-style keep-outs (run_ko_h2c.sh).
