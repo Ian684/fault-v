@@ -31,7 +31,8 @@ Revisit H2 driver anchoring only after checking new instance names.
 3. Validate config keys against the installed LibreLane version. This
    replaces the template's example macro-only strategy with full synthesis,
    placement, rails, taps, CTS and routing. Check these defaults are enabled.
-   Keep the template 25 ns constraint even for 25 MHz initial bring-up.
+   Use a 40 ns clock (25 MHz), the period H2 was signed off at (TT/FF); the slow corner needs 45 ns without
+   fill margin and 48 ns with it (../h2/signoff/fillmargin/RESULTS.md). The template's 25 ns is not met by H2.
    TT is for exploration. Resolve SRAM corner coverage before sign-off.
 4. Preserve all eight supply ports and fixed rings. Connect standard cells
    and all 18 SRAMs to vccd1/vssd1 only. Start with template 3.1 µm straps
