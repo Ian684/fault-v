@@ -52,3 +52,13 @@ preempts the priority-1 handler; both return).
 Not covered here: source 8 through the PLIC (bus_err itself is H2T-0 directed test 7); formal checks (CPU unchanged,
 ADR-0032 H2T-3 item 2); interrupt latency under a running sequencer job for MEI (the §5.1 bound adds 0 cycles for the
 combinational gateway).
+
+## Formal (added 2026-12-18; Codex harness 2272df2, rerun by Claude)
+
+SymbiYosys, unbounded prove (ABC PDR) on the real RTL, receipts `h2t3_formal_*` (Codex 110221Z_9bd8f0, Claude rerun
+the latest). PLIC P1-P5 (pending = level and not claimed; claim = highest priority above threshold, ties to the lowest id,
+0 if none; MEIP = any eligible; exact claim/complete effects incl. invalid ids; no read side effects except claim): PASS.
+IO Q1-Q4 with the UART receiver replaced by free byte events (serial decoding is outside the proof; it is the H2
+receiver, covered by simulation): RX valid/pop/read, overrun and held byte (pop + arrival takes the new byte and clears
+overrun), GPIO change per-bit W1C with set winning, no flag in the 3-cycle warm-up: PASS. Mutants (ABC BMC3 depth 10):
+highest-id tie-break breaks P2 (frame 6), W1C-clears-all breaks Q3 (frame 7). No RTL/spec disagreement found.

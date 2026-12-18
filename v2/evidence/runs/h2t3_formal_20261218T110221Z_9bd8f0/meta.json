@@ -1,0 +1,39 @@
+{
+  "commit": "2272df2910adfad00c74d755265b6600d401dabe",
+  "dirty": [],
+  "command": [
+    "docker",
+    "run",
+    "--pull=never",
+    "--network",
+    "none",
+    "--rm",
+    "--memory=6000m",
+    "--cpus=8",
+    "--user",
+    "1000:1000",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t3f/v2:/v2:ro",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t3f/v2/evidence/runs/h2t3_formal_20261218T110221Z_9bd8f0:/work",
+    "-w",
+    "/work",
+    "ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302",
+    "sby",
+    "--sequential",
+    "h2t3.sby",
+    "plic",
+    "io",
+    "mut_tie",
+    "mut_w1c"
+  ],
+  "sha256": {
+    "verify/formal/h2t3/run_h2t3_formal.sh": "8e6ba79f2ae624d24de3fe00af9e41673825f08ccc9fb50f7ee0c6bee02afc3a",
+    "verify/formal/h2t3/h2t3.sby": "4cc897bdfa27abea1c70f29d06d747b3f523bf202c40b4cb5966aba5b43f9082",
+    "verify/formal/h2t3/plic_formal.sv": "4006c089e323106eb7a5557e5c6c5d5c1e6d1745acdba181ea4cca2af87b283e",
+    "verify/formal/h2t3/io_formal.sv": "1c4b1ab58e248e74702ae66c99bbec04973538b70e93a12974f0b1ca9b2e6fac",
+    "rtl/h2t/h2t_plic.sv": "e2edd7a49e185ed3c8712a55c4a6e58f6b411ba2b42003e9036d6c15384f507e",
+    "rtl/h2t/fault_v_io.sv": "7da96fb82059f83b381fb2d489d7011d210713f24bd80843f8411d037823868f",
+    "rtl/v1_zmmul_p/uart_tx.sv": "651f51e212d4fa02e391b6a54ae236a152e887197c1246bda3cc216c89ce0d69"
+  }
+}
