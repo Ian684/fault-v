@@ -1,0 +1,43 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p5wb (branch p5-wishbone) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/docs/presilicon/PRESILICON_PLAN.md section "P5 full chip" (items "Stream data path on
+silicon", "Silicon boot path", "Harness CDC"); v2/asic/h2c/ (README.md, cdc.md, pinmap.md, floorplan.md,
+rtl/user_project_wrapper.v, rtl/fault_v_h2c_top.sv, tests/run_echo.py, tests/run_images.py, tests/tb_h2c_image.sv);
+v2/rtl/h2t/fv2_soc.sv (boot_valid/boot_addr/boot_wdata/boot_wstrb/boot_ready port, the stream ports sin_valid/sin_data/
+sin_ready/sout_valid/sout_data, seq_busy), v2/rtl/v1_zmmul_p/fault_v_loader.sv (the UART loader that drives the boot port
+and `running`), v2/spec/abi_v1.md §4 (stream port semantics), v2/spec/h2t_arch.md §8.
+
+Task: the H2C Wishbone path, so the Caravel management core can (1) load IMEM/DMEM and start the core without the UART,
+and (2) feed the 2.0 stream input and read the stream output. RTL only under v2/asic/h2c/rtl/ (new module(s) plus edits
+of fault_v_h2c_top.sv and user_project_wrapper.v); v2/rtl/ is pinned and must NOT change.
+
+Design (write it down in v2/asic/h2c/wishbone.md; adjust if the code shows a reason, and say why):
+- Single clock: the core already runs on wb_clk_i (see cdc.md), so no CDC in the bridge; keep it that way.
+- Wishbone classic slave at the user-area base 0x3000_0000 (Caravel convention), 32-bit, word accesses only, ack in a
+  bounded number of cycles, never hang (any access gets an ack; unmapped/illegal -> ack with read data 0 and a sticky
+  error bit in a status register).
+- Registers (propose offsets): CTRL (boot source select UART/WB, core run/hold, soft reset), STATUS (running,
+  boot_error, halted, trap_seen, error), LOAD_ADDR/LOAD_DATA (auto-increment) driving the SoC boot port while the core
+  is held, STREAM_IN (write -> sin_valid/sin_data with sin_ready back-pressure: either stall the ack until accepted or
+  a small FIFO with a level register; state which), STREAM_OUT (a small FIFO capturing sout_valid/sout_data with level
+  and overflow flag; the stream output has no back-pressure in abi_v1 §4), and a read-only ID word.
+- Arbitration with the UART loader for the boot port: exactly one owner, selected by CTRL; the UART path must keep
+  working unchanged when the WB path is idle (the existing tests must still pass bit-identically).
+- How the core starts after a WB load: reuse the loader's `running` semantics; document the sequence.
+- The wrapper keeps the LA and GPIO mapping of pinmap.md; update pinmap.md/README.md only where the WB path adds facts.
+
+Tests (xsim, same style and runner helpers as tests/run_images.py: receipts via run.py receipt(stage='p5')):
+tests/tb_h2c_wb.sv + tests/run_wb.py on fault_v_h2c_top plus the bridge (or the wrapper if xvlog accepts it; it did not
+accept the Verilog-2001 wrapper before because of `default_nettype none`: say what you did):
+ a. WB load of v2/bringup/images/k.hex then start -> UART TX 'K' (same expectation as the UART boot);
+ b. WB load of gpio.hex/div.hex/dot4.hex/epoch.hex -> the same END values as run_images.py's CASES;
+ c. stream: a small program that reads stream input words and writes them +1 to the stream output (write it with the
+    assembler helpers in v2/verify/isa/isa_diff.py like run_echo.py does), driven entirely over WB, 64 words, check order,
+    no loss, FIFO level/overflow flags;
+ d. never-hang: unmapped and byte accesses get an ack within N cycles and set the error bit;
+ e. the UART boot still works with the bridge present and idle (rerun run_echo.py's sequence through the new top).
+You may try running xsim through the venv (..\venv\Scripts\python.exe, Vivado at D:\Xilinx\Vivado\2022.2); if the sandbox
+blocks it, stop at "written, not run" and give the exact commands. No Docker/WSL/synthesis. Install nothing.
+
+Commit on branch p5-wishbone (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, register map, what
+ran/what did not, open questions (especially anything the owner must decide about the boot pins).

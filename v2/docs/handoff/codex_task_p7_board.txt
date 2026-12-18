@@ -1,0 +1,33 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p7board (branch p7-board) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/docs/presilicon/PRESILICON_PLAN.md sections "P7 package and evaluation board" and "3b Policy"
+(everything up to the point of ordering, nothing paid); v2/asic/h2c/pinmap.md and pinmap.csv (DRAFT pin map),
+v2/asic/h2c/README.md, v2/bringup/BRINGUP_PLAN.md and README.md (what the bench needs: UART, GPIO, LA access, current
+measurement, clock, reset, shmoo), v2/docs/datasheet/H2_DATASHEET.md and LIMITS.md (supplies, power numbers with their
+evidence classes).
+
+Task: P7 bring-up evaluation board, as far as can be done offline with no downloads, under v2/board/ (new folder).
+1. v2/board/PACKAGE.md: the package and pad-to-ball/pin mapping of the Caravel harness that the H2C pin map implies
+   (Caravel mprj_io[37:0], power/ground, clock, reset, management SPI flash and UART). You have no internet: write what
+   you know about the Caravel/chipIgnite package and mark every fact you are not sure of as "TO VERIFY against the
+   Caravel datasheet" with the item named; never present a guess as a fact. Package parasitics: an estimate with the
+   method stated, evidence class THEORETICAL.
+2. v2/board/BOARD_SPEC.md: requirements -> block diagram: supplies (core 1.8 V, IO 3.3 V, Caravel's own rails; LDOs,
+   sequencing per the datasheet or TO VERIFY), per-rail current sense (shunt + amplifier/INA-type monitor) for the
+   shmoo and the power numbers, adjustable core supply for the voltage sweep, clock (oscillator + SMA input option),
+   reset button/supervisor, USB-UART for the boot UART and the management UART, SPI flash for the management core,
+   headers for GPIO/LA test points, JTAG/debug header if the harness has one, test points, ESD on external connectors.
+3. KiCad 8 project files written as text: v2/board/kicad/fv2_bringup.kicad_pro, .kicad_sch (hierarchical sheets are
+   fine), with symbols defined in a local project symbol library you write (v2/board/kicad/lib/fv2.kicad_sym) so the
+   project needs no downloaded library; footprints assigned by standard KiCad library names in the symbols' Footprint
+   field (those libraries ship with KiCad). A PCB layout file is optional: if you write one, keep it to board outline +
+   placement, no routing claims. Netlist-level correctness matters more than drawing beauty.
+4. v2/board/BOM.csv (reference, value, footprint, function, a generic part example marked TO VERIFY availability),
+   v2/board/CHECKS.md: how to run KiCad ERC/DRC (kicad-cli sch erc / pcb drc) - you cannot run them; list exactly the
+   commands; and a self-check script v2/board/check_netlist.py that parses your .kicad_sch text and verifies every pin
+   map signal from pinmap.csv reaches a connector or test point and every supply pin has its rail (run it if Python works).
+Rule: Fabrication, parts and shuttle are the owner's money and decision; stop at the ordering point. Evidence class for
+everything here: THEORETICAL / design files, no measured claims.
+
+Commit on branch p7-board (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, what was checked, the full
+list of TO VERIFY items, what the owner must decide.
