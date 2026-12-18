@@ -1,0 +1,5 @@
+{"name": "p5_h2c_synth", "evidence_class": "SYNTH", "commit": "164d5fafd93d2219ad664d1cfd2030e03dd086bd", "dirty": false,
+ "command": "wsl -d Ubuntu-D -- bash v2/asic/h2c/synth/run_synth_h2c.sh h2c_s3",
+ "design": "fault_v_h2c_top with the Wishbone bridge (5cd1803), 245 port bits", "corner": "nom_tt_025C_1v80 pre-PnR, 40 ns",
+ "result": {"stdcell_area_um2": 940011.54, "flops": 11291, "setup_ws_ns": 13.1354, "hold_ws_ns": 0.0972, "netlist_sha256": "9df56a58786c8c7597668f9c8c927b5df1560156efd8f2cf104f02e0875c289d"},
+ "vs_h2c_s2": "+2,364 flops, +0.112 mm2: the SoC's 64-word stream input FIFO (fv2_stream_io) is now driven by the bridge; with sin_valid tied to 0 (H2, h2c_s2) synthesis removed it. The bridge's own output FIFO is 4 words."}
