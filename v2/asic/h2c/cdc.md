@@ -2,10 +2,10 @@
 
 wb_clk_i drives H2, both ports of each SRAM and the wrapper output-enable
 pipeline. user_clock2 has no loads. No signal crosses between these clocks.
-Wishbone cycle and strobe return a combinational ACK outside reset with
-zero data. Address, byte selects, writes and write data have no effect.
-Time the ACK return and outbound LA bus against the management clock.
-No Wishbone boot bridge or handshake state is present.
+The [Wishbone bridge](wishbone.md) shares wb_clk_i and the H2 reset
+pipe. It registers ACK and read data, gating ACK with cycle, strobe and
+reset. Time both directions, including the request-to-SRAM boot path,
+the ACK gate and outbound LA bus, against the management clock.
 
 * wb_rst_i asserts the H2 three-stage reset pipe asynchronously. Deassertion
   shifts through three wb_clk_i edges. The independent four-stage wrapper
@@ -19,7 +19,7 @@ No Wishbone boot bridge or handshake state is present.
   chains, constrain the first stages appropriately and time stage-to-stage.
 * TX, GPIO, running and boot_error are outputs. External receivers must
   sample UART by bit timing or synchronize levels independently. running
-  means the loader released the core, including after a CPU halt.
+  means the selected boot source released the core, including after a CPU halt.
 * LA inputs, unused pads and user_clock2 cannot influence state. Review
   multiword sampling, harness isolation and pad ownership in full-chip DV.
   A stopped WB clock also stops boot and its timeout. Keep frequency fixed.

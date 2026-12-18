@@ -90,6 +90,9 @@ wire trap_seen;
 
 fault_v_h2c_top u_h2 (
     .clk(wb_clk_i), .reset_n(~wb_rst_i),
+    .wbs_cyc_i(wbs_cyc_i), .wbs_stb_i(wbs_stb_i), .wbs_we_i(wbs_we_i),
+    .wbs_sel_i(wbs_sel_i), .wbs_adr_i(wbs_adr_i), .wbs_dat_i(wbs_dat_i),
+    .wbs_ack_o(wbs_ack_o), .wbs_dat_o(wbs_dat_o),
     .uart_rx(io_in[8]), .uart_tx(tx),
     .gpio_in(io_in[11:10]), .gpio_out(gpio_out),
     .running(running), .boot_error(boot_error),
@@ -104,10 +107,6 @@ assign io_oeb = active ? {20'hfffff, 6'b0, 2'b11, 1'b0, 9'h1ff} : {38{1'b1}};
 // Separate LA read bus. No management data or direction bit controls H2.
 assign la_data_out = active ? {trap_cause, fault_addr, fault_pc, debug_status} : 128'b0;
 assign user_irq = 3'b0;
-
-// Null slave: terminate accesses without side effects.
-assign wbs_ack_o = ~wb_rst_i & wbs_cyc_i & wbs_stb_i;
-assign wbs_dat_o = 32'b0;
 
 endmodule
 `default_nettype wire

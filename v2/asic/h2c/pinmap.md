@@ -21,7 +21,9 @@ Leave JTAG, flash and housekeeping access alone. All H2 signals fit below
 the template's 19-pad split. No clock, reset or mode strap consumes a pad.
 Use wb_clk_i continuously and active-high wb_rst_i inverted to reset_n.
 This shares the management clock without a clock mux or a second reset
-domain. See [CDC](cdc.md). Boot always selects UART.
+domain. See [CDC](cdc.md). Reset selects UART. Management can select
+[Wishbone boot](wishbone.md) without a jumper or extra pad. Pad 16
+reflects the selected source's release and pad 17 is low in WB mode.
 
 ## Logic analyzer
 
