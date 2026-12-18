@@ -1,0 +1,19 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/tb_h2c_echo_gls/xsim_script.tcl
+# xsim {tb_h2c_echo_gls} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+BOOTED frame_bytes=50
+ECHO sent=5a got=5b running=1 boot_error=0 halted=0 trap_seen=0
+ECHO sent=c3 got=c4
+PASS
+$finish called at time : 1211580 ns : File "E:/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2c/tests/tb_h2c_echo_gls.sv" Line 50
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:28 . Memory (MB): peak = 512.371 ; gain = 0.000
+exit
+INFO: xsimkernel Simulation Memory Usage: 135628 KB (Peak: 135628 KB), Simulation CPU Usage: 87406 ms
+INFO: [Common 17-206] Exiting xsim at Fri Dec 18 23:33:50 2026...
