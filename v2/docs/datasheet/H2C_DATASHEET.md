@@ -143,6 +143,7 @@ Each class and source covers its paragraph and following table unless a row supp
 |---|---:|---:|---|---|
 | `h2c_s2` before bridge | 828,384.48 | 8,927 | +12.9007 / +0.0972 | `p5_h2c_synth_20261218T105218Z_cc0a67` |
 | `h2c_s3` with Wishbone | 940,011.54 | 11,291 | +13.1354 / +0.0972 | `p5_h2c_synth_20261218T113622Z_164d5f` |
+| `h2c_s4` current RTL (H2T-4, H2T-5) | 942,194.88 | 11,334 | +12.6376 / +0.0972 | `p5_h2c_synth_20261218T190616Z_28805d` |
 
 **ROUTED · global route only** · `p5_h2c_grt_20261218T114523Z_a65598/meta.json`. Both trials used **pre-bridge `h2c_s2`**. The `h2c_k5` trial failed congestion with overflow 7,813. The `h2c_c1` floorplan, 2,903 × 3,506 µm within the 2,920 × 3,520 µm Caravel user area, passed with overflow 0 and wirelength 11,565,207 µm. The note naming `h2c_c3` supplies no bridge route result.
 
@@ -198,5 +199,7 @@ H2D method evidence (separate netlist):
 | WB | Boot, GPIO, divide, DOT4, EPOCH, stream and UART regression 10/10 | `p5_h2c_wb_20261218T111708Z_cd7444` |
 | Gate level (zero delay, synthesized `h2c_s3`) | UART boot + echo PASS | `p5_h2c_echo_gls_20261218T153111Z_0294fb` |
 | Gate level (zero delay, synthesized `h2c_s3`) | Wishbone boot, GPIO, divide, DOT4, EPOCH, stream 9/9 (first run 8/9 kept: bench wait too short at 217 clk/bit) | `p5_h2c_wb_gls_20261218T153741Z_20de06` |
+| RTL rerun after H2T-4/H2T-5 | echo PASS, images 10/10, WB 10/10 | `p5_h2c_echo_20261218T190637Z_df980d`, `p5_h2c_images_20261218T190654Z_2e722b`, `p5_h2c_wb_20261218T190748Z_d2fdb7` |
+| Gate level, synthesized `h2c_s4` (current RTL) | echo PASS, Wishbone 9/9 | `p5_h2c_echo_gls_20261218T190840Z_8c90ce`, `p5_h2c_wb_gls_20261218T191107Z_be29f4` |
 | UART echo | PASS | `p5_h2c_echo_20261218T111800Z_87606b` |
 | UART images | Includes bad CRC, echo, GPIO, divide, DOT4 and EPOCH, 10/10 | `p5_h2c_images_20261218T111814Z_9edfc0` |

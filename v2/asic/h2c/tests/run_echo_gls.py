@@ -1,4 +1,4 @@
-"""H2C gate-level UART boot + RX echo (xsim, zero delay) on the synthesized core netlist h2c_s3. From repo root:
+"""H2C gate-level UART boot + RX echo (xsim, zero delay) on the synthesized core netlist (H2C_SYNTH_TAG, default h2c_s4). From repo root:
 ../venv/Scripts/python.exe -B v2/asic/h2c/tests/run_echo_gls.py
 Same program and checks as run_echo.py; netlist read from WSL through \\\\wsl.localhost.
 Receipt v2/evidence/runs/p5_h2c_echo_gls_<utc>_<id>/ (evidence class SIM, gate level, no timing)."""
@@ -16,7 +16,9 @@ from run_echo import PROGRAM, frame                    # noqa: E402
 from run import receipt                                # noqa: E402
 from suites import viv                                 # noqa: E402
 
-NET = Path(r"\\wsl.localhost\Ubuntu-D\home\anton\fv2_asic\design_h2c\runs\h2c_s3\06-yosys-synthesis\fault_v_h2c_top.nl.v")
+import os
+TAG = os.environ.get("H2C_SYNTH_TAG", "h2c_s4")   # h2c_s3 predates H2T-4/H2T-5
+NET = Path(r"\\wsl.localhost\Ubuntu-D\home\anton\fv2_asic\design_h2c\runs") / TAG / "06-yosys-synthesis/fault_v_h2c_top.nl.v"
 LIB = V2.parents[1] / "gls_inputs_so2"
 
 if __name__ == '__main__':
