@@ -1,6 +1,6 @@
-# H2T architecture specification (v0.3.4 draft, 2026-12-18)
+# H2T architecture specification (v0.4.0 draft, 2026-12-18)
 
-Status: **DRAFT for ecosystem review** (P4b stage 0 of `docs/presilicon/PRESILICON_PLAN.md`). No H2T RTL exists yet.
+Status: **DRAFT for ecosystem review**. H2T RTL lives in `rtl/h2t/`.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
 (§6.3), additive sequencer acknowledge (§6.2), interrupt latency bound (§5.1), custom-0 state and Spike masking (§9). See §11.
 Every change after this version is reported to fault-v-ecosystem again. H2 (`rtl/v1_zmmul_p`, target `fv2-pynq-k4_75`)
@@ -39,17 +39,17 @@ document and the RISC-V specification disagree, this document is the bug; report
 | 1.0 accelerator job registers | 0x2000_0400 | 32 B | as H2 (`fault_v_accelerator`, `fault_v_job_regs`) |
 | UART TX/status/RX | 0x2000_0100 | 12 B | as H2 (`fault_v_io`) at +0x0/+0x4; H2T adds RX data at +0x8 (§8) |
 | GPIO out/in/change | 0x2000_0200 | 12 B | as H2 at +0x0/+0x4; H2T adds the change flags at +0x8 (§6.3) |
-| Sequencer MMIO | 0x2000_1000 | 4 KiB | as H2 (abi_v1 §3); H2T adds two registers at new offsets (§6.2) |
+| Sequencer MMIO | 0x2000_1000 | 4 KiB | abi_v1 §3 plus IRQ and context registers (§6.2) |
 | Stream I/O | 0x2000_2000 | 16 B | as H2 (abi_v1 §4) |
 
 Instructions are fetched from IMEM only, as on H2. A fetch from any other address (DMEM, scratchpad, MMIO, CLINT,
 PLIC, unmapped) is an instruction access fault, whatever PMP allows.
 
-**Halt mode is bit-identical to H2, except for the sequencer corrections listed here.** While HALT_ON_TRAP = 1 (§3.1),
-every access, including a rejected or narrow MMIO access, behaves exactly as on H2. This includes H2's side effects: a byte
-store to sequencer `+0x400` that H2 dispatches and then halts on also dispatches on H2T. The sequencer corrections of Codex
-review r1 t4 (H2T-0, `rtl/h2t/README.md`) are active in both modes, so a program differs from H2 only if it does one of the
-following (each is a latent H2 defect, and no registered model, fv2c output or FaultOS path does it):
+**Halt mode preserves H2 MMIO behavior except for the corrections and extensions below.**
+While HALT_ON_TRAP = 1 (§3.1), rejected or narrow accesses retain H2's side effects. For example,
+a byte store to sequencer `+0x400` that H2 dispatches and then halts on also dispatches on H2T.
+The H2T-0 corrections (`rtl/h2t/README.md`) and later additions apply in both modes.
+
 1. a configuration store (sequencer offset below `+0x400`) while the sequencer is busy: H2 acknowledges and drops it, H2T
    answers a bus error and writes nothing (t4 #5; with HALT_ON_TRAP = 1 the H2 CPU halts on that error);
 2. a store to `+0x408` / `+0x40C` on a build without the certificate unit: H2 acknowledges it, H2T answers the unmapped
@@ -59,9 +59,12 @@ following (each is a latent H2 defect, and no registered model, fv2c output or F
 4. a cancel while a CERT command is in its FC2 fallback: H2 loses it, H2T aborts with a cancelled result (t4 #4);
 5. a DENSE_BUF completion after a failed CERT command or an EPOCH: H2 may publish stale logits, H2T does not (t4 #6);
 6. a run that uses a layer-table field never written since reset: undefined on H2, 0 on H2T (t4 #8);
-7. an access to the new offsets `+0x8C0` (read) / `+0x410` (write) of §6.2: unmapped error on H2, the IRQ flags on H2T;
+7. an access to `+0x8C0` (read) / `+0x410` (write) of §6.2: H2 reads zero / rejects the write, H2T implements IRQ flags / acknowledge;
 8. an access to any other register H2 does not have (CLINT, PLIC, UART RX `0x2000_0108`, GPIO change flags
    `0x2000_0208`): unmapped error on H2 (a halt), the register on H2T, in both modes.
+   The H2T-4 sequencer context registers (§6.2) also work in both modes. Their addresses fall
+   inside H2's existing windows, where config writes are acknowledged and ignored and new status reads return zero.
+
 Check: the directed tests `verify/h2t/run.py directed` fail on H2 and pass on H2T for 1-6 (one test each), and the H2
 regressions C08 and B9 are cycle-identical on H2 and H2T (`verify/h2t/RESULTS.md`). **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access
 outside a mapped region, or one an MMIO block rejects (wrong size, write to a read-only register, read of a write-only
@@ -289,8 +292,8 @@ pops RX, clears the GPIO change flags). Sources:
 | 7 | GPIO input change | GPIO change flags (§6.3) non-zero |
 | 8 | Bus error | sequencer `bus_err` = 1 (sequencer IRQ flags, below); cleared by the 0x410 acknowledge |
 
-Sequencer additions (**additive only**: every abi_v1 §3 offset, field and meaning is unchanged; on H2 the new write
-offset is rejected with an access error and the new status word reads 0, so no existing program uses them):
+Sequencer additions preserve every abi_v1 §3 offset, field and meaning. H2 rejects the IRQ acknowledge write
+with an access error and reads zero for IRQ flags.
 
 | Offset | Dir | Register | Notes |
 |---|---|---|---|
@@ -298,6 +301,49 @@ offset is rejected with an access error and the new status word reads 0, so no e
 | 0x410 | W | sequencer IRQ acknowledge | write 1 to clear: bit 0 clears done_pending, bit 1 clears bus_err; 0 bits leave a flag unchanged. A flag set in the same cycle as its clear stays set |
 
 Source 2 (error) stays the abi_v1 sticky error bit, cleared only by EPOCH as on H2.
+
+#### Sequencer context (H2T-4)
+
+Use aligned 32-bit words. Both offset columns give bytes from `0x2000_1000`. Parentheses give
+the corresponding config or status word index. The SoC uses NR = 5, W = 16 and XS = 64.
+Use 0 ≤ r < NR and 0 ≤ i < XS/4. Unused high bits read zero and are ignored on write.
+
+| Field | Config write | Status read | Bits |
+|---|---|---|---|
+| hi[r] | +0x200 + 4r (0x80+r) | +0x840 + 4r (0x10+r, existing) | [W-1:0] last produced index |
+| slot_hi[r] | +0x220 + 4r (0x88+r) | +0x860 + 4r (0x18+r, existing) | [W-2:0] physical slot of hi |
+| rd_lo[r] | +0x240 + 4r (0x90+r) | +0x880 + 4r (0x20+r, existing) | [W-1:0] first unreleased index |
+| EPOCH mask | +0x260 (0x98) | +0x8C4 (0x31) | [NR-1:0] bit r selects ring r |
+| CERT maxima | +0x300 + 4i (0xC0+i) | +0xB00 + 4i (0xC0+i) | byte b holds xmax_mem[4i+b], b = 0..3, byte 0 in bits [7:0] |
+
+H2 `rtl/soc/fv2_mmio.sv` accepts config stores below +0x400 and status loads at +0x800..+0xBFC.
+H2 `rtl/state/fv2_seq.sv` decodes config words below 0x80 only. All the table's writes are
+acknowledged no-ops there. The three existing status ranges retain their values on H2. The mask
+and maxima reads return the default zero. Reverse directions fault. The certificate table ports
+at +0x408/+0x40C are separate.
+
+Only S_IDLE applies context writes. Busy stores follow §2 item 1, with no update and a bus error
+in halt mode or a store access fault before dispatch in trap mode. S_ERR acknowledges and ignores
+context stores, even though ordinary geometry and layer writes still work for recovery.
+Ring and mask status remain readable throughout. Maxima reset to zero and read zero outside S_IDLE.
+Without SEQ_CERT the maxima window reads zero and ignores writes subject to the same busy rule.
+
+Any valid ring-state write sets global `inited`, including before the first EPOCH. Writing only
+maxima or the mask leaves it unchanged. Restore writes neither issue commands nor signal completion.
+The mask persists until rewritten or reset. Zero (reset) selects all rings. EPOCH zero-fills only
+selected rings and resets their hi to -1, rd_lo to 0 and slot_hi to cap-1 (0 for zero capacity).
+Unselected rings retain frames and state. Keep physical regions disjoint. EPOCH clears all maxima
+only if the current CERT input ring (x_ring from the last CERT layer definition) is selected.
+Set up this layer before EPOCH. Error clearing, epoch_id increment, inited and done_pending keep
+their existing EPOCH semantics, including on recovery with the saved mask.
+
+**Invariant I after restore holds only if software restores exactly the values saved under the same
+ring configuration and the same frame contents. Hardware does not check it.** Switch at a completed
+job with busy = err = 0 and serialize access through the last restore store. Save ring state, mask
+and all CERT maxima. Keep disjoint frames resident or copy them out and back while idle. Reinstall
+the model's shadow configuration, including layer and certificate tables, and restore its state
+before issuing any command. Inaccurate maxima can invalidate certification. Counters, errors, result
+status and IRQ flags are global. Consume results and service pending events before switching.
 
 Pending is live from the first cycle after reset. A source whose level is already high, such as source 5 (UART TX
 idle), is pending at once. Every enable and priority is 0 at reset, so it cannot interrupt until software enables it.
@@ -341,6 +387,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   Isolation of U-mode code from them is done by denying U-mode access to their MMIO pages.
 
 ## 8. Other changes against H2
+
+- H2T-4 adds software-managed sequencer context switching (§6.2). CPU DMEM and scratchpad accesses
+  still wait during jobs. Only trusted software should have write access to sequencer MMIO (§7).
 
 - Halts: while HALT_ON_TRAP = 1 (reset) exceptions halt exactly as on H2 (§3.1). After software clears it,
   exceptions trap, and the H2 debug outputs (`halt_cause`, `fault_pc`, `fault_addr`) mirror the last trap (halt_cause
@@ -400,6 +449,10 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   UART RX pop register (§6.2, §6.3).
 
 ## 11. Changes from v0.1 (ecosystem review of 5502da2)
+
+v0.4.0 (H2T-4, 2026-12-18) adds idle ring restore, packed CERT maxima and persistent masked EPOCH
+for INT04 (§§2, 6.2, 8). It specifies software's restore obligations and corrects the H2 read
+description for +0x8C0.
 
 v0.3.4 (H2T-3 RTL, 2026-12-18): §6.2 sources 3-4 defined from the CPU's side (stream input available; stream output
 ready, always 1) instead of the sensor's side, which no CPU handler can act on; §2 item 8 lists the new H2T

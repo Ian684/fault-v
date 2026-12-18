@@ -1,4 +1,4 @@
-# H2T machine core (stages 1-2), sequencer and SoC
+# H2T machine core, sequencer and SoC through H2T-4
 
 Reset starts in M-mode with mfvhalt.HALT_ON_TRAP set. Existing firmware
 ends with EBREAK and halt_cause 9. Install a word-aligned direct mtvec
@@ -16,6 +16,17 @@ H2T-3 adds the PLIC (`h2t_plic.sv`, 8 sources, base 0x0C00_0000), machine extern
 interrupts (mcause 0x8000000B), UART RX (0x2000_0108, status bits 2-3) and GPIO change
 flags (0x2000_0208, W1C) in an H2T copy of `fault_v_io.sv`, and a `uart_rx` SoC port
 (default idle). Nesting is the software convention of spec §5. Spec v0.3.4.
+
+H2T-4 adds idle sequencer context restore and selective EPOCH in `fv2_seq.sv`.
+See [spec v0.4.0 §6.2](../../spec/h2t_arch.md) for the register map. Wait for
+busy = err = 0, save ring indices, slots, mask and CERT maxima, and preserve
+the frames. Reinstall the matching tables and complete the entire restore
+before issuing commands. A single ring-state write sets global inited.
+The mask persists even through errors. Write zero while idle for full EPOCH.
+
+Run `../venv/Scripts/python.exe -B v2/verify/h2t/core4.py` from the repo root.
+Repeat with `--mutant` for the expected interleave failure and MUTANT.txt in
+its own receipt. `verify/h2t/regress_h2t4.ps1` adds the normal run to H2T-3.
 
 See [ADR-0032](../../docs/research/ADR/ADR-0032-h2t1-core.md) for timing,
 memory checks, the trace format and the H2T-2 decisions. Results and commands:

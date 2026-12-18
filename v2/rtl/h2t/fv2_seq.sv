@@ -2,13 +2,13 @@
 // Fault-V 2.0 G5 hardware streaming-state sequencer (ADR-0020): ring table + layer table + fv2_dot_engine2.
 //
 // Rings. Ring r occupies C frames of fb bytes from word `base` (C*fb a multiple of 4). Frames are written strictly
-// in index order, so the ring holds exactly the frames [hi - C + 1, hi] (Invariant I). EPOCH zero-fills every ring
+// in index order, so the ring holds exactly the frames [hi - C + 1, hi] (Invariant I). EPOCH zero-fills each selected ring
 // and sets hi = -1: the slots then hold frames -C..-1, which are 0 by the numeric contract (per-layer zero padding),
 // so I holds from the first cycle of an epoch. Indices are W-bit modular; all comparisons use W-bit differences,
 // which equal the true differences while every live distance is below 2^(W-1) (Lemma W, spec/theorem_R.md).
 //
 // Commands (cmd_valid/cmd_ready; one at a time; any error is sticky until the next EPOCH):
-//   EPOCH            zero-fill all configured rings, hi = -1, rd_lo = 0, epoch_id++, clear error.
+//   EPOCH            zero-fill selected rings (default all), hi = -1, rd_lo = 0, epoch_id++, clear error.
 //   INPUT r,count    the CPU has written `count` new frames after hi in ring r: hi += count. OVERWRITE if the new
 //                    frames would overwrite a frame the consumer has not released (new hi >= rd_lo + C).
 //   RUN e,n_end      layer entry e:
@@ -28,7 +28,7 @@
 //                 entry `next` (FC2, DENSE_BUF) runs and the logits are valid. Status 0x03 is the output contract.
 //   cancel (input)   aborts a running CERT/DENSE job (engine abort + drain); never a CONV job, whose ring slot would
 //                    be half written (Invariant I).
-// Error causes: 1 STALE, 2 OVERWRITE, 3 ALIGN, 4 ENGINE (engine cause in status), 5 BADCMD (no EPOCH since reset,
+// Error causes: 1 STALE, 2 OVERWRITE, 3 ALIGN, 4 ENGINE (engine cause in status), 5 BADCMD (no EPOCH or restore,
 //   bad entry/ring, negative position count).
 module fv2_seq #(
     parameter int AW = 14,
@@ -59,7 +59,7 @@ module fv2_seq #(
     input  logic [W-1:0]    cmd_arg,           // count (INPUT) or n_end (RUN CONV)
     input  logic            cancel,            // abort a running CERT / DENSE job
     // certified head model tables: addr[15:14] = table (0 coef, 1 base, 2 Pos, 3 B1), row = addr[13:7], j = addr[6:0].
-    // U is NOT writable: the unit computes it from the per-frame maxima recorded by this sequencer (trusted bound).
+    // U is computed from recorded maxima. Software restoring them must be trusted (h2t_arch §6.2).
     input  logic            cert_we,
     input  logic [15:0]     cert_addr,
     input  logic [31:0]     cert_wdata,
@@ -140,6 +140,8 @@ module fv2_seq #(
     // ---------------- ring state ----------------
     logic [W-1:0]  hi [NR], rd_lo [NR];
     logic [W-2:0]  slot_hi [NR];
+    logic [NR-1:0] epoch_mask;
+    wire [NR-1:0] selected = (epoch_mask == 0) ? '1 : epoch_mask;
     logic inited, err_r, done_pending, bus_err;
     assign irq_flags = {bus_err, done_pending};
     logic [2:0] cause;
@@ -231,7 +233,8 @@ module fv2_seq #(
                      ((st == S_DENSE && fb_pending) || st == S_CINIT || st == S_CHK || st == S_POS2 || st == S_START || st == S_WAIT || st == S_CDRAIN);
     // zero fill
     logic [2:0] fr; logic [AW:0] fw;
-    assign w_valid = (st == S_FILL) ? (fw < rwords(fr)) : ew_valid;
+    wire fill_word = selected[fr] && fw < rwords(fr);
+    assign w_valid = (st == S_FILL) ? fill_word : ew_valid;
     assign w_addr  = (st == S_FILL) ? AW'(r_base[fr] + AW'(fw)) : ew_addr;
     assign w_data  = (st == S_FILL) ? 32'd0 : ew_data;
 
@@ -243,6 +246,11 @@ module fv2_seq #(
         case (stat_addr) inside
             8'h00: stat_rdata = {epoch_id, 5'd0, eng_cause_r, 1'b0, cause, 1'b0, err_r, busy, inited};  // [0] inited [1] busy [2] err [6:4] cause [10:8] engine cause [31:16] epoch
             8'h30: stat_rdata = {30'd0, bus_err, done_pending};
+            8'h31: stat_rdata = 32'(epoch_mask);
+            [8'hc0:8'hff]: if (CERT_EN && st == S_IDLE)
+                for (int b = 0; b < 4; b++)
+                    if (4 * stat_addr[5:0] + b < XS)
+                        stat_rdata[8*b +: 8] = xmax_mem[4 * stat_addr[5:0] + b];
             8'h01: stat_rdata = cnt_jobs;
             8'h02: stat_rdata = cnt_busy;
             [8'h10:8'h17]: if (stat_addr[2:0] < NR) stat_rdata = 32'(hi[stat_addr[2:0]]);
@@ -263,6 +271,8 @@ module fv2_seq #(
     always_ff @(posedge clk) begin
         if (rst) begin
             done_pending <= 0; bus_err <= 0;
+            epoch_mask <= 0;
+            for (int x = 0; x < XS; x++) xmax_mem[x] <= 0;
             st <= S_IDLE; inited <= 0; err_r <= 0; cause <= 0; eng_cause_r <= 0; epoch_id <= 0; e_start <= 0;
             cnt_jobs <= 0; cnt_busy <= 0; fr <= 0; fw <= 0; e_abort <= 0; c_init <= 0; abort_sent <= 0;
             fb_pending <= 0; hw <= 0; cs_valid <= 0; cs_mode <= 0; cs_cert <= 0; cs_early <= 0; cs_cancel <= 0;
@@ -278,7 +288,26 @@ module fv2_seq #(
             if (st == S_START && l_kind[e_cur] == K_CONV) xm_run <= 0;
             if (st == S_WAIT && l_kind[e_cur] == K_CONV && ro == x_ring && ew_valid && w_ready)
                 xm_run <= (wmax > xm_run) ? wmax : xm_run;      // frames are ReLU outputs: bytes in [0, 127]
-            if (st == S_FILL) for (int x = 0; x < XS; x++) xmax_mem[x] <= 0;
+            if (st == S_FILL && x_ring < NR && selected[x_ring])
+                for (int x = 0; x < XS; x++) xmax_mem[x] <= 0;
+            // Registered MMIO pulse, mutually exclusive with commands. Restore bypasses
+            // EPOCH, so software owns Invariant I until the full image is installed.
+            if (cfg_we && st == S_IDLE) begin
+                if (cfg_addr == 8'h98) epoch_mask <= cfg_wdata[NR-1:0];
+                if (cfg_addr >= 8'h80 && cfg_addr < 8'h98 && cfg_addr[2:0] < NR) begin
+                    inited <= 1;
+                    case (cfg_addr[4:3])
+                        0: hi[cfg_addr[2:0]] <= cfg_wdata[W-1:0];
+                        1: slot_hi[cfg_addr[2:0]] <= cfg_wdata[W-2:0];
+                        2: rd_lo[cfg_addr[2:0]] <= cfg_wdata[W-1:0];
+                        default: ;
+                    endcase
+                end
+                if (CERT_EN && cfg_addr >= 8'hc0)
+                    for (int b = 0; b < 4; b++)
+                        if (4 * cfg_addr[5:0] + b < XS)
+                            xmax_mem[4 * cfg_addr[5:0] + b] <= cfg_wdata[8*b +: 8];
+            end
             // snoop the packed h words of a CERT job (one word = 4 consecutive hidden units)
             if (cert_job && st == S_WAIT && ew_valid && w_ready && !abort_sent) begin
                 for (int b = 0; b < 4; b++) if (hw + 8'(b) < 8'(CH)) h_mem[hw + 8'(b)] <= ew_data[b*8 +: 8];
@@ -318,9 +347,9 @@ module fv2_seq #(
                     end
                 end
                 S_FILL: begin                                   // zero-fill ring fr, word fw
-                    if (fw < rwords(fr)) begin if (w_ready) fw <= fw + 1; end
+                    if (fill_word) begin if (w_ready) fw <= fw + 1; end
                     else if (fr == NR - 1) begin
-                        for (int r = 0; r < NR; r++) begin
+                        for (int r = 0; r < NR; r++) if (selected[r]) begin
                             hi[r] <= '1; rd_lo[r] <= 0; slot_hi[r] <= (r_cap[r] == 0) ? '0 : r_cap[r] - 1;
                         end
                         inited <= 1; epoch_id <= epoch_id + 1; done_pending <= 1; st <= S_IDLE;

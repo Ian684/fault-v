@@ -252,3 +252,32 @@ Decision:
   Candidate for a later core (H3) only.
 Order: after the P5 H2C synthesis/PnR is running (H2T-4 RTL can proceed while PnR runs). Ecosystem keeps INT04
 PARTIAL until H2T-4 directed tests pass; spec change h2t_arch v0.4 will be reported (◎).
+
+## H2T-4 — sequencer context save/restore (2026-12-18)
+
+Implemented option (b) in `rtl/h2t/fv2_seq.sv`. See [v0.4.0 §6.2](../../../spec/h2t_arch.md).
+The existing registered config pulse writes hi, slot_hi and rd_lo at words 0x80+r, 0x88+r
+and 0x90+r. Each sets inited even before EPOCH. Mask word 0x98 persists and reads at
+status 0x31. Zero selects all rings. The fill FSM skips unselected words and preserves
+unselected ring state without changing the default cycle sequence or ring checks.
+The CERT build exposes four maxima per config/status word starting at 0xC0. EPOCH clears
+them only when x_ring is selected. Restored frames, Invariant I and the accuracy of
+the maxima used for certification are trusted software responsibilities.
+
+### Deviations and open questions
+
+* Correction to the evaluation above. H2 MMIO acknowledges these config stores and its
+  sequencer ignores them. Unused status words read zero, including +0x8C0. The separate
+  IRQ acknowledge at +0x410 faults on H2. H2T needs no MMIO or CPU decode change.
+* Busy writes fault as in H2T-0. S_ERR acknowledges but drops new writes. Recovery EPOCH
+  therefore uses the current mask. Reinitialize or restore any damaged unselected ring
+  before reuse. Maxima read zero outside idle or without CERT hardware.
+* `verify/h2t/core4.py` uses the core3 bench with CERT enabled. Two small two-layer
+  CONV models share ring IDs and retain disjoint DMEM frames. CPU loads/stores save
+  and restore state. Each mixed stream is compared with its solo words and maxima,
+  and solo words with an arithmetic oracle. The separate `--mutant` run increments
+  A's restored input slot once. It must fail test_interleave.
+* Written, not run in this sandbox. INT04 remains PARTIAL pending simulation and
+  regression, including C08/B9 cycle equality. How will FaultOS serialize context
+  access across handlers and protect saved maxima? Full FaultOS scheduling with a
+  third non-AI task and the cost of copying overlapping frame regions remain open.
