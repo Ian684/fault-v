@@ -2,7 +2,7 @@
 // H2T-3 bench: tb_core.sv plus stimulus for the new interrupt sources. Each header is:
 // name imem_words dmem_words cycle_limit gpio_cycle uart_cycle uart_count byte0 byte1 sin_cycle
 // (cycles after reset release; 0 = none). gpio_cycle raises gpio_in[0]; uart_cycle starts uart_count (0-2) back-to-back
-// frames at 16 clocks per bit; sin_cycle pushes one stream input word.
+// frames at 16 clocks per bit; sin_cycle pushes one stream input word (-1 at x9 retirement).
 module tb_core3;
     import fault_v_pkg::*;
     bit clk, rst=1, boot_valid;
@@ -10,7 +10,11 @@ module tb_core3;
     always #5 clk=~clk;
     logic [1:0] gpio=0; logic rx=1, sinv=0;
     integer g_cyc,u_cyc,u_n,b0,b1,s_cyc;
-    fault_v_soc #(.UART_CLKS_PER_BIT(16)) dut(.clk,.rst,.boot_valid,.boot_addr,.boot_wdata,.boot_wstrb(4'hf),
+    fault_v_soc #(
+`ifdef H2T_REQ_SLICE
+                    .CPU_REQ_REG(1),.CPU_REQ_DEC(1),
+`endif
+                    .UART_CLKS_PER_BIT(16)) dut(.clk,.rst,.boot_valid,.boot_addr,.boot_wdata,.boot_wstrb(4'hf),
                     .gpio_in(gpio),.uart_rx(rx),.sin_valid(sinv),.sin_data(32'h5a5a0001));
     task automatic send(input logic [7:0] b);
         logic [9:0] f; f={1'b1,b,1'b0};
@@ -29,18 +33,28 @@ module tb_core3;
     string label_name;
     always @(negedge clk) if (!rst) begin
         if (g_cyc!=0 && cycle==g_cyc) gpio[0]=1;
-        sinv=(s_cyc!=0 && cycle==s_cyc);
+        sinv=s_cyc==-1 ? (dut.retire_valid && dut.retire_rd_addr==9) : (s_cyc!=0 && cycle==s_cyc);
     end
     initial forever begin
         @(negedge clk);
         if (!rst && u_cyc!=0 && cycle==u_cyc) begin if (u_n>0) send(b0); if (u_n>1) send(b1); end
     end
-    always @(posedge clk) if (!rst && dut.u_cpu.interrupt_event) $display("MEIP %0d %b %h",cycle,dut.meip,dut.u_plic.pending);
+    // Check both transitions, including the cycle after a claim or threshold write.
+    bit expected_meip;
+    always @(posedge clk) begin
+        expected_meip <= !rst && |dut.u_plic.eligible;
+        if (!rst && dut.meip !== expected_meip) $fatal(1,"MEIP sample at %0d",cycle);
+        if (!rst && irq) $display("MEIP %0d %b %h",cycle,dut.meip,dut.u_plic.pending);
+    end
 
     always @(posedge clk) begin
         if (rst) begin order<=0; cycle<=0; end
         else begin
             cycle<=cycle+1;
+            if (sinv && dut.sin_ready) $display("PUSH %0d",cycle);
+            if (dut.u_plic.pending[3]) $display("LIVE %0d",cycle);
+            if (dut.imem_req_valid && dut.imem_req_ready && dut.pc==32'h400)
+                $display("VECTOR %0d",cycle);
             if (dut.retire_valid || event_now) begin
                 $fwrite(trace,"%0d %08h %08h %0d %0d %08h %08h %h %h %08h %08h ",
                     order,event_now ? `CPU.event_pc : dut.retire_pc,

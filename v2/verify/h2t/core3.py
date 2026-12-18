@@ -1,6 +1,6 @@
 """H2T-3 directed tests: PLIC, MEI, software-nested interrupts, UART RX, GPIO change flags (h2t_arch v0.3.3 §5, §6.2,
 §6.3, §8; source 3/4 meaning as fixed in the H2T-3 ADR).
-From repo root: ../venv/Scripts/python.exe -B v2/verify/h2t/core3.py
+From repo root: ../venv/Scripts/python.exe -B v2/verify/h2t/core3.py [--slice]
 Bench tb_core3.sv (tb_core.sv + stimulus); same trace columns as core.py / core2.py:
 0 order, 1 pc, 2 insn, 3 priv, 4 rd, 5 rd value, 6 mem addr, 7 rmask, 8 wmask, 9 rdata, 10 wdata,
 11 trap, 12 cause, 13 epc, 14 tval, 15 irq, 16 irq cause, 17 halt_mode, 18 CSR writes.
@@ -12,8 +12,8 @@ import unittest
 
 from run import HERE, receipt
 from suites import build, viv
-from core import csr, wr, load, store, li, i_type, EBREAK, ON, OFF, MRET, NOP
-from isa_diff import b_type
+from core import csr, wr, load, store, li, i_type, EBREAK, ON, OFF, MRET, WFI, NOP
+from isa_diff import b_type, r_type
 
 PLIC = 0x0C000000
 PEND, ENABLE, THR, CLAIM = PLIC + 0x1000, PLIC + 0x2000, PLIC + 0x200000, PLIC + 0x200004
@@ -135,6 +135,16 @@ nest_body = asm(lw(CLAIM, 22) + [addi(6, 22, -5), ('bne', 6, 0, 'outer'), addi(1
                 wr(0x341, 20), wr(0x300, 21)] + sw(THR, 0) + sw(ENABLE, 0) + sw(CLAIM, 4))
 images['nest'] = image(sw(prio(4), 1) + sw(ENABLE, 1 << 4) + MEI_ON + [NOP, NOP], nest_body)
 
+# Source 3 comes from a real FIFO push. Leave the word pending until claim.
+latency_setup = sw(prio(3), 1) + sw(ENABLE, 8) + MEI_ON
+service = lw(CLAIM) + lw(SIO) + sw(CLAIM, 3)
+images['lat_wfi'] = image(latency_setup + [WFI], service, s=300)
+divide = r_type(1, 4, 3, 4, 11)
+images['lat_div'] = image(latency_setup + li(3, 77) + li(4, 7) + [addi(9, 0, 1), divide], service, s=-1)
+images['controllers'] = image(sw(0x02000000, 1) + sw(prio(4), 3) + sw(ENABLE, 16) +
+                              [csr(0x344)] + sw(THR, 3) + [csr(0x344)] + sw(THR, 0) +
+                              lw(CLAIM) + [csr(0x344)] + sw(0x02000000, 0) + [csr(0x344)])
+
 
 def values(name):
     return [r[5] for r in rows[name] if r[4] == 10 and not r[11] and not r[15]]
@@ -149,6 +159,25 @@ def irqs(name):
 
 
 class Stage3(unittest.TestCase):
+    def test_controllers(self):
+        self.assertEqual(values('controllers'), [0x888, 0x88, 4, 0x88, 0x80])
+        self.assertEqual(traps('controllers'), [(11, 0)])
+
+    def test_latency(self):
+        for name, insn, delay in [('lat_wfi', WFI, 4), ('lat_div', divide, 23 + 2)]:
+            with self.subTest(image=name):
+                def first(tag):
+                    return int(re.search(rf'^{tag} (\d+)', logs[name], re.M)[1])
+                start = first('PUSH')
+                self.assertEqual([first(k) - start for k in ('LIVE', 'PENDING')], [1, 2])
+                self.assertEqual([c for c, _ in irqs(name)], [0x8000000b])
+                i = next(i for i, r in enumerate(rows[name]) if r[15])
+                self.assertEqual(rows[name][i-1][2], insn)
+                self.assertEqual(first(f'EVENT {i-1}') - start, delay - 2)
+                self.assertEqual(first(f'EVENT {i}') - start, delay - 1)
+                self.assertEqual(first('VECTOR') - start, delay)
+                self.assertEqual(values(name), [3, 0x5a5a0001])
+
     def test_plic_regs(self):
         self.assertEqual(values('plic_regs'), [7, 3, 0, 0x1fe, 7, 0x30, 5, 0x10, 0, 0x30])
         self.assertEqual(traps('plic_regs'), [(7, PEND), (5, prio(1)), (7, PLIC + 0x3000), (11, 0)])
@@ -192,13 +221,16 @@ class Stage3(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    root = receipt('core3', stage='h2t3')
+    sliced = sys.argv[1:] == ['--slice']
+    if sys.argv[1:] and not sliced:
+        raise SystemExit('usage: core3.py [--slice]')
+    root = receipt('core3_slice' if sliced else 'core3', stage='h2t5')
     with (root / 'images.txt').open('w') as out:
         for name, (code, (limit, g, u, un, b0, b1, s)) in images.items():
             print(name, len(code), 0, limit, g, u, un, f'{b0:x}', f'{b1:x}', s, file=out)
             for word in code:
                 print(f'{word:08x}', file=out)
-    build(root, HERE / 'tb_core3.sv')
+    build(root, HERE / 'tb_core3.sv', *(['-d', 'H2T_REQ_SLICE'] if sliced else []))
     viv(root, 'xsim', 'tb_core3', '-runall')
     text = (root / 'xsim.txt').read_text()
     if '\nCOMPLETE' not in text or re.search('^(Fatal|ERROR)', text, re.M):

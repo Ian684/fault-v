@@ -26,7 +26,8 @@ module h2t_plic(
             if (eligible[i] && (best == 0 || prio[i] > bp)) begin best = 4'(i); bp = prio[i]; end
         end
     end
-    assign meip = |eligible;
+    // Notification lags live claim arbitration by one clock (§6.2).
+    always_ff @(posedge clk) meip <= rst ? 1'b0 : |eligible;
     always_ff @(posedge clk) begin
         if (rst) begin
             for (int i = 1; i <= 8; i++) prio[i] <= 0;

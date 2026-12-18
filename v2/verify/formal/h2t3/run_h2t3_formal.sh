@@ -8,7 +8,7 @@ out=$v2/evidence/runs/h2t3_formal_$(date -u +%Y%m%dT%H%M%SZ)_$(cut -c1-6 /proc/s
 mkdir -p "$out"
 echo "$out"
 exec > >(tee "$out/formal.log") 2>&1
-cmd=(docker run --pull=never --network none --rm --memory=6000m --cpus=8
+cmd=(docker run --pull=never --network none --rm --memory=3000m --memory-swap=3000m --cpus=8
      --user "$(id -u):$(id -g)" -v "$v2:/v2:ro" -v "$out:/work" -w /work
      "$img" sby --sequential h2t3.sby plic io mut_tie mut_w1c)
 python3 - "$out" "${cmd[@]}" <<'PY'

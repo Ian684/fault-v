@@ -1,0 +1,132 @@
+{
+  "commit": "9926a4e80f1fc5a87dd99d44a382b9b767a181db",
+  "dirty": [
+    "M v2/docs/research/ADR/ADR-0032-h2t1-core.md",
+    " M v2/rtl/h2t/control_fsm.sv",
+    " M v2/rtl/h2t/fault_v_cpu.sv",
+    " M v2/rtl/h2t/h2t_csr.sv",
+    " M v2/rtl/h2t/h2t_plic.sv",
+    " M v2/spec/h2t_arch.md",
+    " M v2/verify/formal/h2t3/plic_formal.sv",
+    " M v2/verify/formal/h2t3/run_h2t3_formal.sh",
+    " M v2/verify/formal/h2t4/run_h2t4_formal.sh",
+    " M v2/verify/h2t/core3.py",
+    " M v2/verify/h2t/tb_core3.sv",
+    "?? v2/fpga/h2t_board/failed_starts/vivado_H2T5_K4_75_ipintegrator.log",
+    "?? v2/fpga/h2t_board/proj/",
+    "?? v2/fpga/h2t_board/vivado_H2T5_K4_75.log",
+    "?? v2/fpga/h2t_board/wd/",
+    "?? v2/verify/h2t/RESULTS_H2T5.md"
+  ],
+  "evidence": "ROUTED",
+  "tag": "H2T_K4_75",
+  "command": [
+    "bash",
+    "v2/fpga/h2t_board/run_build.sh",
+    "H2T_K4_75",
+    "75",
+    "v1_zmmul_p",
+    "CAND_ID:4",
+    "CPU_REQ_REG:1",
+    "CPU_REQ_DEC:1"
+  ],
+  "analysis": "vivado.bat -mode batch -nojournal -source paths.tcl -tclargs E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\proj\\H2T_K4_75\\H2T_K4_75.runs\\impl_1\\board_wrapper_routed.dcp",
+  "sha256": {
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\build.tcl.dict": "f6f019f6178aff4f9c8eb213e89d5f1034720700e14a1887a3a42086e2e9eabe",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\check_timing.rpt": "f7a3c8da8b4cfef6e6290a34d883c29238b2eeea4510012cfe84ffa551690550",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\clocks.rpt": "bdb865c00e0de57cb8987ee278d651a66938e8fd50433ea558a46d1e96f2e484",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\drc.rpt": "03a9a35566cbde339e9c42c0816b139df3ca7270d124e5c9997dc0c92957cd10",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\H2T_K4_75.bit": "8255af1fca3853b9fc6b665df11eb3fc5db851860978cd11db3d735944e2e9c3",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\H2T_K4_75.hwh": "1ec9e20dad60fd5e82b18c3635eccc3f1b6192b73b9d3c886393a36ff647608c",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\methodology.rpt": "8f4b40e43da3962e142fedaa92482eac7e1d677cd2a058689f41f26dc05dcdc6",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\route.rpt": "67760555b3ace25eddc78a08bc97b95c801293c3aaa06c7c201c8caa8a412db0",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\sources.list": "55efd3c2c228ebfc983cc968369ec7827db704ca0e1a2d08801c2c74033c02e5",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\timing.rpt": "b8fb4cb68b22455d3167e993930a12ce144cb8ebbe16999b94d3e7d8ea5705bf",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\util.rpt": "b5cb9a3b2a28f6c04c3d1248fea44761aa9fc8b003e8739f7c898b96b9ce6e46",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\out\\H2T_K4_75\\util_hier.rpt": "39222a0942b42d36e78f3ff40c21d10988d71f9c210ff3942d1e8ca470fcfce6",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\fpga\\h2t_board\\proj\\H2T_K4_75\\H2T_K4_75.runs\\impl_1\\board_wrapper_routed.dcp": "7e5aaf8529bd372bd19786153934feb9fb956ac186d90b5b1f5c947ac4bddb16",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-h2t5\\v2\\evidence\\runs\\h2t5_sta_20261219_a01\\paths.tsv": "cf65e1d6e1c9619488741ed905caea10f82e68d3961bd2cd85148a203af11d31",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-h2t5\\v2\\evidence\\runs\\h2t5_sta_20261219_a01\\paths.tcl": "ce45dc298f8505720ca5598444a7d42ced54074575afbb967db6aecec3d605aa",
+    "E:\\Codex\\Fault_V2_Diamond\\wt-h2t5\\v2\\evidence\\runs\\h2t5_sta_20261219_a01\\sta.py": "5b570c9feb85f426d88b6f9a09d156dc14b44ca81c780ce7029b87937b270764"
+  },
+  "summary": "tag H2T_K4_75 requested_mhz 75 actual_mhz 76.923080 core v1_zmmul_p v1soc 0 generics {CAND_ID:4 CPU_REQ_REG:1 CPU_REQ_DEC:1} synth_ok 1 impl_ok 1 vivado 2022.2 wns -4.961 whs 0.040 tns -10274.044000000044 ths 0.0 check_timing {} drc_errors 0 drc_critical 0 util {LUT {15740 29.59} FF {8578 8.06} BRAM {14 10.00} DSP {25 11.36}} util_max_pct 29.59 timing_ok 0 pass 0",
+  "columns": [
+    "endpoints",
+    "WNS",
+    "levels",
+    "launch",
+    "capture"
+  ],
+  "groups": [
+    [
+      2785,
+      -4.961,
+      23,
+      "u_plic/thr_reg[0]/C",
+      "u_cpu/u_csr/mtvec_reg[22]/CE"
+    ],
+    [
+      284,
+      -3.746,
+      21,
+      "u_cpu/ir_reg[23]/C",
+      "u_cpu/u_csr/snapshot_reg[22]/CE"
+    ],
+    [
+      436,
+      -3.033,
+      14,
+      "u_acc/state_reg[0]/C",
+      "u_dmem/banks[6].u_sram/mem_reg/WEA[2]"
+    ],
+    [
+      521,
+      -1.874,
+      18,
+      "u_seq/u_eng/i_reg[0]/C",
+      "u_scratch/banks[0].u_sram/mem_reg/WEA[2]"
+    ],
+    [
+      30,
+      -1.624,
+      11,
+      "u_cpu/u_custom/product_reg[0]/CLK",
+      "u_cpu/u_custom/rsp_result_reg[24]/D"
+    ],
+    [
+      190,
+      -1.523,
+      5,
+      "u_seq/st_reg[3]/C",
+      "u_dmem/banks[6].u_sram/mem_reg/ADDRARDADDR[8]"
+    ],
+    [
+      20,
+      -1.197,
+      3,
+      "u_cpu/u_custom/op_hold_reg[1]/C",
+      "u_cpu/u_custom/product_reg[1]/A[15]"
+    ],
+    [
+      15,
+      -0.724,
+      12,
+      "u_dmem/banks[4].u_sram/mem_reg/CLKARDCLK",
+      "u_seq/u_eng/p2_reg[0][3][13]/D"
+    ],
+    [
+      34,
+      -0.66,
+      12,
+      "g_cpu_req_reg.dmem_req_addr_reg[3]_rep/C",
+      "u_scratch/remaining_reg[24]/CE"
+    ],
+    [
+      19,
+      -0.314,
+      14,
+      "u_seq/in_r_reg[1]/C",
+      "u_seq/slot_hi_reg[0][8]/CE"
+    ]
+  ]
+}

@@ -313,3 +313,32 @@ Recommendation (Claude): keep the hardware, and add one sentence to `abi_v1` §3
 its last value until reset or until the next CERT-mode DENSE command starts; EPOCH does not clear it. Software must not read a
 result from before the last EPOCH as current." This documents existing H2 behaviour, so no RTL, firmware or compiler
 change. Owner approved 2026-12-19; applied to `abi_v1` §3 by ADR-0034.
+
+## H2T-5 — registered PLIC notification (2026-12-19)
+
+The routed 13 ns design missed setup by 4.961 ns from threshold through wake and
+trap control to mtvec CE. Supersede H2T-3's same-cycle claim/MEIP equivalence.
+Register only the reduction of live eligibility, including on idle bus cycles.
+Keep claim arbitration live so a second claim cannot select an already claimed
+source. A claim response and the MEIP sample taken at that claim agree. A later
+claim may return zero and software must then skip completion. Keep local and
+global enables, priority and fetch-boundary checks live so CSR changes apply
+immediately. See [v0.5.0 §§5–6](../../../spec/h2t_arch.md) for the extra cycle.
+
+The routed instruction-to-counter enables also missed setup. Decode CSR commit
+locally and avoid broadcasting trap cancellation to unrelated FSM outputs.
+Fault branches leave the default strobes inactive. Preserve error response
+handshakes, PC redirection, reset suppression and halt-mode cycle counts.
+
+The first route still carried instruction decode through store alignment,
+MMIO preflight and trap priority into PMP register enables. Capture store
+direction and size with the operands. Apply CSR writes independently of
+trap and return, which cannot coincide with a legal CSR commit. The store
+bus payload is meaningful during preflight and the transaction, and may
+retain the previous store outside those states. No request is added.
+
+For the BRAM paths include CLINT and PLIC hits in the existing CPU_REQ_DEC
+slice. Their address tests are independent of live peripheral state. Compare
+global 512-word bank IDs for engine conflicts in parallel with range checks.
+The 4096-word split is bank-aligned and an invalid transfer still faults.
+See [H2T-5 results](../../../verify/h2t/RESULTS_H2T5.md).

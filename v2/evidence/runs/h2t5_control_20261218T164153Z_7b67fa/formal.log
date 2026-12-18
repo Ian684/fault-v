@@ -1,0 +1,238 @@
+SBY 16:41:54 [control] Copy '/work/fault_v_pkg.sv' to '/work/control/src/fault_v_pkg.sv'.
+SBY 16:41:54 [control] Copy '/work/ref_fsm.sv' to '/work/control/src/ref_fsm.sv'.
+SBY 16:41:54 [control] Copy '/work/control_fsm.sv' to '/work/control/src/control_fsm.sv'.
+SBY 16:41:54 [control] Copy '/work/check.sv' to '/work/control/src/check.sv'.
+SBY 16:41:54 [control] engine_0: abc pdr
+SBY 16:41:54 [control] base: starting process "cd control/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 16:41:55 [control] base: Top level design units:
+SBY 16:41:55 [control] base: check_control
+SBY 16:41:55 [control] base: Build succeeded: 0 errors, 0 warnings
+SBY 16:41:55 [control] base: finished (returncode=0)
+SBY 16:41:55 [control] prep: starting process "cd control/model; yosys -ql design_prep.log design_prep.ys"
+SBY 16:41:54 [control] prep: finished (returncode=0)
+SBY 16:41:54 [control] aig: starting process "cd control/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\clk like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\wake like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [2] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [3] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [4] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [5] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [6] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [7] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [8] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [9] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [10] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [11] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [12] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [13] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [14] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [15] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [16] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [17] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [18] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [19] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [20] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [21] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [22] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [23] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [24] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [25] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [26] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [27] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [28] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [29] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [30] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\target_addr [31] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\reject_data like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\rd_write like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pmp_fetch_ok like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pmp_data_ok like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [2] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [3] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [4] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [5] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [6] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [7] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [8] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [9] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [10] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [11] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [12] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [13] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [14] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [15] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [16] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [17] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [18] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [19] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [20] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [21] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [22] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [23] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [24] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [25] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [26] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [27] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [28] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [29] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [30] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\pc [31] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_size [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_size [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [2] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [3] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [4] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [5] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [6] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [7] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [8] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [9] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [10] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [11] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [12] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [13] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [14] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [15] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [16] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [17] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [18] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [19] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [20] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [21] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [22] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [23] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [24] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [25] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [26] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [27] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [28] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [29] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [30] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\mem_addr [31] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\is_mul like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\irq like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [2] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [3] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [4] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [5] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [6] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [7] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [8] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [9] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [10] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [11] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [12] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [13] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [14] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [15] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [16] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [17] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [18] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [19] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [20] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [21] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [22] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [23] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [24] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [25] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [26] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [27] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [28] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [29] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [30] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_pc [31] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_class [0] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_class [1] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_class [2] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\instr_class [3] like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\imem_rsp_valid like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\imem_rsp_err like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\imem_req_ready like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\illegal like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\halt_mode like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\dmem_rsp_valid like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\dmem_rsp_err like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\dmem_req_ready like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\div_wait like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\custom_rsp_valid like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\custom_req_ready like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\custom_accumulate like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating undriven bit check_control.\branch_taken like $anyseq.
+SBY 16:41:55 [control] aig: Warning: Treating a total of 155 undriven bits in check_control like $anyseq.
+SBY 16:41:55 [control] aig: finished (returncode=0)
+SBY 16:41:55 [control] engine_0: starting process "cd control; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 16:41:55 [control] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 16:41:55 [control] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 16:41:55 [control] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 739. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 16:41:55 [control] engine_0: Proved output 11 in frame 0 (trivial).
+SBY 16:41:55 [control] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 16:41:55 [control] engine_0: 1 : 0 3                                                                 1     3      0.01 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 2 : 0 49 79                                                             3    89      0.05 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 2 : 0 113 144                                                           2   164      0.07 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 2 : 0 144 177                                                           2   182      0.08 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 3 : 0 140 157 45 ~1                                                      3   182      0.14 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 4 : 0 140 2 168 36 ~1                                                    3   190      0.19 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 5 : 0 140 2 13 184 50 ~1                                                 3   191      0.28 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: 6 : 0 140 2 13 11 6 193 ~2                                               4   191      0.35 sec  T/O =  0  PRV =  1
+SBY 16:41:55 [control] engine_0: Proved output 0 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 1 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 2 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 3 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 4 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 5 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 6 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 7 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 8 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 9 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 10 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 12 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 13 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 14 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 15 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 16 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 17 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 18 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 19 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 20 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 21 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 22 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 23 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 24 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 25 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 26 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 27 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 28 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 29 in frame 6.
+SBY 16:41:55 [control] engine_0: Proved output 30 in frame 6.
+SBY 16:41:55 [control] engine_0: 7 : 0 140 2 13 7 2 2 10 ~185                                             0   191      0.42 sec  T/O =  0  PRV = 31
+SBY 16:41:55 [control] engine_0: 8 : 0 140 2 13 7 2 2 2 10 ~185                                           4   191      0.43 sec  T/O =  0  PRV = 31
+SBY 16:41:55 [control] engine_0: 9 : 0 140 2 13 7 2 1 0 0 -1 ~194                                           0   191      0.45 sec  T/O =  0  PRV = 31
+SBY 16:41:55 [control] engine_0: Proved output 31 in frame 32 (converged).
+SBY 16:41:55 [control] engine_0: Block =   99  Oblig =   638  Clause =   443  Call =  4332 (sat=61.0%)  Cex =   0  Start =  10
+SBY 16:41:55 [control] engine_0: SAT solving =     0.30 sec ( 66.51 %)
+SBY 16:41:55 [control] engine_0: unsat     =     0.09 sec ( 20.08 %)
+SBY 16:41:55 [control] engine_0: sat       =     0.21 sec ( 46.43 %)
+SBY 16:41:55 [control] engine_0: Generalize  =     0.11 sec ( 24.22 %)
+SBY 16:41:55 [control] engine_0: Push clause =     0.19 sec ( 42.89 %)
+SBY 16:41:55 [control] engine_0: Ternary sim =     0.01 sec (  1.28 %)
+SBY 16:41:55 [control] engine_0: Containment =     0.00 sec (  0.04 %)
+SBY 16:41:55 [control] engine_0: CNF compute =     0.02 sec (  4.98 %)
+SBY 16:41:55 [control] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 16:41:55 [control] engine_0: TOTAL       =     0.45 sec (100.00 %)
+SBY 16:41:55 [control] engine_0: Property proved.  Time =     0.46 sec
+SBY 16:41:55 [control] engine_0: Counter-example is not available.
+SBY 16:41:55 [control] engine_0: finished (returncode=0)
+SBY 16:41:56 [control] engine_0: Status returned by engine: PASS
+SBY 16:41:56 [control] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 16:41:56 [control] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 16:41:56 [control] summary: engine_0 (abc pdr) returned PASS
+SBY 16:41:56 [control] summary: engine_0 did not produce any traces
+SBY 16:41:56 [control] DONE (PASS, rc=0)

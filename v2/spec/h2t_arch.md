@@ -1,4 +1,4 @@
-# H2T architecture specification (v0.4.0 draft, 2026-12-18)
+# H2T architecture specification (v0.5.0 draft, 2026-12-19)
 
 Status: **DRAFT for ecosystem review**. H2T RTL lives in `rtl/h2t/`.
 v0.2 answers the ecosystem review of v0.1 (5502da2): halt-on-trap mode (§3.1), U-mode `wfi` (§5), no read side effects
@@ -205,7 +205,7 @@ never interrupted part-way: interrupts are taken only between instructions.
 |---|---|---|---|
 | 0x8000_0003 | Machine software (MSI) | CLINT msip[0] | mip.MSIP |
 | 0x8000_0007 | Machine timer (MTI) | CLINT mtime >= mtimecmp | mip.MTIP |
-| 0x8000_000B | Machine external (MEI) | PLIC context 0 has a claimable source above threshold | mip.MEIP |
+| 0x8000_000B | Machine external (MEI) | PLIC context 0 had a claimable source at the preceding edge (§6.2) | mip.MEIP |
 
 - Taken when HALT_ON_TRAP = 0, `(mip & mie) != 0` and (mode = U, or mode = M and mstatus.MIE = 1), checked before the next instruction
   starts. Priority when several are pending: MEI > MSI > MTI. mepc = pc of the next instruction not yet executed;
@@ -234,25 +234,36 @@ Interrupts are taken only between instructions, and some instructions wait on a 
   needs bounded latency reads `+0x4` (words available) first and loads `+0x0` only when it is non-zero.
 - Divide and custom-0 instructions are never interrupted part-way (§4.4).
 
-Bound, in core cycles, from the cycle a source raises its pending bit (mip, or the PLIC gateway) to the trap entry,
-for code that does not load from an empty stream FIFO:
+Conservative bound in core cycles from a source assertion through the first handler fetch request
+(one cycle after the trap edge), assuming continuous eligibility and interrupt enable, no intervening
+trap, normal memory response times and no empty stream load:
 
-`L_irq <= max(C_job, U_tx) + D_max + 3`
+`L_irq <= max(C_job, U_tx) + D_max + 4`
 
 (`U_tx` = 0 for code that stores to UART TX only after reading TX idle in UART status.)
 
 - `C_job` = cycles of the longest sequencer job that can be running when the interrupt arrives (one CONV/DENSE/CERT
   RUN command, or an INPUT/RELEASE/EPOCH); the sequencer's own count is status word 0x02 (busy cycles), so
   `C_job` is the largest per-command increment of that counter for the loaded model. 0 when the sequencer is idle.
-- `D_max` = latency of the longest non-interruptible instruction: the multi-cycle divide or a custom-0 op (value fixed
-  in the H2T-1 ADR together with the divider; target <= 34 cycles).
-- 3 = PLIC gateway to MEIP (1), interrupt check before the next instruction (1), trap entry to the first handler
-  fetch (1). CLINT sources (MSIP/MTIP) skip the gateway, so the same bound holds.
+- `D_max` = longest non-interruptible instruction excluding device waits (23 cycles for divide at
+  default simulation delays, ADR-0032 H2T-2). Re-evaluate for different memory delays.
+- Allow one cycle to present the source at the gateway, one to register MEIP, one to take the
+  interrupt at an instruction boundary and one to request the handler fetch. CLINT bypasses the
+  PLIC. For a stalled WFI with no device wait, the boundary cycle retires WFI before IRQ entry.
+  Counting from a synchronous producer's update edge, the four cycles end at the edge accepting
+  the handler fetch if ready. From the first edge sampling live eligibility this takes three cycles.
+
+For a ready instruction port with default response delays and no device waits, the tighter
+bound from a synchronous source update to handler fetch is `max(4, D_max + 2)`. The last
+fetch that can miss MEIP is one edge after the update. If the preceding instruction retired
+on the update edge, the new instruction retires by edge `D_max`, followed by IRQ entry
+and handler fetch. A divide starting at this boundary attains 25 cycles. An already stalled
+WFI attains the four-cycle case. Both intervals include the handler request edge.
 
 The first handler instruction that touches DMEM (the stack is in DMEM) can again wait up to `C_job`; a handler that
 must respond within a few cycles keeps its first instructions register-only (mscratch swap) or runs while the
-sequencer is idle. The H2T-1 ADR reports measured `C_job` for every registered G10 model and a directed test that hits
-the bound (interrupt raised one cycle after a RUN starts, handler entry cycle recorded).
+sequencer is idle. ADR-0032 reports sampled job durations. Device waits and divide need not
+occur together, so the sum is not necessarily tight.
 
 ## 6. Interrupt controllers
 
@@ -276,7 +287,12 @@ stated in the target manifest.
 | 0x00_1000 | pending[0] | bits 1..8, read-only |
 | 0x00_2000 | enable context 0 | bits 1..8 |
 | 0x20_0000 | threshold context 0 | 3 bits; a source interrupts only if priority > threshold |
-| 0x20_0004 | claim / complete context 0 | read = claim: the highest-priority pending enabled source **with priority > threshold** (ties to the lowest id), 0 if none, so a claim returns non-zero exactly when MEIP is set; priority-0 sources are never claimable; write id = complete |
+| 0x20_0004 | claim / complete context 0 | read = claim: highest-priority pending enabled source **with priority > threshold** at acceptance (ties to lowest id), 0 if none. Priority 0 is never claimable. Write id = complete |
+
+MEIP resets low. At each other rising edge it samples whether a claim **would** return a non-zero
+id using pre-edge levels and configuration, even without a bus access. Thus a claim can succeed
+one cycle before MEIP rises. MEIP can remain high one cycle after the last claim, a threshold
+increase, disable or level drop. Handlers must tolerate a claim of 0 and skip completion for it.
 
 Gateways are level-triggered: pending = level AND NOT claimed. Pending follows the level, so a source whose level
 falls before it is claimed is no longer pending (a claim then returns another source or 0). Once claimed, the source
@@ -452,6 +468,9 @@ UART RX data (`0x2000_0108`) does not pop on read; software pops it by writing a
   UART RX pop register (§6.2, §6.3).
 
 ## 11. Changes from v0.1 (ecosystem review of 5502da2)
+
+v0.5.0 (H2T-5, 2026-12-19) registers MEIP (§6.2) and budgets one extra cycle (§5.1).
+Live claims, CLINT, interrupt priority and halt-mode execution timing are unchanged.
 
 v0.4.0 (H2T-4, 2026-12-18) adds idle ring restore, packed CERT maxima and persistent masked EPOCH
 for INT04 (§§2, 6.2, 8). It specifies software's restore obligations and corrects the H2 read

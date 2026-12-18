@@ -1,0 +1,53 @@
+{
+  "commit": "9926a4e80f1fc5a87dd99d44a382b9b767a181db",
+  "dirty": [
+    " M v2/docs/research/ADR/ADR-0032-h2t1-core.md",
+    " M v2/rtl/h2t/control_fsm.sv",
+    " M v2/rtl/h2t/fault_v_cpu.sv",
+    " M v2/rtl/h2t/h2t_csr.sv",
+    " M v2/rtl/h2t/h2t_plic.sv",
+    " M v2/spec/h2t_arch.md",
+    " M v2/verify/formal/h2t3/plic_formal.sv",
+    " M v2/verify/formal/h2t3/run_h2t3_formal.sh",
+    " M v2/verify/formal/h2t4/run_h2t4_formal.sh",
+    "?? v2/fpga/h2t_board/failed_starts/vivado_H2T5_K4_75_ipintegrator.log",
+    "?? v2/fpga/h2t_board/proj/",
+    "?? v2/fpga/h2t_board/vivado_H2T5_K4_75.log"
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--pull=never",
+    "--network",
+    "none",
+    "--rm",
+    "--memory=3000m",
+    "--memory-swap=3000m",
+    "--cpus=8",
+    "--user",
+    "1000:1000",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t5/v2:/v2:ro",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t5/v2/evidence/runs/h2t3_formal_20261218T163232Z_213ae6:/work",
+    "-w",
+    "/work",
+    "ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302",
+    "sby",
+    "--sequential",
+    "h2t3.sby",
+    "plic",
+    "io",
+    "mut_tie",
+    "mut_w1c"
+  ],
+  "sha256": {
+    "verify/formal/h2t3/run_h2t3_formal.sh": "7ea2e0bb2960e8fe2ceb41dca6e564acbfe8f44d18c79b7832c4813257dc8909",
+    "verify/formal/h2t3/h2t3.sby": "4127e47611ad3bf9fce6832d83a77da859a0e9dcaf2fb3edaec645282381bcf9",
+    "verify/formal/h2t3/plic_formal.sv": "09adbb025e99493f3fcb5ca4d2417257b972ddbff2abbd5b59c395bd47235258",
+    "verify/formal/h2t3/io_formal.sv": "dc10630103baf8764ac19090fcb3860ba8d32eb117c690e6bd0945be2dee0a1d",
+    "rtl/h2t/h2t_plic.sv": "f1def3987c5816c61fb30ce282b67749721b1fb0d4073a2e4b3bec1d8e0640fd",
+    "rtl/h2t/fault_v_io.sv": "7da96fb82059f83b381fb2d489d7011d210713f24bd80843f8411d037823868f",
+    "rtl/v1_zmmul_p/uart_tx.sv": "651f51e212d4fa02e391b6a54ae236a152e887197c1246bda3cc216c89ce0d69"
+  }
+}

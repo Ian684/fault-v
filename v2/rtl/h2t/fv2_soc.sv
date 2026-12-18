@@ -120,6 +120,10 @@ module fault_v_soc #(
                a[21:0] inside {22'h001000,22'h002000,22'h200000,22'h200004});
     endfunction
     logic msip,mtip,meip;
+    // Include interrupt controllers in the existing request decode slice.
+    logic [1:0] irq_hits_q;
+    wire [1:0] irq_hits = CPU_REQ_REG && CPU_REQ_DEC ? irq_hits_q :
+                           {plic_hit(dmem_req_addr),clint_hit(dmem_req_addr)};
     logic [31:0] plic_data;
     logic [63:0] mtime;
     logic [31:0] clint_data;
@@ -137,8 +141,8 @@ module fault_v_soc #(
         else if(sio_hit)request_target=6;
         else if(dma_hit)request_target=2;
         else if(acc_hit)request_target=3;
-        else if(clint_hit(dmem_req_addr))request_target=7;
-        else if(plic_hit(dmem_req_addr))request_target=8;
+        else if(irq_hits[0])request_target=7;
+        else if(irq_hits[1])request_target=8;
         else if(cpu_locked)request_target=4;
         dmem_req_ready=0;dmem_rsp_valid=0;dmem_rsp_err=0;dmem_rsp_data=0;
         if(!rst && !bus_pending)case(request_target)
@@ -220,6 +224,7 @@ module fault_v_soc #(
                     full<=1; dmem_req_write<=c_req_write; dmem_req_addr<=c_req_addr;
                     dmem_req_wdata<=c_req_wdata; dmem_req_wstrb<=c_req_wstrb;
                     lk_dma_q<=lk_dma(c_req_addr); lk_acc_q<=lk_acc(c_req_addr); hits_q<=cpu_hits(c_req_addr);
+                    irq_hits_q<={plic_hit(c_req_addr),clint_hit(c_req_addr)};
                 end
             end else if (dmem_req_ready) full<=0;
         end
@@ -228,7 +233,7 @@ module fault_v_soc #(
     end else begin : g_cpu_req_direct
         assign dmem_req_valid=c_req_valid; assign dmem_req_write=c_req_write; assign dmem_req_addr=c_req_addr;
         assign dmem_req_wdata=c_req_wdata; assign dmem_req_wstrb=c_req_wstrb; assign c_req_ready=dmem_req_ready;
-        assign lk_dma_q=1'b0; assign lk_acc_q=1'b0; assign hits_q=5'b0;
+        assign lk_dma_q=1'b0; assign lk_acc_q=1'b0; assign hits_q=5'b0; assign irq_hits_q=0;
     end
     // Preflight the unsliced CPU address in ST_MEM_CHECK. No downstream
     // valid is asserted on rejection. The store aligner already drives strobes.
@@ -285,7 +290,8 @@ module fault_v_soc #(
     wire mem_fault = (e_ra_en && e_ra_addr >= 14'd5120) ||
                      (e_rb_en && e_rb_addr >= 14'd5120) ||
                      (e_w_valid && e_w_addr >= 14'd5120);
-    assign e_w_ready = !mem_fault && !(e_ra_en && ra_sp == w_sp && ra_loc[12:9] == w_loc[12:9]);
+    // Word 4096 is bank-aligned. Compare global bank IDs alongside range checks.
+    assign e_w_ready = !mem_fault && !(e_ra_en && e_ra_addr[13:9] == e_w_addr[13:9]);
     wire e_w_fire = e_w_valid && e_w_ready;
     logic ra_sp_q, rb_sp_q;
     always_ff @(posedge clk) begin ra_sp_q <= ra_sp; rb_sp_q <= rb_sp; end

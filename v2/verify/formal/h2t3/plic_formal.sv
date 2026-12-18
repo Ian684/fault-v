@@ -34,13 +34,14 @@ module plic_formal(input logic clk, reset, fire, wr, input logic [21:0] off,
     logic [8:1] old_claimed, clear_mask;
     logic [34:0] old_config;
     wire [34:0] config_bits = {priorities,dut.en,dut.thr};
-    logic check_claim, check_read;
+    logic check_claim, check_read, expected_meip;
     always_ff @(posedge clk) begin
         started <= 1;
         // P1 (§6.2): live levels, even before any register access.
         assert (dut.pending == live);
-        // P3 (§6.2): eligibility is independent of the bus.
-        assert (meip == (|eligible));
+        // P3 (§6.2): sample live eligibility on every edge, even without fire.
+        expected_meip <= !rst && (|eligible);
+        if (started) P3: assert (meip == expected_meip);
 
         check_claim <= !rst && claim;
         expected_id <= winner;

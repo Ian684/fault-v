@@ -5,7 +5,7 @@ module h2t_csr (
     input logic clk,rst,msip,mtip,meip,
     input logic [63:0] mtime,
     input logic [31:0] ir,rs1_data,
-    input logic csr,mret,instr_done,trap,interrupt_event,
+    input logic csr_commit,mret,instr_done,trap,interrupt_event,
     input fault_v_pkg::halt_cause_t event_cause,
     input logic [31:0] event_pc,tval,
     output logic halt_mode,wake,irq,csr_illegal,
@@ -49,7 +49,7 @@ module h2t_csr (
     wire [11:0] addr = ir[31:20];
     wire [31:0] operand = ir[14] ? {27'b0,ir[19:15]} : rs1_data;
     wire writing = ir[13:12]==1 || ir[19:15]!=0;
-    wire write_en = instr_done && csr && writing;
+    wire write_en = csr_commit && writing;
     wire cycle_write = write_en && (addr==12'hb00 || addr==12'hb80);
     wire inst_write = write_en && (addr==12'hb02 || addr==12'hb82);
     // Preserve the just-written snapshot for the immediately following instruction.
@@ -150,13 +150,8 @@ module h2t_csr (
             if (instr_done || trap) forward_cycle<=cycle_write;
             if (inst_write) minstret<=addr[7] ? {raw,minstret[31:0]} : {minstret[63:32],raw};
             else if (instr_done) minstret<=minstret+1;
-            if (trap) begin
-                mepc<=event_pc; mcause<=cause; mtval<=tval;
-                mstatus_mpie<=mstatus_mie; mstatus_mie<=0; mstatus_mpp<=priv_m ? 2'b11 : 2'b00; priv_m<=1;
-            end else if (instr_done && mret) begin
-                priv_m<=!ret_to_u; mstatus_mie<=mstatus_mpie; mstatus_mpie<=1; mstatus_mpp<=2'b00;
-                if (ret_to_u) mstatus_mprv<=0;
-            end else if (write_en) begin
+            // CSR commit excludes trap and MRET. Keep trap off unrelated enables.
+            if (write_en) begin
                 case (addr)
                     12'h300: begin
                         mstatus_mie<=new_value[3]; mstatus_mpie<=new_value[7]; mstatus_mpp<=new_value[12:11];
@@ -174,6 +169,13 @@ module h2t_csr (
                 endcase
                 if (pmpcfg_hit) pmp_cfg[32*addr[1:0] +: 32] <= written_value;
                 if (pmpaddr_hit) pmp_addr[32*addr[3:0] +: 32] <= written_value;
+            end
+            if (trap) begin
+                mepc<=event_pc; mcause<=cause; mtval<=tval;
+                mstatus_mpie<=mstatus_mie; mstatus_mie<=0; mstatus_mpp<=priv_m ? 2'b11 : 2'b00; priv_m<=1;
+            end else if (instr_done && mret) begin
+                priv_m<=!ret_to_u; mstatus_mie<=mstatus_mpie; mstatus_mpie<=1; mstatus_mpp<=2'b00;
+                if (ret_to_u) mstatus_mprv<=0;
             end
         end
     end

@@ -223,11 +223,9 @@ module control_fsm (
 
         if (halt_event) begin
             next_state=halt_mode ? ST_HALTED : ST_FETCH;
-            custom_req_valid=0; custom_rsp_ready=0; custom_result_we=0; custom_acc_we=0;
-            // An error response must still handshake before entering HALTED.
-            imem_req_valid=0; dmem_req_valid=0;
-            ir_we=0; instr_pc_we=0; ab_we=0; aluout_we=0;
-            branch_taken_we=0; mdr_we=0; reg_we=0; pc_we=!halt_mode; instr_done=0;
+            // Fault branches already leave request and commit strobes low.
+            // Keep response handshakes active on bus errors.
+            pc_we=!halt_mode;
         end
         // Suppress external actions while reset is asserted; sequential reset
         // still takes effect only at the rising edge.

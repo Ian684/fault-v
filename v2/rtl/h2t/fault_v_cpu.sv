@@ -81,7 +81,10 @@ module fault_v_cpu (
     assign core_illegal = csr ? csr_illegal :
         (decode_illegal && !mret && !wfi && !is_div) || (mret && !priv_m) || (wfi && !priv_m && tw);
 
-    h2t_csr u_csr(.clk,.rst,.msip,.mtip,.meip,.mtime,.ir,.rs1_data,.csr,.mret,
+    // CSR instructions commit only in decode. Avoid routing the full FSM
+    // retirement mux back into every CSR and counter write enable.
+    wire csr_commit = !rst && state==ST_DECODE && csr && !csr_illegal;
+    h2t_csr u_csr(.clk,.rst,.msip,.mtip,.meip,.mtime,.ir,.rs1_data,.csr_commit,.mret,
         .instr_done,.trap,.interrupt_event,.event_cause,.event_pc,.tval,
         .halt_mode,.wake,.irq,.csr_illegal,.csr_data,.mtvec,.mepc,.cause,
         .priv_m,.data_m,.tw,.pmp_cfg,.pmp_addr);
@@ -155,7 +158,15 @@ module fault_v_cpu (
     branch_compare u_branch(.a(a_reg),.b(b_reg),.branch_op(branch_op),.taken(branch_condition));
     load_extract u_load(.word_data(mdr),.byte_offset(aluout[1:0]),.mem_size(mem_size),
         .load_unsigned(load_unsigned),.result(load_result));
-    store_align u_store(.data(b_reg),.byte_offset(aluout[1:0]),.mem_size(mem_size),
+    // Capture store controls with the operands before ST_ADDR_EXEC.
+    // Preflight and bus issue use the same controls through retirement.
+    logic store_q;
+    mem_size_t store_size_q;
+    always_ff @(posedge clk) begin
+        if (rst) begin store_q<=0; store_size_q<=MEM_WORD; end
+        else if (ab_we) begin store_q<=instr_class==IC_STORE; store_size_q<=mem_size; end
+    end
+    store_align u_store(.data(b_reg),.byte_offset(aluout[1:0]),.mem_size(store_size_q),
         .wdata(store_wdata),.wstrb(store_wstrb));
     always_comb begin
         if (csr) wb_data=csr_data;
@@ -200,8 +211,8 @@ module fault_v_cpu (
             if(custom_acc_we)custom_acc<=rs2_data;
         end
     end
-    assign dmem_req_wdata=(instr_class==IC_STORE)?store_wdata:32'b0;
-    assign dmem_req_wstrb=(instr_class==IC_STORE)?store_wstrb:4'b0;
+    assign dmem_req_wdata=store_q?store_wdata:32'b0;
+    assign dmem_req_wstrb=store_q?store_wstrb:4'b0;
     assign retire_valid=instr_done;
     assign retire_pc=instr_pc;
     assign retire_instruction=ir;

@@ -14,7 +14,7 @@ if (( !$# )); then jobs=(cert_latency s5cert s4 s1 mut_busy mut_mask s2 s3 s5); 
 if [[ " ${jobs[*]} " == *" s5cert "* && " ${jobs[*]} " != *" cert_latency "* ]]; then
     jobs=(cert_latency "${jobs[@]}")
 fi
-cmd=(docker run --pull=never --network none --rm --memory=5600m --memory-swap=5600m --cpus=8
+cmd=(docker run --pull=never --network none --rm --memory=3000m --memory-swap=3000m --cpus=8
      --user "$(id -u):$(id -g)" -v "$v2:/v2:ro" -v "$out:/work" -w /work
      "$img" sby --sequential h2t4.sby "${jobs[@]}")
 python3 - "$out" "${cmd[@]}" <<'PY'
