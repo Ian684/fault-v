@@ -284,3 +284,12 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   WB boot, mgmt C not compiled, check_wb.py PASS). Spec open item: lifetime of the cancel result 0x11 after EPOCH.
   Still running: H2C h2c_c3b detailed route, eqy (wt-p1eqy). After route frees memory: H2T-4 formal S4/S5 rerun,
   Quaigh ATPG, H2T PYNQ-Z2 Vivado build, H2C signoff.
+- **2026-12-19 (Claude):** abi_v1 §3 clarification merged (41cccf0, ADR-0034, owner-approved). H2C gate-level echo +
+  Wishbone 9/9 PASS (579c594, 2aa7ff6). H2T PYNQ-Z2 build scripts `v2/fpga/h2t_board/` (7d87ca4). H2T-5 merged
+  (c0acddd + 3a8c424 Codex, 754cee8 Claude verification): MEIP registered (+1 cycle irq bound, spec v0.5.0), CSR/PMP
+  path cuts; full regression + H2T-3/H2T-4 formal PASS; PYNQ-Z2 passes at 62.5 MHz (WNS +0.182), fails at 66.7/71.4/76.9.
+  Bitstream (not in git) v2/fpga/h2t_board/out/H2T5_K4_62/, sha256 0a11ddc0...
+  IMPORTANT: H2C netlist h2c_s3 predates H2T-4 and H2T-5; the running route h2c_c3b validates floorplan/routability
+  only. Final H2C: resynthesize (run_synth_h2c.sh, tag h2c_s4) with current rtl/h2t, rerun gate-level tests, then PnR.
+  eqy: h2d_bad negative control done (7,292 unproven = the broken flops, as intended, 30 h); equiv_rtl running.
+  Owner decisions open: H2T target manifest at 62.5 MHz (★, new board target), boot-mode pin, P7 TO VERIFY items.
