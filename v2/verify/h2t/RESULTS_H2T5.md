@@ -200,3 +200,31 @@ logs under `v2/fpga/h2t_board/failed_starts/`.
 Stopped at the retry limit. There is no WNS, WHS, utilization or bitstream
 for this revision. The simulation and proof receipts predate the split
 into two commits and identify their exact inputs by SHA-256.
+
+## Verification and FPGA timing by Claude (2026-12-19)
+
+### Rerun on the final revision 3127b7f
+
+- Full simulation regression `regress_h2t5.ps1` (H2T-4 list + core5): all PASS; C08 258,532 and B9 668,298 cycles
+  (equal to H2); isa rc = 1 only from the 5 frozen directed cases (div, divu, rem, remu, csrrw), random 0 mismatches;
+  arch 40 PASS / 15 NO_REFERENCE / 7 BUILD_FAIL, per-test identical to H2T-4. Receipts `h2t5_*_20261218T18*`.
+- Formal: H2T-3 PLIC/IO PASS, both H2T-3 mutants caught (`h2t3_formal_20261218T180124Z_13f19c`); H2T-4 S1-S5,
+  S5cert, cert_latency PASS, both mutants caught (`h2t4_formal_20261218T180136Z_bf332e`). P3 was restated for the
+  registered MEIP (meip equals last edge's eligibility on every edge), not weakened.
+
+### PYNQ-Z2 builds of 3127b7f (`v2/fpga/h2t_board/run_build.sh <tag> <MHz> v1_zmmul_p CAND_ID:4 CPU_REQ_REG:1 CPU_REQ_DEC:1`)
+
+| Tag | FCLK0 | WNS / WHS (ns) | TNS (ns) | Pass |
+|---|---:|---|---:|---|
+| H2T (pre-H2T-5) K4_75 | 76.92 | -4.961 / +0.040 | -10,274 | no |
+| H2T5_K4_75_c3 | 76.92 | -1.153 / +0.034 | -187.8 | no |
+| H2T5_K4_71 | 71.43 | -0.563 / +0.019 | -28.95 | no |
+| H2T5_K4_66 | 66.67 | -0.107 / +0.012 | -0.192 | no |
+| **H2T5_K4_62** | **62.50** | **+0.182 / +0.025** | 0 | **yes**, DRC 0 errors, LUT 29.34 %, FF 8.14 %, BRAM 10 %, DSP 11.36 % |
+
+Remaining limiting paths at 75 MHz: the 16-entry PMP match (u_csr pmp_addr -> pmp_word / mtval / pc). Closing those
+would need a pipelined PMP check, which adds a cycle to memory accesses and breaks halt-mode cycle identity with H2, so
+it is not done. H2T FPGA target proposal: 62.5 MHz (FCLK0 = 1000 MHz / 16), K4 configuration.
+Bitstream sha256 `0a11ddc056c1b40bbd59f38f25c40ea780c4b18522799673ab23b3b1b49c6485`, HWH sha256 `5ab87905f21b95de3d0701f3ba1cf33c166f04628ddc36a3bca0a0201c60c7ac` (files not committed; reports in `v2/fpga/h2t_board/out/H2T5_K4_62/`).
+Seven Vivado start failures (create_bd_design / IP init reading install files, `failed_starts/`) are environmental;
+each retry of the same command succeeded or failed independently of the design.

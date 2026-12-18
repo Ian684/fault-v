@@ -1,0 +1,434 @@
+SBY 18:01:25 [h2t3_plic] Copy '/work/plic_formal.sv' to '/work/h2t3_plic/src/plic_formal.sv'.
+SBY 18:01:25 [h2t3_plic] Copy '/work/io_formal.sv' to '/work/h2t3_plic/src/io_formal.sv'.
+SBY 18:01:25 [h2t3_plic] Copy '/work/h2t_plic.sv' to '/work/h2t3_plic/src/h2t_plic.sv'.
+SBY 18:01:25 [h2t3_plic] Copy '/work/fault_v_io.sv' to '/work/h2t3_plic/src/fault_v_io.sv'.
+SBY 18:01:25 [h2t3_plic] Copy '/work/uart_tx.sv' to '/work/h2t3_plic/src/uart_tx.sv'.
+SBY 18:01:26 [h2t3_plic] Copy '/work/mut_tie.sv' to '/work/h2t3_plic/src/mut_tie.sv'.
+SBY 18:01:26 [h2t3_plic] Copy '/work/mut_w1c.sv' to '/work/h2t3_plic/src/mut_w1c.sv'.
+SBY 18:01:26 [h2t3_plic] engine_0: abc pdr
+SBY 18:01:26 [h2t3_plic] base: starting process "cd h2t3_plic/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:01:27 [h2t3_plic] base: Top level design units:
+SBY 18:01:27 [h2t3_plic] base: plic_formal
+SBY 18:01:27 [h2t3_plic] base: Build succeeded: 0 errors, 0 warnings
+SBY 18:01:27 [h2t3_plic] base: finished (returncode=0)
+SBY 18:01:27 [h2t3_plic] prep: starting process "cd h2t3_plic/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:01:27 [h2t3_plic] prep: finished (returncode=0)
+SBY 18:01:27 [h2t3_plic] aig: starting process "cd h2t3_plic/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\clk like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [0] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [1] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [2] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [3] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [4] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [5] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [6] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\src [7] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\wr like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [0] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [1] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [2] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [3] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [4] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [5] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [6] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [7] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [8] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [9] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [10] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [11] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [12] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [13] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [14] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [15] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [16] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [17] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [18] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [19] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [20] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\off [21] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\fire like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [0] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [1] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [2] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [3] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [4] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [5] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [6] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [7] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [8] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [9] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [10] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [11] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [12] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [13] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [14] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [15] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [16] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [17] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [18] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [19] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [20] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [21] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [22] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [23] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [24] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [25] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [26] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [27] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [28] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [29] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [30] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating undriven bit plic_formal.\data [31] like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: Warning: Treating a total of 65 undriven bits in plic_formal like $anyseq.
+SBY 18:01:27 [h2t3_plic] aig: finished (returncode=0)
+SBY 18:01:27 [h2t3_plic] engine_0: starting process "cd h2t3_plic; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 18:01:27 [h2t3_plic] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 18:01:27 [h2t3_plic] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 18:01:27 [h2t3_plic] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 359. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 18:01:27 [h2t3_plic] engine_0: Proved output 2 in frame 0 (trivial).
+SBY 18:01:27 [h2t3_plic] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 18:01:27 [h2t3_plic] engine_0: 1 : 0 4                                                                 1     4      0.01 sec  T/O =  0  PRV =  1
+SBY 18:01:27 [h2t3_plic] engine_0: 2 : 0 21 34                                                             2    43      0.02 sec  T/O =  0  PRV =  1
+SBY 18:01:27 [h2t3_plic] engine_0: Proved output 1 in frame 2.
+SBY 18:01:27 [h2t3_plic] engine_0: 3 : 0 14 27 49 ~11                                                       2    94      0.05 sec  T/O =  0  PRV =  2
+SBY 18:01:27 [h2t3_plic] engine_0: 3 : 0 14 58 159 ~11                                                      2   172      0.09 sec  T/O =  0  PRV =  2
+SBY 18:01:28 [h2t3_plic] engine_0: 3 : 0 14 58 181 ~11                                                      2   176      0.10 sec  T/O =  0  PRV =  2
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 0 in frame 3.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 11 in frame 3.
+SBY 18:01:28 [h2t3_plic] engine_0: 4 : 0 14 50 9 65 ~183                                                    2   180      0.14 sec  T/O =  0  PRV =  4
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 3 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 4 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 5 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 6 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 7 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 8 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 9 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 10 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: Proved output 12 in frame 4.
+SBY 18:01:28 [h2t3_plic] engine_0: 5 : 0 14 50 0 0 0 ~248                                                   0   180      0.16 sec  T/O =  0  PRV = 13
+SBY 18:01:28 [h2t3_plic] engine_0: Block =   36  Oblig =   580  Clause =   332  Call =  1870 (sat=63.6%)  Cex =   0  Start =   4
+SBY 18:01:28 [h2t3_plic] engine_0: SAT solving =     0.08 sec ( 49.29 %)
+SBY 18:01:28 [h2t3_plic] engine_0: unsat     =     0.02 sec ( 12.13 %)
+SBY 18:01:28 [h2t3_plic] engine_0: sat       =     0.06 sec ( 37.16 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Generalize  =     0.06 sec ( 39.20 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Push clause =     0.01 sec (  6.38 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Ternary sim =     0.01 sec (  3.71 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Containment =     0.00 sec (  0.18 %)
+SBY 18:01:28 [h2t3_plic] engine_0: CNF compute =     0.01 sec (  3.12 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 18:01:28 [h2t3_plic] engine_0: TOTAL       =     0.16 sec (100.00 %)
+SBY 18:01:28 [h2t3_plic] engine_0: Property proved.  Time =     0.16 sec
+SBY 18:01:28 [h2t3_plic] engine_0: Counter-example is not available.
+SBY 18:01:28 [h2t3_plic] engine_0: finished (returncode=0)
+SBY 18:01:28 [h2t3_plic] engine_0: Status returned by engine: PASS
+SBY 18:01:28 [h2t3_plic] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 18:01:28 [h2t3_plic] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 18:01:28 [h2t3_plic] summary: engine_0 (abc pdr) returned PASS
+SBY 18:01:28 [h2t3_plic] summary: engine_0 did not produce any traces
+SBY 18:01:28 [h2t3_plic] DONE (PASS, rc=0)
+SBY 18:01:28 [h2t3_io] Copy '/work/plic_formal.sv' to '/work/h2t3_io/src/plic_formal.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/io_formal.sv' to '/work/h2t3_io/src/io_formal.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/h2t_plic.sv' to '/work/h2t3_io/src/h2t_plic.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/fault_v_io.sv' to '/work/h2t3_io/src/fault_v_io.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/uart_tx.sv' to '/work/h2t3_io/src/uart_tx.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/mut_tie.sv' to '/work/h2t3_io/src/mut_tie.sv'.
+SBY 18:01:28 [h2t3_io] Copy '/work/mut_w1c.sv' to '/work/h2t3_io/src/mut_w1c.sv'.
+SBY 18:01:28 [h2t3_io] engine_0: abc pdr
+SBY 18:01:29 [h2t3_io] base: starting process "cd h2t3_io/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:01:29 [h2t3_io] base: Top level design units:
+SBY 18:01:29 [h2t3_io] base: io_formal
+SBY 18:01:29 [h2t3_io] base: Build succeeded: 0 errors, 0 warnings
+SBY 18:01:29 [h2t3_io] base: finished (returncode=0)
+SBY 18:01:29 [h2t3_io] prep: starting process "cd h2t3_io/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:01:29 [h2t3_io] prep: finished (returncode=0)
+SBY 18:01:29 [h2t3_io] aig: starting process "cd h2t3_io/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\clk like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte_valid like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [0] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [1] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [2] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [3] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [4] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [5] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [6] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rx_byte [7] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\rsp_ready like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wstrb [0] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wstrb [1] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wstrb [2] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wstrb [3] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_write like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wdata [0] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wdata [1] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wdata [2] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_wdata [3] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_valid like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [0] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [1] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [2] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [3] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [4] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [5] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [6] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [7] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [8] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [9] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [10] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [11] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [12] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [13] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [14] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [15] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [16] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [17] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [18] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [19] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [20] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [21] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [22] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [23] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [24] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [25] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [26] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [27] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [28] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [29] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [30] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\req_addr [31] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\gpio_in [0] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating undriven bit io_formal.\gpio_in [1] like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: Warning: Treating a total of 55 undriven bits in io_formal like $anyseq.
+SBY 18:01:30 [h2t3_io] aig: finished (returncode=0)
+SBY 18:01:30 [h2t3_io] engine_0: starting process "cd h2t3_io; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw'"
+SBY 18:01:30 [h2t3_io] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; pdr -v -l; write_cex -a engine_0/trace.aiw"
+SBY 18:01:30 [h2t3_io] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 18:01:30 [h2t3_io] engine_0: VarMax = 300. FrameMax = 10000. QueMax = 0. TimeMax = 199. MonoCNF = no. SkipGen = no. SolveAll = no.
+SBY 18:01:30 [h2t3_io] engine_0: Frame Clauses                                                     Max Queue Flops Time
+SBY 18:01:30 [h2t3_io] engine_0: 1 : 0 3                                                                 1     3      0.00 sec  T/O =  0  PRV =  0
+SBY 18:01:30 [h2t3_io] engine_0: 2 : 0 28 35                                                             4    40      0.01 sec  T/O =  0  PRV =  0
+SBY 18:01:30 [h2t3_io] engine_0: Proved output 1 in frame 2.
+SBY 18:01:30 [h2t3_io] engine_0: 3 : 0 24 21 48 ~23                                                       2    81      0.02 sec  T/O =  0  PRV =  1
+SBY 18:01:30 [h2t3_io] engine_0: 4 : 0 24 21 9 6 ~59                                                      2    81      0.02 sec  T/O =  0  PRV =  1
+SBY 18:01:30 [h2t3_io] engine_0: Proved output 3 in frame 4.
+SBY 18:01:30 [h2t3_io] engine_0: 5 : 0 25 23 12 8 23 ~62                                                  5    86      0.03 sec  T/O =  0  PRV =  2
+SBY 18:01:30 [h2t3_io] engine_0: Proved output 0 in frame 5.
+SBY 18:01:30 [h2t3_io] engine_0: Proved output 2 in frame 5.
+SBY 18:01:30 [h2t3_io] engine_0: 6 : 0 24 22 7 4 3 4 ~84                                                  3    87      0.04 sec  T/O =  0  PRV =  4
+SBY 18:01:30 [h2t3_io] engine_0: Proved output 4 in frame 6.
+SBY 18:01:30 [h2t3_io] engine_0: 7 : 0 24 22 7 4 0 0 -1 ~88                                                 0    87      0.04 sec  T/O =  0  PRV =  5
+SBY 18:01:30 [h2t3_io] engine_0: Block =   14  Oblig =   263  Clause =   165  Call =   934 (sat=66.1%)  Cex =   0  Start =   1
+SBY 18:01:30 [h2t3_io] engine_0: SAT solving =     0.01 sec ( 28.57 %)
+SBY 18:01:30 [h2t3_io] engine_0: unsat     =     0.00 sec (  1.96 %)
+SBY 18:01:30 [h2t3_io] engine_0: sat       =     0.01 sec ( 26.61 %)
+SBY 18:01:30 [h2t3_io] engine_0: Generalize  =     0.01 sec ( 16.65 %)
+SBY 18:01:30 [h2t3_io] engine_0: Push clause =     0.01 sec ( 13.20 %)
+SBY 18:01:30 [h2t3_io] engine_0: Ternary sim =     0.00 sec (  2.30 %)
+SBY 18:01:30 [h2t3_io] engine_0: Containment =     0.00 sec (  0.09 %)
+SBY 18:01:30 [h2t3_io] engine_0: CNF compute =     0.00 sec (  3.56 %)
+SBY 18:01:30 [h2t3_io] engine_0: Refinement  =     0.00 sec (  0.00 %)
+SBY 18:01:30 [h2t3_io] engine_0: TOTAL       =     0.05 sec (100.00 %)
+SBY 18:01:30 [h2t3_io] engine_0: Property proved.  Time =     0.05 sec
+SBY 18:01:30 [h2t3_io] engine_0: Counter-example is not available.
+SBY 18:01:30 [h2t3_io] engine_0: finished (returncode=0)
+SBY 18:01:30 [h2t3_io] engine_0: Status returned by engine: PASS
+SBY 18:01:30 [h2t3_io] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 18:01:30 [h2t3_io] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 18:01:30 [h2t3_io] summary: engine_0 (abc pdr) returned PASS
+SBY 18:01:30 [h2t3_io] summary: engine_0 did not produce any traces
+SBY 18:01:30 [h2t3_io] DONE (PASS, rc=0)
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/plic_formal.sv' to '/work/h2t3_mut_tie/src/plic_formal.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/io_formal.sv' to '/work/h2t3_mut_tie/src/io_formal.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/h2t_plic.sv' to '/work/h2t3_mut_tie/src/h2t_plic.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/fault_v_io.sv' to '/work/h2t3_mut_tie/src/fault_v_io.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/uart_tx.sv' to '/work/h2t3_mut_tie/src/uart_tx.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/mut_tie.sv' to '/work/h2t3_mut_tie/src/mut_tie.sv'.
+SBY 18:01:31 [h2t3_mut_tie] Copy '/work/mut_w1c.sv' to '/work/h2t3_mut_tie/src/mut_w1c.sv'.
+SBY 18:01:31 [h2t3_mut_tie] engine_0: abc bmc3
+SBY 18:01:32 [h2t3_mut_tie] base: starting process "cd h2t3_mut_tie/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:01:32 [h2t3_mut_tie] base: Top level design units:
+SBY 18:01:32 [h2t3_mut_tie] base: plic_formal
+SBY 18:01:32 [h2t3_mut_tie] base: Build succeeded: 0 errors, 0 warnings
+SBY 18:01:32 [h2t3_mut_tie] base: finished (returncode=0)
+SBY 18:01:32 [h2t3_mut_tie] prep: starting process "cd h2t3_mut_tie/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:01:32 [h2t3_mut_tie] prep: finished (returncode=0)
+SBY 18:01:32 [h2t3_mut_tie] aig: starting process "cd h2t3_mut_tie/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\clk like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [0] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [1] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [2] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [3] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [4] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [5] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [6] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\src [7] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\wr like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [0] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [1] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [2] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [3] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [4] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [5] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [6] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [7] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [8] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [9] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [10] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [11] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [12] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [13] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [14] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [15] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [16] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [17] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [18] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [19] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [20] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\off [21] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\fire like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [0] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [1] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [2] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [3] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [4] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [5] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [6] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [7] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [8] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [9] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [10] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [11] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [12] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [13] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [14] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [15] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [16] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [17] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [18] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [19] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [20] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [21] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [22] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [23] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [24] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [25] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [26] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [27] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [28] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [29] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [30] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating undriven bit plic_formal.\data [31] like $anyseq.
+SBY 18:01:32 [h2t3_mut_tie] aig: Warning: Treating a total of 65 undriven bits in plic_formal like $anyseq.
+SBY 18:01:33 [h2t3_mut_tie] aig: finished (returncode=0)
+SBY 18:01:33 [h2t3_mut_tie] engine_0: starting process "cd h2t3_mut_tie; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:01:33 [h2t3_mut_tie] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Running "bmc3". PI/PO/Reg = 174/1/113. And =   1876. Lev =   101. ObjNums =   982.
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Params: FramesMax = 10. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 3 + : Var =     109. Cla =      239. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 4 + : Var =     546. Cla =     1803. Conf =     24. Learn =     20.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 5 + : Var =    1035. Cla =     3614. Conf =    159. Learn =    154.    0 MB   4 MB     0.01 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: 6 + : Var =    1591. Cla =     5643. Conf =    352. Learn =    347.    0 MB   4 MB     0.02 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Runtime:  CNF = 0.0 sec (3.8 %)  UNSAT = 0.0 sec (7.3 %)  SAT = 0.0 sec (13.4 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 18:01:33 [h2t3_mut_tie] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 1591  Used = 1591 (100.00 %)
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Buffs = 204. Dups = 0.   Hash hits = 0.  Hash misses = 1229.  UniProps = 0.
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Output 0 of miter "model/design_aiger" was asserted in frame 6. Time =     0.02 sec
+SBY 18:01:33 [h2t3_mut_tie] engine_0: finished (returncode=0)
+SBY 18:01:33 [h2t3_mut_tie] engine_0: Status returned by engine: FAIL
+SBY 18:01:33 [h2t3_mut_tie] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 18:01:33 [h2t3_mut_tie] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 18:01:33 [h2t3_mut_tie] summary: engine_0 (abc bmc3) returned FAIL
+SBY 18:01:33 [h2t3_mut_tie] summary: engine_0 did not produce any traces
+SBY 18:01:33 [h2t3_mut_tie] DONE (FAIL, rc=0)
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/plic_formal.sv' to '/work/h2t3_mut_w1c/src/plic_formal.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/io_formal.sv' to '/work/h2t3_mut_w1c/src/io_formal.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/h2t_plic.sv' to '/work/h2t3_mut_w1c/src/h2t_plic.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/fault_v_io.sv' to '/work/h2t3_mut_w1c/src/fault_v_io.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/uart_tx.sv' to '/work/h2t3_mut_w1c/src/uart_tx.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/mut_tie.sv' to '/work/h2t3_mut_w1c/src/mut_tie.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] Copy '/work/mut_w1c.sv' to '/work/h2t3_mut_w1c/src/mut_w1c.sv'.
+SBY 18:01:33 [h2t3_mut_w1c] engine_0: abc bmc3
+SBY 18:01:34 [h2t3_mut_w1c] base: starting process "cd h2t3_mut_w1c/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 18:01:34 [h2t3_mut_w1c] base: Top level design units:
+SBY 18:01:34 [h2t3_mut_w1c] base: io_formal
+SBY 18:01:34 [h2t3_mut_w1c] base: Build succeeded: 0 errors, 0 warnings
+SBY 18:01:34 [h2t3_mut_w1c] base: finished (returncode=0)
+SBY 18:01:34 [h2t3_mut_w1c] prep: starting process "cd h2t3_mut_w1c/model; yosys -ql design_prep.log design_prep.ys"
+SBY 18:01:34 [h2t3_mut_w1c] prep: finished (returncode=0)
+SBY 18:01:34 [h2t3_mut_w1c] aig: starting process "cd h2t3_mut_w1c/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\clk like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\rsp_ready like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wstrb [0] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wstrb [1] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wstrb [2] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wstrb [3] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_write like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wdata [0] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_wdata [1] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_valid like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [0] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [1] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [2] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [3] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [4] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [5] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [6] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [7] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [8] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [9] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [10] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [11] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [12] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [13] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [14] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [15] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [16] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [17] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [18] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [19] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [20] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [21] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [22] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [23] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [24] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [25] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [26] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [27] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [28] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [29] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [30] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\req_addr [31] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\gpio_in [0] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating undriven bit io_formal.\gpio_in [1] like $anyseq.
+SBY 18:01:34 [h2t3_mut_w1c] aig: Warning: Treating a total of 44 undriven bits in io_formal like $anyseq.
+SBY 18:01:35 [h2t3_mut_w1c] aig: finished (returncode=0)
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: starting process "cd h2t3_mut_w1c; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw'"
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw"
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Running "bmc3". PI/PO/Reg = 116/1/36. And =    348. Lev =    17. ObjNums =   314.
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Params: FramesMax = 10. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 3 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 4 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 5 + : Var =     212. Cla =      301. Conf =      2. Learn =      0.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 6 + : Var =     322. Cla =      497. Conf =     21. Learn =     18.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: 7 + : Var =     433. Cla =      701. Conf =     35. Learn =     32.    0 MB   4 MB     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Runtime:  CNF = 0.0 sec (1.2 %)  UNSAT = 0.0 sec (0.7 %)  SAT = 0.0 sec (0.7 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 1000  Used = 1000 (100.00 %)
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Buffs = 49. Dups = 0.   Hash hits = 1.  Hash misses = 163.  UniProps = 0.
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Output 0 of miter "model/design_aiger" was asserted in frame 7. Time =     0.01 sec
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: finished (returncode=0)
+SBY 18:01:35 [h2t3_mut_w1c] engine_0: Status returned by engine: FAIL
+SBY 18:01:35 [h2t3_mut_w1c] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 18:01:35 [h2t3_mut_w1c] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 18:01:35 [h2t3_mut_w1c] summary: engine_0 (abc bmc3) returned FAIL
+SBY 18:01:35 [h2t3_mut_w1c] summary: engine_0 did not produce any traces
+SBY 18:01:35 [h2t3_mut_w1c] DONE (FAIL, rc=0)
+PASS 0 0
+PASS 0 0
+FAIL 0 0
+FAIL 0 0
