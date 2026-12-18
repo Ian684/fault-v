@@ -151,7 +151,7 @@ Each class and source covers its paragraph and following table unless a row supp
 
 ## Design for test
 
-**H2C scan (not in the routed netlist).** SYNTH: 8 chains on `h2c_s3`, 7 × 1,412 + 1 × 1,407 = 11,291 scan cells (every flop). SIM: chain flush PASS, `p4_h2c_scan_flush_20261218T121034Z_c02647`. See `v2/asic/h2c/dft/RESULTS.md`. Scan-off equivalence and ATPG on H2C: not done.
+**H2C scan (not in the routed netlist).** SYNTH: 8 chains on `h2c_s4`, 7 × 1,417 + 1 × 1,415 = 11,334 scan cells (every flop). SIM: chain flush PASS, `p4_h2c_scan_flush_20261218T191346Z_892e29` (earlier h2c_s3: 11,291 cells, `p4_h2c_scan_flush_20261218T121034Z_c02647`). See `v2/asic/h2c/dft/RESULTS.md`. Scan-off equivalence and ATPG on H2C: not done.
 
 H2D method evidence (separate netlist):
 

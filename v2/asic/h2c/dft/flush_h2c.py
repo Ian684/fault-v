@@ -1,4 +1,4 @@
-"""PRESILICON P4: H2C scan-chain flush test (copy of v2/asic/h2d/flush_h2d.py) (zero-delay gate-level, xsim).
+﻿"""PRESILICON P4: H2C scan-chain flush test (copy of v2/asic/h2d/flush_h2d.py) (zero-delay gate-level, xsim).
 Usage (repo root): ../venv/Scripts/python.exe -B v2/asic/h2c/dft/flush_h2c.py
 Reads the scan netlist ~/fv2_asic/ppa/h2c_dft/scan_8/h2c_scan.nl.v (run_scan_h2c.sh 8) through \\\\wsl.localhost."""
 import hashlib, json, re, subprocess, sys, tempfile
@@ -48,7 +48,7 @@ for k in range(8):
     chains[k] = dict(length=lengths[0] if lengths else None, matches=len(lengths), x_cycles_at_start=unknown,
                      checked_bits=len(rows) - (lengths[0] if lengths else 0))
 total = sum(c["length"] or 0 for c in chains.values())
-ok = all(c["length"] and c["matches"] == 1 for c in chains.values()) and total == 11291
+ok = all(c["length"] and c["matches"] == 1 for c in chains.values()) and total == int(__import__("os").environ.get("H2C_FLOPS", "11334"))
 meta.update(cycles=len(rows), chains=chains, total_flops=total, verdict="PASS" if ok else "FAIL")
 (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
 print(json.dumps(dict(chains=chains, total=total, verdict=meta["verdict"])))
