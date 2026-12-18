@@ -219,3 +219,36 @@ input-available port). Spec h2t_arch v0.3.4. Results: [RESULTS_H2T3.md](../../..
    misa (RTL 0x40901100 sets U and X for the implemented U-mode and the custom-0 extension; the Spike build reports
    0x40001100) stays an RTL decision, masked in the differential; MTIP pending at reset matches §6.2 (mtimecmp = 0);
    the timer example needs Spike in direct mtvec mode. No change here.
+
+## INT04 multi-model request — evaluation (added 2026-12-18)
+
+Request (ecosystem, owner-approved relay): 2 AI streams + 1 non-AI task interleaved, each output equal to its solo
+oracle. Blocked on 2.0 by (1) one sequencer configuration, EPOCH zero-fills every ring; (2) CPU DMEM/scratchpad
+accesses wait while a sequencer job runs. H2 is not changed.
+
+Facts from the RTL (rtl/h2t/fv2_seq.sv, fv2_soc.sv): the SoC instance has NR = 5 rings and NL = 8 layer entries;
+ring frames live in DMEM/scratchpad, which the CPU can read and write while the sequencer is idle; ring state is
+hi / rd_lo / slot_hi per ring (readable at status 0x10–0x27, not writable) plus the CERT head's per-slot maxima
+xmax_mem (XS = 64 bytes, neither readable nor writable). Configuration writes are accepted only when idle and are not
+read back. EPOCH fills all configured rings and resets all ring state.
+
+Decision:
+- **(b) save/restore — planned as H2T-4.** Additive registers at new sequencer offsets (unmapped error on H2, as in
+  §2 item 8): writable hi / rd_lo / slot_hi per ring while idle; an xmax_mem read/write window; an EPOCH ring mask
+  register (mask 0 = all rings = current behaviour) so one model's rings can be reset without touching the other's.
+  Frames themselves are saved by ordinary CPU copies (or left in place when both models' rings fit in memory).
+  The ring checks (fv2_ring_chk, proven) are unchanged, but Invariant I after a restore becomes a software contract:
+  restore exactly the state saved under the same ring configuration. Acceptance: directed tests that interleave two
+  models with save/restore and compare each stream with its solo run bit-for-bit, plus a mutant (restore one wrong
+  field) that must fail, plus the H2T regression unchanged.
+- **(a) several resident model slots — covered by (b) for small models, no separate hardware.** Two models whose
+  rings together fit NR = 5 and layers fit NL = 8 can be co-resident today except for EPOCH; the ring mask removes
+  that. Larger models switch by rewriting the layer table (software shadow) plus restore. More rings/entries or
+  per-model table banks would cost area and timing on the critical sequencer paths: not planned.
+- **CPU DMEM access during jobs — not planned for H2T.** It needs bank-level arbitration between the engine's two
+  ports and the CPU, changes the closed timing paths and the cycle counts the C08/B9 gates hold equal to H2. On H2T
+  the non-AI task interleaves at job granularity: each RUN is bounded by C_job (§5.1), the sequencer-done PLIC source
+  (H2T-3) wakes FaultOS, and the CPU keeps executing from IMEM and MMIO during a job (only data-memory accesses wait).
+  Candidate for a later core (H3) only.
+Order: after the P5 H2C synthesis/PnR is running (H2T-4 RTL can proceed while PnR runs). Ecosystem keeps INT04
+PARTIAL until H2T-4 directed tests pass; spec change h2t_arch v0.4 will be reported (◎).
