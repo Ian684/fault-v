@@ -196,5 +196,7 @@ H2D method evidence (separate netlist):
 | Suite | Result | Run ID |
 |---|---|---|
 | WB | Boot, GPIO, divide, DOT4, EPOCH, stream and UART regression 10/10 | `p5_h2c_wb_20261218T111708Z_cd7444` |
+| Gate level (zero delay, synthesized `h2c_s3`) | UART boot + echo PASS | `p5_h2c_echo_gls_20261218T153111Z_0294fb` |
+| Gate level (zero delay, synthesized `h2c_s3`) | Wishbone boot, GPIO, divide, DOT4, EPOCH, stream 9/9 (first run 8/9 kept: bench wait too short at 217 clk/bit) | `p5_h2c_wb_gls_20261218T153741Z_20de06` |
 | UART echo | PASS | `p5_h2c_echo_20261218T111800Z_87606b` |
 | UART images | Includes bad CRC, echo, GPIO, divide, DOT4 and EPOCH, 10/10 | `p5_h2c_images_20261218T111814Z_9edfc0` |
