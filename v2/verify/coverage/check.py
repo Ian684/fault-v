@@ -8,12 +8,12 @@ from pathlib import Path
 from functional import rows
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"h2t"))
-import core, core2, core3, isa_diff
+import core, core2, core3, core5, isa_diff
 
 root = Path(sys.argv[1])
 log = (root/"directed/sim.log").read_text()
 tests = unittest.TestSuite()
-for mod in (core, core2, core3):
+for mod in (core, core2, core3, core5):
     mod.rows, mod.logs, mod.final = {}, {}, {}
     for name in mod.images:
         key = mod.__name__+"_"+name

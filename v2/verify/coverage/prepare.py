@@ -7,10 +7,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2t"))
-import core, core2, core3, isa_diff
+import core, core2, core3, core5, isa_diff
 from run import receipt, sources, run_soc
 
-inputs = [*HERE.glob("*.py"), *HERE.glob("*.sh"), HERE/"monitor.svh",
+inputs = [core5.ORACLE, *HERE.glob("*.py"), *HERE.glob("*.sh"), HERE/"monitor.svh",
           HERE.parents[1]/"reference/iss_rv32.py"]
 root = receipt("h2t", inputs + [HERE.parent/"isa"/p for p in ("isa_diff.py","directed.py")],
                stage="p1_cov")
@@ -32,7 +32,7 @@ for i, src in enumerate(files):
 (root/"sources.txt").write_text("\n".join(map(run_soc.wslpath, files))+"\n", newline="\n")
 rng = random.Random(2)
 batches = {"directed": {}, "isa": {}}
-for module, limit in [(core, 3000), (core2, 20000), (core3, None)]:
+for module, limit in [(core, 3000), (core2, 20000), (core3, None), (core5, None)]:
     for name, image in module.images.items():
         code, args = image if limit is None else (image, (limit,0,0,0,0,0,0))
         batches["directed"][module.__name__+"_"+name] = (code, args, 0)
