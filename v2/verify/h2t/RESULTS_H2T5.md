@@ -1,5 +1,9 @@
 # H2T-5 | PYNQ-Z2 interrupt timing, 2026-12-19
 
+**Timing remains open.** The last completed route is `b8d684a` (build 2),
+WNS −1.579 ns, WHS +0.007 ns. The third revision passed simulation and
+the control and PMP checks but did not reach synthesis.
+
 Base `9926a4e80f1fc5a87dd99d44a382b9b767a181db`, worktree `wt-h2t5`.
 See [architecture v0.5.0](../../spec/h2t_arch.md) §§5.1, 6.2 and
 [ADR-0032](../../docs/research/ADR/ADR-0032-h2t1-core.md). Receipt names below
@@ -83,6 +87,21 @@ It also measures 4 and 25 cycles (300→304 and 135→160).
 | run.py cert | PASS 12/12, 668,298 cycles both | h2t5_cert_20261218T164932Z_02540c |
 | run.py directed | PASS 6/6 H2T, expected 0/6 H2 | h2t5_directed_20261218T165034Z_94a27d |
 
+### Third revision
+
+| Suite | Result | Receipt |
+|---|---|---|
+| core.py | 11/11 | h2t5_core_20261218T170313Z_345a75 |
+| core2.py | 15/15 | h2t5_core2_20261218T170331Z_5e040b |
+| core3.py | 11/11 | h2t5_core3_20261218T170258Z_9f18c4 |
+| core3.py --slice | 11/11 | h2t5_core3_slice_20261218T170243Z_3e8e9e |
+| core4.py | 4/4 | h2t5_core4_20261218T170346Z_baf3cd |
+| core5.py | 11/11 | h2t5_core5_20261218T170402Z_1bc04c |
+| run.py soc | PASS 12/12, 258,532 cycles both | h2t5_soc_20261218T170419Z_61d317 |
+| run.py cert | PASS 12/12, 668,298 cycles both | h2t5_cert_20261218T170502Z_7dd259 |
+| run.py directed | PASS 6/6 H2T, expected 0/6 H2 | h2t5_directed_20261218T170559Z_5c426f |
+| pmp.py | 50,000 cases, 20,627 denied, zero mismatches | h2t5_pmp_20261218T170231Z_a3461d |
+
 ## Formal
 
 Ran `v2/verify/formal/h2tN/run_h2tN_formal.sh` without task filters in
@@ -112,6 +131,14 @@ Ubuntu-D, one container at a time, 3000 MiB combined RAM and swap.
   fault, IRQ and MRET. With arbitrary instruction class and size held
   with the instruction, the captured store direction and size match
   decode at preflight, issue and store wait.
+* Third revision `h2t5_control_20261218T170303Z_968990`, ABC PDR PASS.
+  Compared the actual PMP checker against the base checker on arbitrary
+  identical inputs. Also checked the staged word address and permissions
+  against PC in FETCH and the address result in MEM_CHECK. This control
+  harness models PC and data-address updates with free next values and
+  the FSM's enables. It does not prove the full CPU or the SoC arbiter.
+  The H2T-3 and H2T-4 formal inputs were unchanged across all three
+  revisions, verified against the receipt hashes.
 
 ## ROUTED builds
 
@@ -155,3 +182,21 @@ rounded-path sum and input/output hashes in `h2t5_sta_20261219_a01/<tag>/meta.js
 Both routed builds have zero hold violations and zero DRC errors or
 critical warnings. Both fail setup. Build 2 uses 29.94% LUT, 8.14% FF,
 10.00% BRAM and 11.36% DSP. No board execution or timing sign-off.
+
+### H2T5_K4_75_b3 startup failure
+
+The third revision stages PMP inputs, parallelizes priority selection
+and simplifies arbiter request and memory address logic. Ran the same
+command with tag `H2T5_K4_75_b3`. Both starts failed at create_bd_design
+before synthesis. Vivado reported unreadable installation scripts,
+although both files were present when checked from PowerShell. Kept the
+logs under `v2/fpga/h2t_board/failed_starts/`.
+
+| Launch | Diagnostic | Log |
+|---|---|---|
+| Initial | BD 41-68, clkrst.tcl | vivado_H2T5_K4_75_b3_clkrst.log |
+| Single retry | BD 41-69, AXIMM/busdef.tcl | vivado_H2T5_K4_75_b3_retry_busdef.log |
+
+Stopped at the retry limit. There is no WNS, WHS, utilization or bitstream
+for this revision. The simulation and proof receipts predate the split
+into two commits and identify their exact inputs by SHA-256.

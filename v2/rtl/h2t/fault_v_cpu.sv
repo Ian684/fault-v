@@ -90,10 +90,22 @@ module fault_v_cpu (
         .priv_m,.data_m,.tw,.pmp_cfg,.pmp_addr);
     // PMP (§7), one checker: fetch (ST_FETCH) as the current mode, loads/stores (ST_MEM_CHECK) as the effective mode
     // (MPRV); misaligned data accesses fault before the PMP result is used.
-    wire fetching = state==ST_FETCH;
+    // Select the next check address on the same edge as PC or ALUOut.
+    // Every return to fetch writes PC (including trap entry). A stalled
+    // fetch holds it. Only ST_ADDR_EXEC enters ST_MEM_CHECK.
+    logic [31:2] pmp_word;
+    logic [2:0] pmp_perm;
+    always_ff @(posedge clk) begin
+        if (rst) begin pmp_word<=0; pmp_perm<=3'b100; end
+        else if (pc_we) begin pmp_word<=pc_next[31:2]; pmp_perm<=3'b100; end
+        else if (state==ST_ADDR_EXEC) begin
+            pmp_word<=alu_result[31:2];
+            pmp_perm<=instr_class==IC_STORE ? 3'b010 : 3'b001;
+        end
+    end
     logic pmp_ok;
-    h2t_pmp u_pmp(.cfg(pmp_cfg),.addr(pmp_addr),.a(fetching ? pc[31:2] : aluout[31:2]),
-        .m_mode(fetching ? priv_m : data_m),.perm(fetching ? 3'b100 : instr_class==IC_STORE ? 3'b010 : 3'b001),
+    h2t_pmp u_pmp(.cfg(pmp_cfg),.addr(pmp_addr),.a(pmp_word),
+        .m_mode(pmp_perm[2] ? priv_m : data_m),.perm(pmp_perm),
         .ok(pmp_ok));
     assign pmp_fetch_ok = pmp_ok;
     assign pmp_data_ok = pmp_ok;

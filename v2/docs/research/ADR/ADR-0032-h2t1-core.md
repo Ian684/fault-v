@@ -342,3 +342,13 @@ slice. Their address tests are independent of live peripheral state. Compare
 global 512-word bank IDs for engine conflicts in parallel with range checks.
 The 4096-word split is bank-aligned and an invalid transfer still faults.
 See [H2T-5 results](../../../verify/h2t/RESULTS_H2T5.md).
+
+Build 2 (b8d684a) exposed the FSM-to-PMP address mux on the mtval path.
+For the third revision capture the next PMP word and access type alongside
+PC or ALUOut. Reset selects fetch at zero. Fetch stalls hold that value,
+and only ST_ADDR_EXEC sets up a data check. Privilege and PMP configuration
+remain live. Compute permission in parallel for each entry, masking it
+whenever any lower entry matches. Also decode the arbiter memory request
+directly from hits and locks and use low address bits within each aligned
+region. Both Vivado starts failed before synthesis, so timing of these
+changes remains unknown.

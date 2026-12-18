@@ -30,14 +30,13 @@ module h2t_pmp (
             endcase
         end
     end
-    always_comb begin
-        logic found;
-        found = 0;
-        ok = m_mode;
-        for (int i = 0; i < 16; i++)
-            if (!found && hit[i]) begin
-                found = 1;
-                ok = (m_mode && !cfg[8*i+7]) || |(perm & cfg[8*i +: 3]);
-            end
+    // Parallel permission terms. A lower matching entry blocks this
+    // entry even when the lower entry denies access.
+    wire [16:0] prior = {hit,1'b0};
+    wire [15:0] grant;
+    for (genvar i=0; i<16; i++) begin
+        wire allowed = (m_mode && !cfg[8*i+7]) || |(perm & cfg[8*i +: 3]);
+        assign grant[i] = hit[i] && allowed && !(|prior[i:0]);
     end
+    assign ok = (|grant) || (m_mode && !(|hit));
 endmodule

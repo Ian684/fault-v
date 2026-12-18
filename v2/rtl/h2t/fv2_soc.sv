@@ -170,7 +170,10 @@ module fault_v_soc #(
             default:begin end
         endcase
     end
-    assign m_req_valid[0]=!rst && dmem_req_valid && !bus_pending && request_target==0;
+    // Target zero is the complement of all device hits and live locks.
+    // Avoid encoding and then decoding the priority mux before arbitration.
+    assign m_req_valid[0]=!rst && dmem_req_valid && !bus_pending &&
+                         !(|hits) && !(|irq_hits) && !cpu_locked;
     assign m_req_write[0]=dmem_req_write;assign m_req_addr[0]=dmem_req_addr;
     assign m_req_wdata[0]=dmem_req_wdata;assign m_req_wstrb[0]=dmem_req_wstrb;
     assign m_rsp_ready[0]=!rst && bus_pending && selected_target==0 && dmem_rsp_ready;
@@ -284,8 +287,10 @@ module fault_v_soc #(
     wire e_ra_en,e_rb_en,e_w_valid,e_w_ready; wire [13:0] e_ra_addr,e_rb_addr,e_w_addr; wire [31:0] e_ra_data,e_rb_data,e_w_data;
     // engine words 0..4095 -> DMEM region, 4096..5119 -> scratchpad region (region-local index)
     wire ra_sp = e_ra_addr >= 14'd4096, rb_sp = e_rb_addr >= 14'd4096, w_sp = e_w_addr >= 14'd4096;
-    wire [12:0] ra_loc = ra_sp ? e_ra_addr - 14'd4096 : e_ra_addr, rb_loc = rb_sp ? e_rb_addr - 14'd4096 : e_rb_addr;
-    wire [12:0] w_loc = w_sp ? e_w_addr - 14'd4096 : e_w_addr;
+    // Both regions start on a 4096-word boundary. Out-of-range requests
+    // are inhibited by mem_fault before any bank is enabled.
+    wire [12:0] ra_loc = {1'b0,e_ra_addr[11:0]}, rb_loc = {1'b0,e_rb_addr[11:0]};
+    wire [12:0] w_loc = {1'b0,e_w_addr[11:0]};
     // the write uses port 0 of its bank: only when the A read does not use the same region+bank in this cycle
     wire mem_fault = (e_ra_en && e_ra_addr >= 14'd5120) ||
                      (e_rb_en && e_rb_addr >= 14'd5120) ||
