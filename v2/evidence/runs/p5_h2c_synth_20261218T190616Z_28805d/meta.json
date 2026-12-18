@@ -1,0 +1,7 @@
+{"name": "p5_h2c_synth", "evidence_class": "SYNTH", "commit": "28805da5f9fa0fe3a50ed66fc51cdc966720391a", "dirty": false,
+ "command": "wsl -d Ubuntu-D -- bash v2/asic/h2c/synth/run_synth_h2c.sh h2c_s4",
+ "design": "fault_v_h2c_top with the Wishbone bridge and current rtl/h2t (H2T-4 context registers + H2T-5 timing changes)",
+ "corner": "nom_tt_025C_1v80 pre-PnR, 40 ns",
+ "result": {"stdcell_area_um2": 942194.88, "flops": 11334, "setup_ws_ns": 12.6376, "hold_ws_ns": 0.0972,
+            "instances": 91340, "netlist_sha256": "c4f67eaa304e79d643c503b4b4871e8e4c42a8b4296c46e9b096eed2efd87fae"},
+ "vs_h2c_s3": "+43 flops (registered MEIP, H2T-4 context registers, H2T-5 PMP staging), +0.002 mm2, setup slack -0.50 ns; h2c_s3 predates H2T-4/H2T-5"}
