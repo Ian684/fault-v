@@ -1,0 +1,1008 @@
+SBY 14:02:24 [h2t4_s1] Copy '/work/cert_formal.sv' to '/work/h2t4_s1/src/cert_formal.sv'.
+SBY 14:02:24 [h2t4_s1] Copy '/work/cert_cut.sv' to '/work/h2t4_s1/src/cert_cut.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_s1/src/fv2_ring_chk.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_s1/src/fv2_dot_engine2.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_s1/src/fv2_cert_unit.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/fv2_seq.sv' to '/work/h2t4_s1/src/fv2_seq.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/old.sv' to '/work/h2t4_s1/src/old.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/seq_formal.sv' to '/work/h2t4_s1/src/seq_formal.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/mut_busy.sv' to '/work/h2t4_s1/src/mut_busy.sv'.
+SBY 14:02:25 [h2t4_s1] Copy '/work/mut_mask.sv' to '/work/h2t4_s1/src/mut_mask.sv'.
+SBY 14:02:25 [h2t4_s1] engine_0: abc scorr -C 100; bmc3
+SBY 14:02:25 [h2t4_s1] base: starting process "cd h2t4_s1/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:02:36 [h2t4_s1] base: Top level design units:
+SBY 14:02:36 [h2t4_s1] base: seq_formal
+SBY 14:02:36 [h2t4_s1] base: Build succeeded: 0 errors, 0 warnings
+SBY 14:02:36 [h2t4_s1] base: finished (returncode=0)
+SBY 14:02:36 [h2t4_s1] prep: starting process "cd h2t4_s1/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:02:37 [h2t4_s1] prep: finished (returncode=0)
+SBY 14:02:37 [h2t4_s1] aig: starting process "cd h2t4_s1/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\clk like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\we like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\w_ready like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\status [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [8] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [9] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [10] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [11] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [12] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [13] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [14] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [15] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [16] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [17] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [18] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [19] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [20] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [21] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [22] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\replies [23] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [8] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [9] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [10] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [11] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [12] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [13] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [14] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [15] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [16] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [17] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [18] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [19] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [20] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [21] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [22] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [23] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [24] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [25] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [26] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [27] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [28] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [29] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [30] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\rb_data [31] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [8] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [9] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [10] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [11] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [12] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [13] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [14] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [15] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [16] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [17] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [18] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [19] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [20] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [21] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [22] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [23] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [24] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [25] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [26] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [27] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [28] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [29] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [30] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\ra_data [31] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\mem_fault like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\irq_ack [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\irq_ack [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [8] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [9] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [10] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [11] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [12] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [13] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [14] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [15] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [16] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [17] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [18] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [19] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [20] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [21] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [22] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [23] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [24] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [25] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [26] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [27] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [28] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [29] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [30] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\data [31] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_op [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_op [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_id [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_id [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_id [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_id [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [8] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [9] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [10] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [11] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [12] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [13] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [14] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [15] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\cancel like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [0] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [1] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [2] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [3] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [4] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [5] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [6] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating undriven bit seq_formal.\addr [7] like $anyseq.
+SBY 14:02:58 [h2t4_s1] aig: Warning: Treating a total of 165 undriven bits in seq_formal like $anyseq.
+SBY 14:02:59 [h2t4_s1] aig: finished (returncode=0)
+SBY 14:02:59 [h2t4_s1] engine_0: starting process "cd h2t4_s1; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; scorr -C 100; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:05:17 [h2t4_s1] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; scorr -C 100; bmc3 -F 20 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:05:17 [h2t4_s1] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 14:05:17 [h2t4_s1] engine_0: Running "bmc3". PI/PO/Reg = 216/73/5573. And =  72235. Lev =    62. ObjNums = 37331.
+SBY 14:05:17 [h2t4_s1] engine_0: Params: FramesMax = 20. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:05:17 [h2t4_s1] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 14:05:17 [h2t4_s1] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.05 sec
+SBY 14:05:17 [h2t4_s1] engine_0: 2 + : Var =      39. Cla =      101. Conf =      2. Learn =      1.    0 MB   4 MB     0.06 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 3 + : Var =    2683. Cla =    10053. Conf =    681. Learn =    404.    1 MB   4 MB     0.06 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 4 + : Var =    7317. Cla =    27199. Conf =   1344. Learn =    787.    1 MB   5 MB     0.07 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 5 + : Var =   15030. Cla =    57559. Conf =   2018. Learn =   1180.    1 MB   6 MB     0.09 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 6 + : Var =   24611. Cla =    96328. Conf =   2661. Learn =   1543.    1 MB   7 MB     0.10 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 7 + : Var =   34441. Cla =   136487. Conf =   3342. Learn =   1943.    1 MB   9 MB     0.13 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 8 + : Var =   46498. Cla =   185376. Conf =   4009. Learn =   2329.    1 MB  11 MB     0.15 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 9 + : Var =   61261. Cla =   245834. Conf =   4710. Learn =   2742.    1 MB  15 MB     0.18 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 10 + : Var =   76192. Cla =   304698. Conf =   5375. Learn =   3120.    2 MB  18 MB     0.20 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 11 + : Var =   91078. Cla =   367508. Conf =   6056. Learn =   3514.    2 MB  21 MB     0.24 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 12 + : Var =  119858. Cla =   484474. Conf =   6898. Learn =   4067.    2 MB  31 MB     0.38 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 13 + : Var =  140154. Cla =   559964. Conf =   7624. Learn =   4502.    2 MB  34 MB     0.43 sec
+SBY 14:05:18 [h2t4_s1] engine_0: 14 + : Var =  162423. Cla =   654257. Conf =  12208. Learn =   8962.    2 MB  37 MB     0.70 sec
+SBY 14:05:19 [h2t4_s1] engine_0: 15 + : Var =  185655. Cla =   752259. Conf =  18718. Learn =  11490.    2 MB  41 MB     1.43 sec
+SBY 14:05:19 [h2t4_s1] engine_0: 16 + : Var =  209525. Cla =   852555. Conf =  24309. Learn =  14388.    2 MB  56 MB     2.09 sec
+SBY 14:05:20 [h2t4_s1] engine_0: 17 + : Var =  233889. Cla =   956018. Conf =  31576. Learn =  17766.    3 MB  61 MB     2.78 sec
+SBY 14:05:21 [h2t4_s1] engine_0: 18 + : Var =  258714. Cla =  1060908. Conf =  41070. Learn =  20660.    3 MB  65 MB     3.83 sec
+SBY 14:05:25 [h2t4_s1] engine_0: 19 + : Var =  283726. Cla =  1167961. Conf =  54474. Learn =  24217.    3 MB  71 MB     7.90 sec
+SBY 14:05:25 [h2t4_s1] engine_0: Runtime:  CNF = 0.3 sec (3.9 %)  UNSAT = 7.5 sec (95.3 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:05:25 [h2t4_s1] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 8  Vars = 283726  Used = 283725 (100.00 %)
+SBY 14:05:25 [h2t4_s1] engine_0: Buffs = 6514. Dups = 0.   Hash hits = 30597.  Hash misses = 281033.  UniProps = 0.
+SBY 14:05:25 [h2t4_s1] engine_0: No output asserted in 20 frames. Resource limit reached (conf limit 0). Time =     7.93 sec
+SBY 14:05:25 [h2t4_s1] engine_0: Counter-example is not available.
+SBY 14:05:25 [h2t4_s1] engine_0: finished (returncode=0)
+SBY 14:05:25 [h2t4_s1] engine_0: Status returned by engine: PASS
+SBY 14:05:25 [h2t4_s1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:03:04 (184)
+SBY 14:05:25 [h2t4_s1] summary: Elapsed process time [H:MM:SS (secs)]: 0:02:59 (179)
+SBY 14:05:25 [h2t4_s1] summary: engine_0 (abc bmc3) returned PASS
+SBY 14:05:25 [h2t4_s1] summary: engine_0 did not produce any traces
+SBY 14:05:26 [h2t4_s1] DONE (PASS, rc=0)
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/cert_formal.sv' to '/work/h2t4_mut_busy/src/cert_formal.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/cert_cut.sv' to '/work/h2t4_mut_busy/src/cert_cut.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_mut_busy/src/fv2_ring_chk.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_mut_busy/src/fv2_dot_engine2.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_mut_busy/src/fv2_cert_unit.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/fv2_seq.sv' to '/work/h2t4_mut_busy/src/fv2_seq.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/old.sv' to '/work/h2t4_mut_busy/src/old.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/seq_formal.sv' to '/work/h2t4_mut_busy/src/seq_formal.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/mut_busy.sv' to '/work/h2t4_mut_busy/src/mut_busy.sv'.
+SBY 14:05:26 [h2t4_mut_busy] Copy '/work/mut_mask.sv' to '/work/h2t4_mut_busy/src/mut_mask.sv'.
+SBY 14:05:27 [h2t4_mut_busy] engine_0: abc bmc3
+SBY 14:05:27 [h2t4_mut_busy] base: starting process "cd h2t4_mut_busy/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:05:38 [h2t4_mut_busy] base: Top level design units:
+SBY 14:05:38 [h2t4_mut_busy] base: seq_formal
+SBY 14:05:38 [h2t4_mut_busy] base: Build succeeded: 0 errors, 0 warnings
+SBY 14:05:38 [h2t4_mut_busy] base: finished (returncode=0)
+SBY 14:05:38 [h2t4_mut_busy] prep: starting process "cd h2t4_mut_busy/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:05:39 [h2t4_mut_busy] prep: finished (returncode=0)
+SBY 14:05:39 [h2t4_mut_busy] aig: starting process "cd h2t4_mut_busy/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\clk like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\we like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\w_ready like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\status [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [8] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [9] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [10] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [11] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [12] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [13] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [14] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [15] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [16] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [17] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [18] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [19] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [20] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [21] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [22] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\replies [23] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [8] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [9] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [10] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [11] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [12] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [13] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [14] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [15] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [16] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [17] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [18] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [19] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [20] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [21] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [22] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [23] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [24] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [25] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [26] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [27] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [28] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [29] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [30] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\rb_data [31] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [8] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [9] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [10] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [11] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [12] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [13] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [14] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [15] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [16] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [17] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [18] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [19] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [20] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [21] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [22] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [23] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [24] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [25] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [26] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [27] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [28] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [29] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [30] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\ra_data [31] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\mem_fault like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\irq_ack [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\irq_ack [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [8] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [9] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [10] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [11] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [12] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [13] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [14] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [15] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [16] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [17] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [18] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [19] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [20] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [21] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [22] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [23] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [24] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [25] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [26] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [27] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [28] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [29] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [30] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\data [31] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_op [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_op [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_id [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_id [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_id [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_id [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [8] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [9] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [10] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [11] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [12] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [13] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [14] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [15] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\cancel like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [0] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [1] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [2] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [3] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [4] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [5] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [6] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating undriven bit seq_formal.\addr [7] like $anyseq.
+SBY 14:05:58 [h2t4_mut_busy] aig: Warning: Treating a total of 165 undriven bits in seq_formal like $anyseq.
+SBY 14:05:59 [h2t4_mut_busy] aig: finished (returncode=0)
+SBY 14:05:59 [h2t4_mut_busy] engine_0: starting process "cd h2t4_mut_busy; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 6 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:06:00 [h2t4_mut_busy] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 6 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Running "bmc3". PI/PO/Reg = 216/73/8726. And = 129557. Lev =    62. ObjNums = 60789.
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Params: FramesMax = 6. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:06:00 [h2t4_mut_busy] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.12 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.12 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: 2 + : Var =      55. Cla =      149. Conf =      9. Learn =      5.    1 MB   4 MB     0.12 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: 3 + : Var =    3840. Cla =    13687. Conf =    960. Learn =    544.    1 MB   4 MB     0.14 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: 4 + : Var =    4417. Cla =    15705. Conf =   1255. Learn =    839.    1 MB   4 MB     0.14 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Runtime:  CNF = 0.0 sec (6.9 %)  UNSAT = 0.0 sec (3.2 %)  SAT = 0.0 sec (1.7 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:06:00 [h2t4_mut_busy] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 4417  Used = 4417 (100.00 %)
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Buffs = 2210. Dups = 0.   Hash hits = 3518.  Hash misses = 4265.  UniProps = 0.
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Output 0 of miter "model/design_aiger" was asserted in frame 4. Time =     0.16 sec
+SBY 14:06:00 [h2t4_mut_busy] engine_0: finished (returncode=0)
+SBY 14:06:00 [h2t4_mut_busy] engine_0: Status returned by engine: FAIL
+SBY 14:06:00 [h2t4_mut_busy] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:34 (34)
+SBY 14:06:00 [h2t4_mut_busy] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:32 (32)
+SBY 14:06:00 [h2t4_mut_busy] summary: engine_0 (abc bmc3) returned FAIL
+SBY 14:06:00 [h2t4_mut_busy] summary: engine_0 did not produce any traces
+SBY 14:06:00 [h2t4_mut_busy] DONE (FAIL, rc=0)
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/cert_formal.sv' to '/work/h2t4_mut_mask/src/cert_formal.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/cert_cut.sv' to '/work/h2t4_mut_mask/src/cert_cut.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_mut_mask/src/fv2_ring_chk.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_mut_mask/src/fv2_dot_engine2.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_mut_mask/src/fv2_cert_unit.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/fv2_seq.sv' to '/work/h2t4_mut_mask/src/fv2_seq.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/old.sv' to '/work/h2t4_mut_mask/src/old.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/seq_formal.sv' to '/work/h2t4_mut_mask/src/seq_formal.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/mut_busy.sv' to '/work/h2t4_mut_mask/src/mut_busy.sv'.
+SBY 14:06:00 [h2t4_mut_mask] Copy '/work/mut_mask.sv' to '/work/h2t4_mut_mask/src/mut_mask.sv'.
+SBY 14:06:01 [h2t4_mut_mask] engine_0: abc bmc3
+SBY 14:06:01 [h2t4_mut_mask] base: starting process "cd h2t4_mut_mask/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:06:04 [h2t4_mut_mask] base: Top level design units:
+SBY 14:06:04 [h2t4_mut_mask] base: seq_formal
+SBY 14:06:04 [h2t4_mut_mask] base: Build succeeded: 0 errors, 0 warnings
+SBY 14:06:04 [h2t4_mut_mask] base: finished (returncode=0)
+SBY 14:06:04 [h2t4_mut_mask] prep: starting process "cd h2t4_mut_mask/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:06:04 [h2t4_mut_mask] prep: finished (returncode=0)
+SBY 14:06:04 [h2t4_mut_mask] aig: starting process "cd h2t4_mut_mask/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\clk like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\we like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\w_ready like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [8] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [9] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [10] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [11] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [12] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [13] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [14] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\replies [15] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [8] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [9] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [10] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [11] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [12] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [13] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [14] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [15] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [16] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [17] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [18] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [19] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [20] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [21] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [22] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [23] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [24] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [25] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [26] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [27] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [28] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [29] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [30] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\rb_data [31] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [8] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [9] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [10] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [11] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [12] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [13] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [14] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [15] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [16] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [17] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [18] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [19] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [20] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [21] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [22] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [23] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [24] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [25] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [26] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [27] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [28] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [29] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [30] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\ra_data [31] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\mem_fault like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\irq_ack [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [8] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [9] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [10] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [11] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [12] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [13] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [14] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [15] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [16] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [17] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [18] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [19] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [20] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [21] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [22] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [23] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [24] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [25] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [26] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [27] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [28] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [29] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [30] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\data [31] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_op [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_op [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_id [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_id [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_id [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_id [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [8] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [9] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [10] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [11] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [12] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [13] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [14] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [15] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\cancel like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [0] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [1] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [2] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [3] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [4] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [5] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [6] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating undriven bit seq_formal.\addr [7] like $anyseq.
+SBY 14:06:13 [h2t4_mut_mask] aig: Warning: Treating a total of 144 undriven bits in seq_formal like $anyseq.
+SBY 14:06:14 [h2t4_mut_mask] aig: finished (returncode=0)
+SBY 14:06:14 [h2t4_mut_mask] engine_0: starting process "cd h2t4_mut_mask; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:06:14 [h2t4_mut_mask] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 10 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Running "bmc3". PI/PO/Reg = 216/39/4968. And =  61195. Lev =    62. ObjNums = 30894.
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Params: FramesMax = 10. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.07 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 1 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.07 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 2 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 3 + : Var =    2525. Cla =     7781. Conf =      0. Learn =      0.    0 MB   4 MB     0.08 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 4 + : Var =    7573. Cla =    28353. Conf =   2048. Learn =   2017.    1 MB   5 MB     0.12 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 5 + : Var =   14894. Cla =    58873. Conf =   4520. Learn =   4458.    1 MB   6 MB     0.18 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: 6 + : Var =   18465. Cla =    73762. Conf =   4595. Learn =   4533.    1 MB   6 MB     0.19 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Runtime:  CNF = 0.0 sec (8.9 %)  UNSAT = 0.1 sec (47.6 %)  SAT = 0.0 sec (4.8 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:06:14 [h2t4_mut_mask] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 18465  Used = 18465 (100.00 %)
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Buffs = 1989. Dups = 0.   Hash hits = 208.  Hash misses = 18192.  UniProps = 0.
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Output 0 of miter "model/design_aiger" was asserted in frame 6. Time =     0.20 sec
+SBY 14:06:14 [h2t4_mut_mask] engine_0: finished (returncode=0)
+SBY 14:06:14 [h2t4_mut_mask] engine_0: Status returned by engine: FAIL
+SBY 14:06:14 [h2t4_mut_mask] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:14 (14)
+SBY 14:06:14 [h2t4_mut_mask] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:12 (12)
+SBY 14:06:14 [h2t4_mut_mask] summary: engine_0 (abc bmc3) returned FAIL
+SBY 14:06:14 [h2t4_mut_mask] summary: engine_0 did not produce any traces
+SBY 14:06:14 [h2t4_mut_mask] DONE (FAIL, rc=0)
+SBY 14:06:14 [h2t4_s2] Copy '/work/cert_formal.sv' to '/work/h2t4_s2/src/cert_formal.sv'.
+SBY 14:06:14 [h2t4_s2] Copy '/work/cert_cut.sv' to '/work/h2t4_s2/src/cert_cut.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_s2/src/fv2_ring_chk.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_s2/src/fv2_dot_engine2.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_s2/src/fv2_cert_unit.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/fv2_seq.sv' to '/work/h2t4_s2/src/fv2_seq.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/old.sv' to '/work/h2t4_s2/src/old.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/seq_formal.sv' to '/work/h2t4_s2/src/seq_formal.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/mut_busy.sv' to '/work/h2t4_s2/src/mut_busy.sv'.
+SBY 14:06:15 [h2t4_s2] Copy '/work/mut_mask.sv' to '/work/h2t4_s2/src/mut_mask.sv'.
+SBY 14:06:15 [h2t4_s2] engine_0: abc bmc3
+SBY 14:06:15 [h2t4_s2] base: starting process "cd h2t4_s2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:06:18 [h2t4_s2] base: Top level design units:
+SBY 14:06:18 [h2t4_s2] base: seq_formal
+SBY 14:06:18 [h2t4_s2] base: Build succeeded: 0 errors, 0 warnings
+SBY 14:06:18 [h2t4_s2] base: finished (returncode=0)
+SBY 14:06:18 [h2t4_s2] prep: starting process "cd h2t4_s2/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:06:19 [h2t4_s2] prep: finished (returncode=0)
+SBY 14:06:19 [h2t4_s2] aig: starting process "cd h2t4_s2/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\clk like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\reset like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\we like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\w_ready like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\status [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [8] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [9] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [10] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [11] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [12] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [13] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [14] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\replies [15] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [8] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [9] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [10] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [11] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [12] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [13] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [14] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [15] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [16] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [17] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [18] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [19] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [20] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [21] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [22] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [23] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [24] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [25] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [26] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [27] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [28] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [29] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [30] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\rb_data [31] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [8] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [9] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [10] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [11] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [12] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [13] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [14] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [15] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [16] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [17] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [18] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [19] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [20] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [21] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [22] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [23] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [24] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [25] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [26] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [27] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [28] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [29] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [30] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\ra_data [31] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\mem_fault like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\irq_ack [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\irq_ack [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [8] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [9] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [10] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [11] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [12] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [13] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [14] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [15] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [16] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [17] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [18] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [19] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [20] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [21] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [22] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [23] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [24] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [25] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [26] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [27] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [28] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [29] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [30] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\data [31] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_op [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_op [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_id [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_id [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_id [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_id [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [8] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [9] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [10] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [11] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [12] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [13] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [14] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [15] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\cancel like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [0] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [1] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [2] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [3] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [4] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [5] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [6] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating undriven bit seq_formal.\addr [7] like $anyseq.
+SBY 14:06:28 [h2t4_s2] aig: Warning: Treating a total of 158 undriven bits in seq_formal like $anyseq.
+SBY 14:06:29 [h2t4_s2] aig: finished (returncode=0)
+SBY 14:06:29 [h2t4_s2] engine_0: starting process "cd h2t4_s2; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 3 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:06:29 [h2t4_s2] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 3 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:06:29 [h2t4_s2] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 14:06:29 [h2t4_s2] engine_0: Running "bmc3". PI/PO/Reg = 4897/64/4701. And =  80763. Lev =    64. ObjNums = 41294.
+SBY 14:06:29 [h2t4_s2] engine_0: Params: FramesMax = 3. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:06:29 [h2t4_s2] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.09 sec
+SBY 14:06:29 [h2t4_s2] engine_0: 1 + : Var =    2795. Cla =     9127. Conf =   1552. Learn =   1520.    0 MB   4 MB     0.10 sec
+SBY 14:06:29 [h2t4_s2] engine_0: 2 + : Var =   12210. Cla =    42869. Conf =   7667. Learn =   7571.    0 MB   6 MB     0.16 sec
+SBY 14:06:29 [h2t4_s2] engine_0: Runtime:  CNF = 0.0 sec (5.3 %)  UNSAT = 0.1 sec (40.2 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:06:29 [h2t4_s2] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 12210  Used = 10646 (87.19 %)
+SBY 14:06:29 [h2t4_s2] engine_0: Buffs = 2913. Dups = 0.   Hash hits = 1.  Hash misses = 9185.  UniProps = 0.
+SBY 14:06:29 [h2t4_s2] engine_0: No output asserted in 3 frames. Resource limit reached (conf limit 0). Time =     0.17 sec
+SBY 14:06:29 [h2t4_s2] engine_0: Counter-example is not available.
+SBY 14:06:29 [h2t4_s2] engine_0: finished (returncode=0)
+SBY 14:06:29 [h2t4_s2] engine_0: Status returned by engine: PASS
+SBY 14:06:29 [h2t4_s2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:15 (15)
+SBY 14:06:29 [h2t4_s2] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 14:06:29 [h2t4_s2] summary: engine_0 (abc bmc3) returned PASS
+SBY 14:06:29 [h2t4_s2] summary: engine_0 did not produce any traces
+SBY 14:06:29 [h2t4_s2] DONE (PASS, rc=0)
+SBY 14:06:29 [h2t4_s3] Copy '/work/cert_formal.sv' to '/work/h2t4_s3/src/cert_formal.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/cert_cut.sv' to '/work/h2t4_s3/src/cert_cut.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_s3/src/fv2_ring_chk.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_s3/src/fv2_dot_engine2.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_s3/src/fv2_cert_unit.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/fv2_seq.sv' to '/work/h2t4_s3/src/fv2_seq.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/old.sv' to '/work/h2t4_s3/src/old.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/seq_formal.sv' to '/work/h2t4_s3/src/seq_formal.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/mut_busy.sv' to '/work/h2t4_s3/src/mut_busy.sv'.
+SBY 14:06:30 [h2t4_s3] Copy '/work/mut_mask.sv' to '/work/h2t4_s3/src/mut_mask.sv'.
+SBY 14:06:30 [h2t4_s3] engine_0: abc bmc3
+SBY 14:06:30 [h2t4_s3] base: starting process "cd h2t4_s3/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:06:33 [h2t4_s3] base: Top level design units:
+SBY 14:06:33 [h2t4_s3] base: seq_formal
+SBY 14:06:33 [h2t4_s3] base: Build succeeded: 0 errors, 0 warnings
+SBY 14:06:33 [h2t4_s3] base: finished (returncode=0)
+SBY 14:06:33 [h2t4_s3] prep: starting process "cd h2t4_s3/model; yosys -ql design_prep.log design_prep.ys"
+SBY 14:06:34 [h2t4_s3] prep: finished (returncode=0)
+SBY 14:06:34 [h2t4_s3] aig: starting process "cd h2t4_s3/model; yosys -ql design_aiger.log design_aiger.ys"
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\clk like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\reset like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\we like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\w_ready like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [8] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [9] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [10] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [11] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [12] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [13] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [14] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\replies [15] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [8] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [9] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [10] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [11] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [12] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [13] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [14] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [15] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [16] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [17] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [18] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [19] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [20] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [21] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [22] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [23] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [24] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [25] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [26] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [27] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [28] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [29] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [30] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\rb_data [31] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [8] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [9] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [10] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [11] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [12] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [13] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [14] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [15] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [16] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [17] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [18] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [19] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [20] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [21] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [22] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [23] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [24] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [25] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [26] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [27] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [28] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [29] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [30] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\ra_data [31] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\mem_fault like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\irq_ack [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [8] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [9] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [10] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [11] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [12] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [13] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [14] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [15] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [16] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [17] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [18] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [19] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [20] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [21] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [22] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [23] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [24] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [25] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [26] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [27] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [28] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [29] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [30] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\data [31] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_op [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_op [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_id [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_id [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_id [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_id [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [8] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [9] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [10] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [11] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [12] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [13] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [14] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cmd_arg [15] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\cancel like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [0] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [1] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [2] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [3] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [4] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [5] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [6] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating undriven bit seq_formal.\addr [7] like $anyseq.
+SBY 14:06:42 [h2t4_s3] aig: Warning: Treating a total of 145 undriven bits in seq_formal like $anyseq.
+SBY 14:06:43 [h2t4_s3] aig: finished (returncode=0)
+SBY 14:06:43 [h2t4_s3] engine_0: starting process "cd h2t4_s3; yosys-abc -c 'read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 3 -v; write_cex -a engine_0/trace.aiw'"
+SBY 14:06:44 [h2t4_s3] engine_0: ======== ABC command line "read_aiger model/design_aiger.aig; fold; strash; bmc3 -F 3 -v; write_cex -a engine_0/trace.aiw"
+SBY 14:06:44 [h2t4_s3] engine_0: Warning: The last output is interpreted as a constraint.
+SBY 14:06:44 [h2t4_s3] engine_0: Running "bmc3". PI/PO/Reg = 5224/39/5045. And =  76198. Lev =    64. ObjNums = 40648.
+SBY 14:06:44 [h2t4_s3] engine_0: Params: FramesMax = 3. Start = 0. ConfLimit = 0. TimeOut = 0. SolveAll = 0.
+SBY 14:06:44 [h2t4_s3] engine_0: 0 + : Var =       1. Cla =        0. Conf =      0. Learn =      0.    0 MB   4 MB     0.10 sec
+SBY 14:06:44 [h2t4_s3] engine_0: 1 + : Var =    1080. Cla =     2390. Conf =     41. Learn =     39.    0 MB   4 MB     0.10 sec
+SBY 14:06:44 [h2t4_s3] engine_0: 2 + : Var =   13507. Cla =    40809. Conf =   2934. Learn =   2895.    0 MB   6 MB     0.13 sec
+SBY 14:06:44 [h2t4_s3] engine_0: Runtime:  CNF = 0.0 sec (5.0 %)  UNSAT = 0.0 sec (21.4 %)  SAT = 0.0 sec (0.0 %)  UNDEC = 0.0 sec (0.0 %)
+SBY 14:06:44 [h2t4_s3] engine_0: LStart(P) = 10000  LDelta(Q) = 2000  LRatio(R) = 80  ReduceDB = 0  Vars = 13507  Used = 13362 (98.93 %)
+SBY 14:06:44 [h2t4_s3] engine_0: Buffs = 3756. Dups = 0.   Hash hits = 80.  Hash misses = 9126.  UniProps = 0.
+SBY 14:06:44 [h2t4_s3] engine_0: No output asserted in 3 frames. Resource limit reached (conf limit 0). Time =     0.15 sec
+SBY 14:06:44 [h2t4_s3] engine_0: Counter-example is not available.
+SBY 14:06:44 [h2t4_s3] engine_0: finished (returncode=0)
+SBY 14:06:44 [h2t4_s3] engine_0: Status returned by engine: PASS
+SBY 14:06:44 [h2t4_s3] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:14 (14)
+SBY 14:06:44 [h2t4_s3] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:12 (12)
+SBY 14:06:44 [h2t4_s3] summary: engine_0 (abc bmc3) returned PASS
+SBY 14:06:44 [h2t4_s3] summary: engine_0 did not produce any traces
+SBY 14:06:44 [h2t4_s3] DONE (PASS, rc=0)
+PASS 0 179
+FAIL 0 32
+FAIL 0 12
+PASS 0 13
+PASS 0 12

@@ -115,3 +115,10 @@ write readiness and no reset or fault, every selected word is written once and a
 are untouched. Mask zero selects all five. The checks also cover mask stability, selected
 hi/slot_hi/rd_lo reset, unselected state retention and clearing maxima only for a selected
 CERT input ring. There is no unconditional liveness claim.
+
+### Formal rerun by Claude (2026-12-18)
+
+`run_h2t4_formal.sh s1 mut_busy mut_mask s2 s3` with the container capped at 3,000 MiB (H2C routing was using 5.4 GB):
+S1 PASS (179 s), S2 PASS, S3 PASS, mut_busy FAIL, mut_mask FAIL: same as Codex's run. Receipt `h2t4_formal_20261218T140221Z_5f1c2b`.
+S2/S3 (task `localstep`) start from an unconstrained state (no `setundef -init`), so depth 3 is a one-step check from
+any state. S4, S5 and S5cert were not rerun yet (they need the 5.6 GB container; rerun after the H2C route finishes).
