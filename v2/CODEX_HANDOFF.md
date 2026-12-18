@@ -241,3 +241,16 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
 - **2026-12-18 evening (Claude).** Codex P8 bring-up package merged (cd19d17, v2/bringup/: plan, 6 UART images, host
   tools). Verified by booting every image on the H2C core top in xsim: 10/10 match the plan (p5_h2c_images_*).
   Worktree wt-p8bringup removed. Next: P5 synthesis/PnR of the H2C wrapper (mine, heavy); eqy still running.
+- **2026-12-18 night (Claude).** In flight, all in parallel:
+  - H2T-4 (Codex 680d2d3 on branch h2t4, worktree wt-h2t4): sequencer context save/restore + EPOCH mask (spec v0.4.0).
+    core4 4/4 PASS, mutant caught (h2t4_core4_*); spec wording fixed by Claude (uncommitted in wt-h2t4); full
+    regression `regress_h2t4.ps1` running in wt-h2t4. Merge after it passes; report ◎ (spec + v2/rtl/h2t).
+  - Codex (one worktree each, launched by scratchpad launch_codex.ps1): wt-h2t3f (H2T-3 PLIC/IO formal,
+    brief codex_task_h2t3_formal.txt), wt-p5wb (H2C Wishbone load + stream path, codex_task_p5_wishbone.txt),
+    wt-p7board (P7 board, codex_task_p7_board.txt). Codex writes; Claude runs and verifies before merging.
+  - H2C core synthesis done (fad1594, SYNTH): 0.828 mm2 std cells (+18.7% vs H2), 8,927 flops, pre-PnR TT +12.90 ns.
+  - H2C PnR `h2c_k5` (v2/asic/h2c/flow/run_ko_h2c.sh, H2 k5 keep-outs, H2 die 2644x3607): floorplan + anchor OK,
+    placement running, then rules + grt (congestion check only). NOTE: this die is 87 um too tall for the Caravel user
+    area (2920x3520); the Caravel version needs a new SRAM arrangement (next floorplan step).
+  - eqy h2d_bad still running (wt-p1eqy). Waiting for memory: Quaigh ATPG (~14 GB), H2T PYNQ-Z2 Vivado build.
+
