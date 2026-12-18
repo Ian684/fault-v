@@ -1,0 +1,23 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p8bu (branch p8-bringup-update) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/bringup/ (BRINGUP_PLAN.md, README.md, host/*.py, images/) - you wrote it before the
+Wishbone bridge existed; v2/asic/h2c/wishbone.md, pinmap.md, cdc.md, README.md; v2/asic/h2c/rtl/fault_v_h2c_top.sv;
+v2/asic/h2c/tests/tb_h2c_wb.sv + run_wb.py (the verified WB load/stream sequences); v2/docs/datasheet/H2C_DATASHEET.md
+and LIMITS.md (the H2C section notes the bring-up plan's obsolete Wishbone/stream assumptions).
+
+Task: bring v2/bringup/ up to date with the verified H2C interface.
+1. BRINGUP_PLAN.md: replace every obsolete Wishbone / stream / boot assumption with the real register map and the
+   sequences that run_wb.py proves (WB hold, LOAD_ADDR/LOAD_DATA, start, STREAM_IN/OUT, LEVEL, STATUS W1C, ID check),
+   and add a Wishbone boot path next to the UART path. Mark each step with the simulation receipt that covers it
+   (v2/evidence/runs/p5_h2c_wb_*, p5_h2c_echo_*, p5_h2c_images_*) or "not simulated".
+2. Add v2/bringup/mgmt/ with management-core firmware sources (C, for the Caravel management SoC; follow the public
+   caravel_board firmware conventions you know, and mark anything you are not sure of TO VERIFY) that: read ID, load an
+   image over Wishbone from an embedded array, start it, stream words in/out, read STATUS / LA. Plus a Python helper
+   that turns a v2/bringup/images/*.hex into the C array. Do NOT add or download any Caravel SDK; the C need not build
+   here - say "not compiled" clearly.
+3. A small checker: python script that replays the same WB register sequence the C does against the register map
+   in wishbone.md (pure Python model; no simulator) so a typo in an address is caught.
+Do not touch v2/rtl/ or v2/asic/. No downloads, no installs.
+
+Commit on branch p8-bringup-update (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, what is verified by
+which receipt, TO VERIFY list.

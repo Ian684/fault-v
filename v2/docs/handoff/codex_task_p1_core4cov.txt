@@ -1,0 +1,16 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p1c4 (branch p1-core4cov) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/verify/coverage/ (run_cov_h2t.sh, prepare.py, check.py, functional.py, COVERAGE_H2T.md
+incl. the last section "Rerun on main with H2T-4 merged"); v2/verify/h2t/core4.py (H2T-4 tests: CERT-enabled bench
+via `fault_v_soc #(.SEQ_CERT(1),`, images carry a data section params(0)+params(1)).
+
+Task: add core4 (and anything else needed to reach the two CERT-only sequencer states) to the coverage flow, as a
+second Verilator build with SEQ_CERT=1, merged into the same coverage report. Keep the existing SEQ_CERT=0 build and
+its numbers; report both builds and the merged total. core4's images must be built by core4's own functions (no
+copied binaries) and its expected values checked the same way core4.py checks them (reuse, do not duplicate logic if
+avoidable). Do not edit v2/rtl/ (pinned) and do not change any existing test expectation.
+Run it (WSL: `bash v2/verify/coverage/run_cov_h2t.sh`, Verilator, memory < 3 GB, < 30 min - an H2C route job is using
+most of the memory), then update COVERAGE_H2T.md with before/after (before = p1_cov_h2t_20261218T130536Z_34dd3c:
+line 78.7 / branch 70.3 / toggle 46.1 %), the sequencer FSM state count, and remaining unhit points of fv2_seq.
+
+Commit on branch p1-core4cov (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: numbers with receipts.
