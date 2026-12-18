@@ -1,0 +1,8 @@
+{"name": "p5_h2c_grt", "evidence_class": "ROUTED (global route only; no detailed route, no signoff)", "commit": "a65598df8a416dc9f74636553caff9823677faf6",
+ "netlist": "h2c_s2 (pre-bridge, 141 ports), mapped_top sha256 aef7f40c...",
+ "commands": ["wsl -d Ubuntu-D -- bash v2/asic/h2c/flow/run_ko_h2c.sh h2c_k5 h2c_s2 <H2 k5 keep-outs> (STOP_AFTER=rules) + run_h2c.sh h2c_k5 grt",
+              "run_h2c.sh h2c_c1 setup h2c_s2 990 570; floorplan anchor place late rules grt"],
+ "h2c_k5": {"die_um": [2644, 3607], "keepouts": "H2 k5 (11)", "grt": "FAIL GRT-0116 congestion, overflow 7813 (met2 5010)", "wirelength_um": 13600383, "usage": 0.364, "late_setup_ws_ns": 11.7114, "late_hold_ws_ns": 0.0997, "instances": 131274},
+ "h2c_c1": {"die_um": [2903, 3506], "fits_caravel_user_area_2920x3520": true, "keepouts": "none", "grt": "PASS overflow 0", "wirelength_um": 11565207, "usage": 0.2739, "late_setup_ws_ns": 12.1191, "late_hold_ws_ns": 0.1000, "instances": 140625},
+ "h2_reference_k5_grt": {"wirelength_um": 9004224, "usage": 0.2416, "overflow": 0},
+ "note": "h2c_k5 kept as a failed run. The final H2C implementation (h2c_c3) uses the bridge netlist h2c_s3 on the c1 floorplan."}
