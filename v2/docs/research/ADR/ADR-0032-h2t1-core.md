@@ -300,3 +300,14 @@ the maxima used for certification are trusted software responsibilities.
 - Regression otherwise as H2T-3: isa and arch rc=1 only from the known H2/H2T differences (random ISA 0 mismatches);
   fw g1_flat first run failed to build in 8 s (Verilator exit 255, run while three other simulations and two PnR/eqy
   jobs were running); rerun result in RESULTS_H2T4.md.
+
+### Open spec question: lifetime of a cancelled DENSE result across EPOCH (2026-12-18)
+
+Found by the P1 closure tests (`core5` test_abort, COVERAGE_H2T.md "FINDING"). After a cancelled DENSE, status 0x03
+reads 0x11 (valid + cancelled); a following EPOCH clears the sticky error (status 0x00) but leaves 0x11 in place. Both
+xsim and Verilator agree, and H2 has the same behaviour (the result register is not part of EPOCH's reset list).
+`abi_v1` §3 and `cert_theorem` §5 do not say whether EPOCH invalidates the previous result.
+Recommendation (Claude): keep the hardware, and add one sentence to `abi_v1` §3: "The result word (status 0x03) keeps
+its last value until the next DENSE/RUN completes or is cancelled; EPOCH does not clear it. Software must not read a
+result from before the last EPOCH as current." This documents existing H2 behaviour, so no RTL, firmware or compiler
+change. Not applied: `abi_v1` and `cert_theorem` are pinned by fault-v-ecosystem, so the owner decides.
