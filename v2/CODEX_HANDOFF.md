@@ -233,3 +233,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - P8 datasheet draft: worktree wt-p8ds, branch p8-datasheet, output v2/docs/datasheet/ (H2_DATASHEET.md, LIMITS.md).
     Log codex_runs/p8datasheet_20261218.log.
   - Claude keeps: eqy wrap-up (wt-p1eqy), Quaigh ATPG rerun, H2T-3 (pinned v2/rtl), P5 place-and-route and precheck runs.
+- **2026-12-18 afternoon (Claude).** Merged: P5 H2C prep a0eff1f + a3224aa (clock 40 ns), P8 datasheet 7404ef6, H2T-3
+  788e25e (PLIC/MEI/nesting/UART RX/GPIO change, spec v0.3.4, regression all expected). Codex hit its usage limit
+  (resets 16:27 local) on the P8 bring-up task: worktree wt-p8bringup (branch p8-bringup) is clean; rerun the same brief
+  (scratchpad brief_p8b.md, copy in docs/handoff if needed) after the reset. eqy h2d_bad still in equiv_simple.
+  Next: H2T contract freeze needs the owner (new target manifest, ecosystem ★); P5 place-and-route on the wrapper.

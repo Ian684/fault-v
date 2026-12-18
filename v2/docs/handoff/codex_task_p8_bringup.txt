@@ -1,0 +1,28 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p8bringup (branch p8-bringup) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md, v2/docs/presilicon/PRESILICON_PLAN.md (P8 section, "Executable bring-up scripts, not only a plan"),
+v2/docs/datasheet/H2_DATASHEET.md and LIMITS.md, v2/asic/h2c/ (README, pinmap.md/csv DRAFT, cdc.md, tests/h2c_boot/),
+v2/rtl/v1_zmmul_p/fault_v_loader.sv and fault_v_asic_top.sv (UART boot protocol), v2/rtl/h2t/README.md (next core).
+
+Task: first-silicon bring-up package for H2C (Caravel), under v2/bringup/ (new folder). Write files only: do not run docker, WSL,
+simulators or anything touching hardware; do not install anything. Short Python self-tests (pure Python, no hardware) are fine.
+
+Deliverables:
+1. BRINGUP_PLAN.md: ordered steps from unpowered board to AI workload: visual/short-open checks, power-up sequencing with current
+   limits (numbers only where the datasheet has them, else "to be measured"), clock and reset, management-core firmware that hands pads
+   to the user project, UART boot of a minimal program, GPIO/LA readback, CPU instruction tests, AI (custom-0 + sequencer) tests,
+   scan test (H2D only if that variant is built; say so), frequency/voltage sweep (shmoo), current measurement, acceptance criteria per
+   step (pass/fail numbers from the datasheet, with evidence class), and a failure-diagnosis tree (symptom -> likely cause -> next probe).
+2. bringup/host/ Python tools (pyserial is the only allowed third-party import; guard the import so --help and self-tests run without it):
+   - fv_boot.py: build the UART boot frame (sync 46 56 01 00, length, payload, CRC32 as in fault_v_loader.sv) from a .bin/.hex image and
+     send it; --dry-run writes the frame to a file. Include a self-test that checks the frame against the CRC vectors in
+     v2/asic/h2c/tests/h2c_boot/h2c_boot.py.
+   - fv_shmoo.py: drives a sweep over (frequency, core voltage) using pluggable instrument callbacks (stubs that raise NotImplemented
+     for the real PSU/clock generator), records pass/fail per point to CSV, and renders a text shmoo table. Self-test with a fake DUT.
+   - fv_la_decode.py: decode a 96-bit LA capture (debug_status, fault_pc, fault_addr) into halt cause / pc / address using the
+     encoding in the datasheet ports table.
+3. bringup/README.md: how to run each tool, what is untested, what needs the owner (board, instruments, any board session needs the
+   owner's approval, a new key and the owner installing the runner — never assume board access).
+
+Rules: never push; commit only v2/bringup/ on this branch with explicit git add paths, message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". No invented measurements: anything not in a committed file is
+"to be measured". English. When done, print a short summary and how you self-tested.
