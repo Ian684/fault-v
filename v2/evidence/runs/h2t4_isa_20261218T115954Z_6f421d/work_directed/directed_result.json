@@ -1,0 +1,96 @@
+{
+ "cases": {
+  "div": {
+   "ok": false,
+   "rtl_halt": 9,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 12,
+   "trace_equal": false,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "divu": {
+   "ok": false,
+   "rtl_halt": 9,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 12,
+   "trace_equal": false,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "rem": {
+   "ok": false,
+   "rtl_halt": 9,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 12,
+   "trace_equal": false,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "remu": {
+   "ok": false,
+   "rtl_halt": 9,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 12,
+   "trace_equal": false,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "mul_x0": {
+   "ok": true,
+   "rtl_halt": 9,
+   "iss_halt": "ebreak",
+   "want": 9,
+   "retired": 16,
+   "trace_equal": true,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "mul_chain": {
+   "ok": true,
+   "rtl_halt": 9,
+   "iss_halt": "ebreak",
+   "want": 9,
+   "retired": 17,
+   "trace_equal": true,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "mul_extremes": {
+   "ok": true,
+   "rtl_halt": 9,
+   "iss_halt": "ebreak",
+   "want": 9,
+   "retired": 35,
+   "trace_equal": true,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "fence_i": {
+   "ok": true,
+   "rtl_halt": 1,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 11,
+   "trace_equal": true,
+   "mem_equal": true,
+   "timeout": false
+  },
+  "csrrw": {
+   "ok": false,
+   "rtl_halt": 9,
+   "iss_halt": "illegal",
+   "want": 1,
+   "retired": 12,
+   "trace_equal": false,
+   "mem_equal": true,
+   "timeout": false
+  }
+ },
+ "rtl": "rtl\\h2t",
+ "verdict": "FAIL"
+}
