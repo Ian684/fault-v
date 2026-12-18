@@ -9,7 +9,7 @@ IMAGE='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d28
 mkdir -p "$D/scripts" "$R/logs"; rm -rf "$D/rtl" "$D/eco"
 while read -r f; do mkdir -p "$D/$(dirname "$f")"; cp "$V2/$f" "$D/$f"; done < "$V2H2/sources.txt"
 mkdir -p "$D/macros"; cp "$R/macros/blackbox.v" "$R/macros/sky130_sram_2kbyte_1rw1r_32x512_8.lef" "$R/macros/sky130_sram_2kbyte_1rw1r_32x512_8.gds" "$R/macros/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib" "$D/macros/"
-cp "$V2H2/config.json" "$V2H2/constraints.sdc" "$D/"; cp "$V2/asic/h2/scripts"/* "$D/scripts/"; sed -i "s#design_h2/#design_h2c/#; s#fault_v_asic_top.nl.v#fault_v_h2c_top.nl.v#; s#!= 108#!= 141#; s#Expected 108#Expected 141#" "$D/scripts/eco_sram_inputs.tcl" "$D/scripts/check_eco.py"
+cp "$V2H2/config.json" "$V2H2/constraints.sdc" "$D/"; cp "$V2/asic/h2/scripts"/* "$D/scripts/"; sed -i "s#design_h2/#design_h2c/#; s#fault_v_asic_top.nl.v#fault_v_h2c_top.nl.v#; s#!= 108#!= ${H2C_PORTS:-245}#; s#Expected 108#Expected ${H2C_PORTS:-245}#" "$D/scripts/eco_sram_inputs.tcl" "$D/scripts/check_eco.py"
 (cd "$D" && sha256sum $(cat "$V2H2/sources.txt") macros/* config.json constraints.sdc scripts/* > "source_identity_$tag.sha256")
 dock() { docker run --rm --user "$(id -u):$(id -g)" -v "$R:/work" -w /work/design_h2c "$IMAGE" "$@"; }
 dock python3 scripts/sta310_cli.py --pdk-root /work/pdk --pdk sky130A --scl sky130_fd_sc_hd --to OpenROAD.STAPrePNR --run-tag "$tag" config.json > "$R/logs/h2c_$tag.log" 2>&1

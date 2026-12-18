@@ -253,4 +253,11 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
     placement running, then rules + grt (congestion check only). NOTE: this die is 87 um too tall for the Caravel user
     area (2920x3520); the Caravel version needs a new SRAM arrangement (next floorplan step).
   - eqy h2d_bad still running (wt-p1eqy). Waiting for memory: Quaigh ATPG (~14 GB), H2T PYNQ-Z2 Vivado build.
+- **2026-12-18 night, merged (Claude verified each):** H2T-3 formal (4740528: PLIC P1-P5, IO Q1-Q4 proved, 2 mutants
+  caught, rerun reproduces); P7 board draft (7f87311: package worksheet with TO VERIFY items, KiCad 8 schematic,
+  BOM, check_netlist.py PASS, generate.py reproduces the files; KiCad not installed here, so ERC/DRC not run);
+  P5 Wishbone bridge (5cd1803: WB load/start + stream FIFOs; run_wb 10/10, run_echo PASS, run_images 10/10).
+  The bridge raises fault_v_h2c_top to 245 port bits: the running PnR (h2c_k5, h2c_c1) uses the pre-bridge
+  netlist h2c_s2 (congestion check only); resynthesize as h2c_s3 (run_synth_h2c.sh, H2C_PORTS default 245) for the
+  real H2C implementation. Owner question from Codex: boot-mode pin vs UART-default software select.
 
