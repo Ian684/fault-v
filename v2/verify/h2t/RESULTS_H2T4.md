@@ -121,4 +121,5 @@ CERT input ring. There is no unconditional liveness claim.
 `run_h2t4_formal.sh s1 mut_busy mut_mask s2 s3` with the container capped at 3,000 MiB (H2C routing was using 5.4 GB):
 S1 PASS (179 s), S2 PASS, S3 PASS, mut_busy FAIL, mut_mask FAIL: same as Codex's run. Receipt `h2t4_formal_20261218T140221Z_5f1c2b`.
 S2/S3 (task `localstep`) start from an unconstrained state (no `setundef -init`), so depth 3 is a one-step check from
-any state. S4, S5 and S5cert were not rerun yet (they need the 5.6 GB container; rerun after the H2C route finishes).
+any state. Second rerun, also capped at 3,000 MiB: S4 PASS (15 s), cert_latency PASS, S5cert PASS, S5 PASS (receipt `h2t4_formal_20261218T153018Z_c562fc`), so every
+H2T-4 formal job is now reproduced by an independent run.
