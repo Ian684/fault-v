@@ -278,3 +278,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (e5ba75b + 4badc6c: line 73.9 / branch 65.1 / toggle 36.5 %, rerun identical). H2C scan + flush PASS (ddda447).
   In flight: Codex P1 closure tests (wt-p1close, created from 287f605 = before the H2T-4 merge; rebase or note when
   merging), H2C full flow h2c_c3b, eqy (wt-p1eqy). Open: H2T-4 formal for the context registers; H2C scan-off eqy.
+- **2026-12-18 evening, merged (Claude verified):** H2T-4 formal (09397ef + b221b8f: S1-S5 PASS, 2 mutants caught; Claude
+  reran S1-S3 + mutants; S4/S5 rerun pending memory). P1 closure (f39171f, core5 11 tests) and core4 in coverage
+  (2f59bce + 9b365a2): line 79.2 / branch 74.5 / toggle 51.2 %, seq FSM 13/13, reproduced. Bring-up update (7f1c2f8:
+  WB boot, mgmt C not compiled, check_wb.py PASS). Spec open item: lifetime of the cancel result 0x11 after EPOCH.
+  Still running: H2C h2c_c3b detailed route, eqy (wt-p1eqy). After route frees memory: H2T-4 formal S4/S5 rerun,
+  Quaigh ATPG, H2T PYNQ-Z2 Vivado build, H2C signoff.
