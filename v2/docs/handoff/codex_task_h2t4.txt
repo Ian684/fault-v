@@ -1,0 +1,54 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-h2t4 (branch h2t4) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/docs/research/ADR/ADR-0032-h2t1-core.md (whole file, especially the last section
+"INT04 multi-model request - evaluation", which is the decision you implement); v2/spec/h2t_arch.md v0.3.4 (§2 item 8,
+§6.2 "Sequencer additions", §8, §11); v2/rtl/h2t/README.md; v2/rtl/h2t/fv2_seq.sv; v2/rtl/h2t/fv2_mmio.sv;
+v2/rtl/h2t/fv2_soc.sv; v2/verify/h2t/core3.py, tb_core3.sv, run.py, suites.py, regress_h2t3.ps1, RESULTS_H2T3.md;
+v2/rtl/soc/fv2_mmio.sv and v2/rtl/state/fv2_seq.sv (the H2 versions: never edit them).
+
+Task: H2T-4 = sequencer context save/restore, so FaultOS can interleave two models (ecosystem INT04). Edit only
+v2/rtl/h2t/ (H2T copies), v2/verify/h2t/ (new tests), v2/spec/h2t_arch.md, ADR-0032 (append an "H2T-4" section
+with what you did, deviations and open questions), v2/rtl/h2t/README.md. Do NOT touch v2/rtl/{v1_zmmul_p,soc,state,
+feed,bounds}/ (H2, signed off), v2/asic/, the ecosystem repo, or anything pinned in v2/CLAUDE.md outside v2/rtl/h2t.
+
+Hardware to add (all additive; every existing offset, field and behaviour unchanged; with none of the new registers
+written, H2T-4 must be cycle-identical to H2T-3):
+1. Writable ring state while the sequencer is idle (st == S_IDLE only; in S_ERR or busy the write is dropped like a
+   busy config write on H2T, see h2t_arch §2 / §8 - follow the existing H2T rule for config writes while busy and
+   say which in the spec): per ring r < NR, hi[r], rd_lo[r], slot_hi[r]. Reads already exist (status 0x10-0x27).
+   Use new sequencer config-space words that H2 does not decode (check fv2_seq cfg_addr decoding: rings use
+   cfg_addr < 0x40, layers 0x40-0x7F; find the free range, and check the certificate-table and other users first).
+   Writing ring state must also set `inited` (so a restored context can run without an EPOCH) - decide and document
+   whether a restore write is allowed before the first EPOCH; the safe choice is: allowed, and it sets inited.
+2. CERT per-slot maxima xmax_mem (XS entries of 8 bits): a read window (new status words) and a write path (new
+   config words), idle only, packing 4 slots per 32-bit word.
+3. EPOCH ring mask: a config word whose low NR bits select the rings EPOCH zero-fills and resets (hi=-1, rd_lo=0,
+   slot_hi=cap-1); mask 0 (reset value) = all rings = today's behaviour. Unselected rings keep frames and state.
+   xmax_mem: cleared by EPOCH only when the CERT input ring (x_ring) is selected. epoch_id, error clear and
+   done_pending behave as today. Decide whether the mask persists or is one-shot; persistent is simpler, document it.
+4. Read-back of the mask and of the new config words is optional; if you add it, use new status words.
+Keep the existing timing structure: no new long combinational path through the ring checks; register the new
+writes like the existing cfg writes. Area: small.
+
+Spec: bump h2t_arch.md to v0.4.0: new sequencer registers table (offsets, fields, idle-only rule, inited rule, what
+H2 does with these offsets - verify against v2/rtl/state/fv2_seq.sv and v2/rtl/soc/fv2_mmio.sv, do not guess),
+the software contract ("Invariant I after restore holds only if software restores exactly the values saved under
+the same ring configuration and the same frame contents; hardware does not check it"), and a changelog entry.
+
+Tests (new v2/verify/h2t/core4.py + tb if needed, reusing core3.py's assembler style and tb_core3.sv; stage h2t4;
+receipts via run.py receipt() with H2T_STAGE=h2t4):
+a. regs: write/read back every new register; writes while busy dropped; behaviour before first EPOCH as specified.
+b. mask: EPOCH with mask selecting one ring leaves another ring's frames (DMEM words) and hi/rd_lo/slot_hi intact.
+c. interleave (the INT04 core test): two small models A and B (use existing registered layer/ring configs from the
+   H2T or G5/G10 tests if one fits; otherwise two small CONV chains with distinct rings) processed as
+   A-frames, save A, switch config to B, restore/run B, save B, restore A, continue A ... ; each stream's outputs
+   must equal the same stream run alone (solo run in the same test), word for word.
+d. mutant: a test-only parameter or define that restores one field wrong (e.g. rd_lo off by one) must make (c) fail;
+   record it in MUTANT.txt like H2T-3.
+e. regress_h2t4.ps1: regress_h2t3.ps1 plus core4, stage h2t4.
+You may try to run xsim through the existing Python runners (Vivado at D:\Xilinx\Vivado\2022.2, venv at
+..\venv\Scripts\python.exe); if the sandbox blocks it, say so and stop at "written, not run" - Claude runs them.
+Do not run Docker, WSL, synthesis or formal. Do not install anything.
+
+Commit on branch h2t4 (specific paths only, never `git add -A`; never stage files you did not create or edit), message
+ending with "Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: list of files,
+register map you chose, what ran and its result, what did not run, open questions.

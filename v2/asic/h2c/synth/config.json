@@ -1,0 +1,98 @@
+{
+  "LINTER_INCLUDE_PDK_MODELS": false,
+  "DESIGN_NAME": "fault_v_h2c_top",
+  "VERILOG_FILES": [
+    "dir::rtl/v1_zmmul_p/fault_v_pkg.sv",
+    "dir::rtl/v1_zmmul_p/a_stream_pkg.sv",
+    "dir::rtl/h2t/h2t_csr.sv",
+    "dir::rtl/h2t/h2t_clint.sv",
+    "dir::rtl/h2t/h2t_plic.sv",
+    "dir::rtl/h2t/h2t_div.sv",
+    "dir::rtl/h2t/h2t_pmp.sv",
+    "dir::rtl/v1_zmmul_p/alu.sv",
+    "dir::rtl/v1_zmmul_p/branch_compare.sv",
+    "dir::rtl/h2t/control_fsm.sv",
+    "dir::rtl/v1_zmmul_p/custom_exec.sv",
+    "dir::rtl/v1_zmmul_p/decoder.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_accelerator.sv",
+    "dir::rtl/h2t/fault_v_cpu.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_dma.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_dot_pipeline.sv",
+    "dir::rtl/h2t/fault_v_io.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_job_regs.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_loader.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_mem_arbiter.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_memory.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_uart_rx.sv",
+    "dir::rtl/v1_zmmul_p/imm_gen.sv",
+    "dir::rtl/v1_zmmul_p/load_extract.sv",
+    "dir::rtl/v1_zmmul_p/pc_reg.sv",
+    "dir::rtl/v1_zmmul_p/regfile.sv",
+    "dir::rtl/v1_zmmul_p/store_align.sv",
+    "dir::rtl/v1_zmmul_p/uart_tx.sv",
+    "dir::rtl/feed/fv2_dot_engine2.sv",
+    "dir::rtl/state/fv2_ring_chk.sv",
+    "dir::rtl/bounds/fv2_cert_unit.sv",
+    "dir::rtl/h2t/fv2_seq.sv",
+    "dir::rtl/soc/fv2_mem.sv",
+    "dir::rtl/h2t/fv2_mmio.sv",
+    "dir::rtl/h2t/fv2_soc.sv",
+    "dir::asic/h2c/rtl/fault_v_h2c_top.sv",
+    "dir::macros/blackbox.v"
+  ],
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "USE_SLANG": true,
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 40,
+  "DEFAULT_CORNER": "nom_tt_025C_1v80",
+  "STA_CORNERS": [
+    "nom_tt_025C_1v80"
+  ],
+  "PNR_SDC_FILE": "dir::constraints.sdc",
+  "SIGNOFF_SDC_FILE": "dir::constraints.sdc",
+  "SYNTH_HIERARCHY_MODE": "flatten",
+  "SYNTH_STRATEGY": "AREA 0",
+  "FP_CORE_UTIL": 40,
+  "MAX_FANOUT_CONSTRAINT": 10,
+  "MAX_TRANSITION_CONSTRAINT": 0.03,
+  "MACROS": {
+    "sky130_sram_2kbyte_1rw1r_32x512_8": {
+      "instances": {
+        "u_soc.u_imem.banks[0].u_sram": {},
+        "u_soc.u_imem.banks[1].u_sram": {},
+        "u_soc.u_imem.banks[2].u_sram": {},
+        "u_soc.u_imem.banks[3].u_sram": {},
+        "u_soc.u_imem.banks[4].u_sram": {},
+        "u_soc.u_imem.banks[5].u_sram": {},
+        "u_soc.u_imem.banks[6].u_sram": {},
+        "u_soc.u_imem.banks[7].u_sram": {},
+        "u_soc.u_dmem.banks[0].u_sram": {},
+        "u_soc.u_dmem.banks[1].u_sram": {},
+        "u_soc.u_dmem.banks[2].u_sram": {},
+        "u_soc.u_dmem.banks[3].u_sram": {},
+        "u_soc.u_dmem.banks[4].u_sram": {},
+        "u_soc.u_dmem.banks[5].u_sram": {},
+        "u_soc.u_dmem.banks[6].u_sram": {},
+        "u_soc.u_dmem.banks[7].u_sram": {},
+        "u_soc.u_scratch.banks[0].u_sram": {},
+        "u_soc.u_scratch.banks[1].u_sram": {}
+      },
+      "gds": [
+        "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8.gds"
+      ],
+      "lef": [
+        "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8.lef"
+      ],
+      "lib": {
+        "*_tt_025C_1v80": [
+          "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+        ]
+      }
+    }
+  },
+  "SYNTH_ABC_BUFFERING": true,
+  "SYNTH_DIRECT_WIRE_BUFFERING": true,
+  "SYNTH_BUFFER_CELL": "sky130_fd_sc_hd__buf_8/A/X",
+  "STA_EXTRA_CORNER_TCL_FILE": "dir::scripts/eco_sram_inputs.tcl"
+}
