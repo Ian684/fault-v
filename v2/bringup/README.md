@@ -76,3 +76,8 @@ Untested here are serial I/O, firmware execution, management handoff, LA capture
 physical reset, instruments, scan and board operation. Full ISA, trap and model
 replay firmware must be prepared for the approved target. The smoke images
 exercise individual paths. No silicon limits or sign-off follow from host tests.
+
+RTL check (2026-12-18, Claude): every image in `images/` was booted through `fv_boot.py`'s framing on the H2C core
+top (`v2/asic/h2c/tests/run_images.py`, xsim) and matched the expectations in BRINGUP_PLAN steps 5–8: 10/10 cases
+(K, bad CRC, echo 5A→5B/C3→C4, GPIO 0/5/A/F, DIV, DOT4, EPOCH). Receipt `evidence/runs/p5_h2c_images_20261218T084341Z_540c60`.
+Evidence class SIM; silicon behaviour is still unmeasured.

@@ -238,3 +238,6 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (resets 16:27 local) on the P8 bring-up task: worktree wt-p8bringup (branch p8-bringup) is clean; rerun the same brief
   (scratchpad brief_p8b.md, copy in docs/handoff if needed) after the reset. eqy h2d_bad still in equiv_simple.
   Next: H2T contract freeze needs the owner (new target manifest, ecosystem ★); P5 place-and-route on the wrapper.
+- **2026-12-18 evening (Claude).** Codex P8 bring-up package merged (cd19d17, v2/bringup/: plan, 6 UART images, host
+  tools). Verified by booting every image on the H2C core top in xsim: 10/10 match the plan (p5_h2c_images_*).
+  Worktree wt-p8bringup removed. Next: P5 synthesis/PnR of the H2C wrapper (mine, heavy); eqy still running.
