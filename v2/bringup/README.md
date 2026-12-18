@@ -2,7 +2,8 @@
 
 Start with the [bench sequence and stop conditions](BRINGUP_PLAN.md). The Caravel
 [map](../asic/h2c/pinmap.md) is DRAFT. This directory supplies host utilities and
-small IMEM images. No board access is assumed.
+small IMEM images and [management firmware](mgmt/main.c) (draft, **not compiled**).
+No board access is assumed.
 
 ## Offline use
 
@@ -30,6 +31,48 @@ LA takes hex including leading zeros, high word first, optional 0x and underscor
 The first example decodes EBREAK at PC 0x14. The second illustrates a machine
 external interrupt. The upper word is optional. Zero alone cannot establish
 whether a trap occurred.
+
+## Wishbone from management flash
+
+From `v2/bringup` run the offline checker and generate one header for the
+Caravel management build. Use a new output path for each conversion.
+
+```text
+python -B mgmt/check_wb.py
+python -B mgmt/hex2c.py mgmt/stream.hex mgmt/image.h
+python -B mgmt/hex2c.py images/k.hex k_image.h
+```
+
+Build [main.c](mgmt/main.c) with your selected header named `image.h`.
+The generator uses the UART utility's payload parser, emitting little-endian
+words without framing. Only [stream.hex](mgmt/stream.hex) matches the
+[WB regression](../asic/h2c/tests/run_wb.py) increment program. It enables
+DMEM initialization and the 64-word test. Keep it out of UART trials because
+it needs a preloaded increment. The six images in `images/` skip that test.
+In particular, echo.hex expects UART bytes. WB boot of echo.hex is untested.
+
+Capture TX and GPIO from before release. Inspect management RAM symbols
+`observed_id`, `last_status`, `received`, `la` (low word first) and `result`.
+Result 0 means pending, 1 means the management sequence completed, 2–8
+identify boot failures and 10–15 stream failures. For non-stream images
+completion only indicates release. Check the image signature separately.
+The immediate LA sample can precede halt or tear. Repeat reads after halt
+or park until stable, then pass words 3,2,1,0 to fv_la_decode.py.
+
+The Python model reads C address constants and the [WB table](../asic/h2c/wishbone.md)
+and replays the successful sequence with immediate stream service. It does
+not execute C, model timing or test the wrapper. See the [plan](BRINGUP_PLAN.md)
+for the separate RTL receipts and negative controls.
+
+**TO VERIFY** against the selected Caravel board and management SoC revision
+
+* Check firmware_apis.h, startup, GPIO helper spelling, pad modes, user bus
+  enable, full byte address delivery, word strobes and ordered volatile I/O.
+* Confirm LA register names, word order, output disable and input enable
+  polarity, isolation and debugger access to management RAM.
+* Check linker placement, flash and RAM capacity, poll bounds, external
+  watchdog, clock/reset timing and RX idle through ownership transfer.
+  Compile and run powered harness tests before board use. No SDK included.
 
 ## Owner-controlled work
 
@@ -72,12 +115,10 @@ verdict per point, aborts on exceptions and calls shutdown on exit from the loop
 Shutdown must tolerate partial setup. Log actual readings and captures separately.
 The PSU and clock defaults raise NotImplementedError. Demo axes are arbitrary.
 
-Untested here are serial I/O, firmware execution, management handoff, LA capture,
+Untested here are live serial I/O, management firmware execution, handoff, LA capture,
 physical reset, instruments, scan and board operation. Full ISA, trap and model
 replay firmware must be prepared for the approved target. The smoke images
 exercise individual paths. No silicon limits or sign-off follow from host tests.
 
-RTL check (2026-12-18, Claude): every image in `images/` was booted through `fv_boot.py`'s framing on the H2C core
-top (`v2/asic/h2c/tests/run_images.py`, xsim) and matched the expectations in BRINGUP_PLAN steps 5–8: 10/10 cases
-(K, bad CRC, echo 5A→5B/C3→C4, GPIO 0/5/A/F, DIV, DOT4, EPOCH). Receipt `evidence/runs/p5_h2c_images_20261218T084341Z_540c60`.
-Evidence class SIM; silicon behaviour is still unmeasured.
+The [receipt key](BRINGUP_PLAN.md#receipt-key-and-management-map) covers
+UART images, UART echo and WB core-top SIM. Silicon behaviour remains unmeasured.
