@@ -305,9 +305,11 @@ the maxima used for certification are trusted software responsibilities.
 
 Found by the P1 closure tests (`core5` test_abort, COVERAGE_H2T.md "FINDING"). After a cancelled DENSE, status 0x03
 reads 0x11 (valid + cancelled); a following EPOCH clears the sticky error (status 0x00) but leaves 0x11 in place. Both
-xsim and Verilator agree, and H2 has the same behaviour (the result register is not part of EPOCH's reset list).
+xsim and Verilator agree. RTL check: in both `rtl/state/fv2_seq.sv` (H2, lines 256 and 340) and `rtl/h2t/fv2_seq.sv`
+(lines 280 and 390) the result fields `cs_*` are cleared only by reset and when the next CERT-kind DENSE command
+starts; EPOCH does not touch them, so H2 behaves the same.
 `abi_v1` §3 and `cert_theorem` §5 do not say whether EPOCH invalidates the previous result.
 Recommendation (Claude): keep the hardware, and add one sentence to `abi_v1` §3: "The result word (status 0x03) keeps
-its last value until the next DENSE/RUN completes or is cancelled; EPOCH does not clear it. Software must not read a
+its last value until reset or until the next CERT-mode DENSE command starts; EPOCH does not clear it. Software must not read a
 result from before the last EPOCH as current." This documents existing H2 behaviour, so no RTL, firmware or compiler
 change. Not applied: `abi_v1` and `cert_theorem` are pinned by fault-v-ecosystem, so the owner decides.
