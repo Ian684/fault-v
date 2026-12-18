@@ -8,7 +8,8 @@ from pathlib import Path
 from functional import rows
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"h2t"))
-import core, core2, core3, core5, isa_diff
+import core, core2, core3, core4, core5, isa_diff
+from cert_head import Head
 
 root = Path(sys.argv[1])
 log = (root/"directed/sim.log").read_text()
@@ -23,6 +24,10 @@ for mod in (core, core2, core3, core5):
         halt = re.search(r"^HALT (.*)", part, re.M)[1].split()
         mod.final[name] = [int(halt[0])] + [int(v,16) for v in halt[1:]]
     tests.addTests(unittest.defaultTestLoader.loadTestsFromModule(mod))
+names = json.loads((root/"meta.json").read_text())["images"]["cert"]
+core4.check_traces(root/"cert", names)
+tests.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(core4.Stage4))
+tests.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(Head))
 result = unittest.TextTestRunner(verbosity=2).run(tests)
 
 total = 0

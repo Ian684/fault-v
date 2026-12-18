@@ -7,7 +7,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "h2t"))
-import core, core2, core3, core5, isa_diff
+import core, core2, core3, core4, core5, isa_diff
+from cert_head import head_image
 from run import receipt, sources, run_soc
 
 inputs = [core5.ORACLE, *HERE.glob("*.py"), *HERE.glob("*.sh"), HERE/"monitor.svh",
@@ -30,6 +31,17 @@ for i, src in enumerate(files):
     files[i] = root/src.name
     files[i].write_text(data)
 (root/"sources.txt").write_text("\n".join(map(run_soc.wslpath, files))+"\n", newline="\n")
+cert = root/"cert"
+cert.mkdir()
+bench = cert/"tb_core3.sv"
+bench.write_text(core4.cert_bench(files[-1].read_text()))
+(cert/"sources.txt").write_text("\n".join(map(run_soc.wslpath, files[:-1]+[bench]))+"\n", newline="\n")
+names = core4.write_images(cert)
+code, data = head_image()
+with (cert/"images.txt").open("a") as out:
+    print("head", len(code), len(data), 300000, 0, 0, 0, 0, 0, 0, file=out)
+    for word in code + data:
+        print(f"{word:08x}", file=out)
 rng = random.Random(2)
 batches = {"directed": {}, "isa": {}}
 for module, limit in [(core, 3000), (core2, 20000), (core3, None), (core5, None)]:
@@ -46,6 +58,7 @@ for batch, images in batches.items():
             for word in code+[0]*nd:
                 print(f"{word:08x}", file=out)
 meta["images"] = {k:list(v) for k,v in batches.items()}
+meta["images"]["cert"] = names + ["head"]
 for p in root.rglob("*"):
     if p.is_file() and p.name != "meta.json":
         meta["sha256"][str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()

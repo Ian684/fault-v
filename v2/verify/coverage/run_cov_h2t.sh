@@ -7,11 +7,10 @@ out=$(../venv/Scripts/python.exe -B v2/verify/coverage/prepare.py | tr -d '\r' |
 echo "$out"
 cd "$out"
 exec > >(tee run.log) 2>&1
-ulimit -v 3300000
+ulimit -v 2700000
 obj=$(mktemp -d)
 trap 'rm -rf -- "$obj"' EXIT
 verilator --version
-mapfile -t files < sources.txt
 cat > "$obj/main.cpp" <<'CPP'
 #include "Vtb_core3.h"
 #include "verilated_cov.h"
@@ -30,14 +29,39 @@ int main(int argc, char** argv) {
     return !ctx.gotFinish();
 }
 CPP
-verilator --cc --exe --build --timing --coverage --top-module tb_core3 -Wno-fatal \
-    --Mdir "$obj" -j 1 -CFLAGS -O0 -MAKEFLAGS OPT_FAST=-O0 "${files[@]}" "$obj/main.cpp" >build.log 2>&1 || { tail -30 build.log; exit 1; }
-for batch in directed isa; do
-    (cd "$batch"; "$obj/Vtb_core3" >sim.log; grep COMPLETE sim.log)
-done
-verilator_coverage --write merged.dat directed/coverage.dat isa/coverage.dat
+build() {
+    local dir=$1
+    mapfile -t files < "$dir/sources.txt"
+    verilator --cc --exe --build --timing --coverage --top-module tb_core3 -Wno-fatal \
+        --Mdir "$obj/$dir" -j 1 -CFLAGS -O0 -MAKEFLAGS OPT_FAST=-O0 "${files[@]}" "$obj/main.cpp" \
+        >"$dir/build.log" 2>&1 || { tail -30 "$dir/build.log"; exit 1; }
+    shift
+    for batch in "$@"; do
+        (cd "$batch"; "$obj/$dir/Vtb_core3" >sim.log; grep COMPLETE sim.log)
+    done
+}
+
+report() (
+    cd "$1"
+    python3 "$here/code_points.py" | tee code.md
+    python3 "$here/functional.py" "${@:2}" | tee functional.md
+)
+
+echo SEQ_CERT=0
+mkdir base
+cp sources.txt base/
+build base directed isa
+verilator_coverage --write base/merged.dat directed/coverage.dat isa/coverage.dat
+report base ../directed ../isa
+
+echo SEQ_CERT=1
+build cert cert
+verilator_coverage --write cert/merged.dat cert/coverage.dat
+report cert .
+
+echo Merged
+verilator_coverage --write merged.dat base/merged.dat cert/merged.dat
 verilator_coverage --annotate annotated --annotate-min 1 --annotate-all merged.dat
-python3 "$here/code_points.py" | tee code.md
-python3 "$here/functional.py" . | tee functional.md
+report . .
 cd "$repo"
 ../venv/Scripts/python.exe -B v2/verify/coverage/check.py "${out#"$repo/"}" 2>&1 | tee "$out/check.log"

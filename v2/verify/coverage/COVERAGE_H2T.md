@@ -10,17 +10,17 @@ From PowerShell at the worktree root, with the existing sibling Windows venv and
 wsl -d Ubuntu-D -- bash v2/verify/coverage/run_cov_h2t.sh
 ```
 
-The script prints its receipt path. The Windows venv runs the original Python generators and scoreboards and uses Windows Git for worktree metadata. WSL runs the build, simulation, merge and reporting. The build uses one make job, one simulator thread and a 3,300,000 KiB per-process virtual memory limit for Linux build and simulation. This is not an aggregate RAM measurement.
+The script prints its receipt path. The Windows venv runs the original Python generators and scoreboards and uses Windows Git for worktree metadata. WSL runs the build, simulation, merge and reporting. The two builds run serially with one make job, one simulator thread and a 2,700,000 KiB per-process virtual memory limit for Linux build and simulation. This is not an aggregate RAM measurement.
 
 * `prepare.py` uses `h2t/run.py::sources("h2t")` with the Core 3 bench in place of the SoC bench. As in the firmware flow, the simulation copy of fv2_soc drops three unsupported input defaults. The bench drives all three inputs explicitly. All images use 16 clocks per UART bit. No pinned source is written.
 * One directed batch uses 67 core, 15 core2, 9 core3 and 25 core5 images. Earlier headers get zero external stimulus. A separate batch uses the ISA suite sequence of 30 calls to `isa_diff.gen` with seed 2, length argument 300 and multiply enabled. Each random image clears the first 64 DMEM words. Reset separates images. SRAM otherwise persists within a batch.
-* Verilator 5.020 runs with `--timing --coverage`. The C++ harness writes one database per batch. `verilator_coverage` merges them and writes `annotated/` with threshold one. `code.md` counts merged RTL records with positive counts per source and type. `unhit.csv` identifies every zero record by file, kind, line, column, object and hierarchy. Exclude only tb_core3.sv and the behavioral SRAM model.v from this table. Keep reset, loader, idle and shared logic. The tool's annotation headline uses a different denominator and includes non-RTL files.
+* Verilator 5.020 runs with `--timing --coverage`. The C++ harness writes one database per batch. See `base/` for SEQ_CERT=0 (directed and ISA), `cert/` for SEQ_CERT=1, and the receipt root for merged `code.md`, `functional.md`, `merged.dat` and `unhit.csv`. `verilator_coverage` merges them and writes `annotated/` with threshold one. `code.md` counts merged RTL records with positive counts per source and type. `unhit.csv` identifies every zero record by file, kind, line, column, object and hierarchy. Exclude only tb_core3.sv and the behavioral SRAM model.v from this table. Keep reset, loader, idle and shared logic. The tool's annotation headline uses a different denominator and includes non-RTL files.
 * Line points are a statement/block proxy. Branch points are emitted outcomes. Toggle points are the instrumented bit records, including reset activity. The database has no native FSM metric. The bench samples CPU and sequencer enums at active clocks outside reset and observes the terminal CPU state on halt. State visits do not measure transition closure.
-* `check.log` runs the existing directed unittest classes and compares random PC, instruction, destination and value against the Python ISS through the last retirement before EBREAK. This check omits the separate ISA bench's final DMEM dump. No firmware, Spike, formal, Docker or CERT-enabled run is included.
+* `check.log` runs the existing directed unittest classes and compares random PC, instruction, destination and value against the Python ISS through the last retirement before EBREAK. This check omits the separate ISA bench's final DMEM dump. The CERT build runs core4 and a full-mode head job as described below. No firmware, Spike, formal or Docker run is included.
 
 ## Functional model
 
-`functional.md` lists every missing bin. To process standalone ADR-0032 v1 files, pass their paths or a trace directory to `functional.py`. For example, run `../venv/Scripts/python.exe -B v2/verify/coverage/functional.py v2/verify/h2t/example`. With bare traces the monitor-only groups have no observations. Pass a complete receipt to include both batches and monitor logs.
+`functional.md` lists every missing bin. To process standalone ADR-0032 v1 files, pass their paths or a trace directory to `functional.py`. For example, run `../venv/Scripts/python.exe -B v2/verify/coverage/functional.py v2/verify/h2t/example`. With bare traces the monitor-only groups have no observations. Pass a complete receipt to include all three batches and monitor logs.
 
 * Reconstruct GPRs from reset and destination writes. Sample any actual source register before writeback, including old rd for the two accumulate operations. Cross ten register-consuming classes with zero, one, all ones, signed minimum, signed maximum and other. Exclude immediate fields and unknown data. Count ECALL and EBREAK on their synchronous events. Hazards mean adjacent register dependencies (rs1/rs2 RAW, WAW, load-use and accumulator use), independent of hardware stalls.
 * Use the CSR decode in h2t_csr.sv, including hardwired-zero HPM ranges. Count explicit successful reads (CSRRW[I] with rd zero suppresses the read) and explicit writes recorded by v1, including legal unchanged writes. Exclude implicit trap and return updates from CSR access bins. The write denominator excludes read-only address encodings.
@@ -149,3 +149,52 @@ Commit f39171f (core5 cherry-picked onto main after the H2T-4 merge): core5 11/1
 Totals grow by 9 line / 16 branch points because H2T-4 added the context-register logic to `fv2_seq`, which this runner
 does not exercise: core4 (save/restore, EPOCH mask) needs the CERT-enabled bench and a data section, so it is not in
 `prepare.py` yet. Open item: add core4 (and the two CERT-only sequencer states) with a SEQ_CERT=1 coverage build.
+
+## Core4 and full-mode CERT coverage (SIM, 2026-12-18)
+
+The [two-build receipt](../../evidence/runs/p1_cov_h2t_20261218T143025Z_3711d9/) records
+`a05faff` plus the working changes hashed in `meta.json`. Verilator 5.020 reproduced the
+[before run](../../evidence/runs/p1_cov_h2t_20261218T130536Z_34dd3c/) exactly on the original workload.
+
+| Whole SoC | Images | Events | Line | Branch | Toggle | Sequencer states |
+|---|---:|---:|---:|---:|---:|---:|
+| Before, 34dd3c | 146 | 19,383 | 462/587 (78.7%) | 412/586 (70.3%) | 9,832/21,307 (46.1%) | 11/13 |
+| SEQ_CERT=0 | 146 | 19,383 | 462/587 (78.7%) | 412/586 (70.3%) | 9,832/21,307 (46.1%) | 11/13 |
+| SEQ_CERT=1 | 7 | 16,222 | 306/610 (50.2%) | 338/624 (54.2%) | 8,070/22,221 (36.3%) | 12/13 |
+| Merged | 153 | 35,605 | 522/659 (79.2%) | 480/644 (74.5%) | 12,586/24,568 (51.2%) | 13/13 |
+
+The merged report gains 0.5, 4.2 and 5.1 percentage points respectively using the displayed percentages.
+Verilator combines matching records. It keeps separate records for the two specializations of
+`fv2_soc.sv` (+49 line, +20 branch, +2,347 toggle) and adds `fv2_cert_unit.sv` (+23, +38, +914).
+The sequencer denominator stays fixed. No waivers were applied.
+
+* `core4.write_images` generates regs, busy, mask, mixed, solo0 and solo1 with all 48 words of
+  `params(0) + params(1)` per image. Both runners use the same bench substitution, trace checks
+  and Stage4 suite. See `cert/images.txt`, `cert/values.json` and `check.log`.
+* Core4 tracks maxima during CONV. The seventh image in `cert_head.py` runs the CERT entry itself.
+  It initializes the pair tables over MMIO, processes 32 zero frames with zero FC1 weights and
+  unit biases, then computes ten tied logits with unit FC2 weights and zero biases. The test checks
+  idle status, two completed jobs, result 0x100041 (16 steps and valid logits), 16 hidden ones and
+  ten logits of 16. Only this image visited CINIT and CDRAIN (2,093 and 2,515 active clocks in
+  `cert/sim.log`, state IDs 9 and 10). The original workload supplies ABORTW.
+* All 51 tests passed, including all four Stage4 tests and the new head check. The ISS matched
+  10,174 retirements. The only missing functional bins are the ten JALR/load operand corners.
+
+### Remaining fv2_seq points
+
+| Build | Line | Branch | Toggle |
+|---|---:|---:|---:|
+| SEQ_CERT=0 | 62/85 | 55/96 | 667/3,419 |
+| SEQ_CERT=1 | 69/85 | 67/96 | 958/3,419 |
+| Merged | 76/85 | 81/96 | 1,171/3,419 |
+
+The merged [unhit.csv](../../evidence/runs/p1_cov_h2t_20261218T143025Z_3711d9/unhit.csv)
+lists all zero records for `v2/rtl/h2t/fv2_seq.sv` by location, object and scope.
+
+* **9 line points** — case items at 119, 257, 265, 305 and 453, pre-init rejection at 333,
+  backwards and empty CONV requests at 343 and 344, and overwrite at 372.
+* **15 branch outcomes** — else at 115, 254, 258, 259, 260, 310, 315 and 352, and if at
+  319, 335, 348, 418, 428, 445 and 450. These include class-only early abort and certified
+  completion, invalid INPUT/RELEASE, DENSE_RING release and cancellation paths.
+* **2,248 toggle points** — the largest groups are `l_m` (126), `l_k` (124), `h_mem` (112)
+  and `l_inbuf` (106). State visits alone leave transition and bit coverage open.

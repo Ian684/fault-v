@@ -179,13 +179,7 @@ class Stage4(unittest.TestCase):
             self.assertEqual(values('mixed', 14+m), values(solo, 14+m))
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--mutant', action='store_true')
-    mutant = parser.parse_args().mutant
-    root = receipt('core4', extra=[ISA/'isa_diff.py', ISA/'directed.py'], stage='h2t4')
-    if mutant:
-        (root/'MUTANT.txt').write_text('Mixed only: increment restored A input slot_hi by one. Expect test_interleave failure.\n')
+def write_images(root, mutant=False):
     images = dict(regs=regs(), busy=busy(), mask=mask(), mixed=interleave(mutant))
     for m in (0, 1):
         images['solo'+str(m)] = program(setup(m) + job(0) + frames(m, 0, 6))
@@ -196,16 +190,16 @@ if __name__ == '__main__':
             print(name, len(code), len(data), *header, file=out)
             for word in code + data:
                 print(f'{word:08x}', file=out)
-    # Use the same trace bench with the optional CERT hardware enabled.
-    bench = root/'tb_core3.sv'
-    template = (HERE/bench.name).read_text()
+    return list(images)
+
+
+def cert_bench(template):
     assert template.count('fault_v_soc #(') == 1
-    bench.write_text(template.replace('fault_v_soc #(', 'fault_v_soc #(.SEQ_CERT(1),'))
-    build(root, bench)
-    viv(root, 'xsim', 'tb_core3', '-runall')
-    log = (root/'xsim.txt').read_text()
-    if '\nCOMPLETE' not in log or re.search('^(Fatal|ERROR)', log, re.M):
-        raise SystemExit('simulation failed')
+    return template.replace('fault_v_soc #(', 'fault_v_soc #(.SEQ_CERT(1),')
+
+
+def check_traces(root, images):
+    global rows
     rows = {}
     for name in images:
         rows[name] = [line.split() for line in (root/(name+'.trace')).read_text().splitlines()]
@@ -217,6 +211,24 @@ if __name__ == '__main__':
             assert all(v & 4 == 0 for v in values(name, 11)), name
     (root/'values.json').write_text(json.dumps({n: {r: values(n, r) for r in (10, 12, 14, 15)}
                                                 for n in images}, indent=1))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mutant', action='store_true')
+    mutant = parser.parse_args().mutant
+    root = receipt('core4', extra=[ISA/'isa_diff.py', ISA/'directed.py'], stage='h2t4')
+    if mutant:
+        (root/'MUTANT.txt').write_text('Mixed only: increment restored A input slot_hi by one. Expect test_interleave failure.\n')
+    images = write_images(root, mutant)
+    bench = root/'tb_core3.sv'
+    bench.write_text(cert_bench((HERE/bench.name).read_text()))
+    build(root, bench)
+    viv(root, 'xsim', 'tb_core3', '-runall')
+    log = (root/'xsim.txt').read_text()
+    if '\nCOMPLETE' not in log or re.search('^(Fatal|ERROR)', log, re.M):
+        raise SystemExit('simulation failed')
+    check_traces(root, images)
     with (root/'tests.txt').open('w') as out:
         result = unittest.TextTestRunner(stream=out, verbosity=2).run(
             unittest.defaultTestLoader.loadTestsFromTestCase(Stage4))
