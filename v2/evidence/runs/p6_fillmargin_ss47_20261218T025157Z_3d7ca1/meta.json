@@ -1,0 +1,151 @@
+{
+ "commit": "ec6125e2c782b3dbe49e66cc6e2490e365176842",
+ "dirty": " M v2/asic/h2/signoff/fillmargin/cap_scale_h2.tcl\n M v2/asic/h2/signoff/fillmargin/run_cap_scale_h2.sh\n",
+ "evidence": "ROUTED",
+ "class_note": "STA on the signed-off so2 layout, SPEF capacitance scaled; SS period sweep for the fill-margin operating point",
+ "commands": [
+  "FM_POINTS=\"ss max 46 ss max 47 ss max 48\" FM_FACTORS=\"raw 1.0 1.2 1.5\" FM_LOG=fc_ss47.log wsl -d Ubuntu-D -- bash v2/asic/h2/signoff/fillmargin/run_cap_scale_h2.sh p860x590k5r so2"
+ ],
+ "inputs": {
+  "v2/asic/h2/signoff/fillmargin/cap_scale_h2.tcl": "090e53ad01ec9dd740b6b979324d267fe421716443ff861f0db6709c67737c5d",
+  "v2/asic/h2/signoff/fillmargin/run_cap_scale_h2.sh": "6c9b6b0875fc01302e08f861195b26532c4069cd15d780ff67f9be36fc0fc676",
+  "v2/asic/h2/signoff/fillmargin/scale_spef.awk": "fabb543b116bfb691417ef53cde46418b6565286260814b1ce7845c272192f36",
+  "odb": "61dedba830631f31a97486d802e4ffefb305e20421fdb205e9342399ce40fd25",
+  "spef_max": "ed5ddb446170a0decd539a471a98989a89da2fb6727f7b74d355f2299e53d725"
+ },
+ "image": "ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302",
+ "rows": [
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "46",
+   "cap_factor": "raw",
+   "setup_ws": "1.0014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "46",
+   "cap_factor": "1.0",
+   "setup_ws": "1.0014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "46",
+   "cap_factor": "1.2",
+   "setup_ws": "-0.6301",
+   "hold_ws": "0.4570",
+   "slew_vio": "19866",
+   "cap_vio": "1986"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "46",
+   "cap_factor": "1.5",
+   "setup_ws": "-5.1917",
+   "hold_ws": "0.3232",
+   "slew_vio": "27888",
+   "cap_vio": "2860"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "47",
+   "cap_factor": "raw",
+   "setup_ws": "1.5014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "47",
+   "cap_factor": "1.0",
+   "setup_ws": "1.5014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "47",
+   "cap_factor": "1.2",
+   "setup_ws": "-0.1301",
+   "hold_ws": "0.4570",
+   "slew_vio": "19866",
+   "cap_vio": "1986"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "47",
+   "cap_factor": "1.5",
+   "setup_ws": "-4.1917",
+   "hold_ws": "0.3232",
+   "slew_vio": "27888",
+   "cap_vio": "2860"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "48",
+   "cap_factor": "raw",
+   "setup_ws": "2.0014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "48",
+   "cap_factor": "1.0",
+   "setup_ws": "2.0014",
+   "hold_ws": "0.5469",
+   "slew_vio": "14486",
+   "cap_vio": "1424"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "48",
+   "cap_factor": "1.2",
+   "setup_ws": "0.3699",
+   "hold_ws": "0.4570",
+   "slew_vio": "19866",
+   "cap_vio": "1986"
+  },
+  {
+   "kind": "FC",
+   "pvt": "ss",
+   "rc": "max",
+   "period": "48",
+   "cap_factor": "1.5",
+   "setup_ws": "-3.1917",
+   "hold_ws": "0.3232",
+   "slew_vio": "27888",
+   "cap_vio": "2860"
+  }
+ ]
+}

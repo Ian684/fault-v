@@ -36,13 +36,31 @@ risk comes from the load the extra capacitance puts on the drivers, not from wir
 
 * Break-even by linear interpolation: **SS/45 ns setup tolerates about +6.5 % capacitance, FF hold about +9.4 %.**
   TT keeps positive slack at +50 %.
-* At SS the 45 ns point has no room for fill: +20 % capacitance needs about 46.2 ns, +50 % about 51.2 ns.
+* At SS the 45 ns point has no room for fill. An earlier estimate here (+20 % needs about 46.2 ns) assumed slack grows
+  1:1 with the period; the measured sweep below shows it grows only 0.5 ns per ns, so that estimate was wrong.
 * FF hold is the tighter real risk (14 ps baseline margin, and hold cannot be fixed by slowing the clock).
 
-## Open items (need an owner decision; G9's signed-off layout is not changed here)
+## SS period sweep (2026-12-18)
 
-1. State the SS operating point with fill margin (for example 47 ns covers +20 %) or keep 45 ns with this caveat.
-2. For the next place-and-route of H2, add a hold slack margin in the resizer (for example 50 ps) so FF hold
-   survives fill coupling. This would change the routed netlist, so it is a G9 re-signoff.
+Receipt `v2/evidence/runs/p6_fillmargin_ss47_20261218T025157Z_3d7ca1/` (same odb and max SPEF, hashes checked).
+`cap_scale_h2.tcl` now takes `FM_POINTS` / `FM_FACTORS` from the environment; the default sweep is unchanged.
+
+| SS max, period | Cap ×1.0 setup / hold | ×1.2 | ×1.5 |
+|---|---|---|---|
+| 46 ns | +1.001 / +0.547 | −0.630 / +0.457 | −5.192 / +0.323 |
+| 47 ns | +1.501 / +0.547 | **−0.130** / +0.457 | −4.192 / +0.323 |
+| 48 ns | +2.001 / +0.547 | **+0.370** / +0.457 | −3.192 / +0.323 |
+
+The worst setup slack rises 0.5 ns per 1 ns of period, so the limiting path is a half-cycle path. +20 % capacitance
+needs about 47.3 ns; +50 % would need about 54.4 ns. The raw and ×1.0 rows match, so the scaler is again neutral.
+
+## Decisions (owner delegated the choice, 2026-12-18)
+
+1. **SS operating point: 48 ns (20.8 MHz) with fill margin.** It is the first whole-ns period measured to hold +20 %
+   capacitance (+0.37 ns). TT and FF stay at 40 ns (25 MHz). 45 ns stays recorded as the no-fill SS point. This only
+   restates the slow-corner frequency; no layout, netlist or check threshold changes.
+2. **Hold margin: not a G9 re-signoff now.** The next place-and-route of H2 (any re-layout, e.g. the Caravel / H2C
+   integration) must set a resizer hold slack margin of at least 50 ps. Until then FF hold holds up to about +9.4 %
+   capacitance, and this limit is stated wherever the so2 layout is quoted.
 3. A true fill extraction needs fill in the odb (write a sky130 `density_fill` rules file from the PDK fill rules, or
    import the KLayout fill shapes) and an extractor that models floating fill. Not done.

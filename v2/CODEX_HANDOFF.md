@@ -219,3 +219,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - Still open: eqy negative controls + RTL equivalence (wt-p1eqy, running), H2D write-up and commit
     (`asic/h2d/`: scan chains, flush PASS p4_scan_flush_20261217T120134Z_c053a2, Quaigh OOM rerun), P6 peak power,
     worktree cleanup, owner questions (SS period, hold margin at next PnR).
+- **2026-12-18 update (Claude).** Since 22:00: SDF GLS (23dc62f), H2T-2 formal and docs (01aa4c4), H2D scan/flush/eqy
+  scan-off (1d01a12) and P6 peak power (ec6125e) are all committed; worktrees wt-h2t2, wt-p1sdf, wt-p4dft, wt-h2t1 removed.
+  - Owner delegated the two open questions. Measured first (p6_fillmargin_ss47_20261218T025157Z_3d7ca1): SS slack grows
+    only 0.5 ns per ns, so 47 ns does NOT cover +20 % C (-0.13 ns); 48 ns does (+0.37 ns). Decided: SS stated at 48 ns
+    with fill margin (TT/FF 40 ns); hold margin >= 50 ps at the next H2 PnR, G9 layout not re-signed now.
+    Recorded in asic/h2/signoff/fillmargin/RESULTS.md and PRESILICON_PLAN.
+  - Still open: eqy negative controls + RTL equivalence (wt-p1eqy, task running), Quaigh ATPG rerun with ~14 GB.
