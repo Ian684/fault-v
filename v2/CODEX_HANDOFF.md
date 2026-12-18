@@ -273,3 +273,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - P4 on H2C (0b8f931): scan insertion `v2/asic/h2c/dft/run_scan_h2c.sh 8` = 8 chains (7x1412 + 1407 = 11,291 cells,
     all flops), netlist sha 3b4a0ff2...; flush test `flush_h2c.py` running.
   - Codex: wt-p8ds (H2C datasheet, codex_task_p8_datasheet_h2t.txt), wt-p1cov (P1 coverage, codex_task_p1_coverage.txt).
+- **2026-12-18, merged (Claude verified):** H2T-4 (8da84c5 Codex + cdee60c fix + 88f65b4 results): full regression PASS,
+  C08/B9 cycle-identical to H2, see v2/verify/h2t/RESULTS_H2T4.md. H2C datasheet (a7402d1 + 854ad0f). P1 coverage
+  (e5ba75b + 4badc6c: line 73.9 / branch 65.1 / toggle 36.5 %, rerun identical). H2C scan + flush PASS (ddda447).
+  In flight: Codex P1 closure tests (wt-p1close, created from 287f605 = before the H2T-4 merge; rebase or note when
+  merging), H2C full flow h2c_c3b, eqy (wt-p1eqy). Open: H2T-4 formal for the context registers; H2C scan-off eqy.
