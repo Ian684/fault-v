@@ -1,0 +1,35 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-h2t5 (branch h2t5) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/spec/h2t_arch.md (§5.1 interrupt latency bound, §6.2 PLIC, claim/MEIP sentence in the
+PLIC table); ADR-0032 (all H2T sections); v2/rtl/h2t/h2t_plic.sv, h2t_csr.sv, control_fsm.sv; v2/verify/h2t/core3.py
+(latency directed test), RESULTS_H2T3.md / RESULTS_H2T4.md; v2/verify/formal/h2t3/ (PLIC P1-P5, IO Q1-Q4);
+v2/fpga/h2t_board/ (build_h2t.tcl, run_build.sh) and the timing report
+v2/fpga/h2t_board/out/H2T_K4_75/timing.rpt (not in git; read it from disk).
+
+Problem: the H2T PYNQ-Z2 build at 75 MHz (FCLK 76.9 MHz, period 13.0 ns) fails timing, WNS -4.961 ns, TNS -10,274 ns.
+H2 at the same settings met timing (WNS +0.302). Worst path: u_plic/thr_reg -> 8-source priority/threshold compare
+(mcause/claimed LUT chain) -> meip -> u_csr wake -> u_control irq -> u_csr mtvec_reg CE, 23 logic levels, 17.4 ns.
+
+Task (H2T-5, FPGA timing closure at 75 MHz):
+1. Analyse: list the top distinct failing path groups (not just the worst one) from timing.rpt.
+2. Design the smallest fix. Preferred: register the PLIC's MEIP (and whatever the CPU's interrupt-take decision needs)
+   so no path goes PLIC compare -> trap entry in one cycle; consider also breaking any other group found in 1.
+   Write the spec change FIRST in h2t_arch.md (bump to v0.5.0): the new latency bound (e.g. C_job + D_max + 4), and
+   restate the claim/MEIP relation precisely (e.g. a claim may return non-zero one cycle before MEIP rises, and MEIP
+   may stay high one cycle after the last claim / threshold raise; handlers must tolerate a claim of 0). Halt mode must
+   stay bit-identical to H2 (C08 258,532 and B9 668,298 cycles must not change; interrupts are off there).
+   Record the decision in ADR-0032 (new H2T-5 section).
+3. Implement in v2/rtl/h2t/ only. Update or add directed tests (core3 latency test must measure the new bound exactly)
+   and update the H2T-3 PLIC formal properties if their timing assumptions change (do not weaken a property without
+   saying why in RESULTS); keep both mutants caught.
+4. Run: core, core2, core3, core4, core5, `run.py soc`, `run.py cert`, `run.py directed`, the H2T-3 formal
+   (run_h2t3_formal.sh) and H2T-4 formal (run_h2t4_formal.sh, container <= 3000 MiB: other jobs are running).
+5. Run the FPGA build: `bash v2/fpga/h2t_board/run_build.sh H2T5_K4_75 75 v1_zmmul_p CAND_ID:4 CPU_REQ_REG:1 CPU_REQ_DEC:1`
+   from Git Bash (Vivado 2022.2 at D:\Xilinx; one build at a time; if it fails in create_bd_design reading a Vivado
+   install file, keep the log under failed_starts/ and retry once). Report WNS/WHS/util. If still failing, iterate on
+   the next path group (max 3 builds), then stop and report.
+Write v2/verify/h2t/RESULTS_H2T5.md with every result and receipt. Never edit v2/rtl/ outside v2/rtl/h2t/, never edit
+v2/fpga/g8_board/ (pinned).
+
+Commit on branch h2t5 (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: paths fixed, spec delta,
+test/formal results, FPGA WNS before/after.
