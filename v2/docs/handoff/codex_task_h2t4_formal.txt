@@ -1,0 +1,26 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-h2t4f (branch h2t4-formal) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/spec/h2t_arch.md v0.4.0 (sequencer context registers, EPOCH mask, item 9);
+v2/verify/h2t/RESULTS_H2T4.md (including the bug found: a function call in a continuous assignment went stale in sim);
+v2/rtl/h2t/fv2_seq.sv; the H2T-3 formal setup you wrote: v2/verify/formal/h2t3/ (h2t3.sby, plic_formal.sv,
+io_formal.sv, run_h2t3_formal.sh) and RESULTS_H2T3.md formal section.
+
+Task: formal properties for the H2T-4 additions of fv2_seq (new directory v2/verify/formal/h2t4/, same style, SBY in
+the LibreLane container via WSL as run_h2t3_formal.sh does). Do not edit v2/rtl/ (pinned). Properties, at least:
+S1 context writes take effect only while the sequencer is idle; a write while busy changes nothing.
+S2 read-back: after an idle write of hi / slot_hi / rd_lo / mask / CERT maxima for ring r, the corresponding read
+   returns the written value (within field width) until the next command or write.
+S3 EPOCH with mask m != 0 zero-fills exactly the rings in m and leaves the others' memory words and context unchanged;
+   mask 0 behaves as all rings (H2 behaviour).
+S4 save/restore round trip: state S, read all context, run other writes, write the saved values back -> every
+   context register equals S (bounded).
+S5 with no context-register access the H2T-4 sequencer is equivalent to the H2T-3 one cycle by cycle on all outputs
+   (miter of fv2_seq from git 2c88c9e vs the current file, same inputs; bounded BMC depth as large as feasible, aim
+   >= 20; abstract the memory if needed and say so).
+Add a mutant for at least S1 and S3 (e.g. accept writes while busy; EPOCH ignores mask) and show each is caught.
+Memory: keep the container <= 6 GB (other jobs are running); if a proof does not converge, report the bound reached.
+Write RESULTS in v2/verify/h2t/RESULTS_H2T4.md under a new "Formal" section, receipts in
+v2/evidence/runs/h2t4_formal_<utc>_<id>/ with meta.json like the H2T-3 ones.
+
+Commit on branch h2t4-formal (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: properties, PASS/FAIL/bounds,
+mutants caught, and exact rerun command.
