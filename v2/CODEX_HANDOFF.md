@@ -226,3 +226,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
     with fill margin (TT/FF 40 ns); hold margin >= 50 ps at the next H2 PnR, G9 layout not re-signed now.
     Recorded in asic/h2/signoff/fillmargin/RESULTS.md and PRESILICON_PLAN.
   - Still open: eqy negative controls + RTL equivalence (wt-p1eqy, task running), Quaigh ATPG rerun with ~14 GB.
+- **2026-12-18 split (owner: "可以把部分丟給codex").** Codex gpt-6.3-astra medium, workspace-write, own worktrees, writes files only
+  (Claude runs docker/WSL tools and verifies before merging):
+  - P5 H2C Caravel prep: worktree wt-p5caravel, branch p5-caravel-prep, output v2/asic/h2c/ (wrapper, pin map DRAFT, LA map,
+    boot path + CDC note, floorplan/config DRAFT, cocotb scaffold). Log codex_runs/p5caravel_20261218.log.
+  - P8 datasheet draft: worktree wt-p8ds, branch p8-datasheet, output v2/docs/datasheet/ (H2_DATASHEET.md, LIMITS.md).
+    Log codex_runs/p8datasheet_20261218.log.
+  - Claude keeps: eqy wrap-up (wt-p1eqy), Quaigh ATPG rerun, H2T-3 (pinned v2/rtl), P5 place-and-route and precheck runs.
