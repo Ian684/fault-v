@@ -1,0 +1,6 @@
+{"name": "p5_h2c_synth", "evidence_class": "SYNTH", "commit": "cc0a67796eca17eed16c7f429a454aeb23433cd7", "dirty": false,
+ "command": "wsl -d Ubuntu-D -- bash v2/asic/h2c/synth/run_synth_h2c.sh h2c_s2",
+ "design": "fault_v_h2c_top (H2 top + H2T SoC)", "corner": "nom_tt_025C_1v80 pre-PnR, 40 ns",
+ "result": {"stdcell_area_um2": 828384.48, "flops": 8927, "setup_ws_ns": 12.9007, "hold_ws_ns": 0.0972, "netlist_sha256": "aef7f40c2ecd2d4fa13720d7bacf2b8e2ef48723bd08ffcc2c6baba5ea5a203a"},
+ "h2_reference": {"stdcell_area_um2": 697929.36, "flops": 7292},
+ "note": "h2c_s1 failed at pre-PnR STA (H2's ECO script expects 108 port bits; H2C has 141); kept as failed_s1_port_count.log. Large logs (synth.log) not committed."}
