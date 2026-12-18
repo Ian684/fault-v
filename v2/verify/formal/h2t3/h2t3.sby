@@ -1,0 +1,40 @@
+[tasks]
+plic good
+io good
+mut_tie bad
+mut_w1c bad
+
+[options]
+good: mode prove
+bad: mode bmc
+bad: depth 10
+bad: expect fail
+bad: aigsmt none
+
+[engines]
+good: abc pdr
+bad: abc bmc3
+
+[script]
+plugin -i slang
+plic: read_slang --top plic_formal h2t_plic.sv plic_formal.sv
+mut_tie: read_slang --top plic_formal mut_tie.sv plic_formal.sv
+io: read_slang --top io_formal uart_tx.sv fault_v_io.sv io_formal.sv
+mut_w1c: read_slang --top io_formal uart_tx.sv mut_w1c.sv io_formal.sv
+prep -flatten
+# Only the intended assertion can kill each mutant (no SMT replay needed).
+mut_tie: select -assert-count 1 t:$check c:P2 %i
+mut_tie: delete t:$check c:P2 %d
+mut_w1c: select -assert-count 1 t:$check c:Q3 %i
+mut_w1c: delete t:$check c:Q3 %d
+techmap t:$bwmux
+opt_clean
+
+[files]
+plic_formal.sv
+io_formal.sv
+h2t_plic.sv
+fault_v_io.sv
+uart_tx.sv
+mut_tie.sv
+mut_w1c.sv
