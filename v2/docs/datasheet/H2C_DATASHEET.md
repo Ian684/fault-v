@@ -191,7 +191,7 @@ H2D method evidence (separate netlist):
 
 ### H2C core-top tests
 
-**SIM** · Standalone RTL only. See `meta.json` and `verdict.txt` in each run and `results.txt` for the WB and image suites. Management firmware, pad mux and powered Caravel remain open.
+**SIM** · Standalone core top: RTL, plus zero-delay gate level on the synthesized netlist where marked (no timing, no routed netlist yet). See `meta.json` and `verdict.txt` in each run and `results.txt` for the WB and image suites. Management firmware, pad mux and powered Caravel remain open.
 
 | Suite | Result | Run ID |
 |---|---|---|
