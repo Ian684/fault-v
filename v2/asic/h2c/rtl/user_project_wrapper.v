@@ -1,0 +1,111 @@
+// SPDX-FileCopyrightText: 2020 Efabless Corporation
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// SPDX-License-Identifier: Apache-2.0
+
+`default_nettype none
+/*
+ *-------------------------------------------------------------
+ *
+ * user_project_wrapper
+ *
+ * This wrapper enumerates all of the pins available to the
+ * user for the user project.
+ *
+ * Modified for Fault-V H2C (draft).
+ *
+ *-------------------------------------------------------------
+ */
+
+module user_project_wrapper #(
+    parameter BITS = 32
+) (
+`ifdef USE_POWER_PINS
+    inout vdda1,	// User area 1 3.3V supply
+    inout vdda2,	// User area 2 3.3V supply
+    inout vssa1,	// User area 1 analog ground
+    inout vssa2,	// User area 2 analog ground
+    inout vccd1,	// User area 1 1.8V supply
+    inout vccd2,	// User area 2 1.8v supply
+    inout vssd1,	// User area 1 digital ground
+    inout vssd2,	// User area 2 digital ground
+`endif
+
+    // Wishbone Slave ports (WB MI A)
+    input wb_clk_i,
+    input wb_rst_i,
+    input wbs_stb_i,
+    input wbs_cyc_i,
+    input wbs_we_i,
+    input [3:0] wbs_sel_i,
+    input [31:0] wbs_dat_i,
+    input [31:0] wbs_adr_i,
+    output wbs_ack_o,
+    output [31:0] wbs_dat_o,
+
+    // Logic Analyzer Signals
+    input  [127:0] la_data_in,
+    output [127:0] la_data_out,
+    input  [127:0] la_oenb,
+
+    // IOs
+    input  [`MPRJ_IO_PADS-1:0] io_in,
+    output [`MPRJ_IO_PADS-1:0] io_out,
+    output [`MPRJ_IO_PADS-1:0] io_oeb,
+
+    // Analog (direct connection to GPIO pad---use with caution)
+    // Note that analog I/O is not available on the 7 lowest-numbered
+    // GPIO pads, and so the analog_io indexing is offset from the
+    // GPIO indexing by 7 (also upper 2 GPIOs do not have analog_io).
+    inout [`MPRJ_IO_PADS-10:0] analog_io,
+
+    // Independent clock (on independent integer divider)
+    input   user_clock2,
+
+    // User maskable interrupt signals
+    output [2:0] user_irq
+);
+
+// Keep pad drivers and debug disabled through H2's reset pipeline.
+reg [3:0] release_pipe;
+always @(posedge wb_clk_i or posedge wb_rst_i)
+    if (wb_rst_i) release_pipe <= 4'b0;
+    else release_pipe <= {release_pipe[2:0], 1'b1};
+
+wire active = release_pipe[3];
+wire tx, running, boot_error;
+wire [3:0] gpio_out;
+wire [31:0] debug_status, fault_pc, fault_addr;
+
+fault_v_asic_top u_h2 (
+    .clk(wb_clk_i), .reset_n(~wb_rst_i),
+    .uart_rx(io_in[8]), .uart_tx(tx),
+    .gpio_in(io_in[11:10]), .gpio_out(gpio_out),
+    .running(running), .boot_error(boot_error),
+    .debug_status(debug_status), .fault_pc(fault_pc), .fault_addr(fault_addr)
+);
+
+// ChipFoundry MPRJ_IO_PADS = 38. OEB is active low.
+assign io_out = {20'b0, boot_error, running, gpio_out, 2'b0, tx, 9'b0};
+assign io_oeb = active ? {20'hfffff, 6'b0, 2'b11, 1'b0, 9'h1ff} : {38{1'b1}};
+
+// Separate LA read bus. No management data or direction bit controls H2.
+assign la_data_out = active ? {32'b0, fault_addr, fault_pc, debug_status} : 128'b0;
+assign user_irq = 3'b0;
+
+// Null slave: terminate accesses without side effects.
+assign wbs_ack_o = ~wb_rst_i & wbs_cyc_i & wbs_stb_i;
+assign wbs_dat_o = 32'b0;
+
+endmodule
+`default_nettype wire

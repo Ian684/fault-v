@@ -1,0 +1,41 @@
+# DRAFT H2C interface
+
+[CSV](pinmap.csv) lists every pad from the wrapper's perspective.
+OEB 1 disables the user driver. All are 1 during reset and until the
+fourth rising edge after release. Management pad mux settings still apply.
+
+| mprj_io | Function in ascending order | Direction | Active OEB |
+|---|---|---|---|
+| 0–4 | fixed management startup, SPI/debug | ignored input | 1 |
+| 5–7 | management reserved, 6 optional management TX | ignored input | 1 |
+| 8 | uart_rx, pull up | in | 1 |
+| 9 | uart_tx | out | 0 |
+| 10–11 | gpio_in[0], gpio_in[1], pull down | in | 1 |
+| 12–15 | gpio_out[0] through gpio_out[3] | out | 0 |
+| 16 | running | out | 0 |
+| 17 | boot_error | out | 0 |
+| 18–37 | spare | ignored input | 1 |
+
+ChipFoundry verilog/rtl/user_defines.v fixes 0–4 for SPI/debug at power-on.
+Leave JTAG, flash and housekeeping access alone. All H2 signals fit below
+the template's 19-pad split. No clock, reset or mode strap consumes a pad.
+Use wb_clk_i continuously and active-high wb_rst_i inverted to reset_n.
+This shares the management clock without a clock mux or a second reset
+domain. See [CDC](cdc.md). Boot always selects UART.
+
+## Logic analyzer
+
+| la_data_out | Source |
+|---|---|
+| 31:0 | debug_status |
+| 63:32 | fault_pc |
+| 95:64 | fault_addr |
+| 127:96 | zero |
+
+The wrapper clamps all LA outputs to zero until release. It ignores
+la_data_in and la_oenb entirely. No LA bit can release reset, inject
+a clock or start boot. Set management output enables inactive
+(la_oenb all ones) and enable management input sampling before reading.
+Read after halt with stable status. Three separate reads are not atomic.
+RTL clamps require powered logic. Verify harness isolation with vccd1 off
+before enabling management reads. Analog pins are untouched, IRQ is zero.

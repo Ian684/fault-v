@@ -1,0 +1,241 @@
+{
+  "//": "DRAFT untested - stage in openlane/user_project_wrapper per floorplan.md",
+  "VERILOG_FILES": [
+    "dir::../../verilog/rtl/defines.v",
+    "dir::rtl/v1_zmmul_p/fault_v_pkg.sv",
+    "dir::rtl/v1_zmmul_p/a_stream_pkg.sv",
+    "dir::rtl/v1_zmmul_p/alu.sv",
+    "dir::rtl/v1_zmmul_p/branch_compare.sv",
+    "dir::rtl/v1_zmmul_p/control_fsm.sv",
+    "dir::rtl/v1_zmmul_p/custom_exec.sv",
+    "dir::rtl/v1_zmmul_p/decoder.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_accelerator.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_cpu.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_dma.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_dot_pipeline.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_io.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_job_regs.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_loader.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_mem_arbiter.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_memory.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_uart_rx.sv",
+    "dir::rtl/v1_zmmul_p/imm_gen.sv",
+    "dir::rtl/v1_zmmul_p/load_extract.sv",
+    "dir::rtl/v1_zmmul_p/pc_reg.sv",
+    "dir::rtl/v1_zmmul_p/regfile.sv",
+    "dir::rtl/v1_zmmul_p/store_align.sv",
+    "dir::rtl/v1_zmmul_p/uart_tx.sv",
+    "dir::rtl/v1_zmmul_p/fault_v_asic_top.sv",
+    "dir::rtl/feed/fv2_dot_engine2.sv",
+    "dir::rtl/state/fv2_ring_chk.sv",
+    "dir::rtl/bounds/fv2_cert_unit.sv",
+    "dir::rtl/state/fv2_seq.sv",
+    "dir::rtl/soc/fv2_mem.sv",
+    "dir::rtl/soc/fv2_mmio.sv",
+    "dir::rtl/soc/fv2_soc.sv",
+    "dir::macros/blackbox.v",
+    "dir::../../verilog/rtl/user_project_wrapper.v"
+  ],
+  "PNR_SDC_FILE": "dir::signoff.sdc",
+  "MACROS": {
+    "sky130_sram_2kbyte_1rw1r_32x512_8": {
+      "instances": {
+        "u_h2.u_soc.u_imem.banks[0].u_sram": {
+          "location": [
+            168,
+            124
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[1].u_sram": {
+          "location": [
+            1118,
+            124
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[2].u_sram": {
+          "location": [
+            2068,
+            124
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[3].u_sram": {
+          "location": [
+            168,
+            694
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[4].u_sram": {
+          "location": [
+            1118,
+            694
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[5].u_sram": {
+          "location": [
+            2068,
+            694
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[6].u_sram": {
+          "location": [
+            168,
+            1264
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_imem.banks[7].u_sram": {
+          "location": [
+            1118,
+            1264
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[0].u_sram": {
+          "location": [
+            2068,
+            1264
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[1].u_sram": {
+          "location": [
+            168,
+            1834
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[2].u_sram": {
+          "location": [
+            1118,
+            1834
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[3].u_sram": {
+          "location": [
+            2068,
+            1834
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[4].u_sram": {
+          "location": [
+            168,
+            2404
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[5].u_sram": {
+          "location": [
+            1118,
+            2404
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[6].u_sram": {
+          "location": [
+            2068,
+            2404
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_dmem.banks[7].u_sram": {
+          "location": [
+            168,
+            2974
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_scratch.banks[0].u_sram": {
+          "location": [
+            1118,
+            2974
+          ],
+          "orientation": "N"
+        },
+        "u_h2.u_soc.u_scratch.banks[1].u_sram": {
+          "location": [
+            2068,
+            2974
+          ],
+          "orientation": "N"
+        }
+      },
+      "gds": [
+        "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8.orphan_trim_dedup.gds"
+      ],
+      "lef": [
+        "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8.antenna.lef"
+      ],
+      "lib": {
+        "*_tt_025C_1v80": [
+          "dir::macros/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib"
+        ]
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_h2\\.u_soc\\.u_(imem|dmem|scratch)\\.banks.*\\.u_sram vccd1 vssd1 vccd1 vssd1"
+  ],
+  "FP_PDN_VOFFSET": 5,
+  "FP_PDN_HOFFSET": 5,
+  "FP_PDN_VWIDTH": 3.1,
+  "FP_PDN_HWIDTH": 3.1,
+  "FP_PDN_VSPACING": 15.5,
+  "FP_PDN_HSPACING": 15.5,
+  "FP_PDN_VPITCH": 180,
+  "FP_PDN_HPITCH": 180,
+  "MAGIC_DRC_USE_GDS": true,
+  "DRT_THREADS": 1,
+  "MAX_TRANSITION_CONSTRAINT": 1.5,
+  "DESIGN_NAME": "user_project_wrapper",
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    2920,
+    3520
+  ],
+  "FP_DEF_TEMPLATE": "dir::fixed_dont_change/user_project_wrapper.def",
+  "VDD_NETS": [
+    "vccd1",
+    "vccd2",
+    "vdda1",
+    "vdda2"
+  ],
+  "GND_NETS": [
+    "vssd1",
+    "vssd2",
+    "vssa1",
+    "vssa2"
+  ],
+  "FP_PDN_CORE_RING": true,
+  "FP_PDN_CORE_RING_VWIDTH": 3.1,
+  "FP_PDN_CORE_RING_HWIDTH": 3.1,
+  "FP_PDN_CORE_RING_VOFFSET": 12.45,
+  "FP_PDN_CORE_RING_HOFFSET": 12.45,
+  "FP_PDN_CORE_RING_VSPACING": 1.7,
+  "FP_PDN_CORE_RING_HSPACING": 1.7,
+  "CLOCK_PORT": "wb_clk_i",
+  "SIGNOFF_SDC_FILE": "dir::signoff.sdc",
+  "MAGIC_DEF_LABELS": false,
+  "CLOCK_PERIOD": 25,
+  "MAGIC_ZEROIZE_ORIGIN": false,
+  "meta": {
+    "version": 2
+  },
+  "USE_SLANG": true,
+  "STA_CORNERS": [
+    "nom_tt_025C_1v80"
+  ],
+  "DEFAULT_CORNER": "nom_tt_025C_1v80",
+  "SYNTH_HIERARCHY_MODE": "flatten",
+  "SYNTH_STRATEGY": "AREA 0",
+  "LINTER_INCLUDE_PDK_MODELS": false
+}
