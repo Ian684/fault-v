@@ -30,7 +30,7 @@ domain. See [CDC](cdc.md). Boot always selects UART.
 | 31:0 | debug_status |
 | 63:32 | fault_pc |
 | 95:64 | fault_addr |
-| 127:96 | zero |
+| 127:96 | `trap_cause` (H2T mcause of the last trap; bit 31 = interrupt) |
 
 The wrapper clamps all LA outputs to zero until release. It ignores
 la_data_in and la_oenb entirely. No LA bit can release reset, inject

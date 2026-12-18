@@ -2,8 +2,9 @@
 
 Design files only. No H2C simulation, synthesis, routing or sign-off
 results. The [wrapper](rtl/user_project_wrapper.v) uses the ChipFoundry
-caravel_user_project port list and unchanged H2 fault_v_asic_top defaults.
-This is an integration baseline. P5 still calls for H2T and P4 DFT.
+caravel_user_project port list and instantiates [fault_v_h2c_top](rtl/fault_v_h2c_top.sv)
+(2026-12-18, Claude): the H2 ASIC top with the H2T SoC (compile with the H2T source list), uart_rx also feeding the
+H2T UART RX, and trap_cause on LA[127:96]. The H2 RTL is unchanged. P4 DFT (H2D scan) is not in yet.
 The 2.0 stream interface stays internal and unconnected because the H2
 top exposes no stream signals. External stream access remains an open
 P5 requirement. A future top must expose it before adding pins or a
