@@ -45,10 +45,12 @@ document and the RISC-V specification disagree, this document is the bug; report
 Instructions are fetched from IMEM only, as on H2. A fetch from any other address (DMEM, scratchpad, MMIO, CLINT,
 PLIC, unmapped) is an instruction access fault, whatever PMP allows.
 
-**Halt mode preserves H2 MMIO behavior except for the corrections and extensions below.**
-While HALT_ON_TRAP = 1 (§3.1), rejected or narrow accesses retain H2's side effects. For example,
-a byte store to sequencer `+0x400` that H2 dispatches and then halts on also dispatches on H2T.
-The H2T-0 corrections (`rtl/h2t/README.md`) and later additions apply in both modes.
+**Halt mode is bit-identical to H2, except for the sequencer corrections and additions listed here.** While
+HALT_ON_TRAP = 1 (§3.1), every access, including a rejected or narrow MMIO access, behaves exactly as on H2. This includes
+H2's side effects: a byte store to sequencer `+0x400` that H2 dispatches and then halts on also dispatches on H2T. The
+corrections of Codex review r1 t4 (H2T-0, `rtl/h2t/README.md`) and the additions below are active in both modes, so a
+program differs from H2 only if it does one of the following (1-6 are latent H2 defects; no registered model, fv2c output
+or FaultOS path does any of 1-9):
 
 1. a configuration store (sequencer offset below `+0x400`) while the sequencer is busy: H2 acknowledges and drops it, H2T
    answers a bus error and writes nothing (t4 #5; with HALT_ON_TRAP = 1 the H2 CPU halts on that error);
@@ -62,8 +64,9 @@ The H2T-0 corrections (`rtl/h2t/README.md`) and later additions apply in both mo
 7. an access to `+0x8C0` (read) / `+0x410` (write) of §6.2: H2 reads zero / rejects the write, H2T implements IRQ flags / acknowledge;
 8. an access to any other register H2 does not have (CLINT, PLIC, UART RX `0x2000_0108`, GPIO change flags
    `0x2000_0208`): unmapped error on H2 (a halt), the register on H2T, in both modes.
-   The H2T-4 sequencer context registers (§6.2) also work in both modes. Their addresses fall
-   inside H2's existing windows, where config writes are acknowledged and ignored and new status reads return zero.
+9. a store to the H2T-4 sequencer context config words (`+0x200..+0x260`, `+0x300..+0x33C`) or a load of the new status
+   words (`+0x8C4`, `+0xB00..+0xB3C`) of §6.2: H2 acknowledges the store and ignores it, and the load reads 0 (both inside
+   H2's existing windows); H2T applies / returns the context.
 
 Check: the directed tests `verify/h2t/run.py directed` fail on H2 and pass on H2T for 1-6 (one test each), and the H2
 regressions C08 and B9 are cycle-identical on H2 and H2T (`verify/h2t/RESULTS.md`). **Precise rejection applies only when HALT_ON_TRAP = 0.** Then any access

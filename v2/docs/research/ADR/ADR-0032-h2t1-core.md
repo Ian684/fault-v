@@ -281,3 +281,22 @@ the maxima used for certification are trusted software responsibilities.
   regression, including C08/B9 cycle equality. How will FaultOS serialize context
   access across handlers and protect saved maxima? Full FaultOS scheduling with a
   third non-AI task and the cost of copying overlapping frame regions remain open.
+
+### H2T-4 verification by Claude (2026-12-18)
+
+- core4 4/4 PASS; `--mutant` fails test_interleave as intended.
+- First full regression (`regress_h2t4.ps1`) FAILED soc and cert: C08 258,469 vs H2 258,532 cycles, B9 also different.
+  Bisection (receipts `h2t4bisect_soc_*`): reverting each functional piece did not help; the cause was the refactor
+  `wire fill_word = ... fw < rwords(fr)`. `rwords()` reads the module array `r_words`, not an argument, and a function
+  call in a continuous assignment is re-evaluated only when its arguments change, so in xsim `fill_word` kept a stale
+  value after `r_words` changed and the EPOCH zero-fill ended early. Synthesis would build the intended logic, so this
+  was a simulation/synthesis mismatch, not a design change. Fix: index `r_words[fr]` directly. After the fix C08
+  258,532 and B9 668,298 are cycle-identical to H2 again, core4 4/4, mutant still caught.
+- Latent H2 finding (no change, H2 is signed off and pinned): `rtl/state/fv2_seq.sv` has
+  `assign w_valid = (st == S_FILL) ? (fw < rwords(fr)) : ew_valid;`, the same pattern. In H2 the always_ff decides the
+  fill progress with a fresh evaluation, so at most the w_valid output can lag in RTL simulation; whether that ever
+  changed an H2 RTL result was not checked here (open item), and the synthesized G9 netlist is unaffected. Recorded so no later edit moves the
+  comparison into a continuous assignment again.
+- Regression otherwise as H2T-3: isa and arch rc=1 only from the known H2/H2T differences (random ISA 0 mismatches);
+  fw g1_flat first run failed to build in 8 s (Verilator exit 255, run while three other simulations and two PnR/eqy
+  jobs were running); rerun result in RESULTS_H2T4.md.

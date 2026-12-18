@@ -233,7 +233,9 @@ module fv2_seq #(
                      ((st == S_DENSE && fb_pending) || st == S_CINIT || st == S_CHK || st == S_POS2 || st == S_START || st == S_WAIT || st == S_CDRAIN);
     // zero fill
     logic [2:0] fr; logic [AW:0] fw;
-    wire fill_word = selected[fr] && fw < rwords(fr);
+    // r_words indexed directly: a function that reads module state is not re-evaluated in a continuous assignment
+    // when only that state changes (simulators trigger on the arguments), which made EPOCH fill stale in xsim.
+    wire fill_word = selected[fr] && fw < r_words[fr];
     assign w_valid = (st == S_FILL) ? fill_word : ew_valid;
     assign w_addr  = (st == S_FILL) ? AW'(r_base[fr] + AW'(fw)) : ew_addr;
     assign w_data  = (st == S_FILL) ? 32'd0 : ew_data;
