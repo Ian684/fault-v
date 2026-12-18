@@ -1,0 +1,34 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p8ds (branch p8-ds-h2t) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/docs/datasheet/H2_DATASHEET.md and LIMITS.md (you wrote them; keep their style: every
+number tagged with its evidence class and a receipt path); v2/docs/presilicon/PRESILICON_PLAN.md (P4b, P5, P8 sections;
+P8 says what the H2T datasheet must list as supported / not supported); v2/spec/h2t_arch.md (v0.4.0 on branch h2t4 is
+not merged yet: use the main-branch v0.3.4 and say "v0.4.0 pending merge" where the H2T-4 context registers are
+mentioned); v2/verify/h2t/RESULTS_H2T1.md .. RESULTS_H2T3.md; ADR-0032 (all sections, including INT04 and H2T-4);
+v2/asic/h2c/ (README.md, wishbone.md, pinmap.md, cdc.md, floorplan.md) and the receipts
+v2/evidence/runs/p5_h2c_synth_* , p5_h2c_grt_* , p5_h2c_wb_* , p5_h2c_echo_* , p5_h2c_images_* (meta.json files);
+v2/bringup/ (BRINGUP_PLAN.md); v2/asic/h2d/RESULTS.md.
+
+Task: new v2/docs/datasheet/H2C_DATASHEET.md (the taped-out candidate: H2T core in the H2C Caravel wrapper) and an
+H2C section appended to LIMITS.md. Content:
+- Core: RV32IM + Zicsr, M/U modes, PMP 16, CLINT, PLIC 8 sources (list them), precise exceptions with mtval,
+  software-nested interrupts, misa value, mvendorid/marchid/mimpid, reset/boot behaviour, halt-on-trap mode; the
+  2.0 AI engine and sequencer as on H2 plus the H2T additions (IRQ flags, context registers pending merge);
+  not supported: S-mode, delegation, Sv32 MMU, CLIC, hypervisor, F/D/C (P8 list).
+- Memory map (CLINT, PLIC, UART RX, GPIO change flags, sequencer additions) by reference to h2t_arch sections, with a
+  compact table.
+- H2C chip interface: pins from pinmap.md (DRAFT), logic analyzer map, Wishbone register map from wishbone.md, both boot
+  paths (UART loader, Wishbone load), clocking/CDC summary.
+- Physical status, exactly as the receipts say and nothing more: synthesis area/flops/pre-PnR timing (SYNTH), global
+  route result on the Caravel-fit floorplan 2903 x 3506 um (ROUTED, global route only), and "detailed route, signoff,
+  DRC/LVS, precheck: not done yet" - do not invent numbers for anything not in a receipt.
+- DFT: scan on H2C is in progress (say "pending"; H2D method evidence from h2d/RESULTS.md).
+- Verification status table: which suites ran on H2T (core..core3, div, pmp, directed, soc C08 / cert B9 cycle
+  equality, legacy, jobs, fw, isa, arch, formal) with receipts; known differences (isa/arch rc=1 reasons).
+- LIMITS.md H2C section: everything still open (DRAFT pin map, boot-pin owner question, no signoff yet, SRAM non-TT
+  corners blocked, KiCad ERC not run, etc.), each with its owner/next step.
+Evidence classes must never be mixed; if a number has no receipt, leave it out and list it as open.
+No simulation, Docker, WSL or synthesis needed; do not install anything.
+
+Commit on branch p8-ds-h2t (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, every number you used
+with its receipt, and anything you could not source.

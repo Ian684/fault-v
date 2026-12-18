@@ -1,0 +1,28 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-p1cov (branch p1-coverage) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/docs/presilicon/PRESILICON_PLAN.md section P1 (the coverage bullet: functional coverage
+model - instruction classes, custom-0 ops, hazards, stream/feed states, error paths - and code coverage - statement,
+branch, toggle, FSM via Verilator coverage - with closure targets and the uncovered items listed);
+v2/verify/h2t/ (run.py, suites.py, core*.py, tb_core*.sv, isa random flow in suites.py 'isa', fw Verilator flow in
+suites.py 'fw'), v2/verify/isa/isa_diff.py, v2/rtl/h2t/README.md (source list).
+
+Task: P1 coverage for the H2T core, as scripts plus a first measured report.
+1. v2/verify/coverage/run_cov_h2t.sh (WSL, Verilator from the WSL install the fw suite uses - check suites.py for how it
+   is invoked; no Docker needed): build the H2T SoC with `--coverage` (line + toggle; add `--coverage-user` only if you
+   add SVA/cover points in a separate bind file - do NOT edit v2/rtl/, it is pinned), run a set of existing programs
+   (start with the ISA random programs and the core/core2/core3 directed images that the Python runners generate;
+   reuse their generators instead of copying binaries), merge with verilator_coverage, write an annotated summary.
+   Receipt dir v2/evidence/runs/p1_cov_h2t_<utc>_<id>/ with meta.json (commit, dirty, hashes, command) like the
+   other runners.
+2. v2/verify/coverage/functional.py: a functional coverage model computed from the retirement traces the H2T runs
+   already produce (find the trace format in RESULTS_H2T1.md / ADR-0032 "Trace contract v1"): instruction class x
+   operand corner bins, every CSR read/written, every trap cause and interrupt id taken, nested interrupt depth >= 2
+   seen, PMP mode x access type x outcome, custom-0 op ids, sequencer commands and error causes, privilege
+   transitions. Output a table of bins hit/total per group and the list of unhit bins.
+3. v2/verify/coverage/COVERAGE_H2T.md: method, closure targets you propose (state them as proposals for the owner),
+   the measured numbers if the run worked, and the uncovered items grouped by risk.
+You may run WSL Verilator and Python (..\venv\Scripts\python.exe) if your sandbox allows; if not, stop at "written, not
+run" with exact commands. Keep runs under ~30 min and memory under 4 GB (other jobs are running). Install nothing.
+
+Commit on branch p1-coverage (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, what ran, numbers with
+receipts, unhit bins, and what did not run.
