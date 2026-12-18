@@ -1,0 +1,12 @@
+warning: unable to access 'E:/Codex/Fault_V2_Diamond/fault-v/.git/config': Permission denied
+warning: unable to access 'E:/Codex/Fault_V2_Diamond/fault-v/.git/config': Permission denied
+fatal: unknown error occurred while reading the configuration files
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "<stdin>", line 8, in query
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git.exe', 'rev-parse', 'HEAD']' returned non-zero exit status 128.

@@ -1,0 +1,52 @@
+{
+  "baseline": "2c88c9e46b2433e69a603b25a8afe492460cbdfc",
+  "baseline_sha256": "f7d04cf940730f823eb4ee4b6c9cafe6d6710b3b01200cc5ffd70a966cfd3f10",
+  "commit": "d7c999a2d6b82369aab2b5d655dfb9f4cb4d9184",
+  "dirty": [
+    " M v2/verify/h2t/RESULTS_H2T4.md",
+    "?? v2/verify/formal/h2t4/"
+  ],
+  "command": [
+    "docker",
+    "run",
+    "--pull=never",
+    "--network",
+    "none",
+    "--rm",
+    "--memory=5600m",
+    "--memory-swap=5600m",
+    "--cpus=8",
+    "--user",
+    "1000:1000",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t4f/v2:/v2:ro",
+    "-v",
+    "/mnt/e/Codex/Fault_V2_Diamond/wt-h2t4f/v2/evidence/runs/h2t4_formal_20261218T135249Z_df209d:/work",
+    "-w",
+    "/work",
+    "ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302",
+    "sby",
+    "--sequential",
+    "h2t4.sby",
+    "cert_latency",
+    "s5cert",
+    "s4",
+    "s1",
+    "mut_busy",
+    "mut_mask",
+    "s2",
+    "s3",
+    "s5"
+  ],
+  "sha256": {
+    "verify/formal/h2t4/run_h2t4_formal.sh": "cca6946354a28f4b95f1bc2de6f677fdc40b4de8d2352df9592ff0ee824de05e",
+    "verify/formal/h2t4/h2t4.sby": "ae94802505fbe9e28f01794b3835024785dea10e6187d88160421a781753471d",
+    "verify/formal/h2t4/seq_formal.sv": "85729d65f0c295d6ffad08c2e67b91c99ad202f5a3e7bcd8c203ef118d245930",
+    "verify/formal/h2t4/cert_cut.sv": "6895066170ecb4fc0f526917f3b8e5a8476a0be63eb17743507cf9ed28ae3db7",
+    "verify/formal/h2t4/cert_formal.sv": "859ecde4fafdf7255d4d1523326a9a32096920baa2e84082a8f8500b69a55102",
+    "rtl/h2t/fv2_seq.sv": "e5379d5acf8baa6009c278b939691f39e14f1d99ce57cd09f6f07e1f0cbff8cf",
+    "rtl/state/fv2_ring_chk.sv": "f506732a4382055aeba61a45d60eda7f852348014b2cab06a05de72c74d82a0c",
+    "rtl/feed/fv2_dot_engine2.sv": "10abfba807d96f08b0fb2f6ac67eadf10a6fcce384e475596143a16445348dd6",
+    "rtl/bounds/fv2_cert_unit.sv": "e79a5b3b4a6fbfc6aa56b3c66f3f1667014db3ed1bf2af45f650c1be39159f82"
+  }
+}

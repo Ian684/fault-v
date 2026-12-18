@@ -1,0 +1,22 @@
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/cert_free.sv' to '/work/h2t4_s5cert/src/cert_free.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/cert_cut.sv' to '/work/h2t4_s5cert/src/cert_cut.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/fv2_ring_chk.sv' to '/work/h2t4_s5cert/src/fv2_ring_chk.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/fv2_dot_engine2.sv' to '/work/h2t4_s5cert/src/fv2_dot_engine2.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/fv2_cert_unit.sv' to '/work/h2t4_s5cert/src/fv2_cert_unit.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/fv2_seq.sv' to '/work/h2t4_s5cert/src/fv2_seq.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/old.sv' to '/work/h2t4_s5cert/src/old.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/seq_formal.sv' to '/work/h2t4_s5cert/src/seq_formal.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/mut_busy.sv' to '/work/h2t4_s5cert/src/mut_busy.sv'.
+SBY 13:42:19 [h2t4_s5cert] Copy '/work/mut_mask.sv' to '/work/h2t4_s5cert/src/mut_mask.sv'.
+SBY 13:42:19 [h2t4_s5cert] engine_0: abc scorr -C 100; bmc3
+SBY 13:42:20 [h2t4_s5cert] base: starting process "cd h2t4_s5cert/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 13:42:20 [h2t4_s5cert] base: ERROR: Assertion failed: selection contains 0 elements instead of the asserted 12: t:$anyseq
+SBY 13:42:20 [h2t4_s5cert] base: Selection contains:
+SBY 13:42:20 [h2t4_s5cert] base: finished (returncode=1)
+SBY 13:42:20 [h2t4_s5cert] base: task failed. ERROR.
+SBY 13:42:20 [h2t4_s5cert] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 13:42:20 [h2t4_s5cert] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 13:42:20 [h2t4_s5cert] summary: engine_0 (abc bmc3) did not return a status
+SBY 13:42:20 [h2t4_s5cert] summary: engine_0 did not produce any traces
+SBY 13:42:21 [h2t4_s5cert] DONE (ERROR, rc=16)
+SBY 13:42:21 The following tasks failed: ['s5cert']

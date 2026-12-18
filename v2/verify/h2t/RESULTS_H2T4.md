@@ -36,4 +36,82 @@ identical with and without it (`h2t4_probe_h2_wvalid_*`), so H2 is not changed.
 | arch | 40 PASS / 15 NO_REFERENCE / 7 BUILD_FAIL, per-test identical to H2T-3 | h2t4_arch_20261218T123340Z_ac18d1 |
 | arch split | PASS | h2t4_arch_20261218T123833Z_bc342b |
 
-Not done for H2T-4: formal properties for the context registers (H2T-3 formal covers PLIC/IO only), FPGA build.
+The FPGA build remains open.
+
+## Formal
+
+The [complete run](../../evidence/runs/h2t4_formal_20261218T135249Z_df209d/formal.log)
+uses RTL at d7c999a. The [metadata](../../evidence/runs/h2t4_formal_20261218T135249Z_df209d/meta.json)
+records the harness and RTL hashes. Depths below are SBY BMC frames.
+
+| Task | Check | Depth | Result |
+|---|---|---:|---|
+| S1 | Non-idle context writes have no effect | 20 | PASS |
+| S2 | Field widths, read-back and hold | 3 | PASS, arbitrary-state step |
+| S3 | Masked EPOCH write stream and context | 3 | PASS, arbitrary-state step |
+| S4 | Save, overwrite and restore all 32 words | 131 | PASS |
+| S5 | All outputs vs H2T-3, SoC default CERT off | 32 | PASS |
+| S5cert + cert_latency | All outputs vs H2T-3, CERT on | 24 each | PASS |
+| mut_busy | Allow context writes while busy | 6 | Expected FAIL, S1 frame 4 |
+| mut_mask | Ignore selection when issuing fill words | 10 | Expected FAIL, S3 frame 6 |
+
+Earlier receipts retain setup errors, interrupted trials and timeouts. In particular, the
+two-frame step checks and depth-130 round trip were extended to include the final sampled
+assertions. The table uses only the complete run.
+
+Run from the worktree in PowerShell. The script extracts the H2T-3 sequencer from Git, renames its
+module, generates both mutants in the receipt and runs SBY tasks sequentially in LibreLane
+(5600 MiB memory and swap combined). Pass task names after the script to run a subset.
+
+```powershell
+wsl -d Ubuntu-D -- bash /mnt/e/Codex/Fault_V2_Diamond/wt-h2t4f/v2/verify/formal/h2t4/run_h2t4_formal.sh
+```
+
+The [harness](../formal/h2t4/seq_formal.sv) uses the SoC sizes (NR=5, NL=8, W=16, XS=64,
+P=1) and mutually exclusive config and command pulses. External memory is abstract. Read data
+and write readiness are free inputs shared by both sides of each miter. A memory word changes
+on an accepted write. The checks use synthesized two-state semantics, so the xsim sensitivity
+issue above still needs simulation coverage.
+
+The dot engine and ring checks are RTL throughout. S1–S4 allow arbitrary replies from the CERT
+arithmetic unit. The sequencer still implements all 64 maxima and their access logic. S1 compares
+the inputs to the arithmetic unit as well. For the runs
+from reset, Yosys `setundef -zero -init` gives both sides the same zero values for otherwise
+undefined bits and initial storage. Frame 0 applies synchronous reset. ABC BMC3 depths count
+that frame and include a frame for the sampled assertion result. The miters use ABC sequential
+correspondence before BMC and check the fill cursor stays below five.
+
+S1 compares two sequencers. One receives all writes, the other suppresses context writes
+outside S_IDLE, including S_ERR. The check compares all outputs, the FSM, inited and the
+context, allowing both sides to advance a running command. S4 writes 32 arbitrary words,
+snapshots the physical image, saves 32 status reads, overwrites all 32 words with fresh data,
+then restores the reads. At cycle 129 every physical context field must match the snapshot.
+
+S5 compares every output bit every cycle after reset, including inactive memory addresses and
+data. Both copies receive identical inputs. Item 9 excludes config stores at word indices
+0x80–0x98 and 0xC0–0xCF and status reads at 0x31 and 0xC0–0xCF. Legacy ring reads remain
+in scope. The reference is `v2/rtl/h2t/fv2_seq.sv` at `2c88c9e`.
+
+The CERT-enabled S5 check is compositional. At the same depth as the miter, `cert_latency`
+checks the real unit with arbitrary starts, table writes and datapath inputs. Both sequencers
+gate step with idle. Within this bound ready, idle, certified, contract_err, steps and class
+stay zero after reset. The miter uses these values. The frame index feeds only the maximum
+back to the unit, already free in the lemma, and the debug output is unused. The check ends
+before a CERT result can return. The full two-unit miter and a retry with symbolic table
+reads each timed out after 600 s during correspondence, before reporting any BMC frame.
+
+S2 and S3 use three frames **without an initial reset constraint**. Each checks a transition from
+arbitrary state. For S2, the status mux reads the current image with zero extension and hides
+maxima outside idle. Each fault-free idle step without a command updates the addressed field
+within its width and preserves every other field. Repeating the hold step gives read-back up
+to the next write, command, fault or reset.
+
+For S3, an EPOCH from idle or sticky error starts at ring 0, word 0. The geometry pipeline
+registers cap × frame bytes divided by four. Every fill step checks that only selected,
+in-range words issue, with zero data at base + index. A stall holds the cursor. Acceptance
+increments the word, and a skipped or exhausted ring advances to the next ring or finishes.
+These steps compose for any legal disjoint, aligned, non-wrapping geometry. Given eventual
+write readiness and no reset or fault, every selected word is written once and all other words
+are untouched. Mask zero selects all five. The checks also cover mask stability, selected
+hi/slot_hi/rd_lo reset, unselected state retention and clearing maxima only for a selected
+CERT input ring. There is no unconditional liveness claim.

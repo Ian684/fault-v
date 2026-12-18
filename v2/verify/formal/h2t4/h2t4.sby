@@ -1,0 +1,58 @@
+[tasks]
+s1 pair
+s2 localstep
+s3 localstep
+s4
+s5 pair
+s5cert pair certbound
+cert_latency certbound
+mut_busy bad
+mut_mask bad
+
+[options]
+mode bmc
+s1: depth 20
+s5: depth 32
+certbound: depth 24
+# One extra frame for edge-sampled assertion results in the AIG.
+localstep: depth 3
+s4: depth 131
+mut_busy: depth 6
+mut_mask: depth 10
+bad: expect fail
+timeout 600
+aigsmt none
+
+[engines]
+pair: abc scorr -C 100; bmc3
+~pair: abc bmc3
+
+[script]
+plugin -i slang
+s1: read_slang --top seq_formal -DS1 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv fv2_seq.sv seq_formal.sv
+s2: read_slang --top seq_formal -DLOCAL -DS2 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv fv2_seq.sv seq_formal.sv
+s3: read_slang --top seq_formal -DLOCAL -DS3 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv fv2_seq.sv seq_formal.sv
+s4: read_slang --top seq_formal -DS4 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv fv2_seq.sv seq_formal.sv
+mut_busy: read_slang --top seq_formal -DS1 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv mut_busy.sv seq_formal.sv
+mut_mask: read_slang --top seq_formal -DS3 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv mut_mask.sv seq_formal.sv
+s5: read_slang --top seq_formal -DS5 -DNO_CERT fv2_ring_chk.sv fv2_dot_engine2.sv fv2_cert_unit.sv fv2_seq.sv old.sv seq_formal.sv
+s5cert: read_slang --top seq_formal -DS5 fv2_ring_chk.sv fv2_dot_engine2.sv cert_cut.sv fv2_seq.sv old.sv seq_formal.sv
+cert_latency: read_slang --top cert_formal fv2_cert_unit.sv cert_formal.sv
+prep -flatten
+techmap t:$bwmux
+memory_map
+opt -full
+~localstep: setundef -zero -init
+opt_clean
+
+[files]
+cert_formal.sv
+cert_cut.sv
+fv2_ring_chk.sv
+fv2_dot_engine2.sv
+fv2_cert_unit.sv
+fv2_seq.sv
+old.sv
+seq_formal.sv
+mut_busy.sv
+mut_mask.sv
