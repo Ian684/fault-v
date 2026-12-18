@@ -301,7 +301,7 @@ the maxima used for certification are trusted software responsibilities.
   fw g1_flat first run failed to build in 8 s (Verilator exit 255, run while three other simulations and two PnR/eqy
   jobs were running); rerun result in RESULTS_H2T4.md.
 
-### Open spec question: lifetime of a cancelled DENSE result across EPOCH (2026-12-18)
+### Spec question: lifetime of a cancelled DENSE result across EPOCH (2026-12-18; resolved by ADR-0034, 2026-12-19)
 
 Found by the P1 closure tests (`core5` test_abort, COVERAGE_H2T.md "FINDING"). After a cancelled DENSE, status 0x03
 reads 0x11 (valid + cancelled); a following EPOCH clears the sticky error (status 0x00) but leaves 0x11 in place. Both
@@ -312,4 +312,4 @@ starts; EPOCH does not touch them, so H2 behaves the same.
 Recommendation (Claude): keep the hardware, and add one sentence to `abi_v1` §3: "The result word (status 0x03) keeps
 its last value until reset or until the next CERT-mode DENSE command starts; EPOCH does not clear it. Software must not read a
 result from before the last EPOCH as current." This documents existing H2 behaviour, so no RTL, firmware or compiler
-change. Not applied: `abi_v1` and `cert_theorem` are pinned by fault-v-ecosystem, so the owner decides.
+change. Owner approved 2026-12-19; applied to `abi_v1` §3 by ADR-0034.

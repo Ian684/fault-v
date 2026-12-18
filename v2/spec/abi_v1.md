@@ -68,7 +68,9 @@ output row/group); f5 bias word; f6 `M[15:0] | shift[20:16]`; f7 `outbuf[13:0] |
 
 Status: 0x00 `[0] inited [1] busy [2] error (sticky until EPOCH) [6:4] cause [10:8] engine cause [31:16] epoch`
 (cause 1 STALE, 2 OVERWRITE, 3 ALIGN, 4 ENGINE, 5 BADCMD); 0x01 jobs; 0x02 busy cycles; 0x03 certified-head output
-contract (ADR-0021); 0x10+r head index, 0x18+r slot of head, 0x20+r released-below index of ring r.
+contract (ADR-0021; it keeps its last value until reset or until the next CERT-mode DENSE starts, EPOCH does not
+clear it, so a result read after an EPOCH may belong to an earlier epoch: ADR-0034, clarification, no behaviour change);
+0x10+r head index, 0x18+r slot of head, 0x20+r released-below index of ring r.
 
 ## 4. Stream I/O (`fv2_stream_io`, 0x2000_2000)
 
