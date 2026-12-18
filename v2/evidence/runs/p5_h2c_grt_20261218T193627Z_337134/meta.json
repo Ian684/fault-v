@@ -1,0 +1,6 @@
+{"name": "p5_h2c_grt", "evidence_class": "ROUTED (global route only for h2c_c4; h2c_c3b detailed route stopped)", "commit": "3371349b33dcdf1afebc711fffbb8a5d4190af76",
+ "h2c_c4": {"netlist": "h2c_s4 (current rtl/h2t)", "die_um": [2904, 3507], "floorplan": "run_h2c.sh setup h2c_s4 990 570, no keep-outs",
+   "grt": "PASS overflow 0", "wirelength_um": 12423519, "usage": 0.2941, "late_setup_ws_ns": 11.974, "late_hold_ws_ns": 0.1000,
+   "instances": 150823, "utilization": 0.675},
+ "h2c_c3b": {"netlist": "h2c_s3 (predates H2T-4/H2T-5)", "status": "detailed route stopped by Claude at iteration 4 (~50,000 violations, ~8 h) because h2c_s3 is superseded; detailed route moved to h2c_c4. Kept as an incomplete run.",
+   "earlier_stages": "floorplan..rules exit 0"}}
