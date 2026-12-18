@@ -1,0 +1,41 @@
+You are working in the git worktree E:\Codex\Fault_V2_Diamond\wt-h2t3f (branch h2t3-formal) of the Fault-V 2.0 project.
+Read first: v2/CLAUDE.md; v2/spec/h2t_arch.md (§6.2 PLIC, §6.3 no read side effects, §8 UART RX and GPIO change flags);
+v2/rtl/h2t/h2t_plic.sv; v2/rtl/h2t/fault_v_io.sv; v2/rtl/v1_zmmul_p/fault_v_uart_rx.sv; ADR-0032 section "H2T-3";
+v2/verify/h2t/RESULTS_H2T3.md; the existing SymbiYosys examples v2/verify/formal/ring_chk_w6.sby,
+ring_chk_formal.sv, mut_nowrap.sby / mut_nowrap.sv (style, engine choice, mutant pattern) and v2/verify/h2t/formal.sh
+(how Docker + the LibreLane image are invoked; read_slang is available in that image's yosys).
+
+Task: formal property harnesses (SymbiYosys, prove mode where possible, BMC depth stated otherwise) for the two H2T-3
+blocks, plus one mutant each that must fail. Write files only under v2/verify/formal/h2t3/ (new) and one runner
+v2/verify/formal/h2t3/run_h2t3_formal.sh modelled on formal.sh (docker --network none, read-only /v2 mount, writes a
+receipt dir under v2/evidence/runs/h2t3_formal_<utc>_<id>/ with meta.json like the other runners: commit, dirty state,
+sha256 of inputs, command). Do NOT edit any RTL (v2/rtl/ is pinned); bind/wrap the modules from the harness.
+
+h2t_plic.sv properties (all with the module's real parameters, 8 sources):
+ P1 pending[i] == src[i] && !claimed[i] after any cycle (exact definition in the RTL; check it, do not guess);
+ P2 the claim read returns 0 iff no source is eligible (pending, enabled, priority > threshold), else the id with the
+    highest priority, ties to the lowest id;
+ P3 meip == (some source eligible);
+ P4 a claim read sets claimed for exactly the returned id and nothing else; a complete write of id 1..8 clears only
+    that id's claimed; complete of 0 or >8 changes nothing;
+ P5 register reads have no side effect except the claim read (§6.3);
+ mutant: tie-break to the highest id (the same mutant H2T-3 used in simulation) must break P2.
+fault_v_io.sv (H2T copy) properties, UART RX abstracted: replace fault_v_uart_rx by a free input `rx_byte_valid/rx_byte`
+in the harness if the module structure allows; if not, keep the real receiver and say so and use BMC only:
+ Q1 rx_valid is set by an arriving byte and cleared only by a full-word write to 0x108 (pop); a read of 0x108 has no
+    side effect;
+ Q2 a byte arriving while rx_valid = 1 sets rx_ovr and does not replace the held byte (or whatever the RTL and spec
+    say; if they disagree, report it as a finding, do not "fix" either);
+ Q3 GPIO change flags: a flag bit is set only by a change of the synchronised input after the warm-up count, and
+    cleared only by writing 1 to that bit at 0x208 (W1C); a coincident set and clear leaves it set (check the RTL
+    order and report what it does);
+ Q4 no flag is set during the first 3 cycles after reset (warm-up);
+ mutant: W1C clearing all bits instead of the written ones must break Q3.
+
+Running: you may try to run the runner, but Docker/WSL are probably not reachable from your sandbox; if not, stop at
+"written, not run" and say exactly what command Claude should run (from PowerShell: wsl -d Ubuntu-D -- bash <path>).
+Do not install anything. Keep files small and readable; comment each property with the spec paragraph it checks.
+
+Commit on branch h2t3-formal (specific paths only, never `git add -A`), message ending with
+"Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Never push. Final message: files, each property and
+whether it is prove or BMC (depth), mutant expectations, what ran, what did not, and any RTL/spec disagreement found.
