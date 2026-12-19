@@ -325,3 +325,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (FV2_PPA/FV2_TOP env for H2 ECO/signoff; H2 SDC identical). Manifest generator 80e8693, manifest at the next commit
   (77 bound files incl. board receipts; K4_75 verify still OK). Open: restore the 1.0 demo overlay on the board (not
   done; ask the owner), optional cleanup of /home/xilinx/fv2_h2t and jupyter_notebooks/fv2_h2t on the board.
+- **2026-12-19 late:** owner: no demo-overlay restore needed; board scratch dirs /home/xilinx/fv2_h2t and
+  jupyter_notebooks/fv2_h2t deleted (owner approved; all evidence already on the PC; the extra non-evidence run
+  receipts_20260930T102758Z.jsonl went with them). H2T manifest 0404403 relayed to the ecosystem session (owner's
+  instruction). Docs 6b1835f (STATUS, INDEX, H2C datasheet). Still open owner questions: boot-mode pin, P7 TO VERIFY,
+  mgmt C SDK names. E54/E56 wait for H2C (owner agreed).
