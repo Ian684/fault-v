@@ -1,0 +1,5 @@
+{"name": "p5_h2c_route_c4", "evidence_class": "ROUTED (failed run, kept)", "commit": "5aeb87b98dc129a56ef8496d9e9c45c3ae162da3",
+ "command": "wsl: bash v2/asic/h2c/flow/run_h2c.sh h2c_c4 route (FV2_MEM default 6000m)",
+ "result": "FAIL: route exit 1, OpenROAD killed by the container memory limit (cgroup OOM, 5.76 GB RSS) at 09:19 UTC 2026-12-19, pass-2 iteration 13 with 15,041 violations",
+ "history": "pass 1 (64 iterations, 8 h) ended at 6 violations; LibreLane's post-DRT antenna loop then inserted 15,759 diodes (3,023 antenna violations) and re-ran DRT from 224,371 violations; that pass needed more memory",
+ "next": "h2c_c4j: same placement, H2 k5j recipe (GRT jumper-only antenna repair, DRT_ANTENNA_REPAIR_ITERS 0, then antenna ECO), FV2_MEM=9000m (run_route_variant_h2c.sh)"}
