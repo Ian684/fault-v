@@ -1,6 +1,7 @@
 # ADR-0035: H2T board target on PYNQ-Z2 at 62.5 MHz (fv2-pynq-h2t-k4_62)
 
-Date: 2026-12-19. Status: **APPROVED (pre-board)** by the project owner on 2026-12-19 (reply: 核准).
+Date: 2026-12-19. Status: **APPROVED** (board run passed, manifest version 2). Approved pre-board by the project
+owner on 2026-12-19 (reply: 核准).
 
 ## Context
 
@@ -42,3 +43,19 @@ PYNQ-Z2 at 62.5 MHz and fails at 66.7, 71.4 and 76.9 MHz. The draft
 - When the board run passes, a new manifest version adds the receipts and sets the status to APPROVED, in a new
   commit with this ADR updated. If it fails, the run is kept and the status stays pre-board.
 - Any change to a bound file needs a new manifest at a new commit; `verify` fails otherwise.
+
+## Board run (2026-12-19): PASS, status APPROVED
+
+The owner made the board available and logged in to its Jupyter; Claude ran runs 2-4 there. All at FCLK0 62.5 MHz,
+PL ID 0xF2B00100, PARAMS 0x90083128, BOARD_MEASURED. Evidence: `v2/evidence/h2t_board/board/`.
+
+- Run 1 (owner, `board_run_h2t.ps1`): H2T62_speech_test, 12,000 windows, PC oracle verify PASS, 0 mismatches.
+- Run 2: C08 hw_crc 380d3327, equal to the H2T-6 SIM; verify PASS.
+- Run 3: IRQ self-test 0x600D0007, halt cause 9, CRC 448ff8b0, equal to the SIM.
+- Run 4: 30-minute stress, 1,398,000 windows, 699/699 segments, 0 mismatches (PC verify PASS). The receipts are kept
+  outside Git and bound by sha256 (`receipts_stress_20260930T104617Z.EXTERNAL.txt`).
+- Board cycle counts are larger than SIM because the Python host paces the input; they are not SoC cycles.
+- Not done: restoring the 1.0 demo overlay after the runs (the board was left on H2T).
+
+Manifest version 2 binds these receipts and summaries (`bound_files.board_evidence`) and the H2T board scripts, and
+sets the status to APPROVED. fv2-pynq-k4_75 is unchanged and stays the default.

@@ -1,4 +1,4 @@
-# H2T board target on PYNQ-Z2 at 62.5 MHz: draft, APPROVED by the owner 2026-12-19 -> manifest v2/contracts/fv2-pynq-h2t-k4_62.target.json (ADR-0035, pre-board)
+# H2T board target on PYNQ-Z2 at 62.5 MHz: draft, APPROVED by the owner 2026-12-19 -> manifest v2/contracts/fv2-pynq-h2t-k4_62.target.json (ADR-0035; board run PASS 2026-12-19, status APPROVED)
 
 Status: **draft for owner review, 2026-12-19.** Nothing here changes `v2/contracts/`, `v2/scripts/make_target_manifest.py`
 or the approved target `fv2-pynq-k4_75` (ecosystem stays pinned to f7272017). A real manifest is written only after the

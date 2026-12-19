@@ -6,7 +6,7 @@
 Same binding rules as make_target_manifest.py (K4_75), whose helpers are imported and which is not changed: every repo
 file is bound by the sha256 of its Git object at `hardware_commit`; the bitstream and HWH (not in Git) by sha256 + size;
 `write` refuses unless every build input recorded in out/H2T5_K4_62_main/sources.sha256 equals the working tree and
-HEAD. This target has no BOARD_MEASURED evidence yet: the board run is listed as pending, not claimed.
+HEAD. Version 2 (2026-12-19): the board run passed (BOARD_MEASURED receipts bound below) and the status is APPROVED.
 """
 import json
 import os
@@ -34,7 +34,20 @@ BOUND = {  # role -> repo paths
     "irq_selftest": ["v2/verify/h2t/board_irq/start.S", "v2/verify/h2t/run_board_sim.py"],
     "board_host": ["v2/verify/board/fv2_host.py", "v2/verify/board/make_bundle.py",
                    "v2/verify/board/verify_receipts.py", "v2/verify/board/board_run.ps1",
-                   "v2/verify/board/tb_board.sv"],
+                   "v2/verify/board/tb_board.sv", "v2/verify/h2t/make_bundle_h2t.py",
+                   "v2/verify/h2t/board_run_h2t.ps1", "v2/verify/h2t/board_irq_host.py"],
+    "board_evidence": [
+        "v2/evidence/h2t_board/board/H2T62_speech_test/receipts_20261219T102947Z.jsonl",
+        "v2/evidence/h2t_board/board/H2T62_speech_test/summary_20261219T102947Z.json",
+        "v2/evidence/h2t_board/board/H2T62_speech_test/RUN_NOTES.md",
+        "v2/evidence/h2t_board/board/H2T62_speech_test/summary_stress_20260930T104617Z.json",
+        "v2/evidence/h2t_board/board/H2T62_speech_test/receipts_stress_20260930T104617Z.EXTERNAL.txt",
+        "v2/evidence/h2t_board/board/H2T62_c08/receipts_c08_20260930T111741Z.jsonl",
+        "v2/evidence/h2t_board/board/H2T62_c08/summary_c08_20260930T111741Z.json",
+        "v2/evidence/h2t_board/board/irq/irq_receipt_20260930T111749Z.json",
+        "v2/evidence/h2t_board/board/RUN_NOTES_c08_irq_stress.md",
+        "v2/evidence/h2t_board/bundles/H2T62_speech_test.json",
+        "v2/evidence/h2t_board/bundles/H2T62_c08.json"],
     "generator": ["v2/scripts/make_target_manifest_h2t.py", "v2/scripts/make_target_manifest.py",
                   "v2/fpga/g8_board/collect.py"],
     "decision": ["v2/docs/research/ADR/ADR-0035-h2t-board-target.md"],
@@ -88,7 +101,10 @@ def make():
     m = {
         "schema": "fv2-target-manifest/1.0.0",
         "id": "fv2-pynq-h2t-k4_62",
-        "status": "APPROVED_PRE_BOARD",
+        "status": "APPROVED",
+        "manifest_version": 2,
+        "status_history": ["2026-12-19 APPROVED_PRE_BOARD at 5aeb87b (owner approval, SIM + Vivado timing only)",
+                           "2026-12-19 APPROVED after the board run below passed (ADR-0035)"],
         "owner_approval": {
             "approved": True, "by": "project owner", "date": "2026-12-19",
             "note": "Approved in the Fault_V2_Diamond session (reply: 核准) after the draft "
@@ -98,8 +114,8 @@ def make():
         "hardware_repo": "local only: E:/Codex/Fault_V2_Diamond/fault-v (never pushed)",
         "hardware_commit": commit,
         "bitstream_build_commit": BUILD_COMMIT,
-        "evidence_class": "SIM (RTL, through the unchanged PL wrapper) and SYNTH/ROUTED-FPGA timing only; "
-                          "NO BOARD_MEASURED evidence yet (board_run below is pending)",
+        "evidence_class": "BOARD_MEASURED (board_run below, PYNQ-Z2 at 62.5 MHz), plus SIM (RTL through the "
+                          "unchanged PL wrapper) and Vivado timing for the build",
         "isa": {
             "march": "rv32im_zicsr", "xlen": 32, "endianness": "little", "reset_pc": 0,
             "spec": "v2/spec/h2t_arch.md (v0.5.0)",
@@ -153,18 +169,38 @@ def make():
                              "380d3327, 261,089 cycles, H2 and H2T equal per word; IRQ self-test PASS)",
                              "v2/verify/h2t/RESULTS_H2T5.md (SoC regression, formal, FPGA timing table)"],
             "board_run": {
-                "status": "PENDING (needs the owner, the board and a new board key)",
-                "plan": ["C08 job on this bitstream: CRC and cycles equal to the H2T-6 SIM",
-                         "IRQ self-test v2/verify/h2t/board_irq: result word 0x600D0007",
-                         "restore the 1.0 demo overlay as for fv2-pynq-k4_75"],
-                "tooling_gap": "v2/verify/board/make_bundle.py reads fpga/g8_board/out only; an H2T bundle needs a "
-                               "new non-pinned wrapper (not written yet)",
+                "status": "PASS (2026-12-19, BOARD_MEASURED, fclk0 62.5 MHz, PL ID 0xF2B00100, PARAMS 0x90083128; "
+                          "board clock unsynchronised, so receipt stamps of runs 2-4 read 2026-09-30)",
+                "runs": [
+                    {"name": "run 1, H2T62_speech_test", "by": "owner, v2/verify/h2t/board_run_h2t.ps1",
+                     "result": "12,000 windows, 6/6 segments hw_crc = host_crc; PC verify_receipts.py PASS, "
+                               "0 class / 0 logit mismatches; cycles_per_hop_median 74,883"},
+                    {"name": "run 2, C08 (H2T62_c08)", "by": "Claude via the owner's Jupyter login",
+                     "result": "hw_crc 380d3327, 144 words = H2T-6 SIM; PC verify PASS 12/12. hw_cycles 951,687 "
+                               "vs SIM 261,089: host-paced input, not comparable"},
+                    {"name": "run 3, IRQ self-test", "by": "Claude, v2/verify/h2t/board_irq_host.py",
+                     "result": "word 0x600D0007, CRC 448ff8b0, halt_cause 9 (EBREAK) = SIM; hw_cycles 11,123 vs "
+                               "SIM 1,236 (waits for the host input word)"},
+                    {"name": "run 4, 30-minute stress (H2T62_speech_test, --repeat=1000 --max-seconds=1800)",
+                     "by": "Claude via the owner's Jupyter login",
+                     "result": "1,398,000 windows (12,000 distinct), 699/699 segments, 0 class / 0 logit "
+                               "mismatches (PC verify_receipts.py PASS); receipts outside Git, bound by sha256 "
+                               "in the EXTERNAL.txt"},
+                ],
+                "receipts_sha256": {
+                    "run1": "912b9b1839b2b8b538720ed745e9b44b49179b7f3b6ab811ab69b09e76a71422",
+                    "c08": "3364adf59820312a741b4c05fe74f1c1100c95671a65d38cf44cf7f66852a804",
+                    "irq": "07029a0a29d7ee93e66625bf59e68153154282f93cf7fc605516d0dc171532a2",
+                    "stress": "4324518d820057aee1a9e359c579582eed7df7225a2efbc5b64e46339f81e389"},
+                "evidence": "bound_files.board_evidence",
+                "not_done": "restoring the 1.0 demo overlay after these runs was not done or verified (the board "
+                            "was left on H2T); the PL configuration is volatile, so a power cycle also clears it",
             },
         },
         "recovery": "as fv2-pynq-k4_75: CTRL=2 in session; restore the 1.0 demo overlay (commit 14f0b9d); the PL "
                     "configuration is volatile",
         "scope_limits": [
-            "no board measurement yet; every number here is SIM or Vivado timing",
+            "no board throughput claim: the Python host paces the input (board cycle counts are not SoC cycles)",
             "62.5 MHz: the 16-entry PMP match limits Fmax; pipelining it would break cycle identity with H2",
             "certificate mode is not in this build (SEQ_CERT 0), as in fv2-pynq-k4_75",
         ],
