@@ -79,3 +79,13 @@ The initial fault9 attempts passed their own oracles but differed from G8. The t
 - [h2t6_g8d_f9_20261219T062540Z_377ec2](../../evidence/runs/h2t6_g8d_f9_20261219T062540Z_377ec2/meta.json)
 - [h2t6_irq_20261219T062138Z_084d0e](../../evidence/runs/h2t6_irq_20261219T062138Z_084d0e/meta.json)
 - [h2t6_masked_20261219T062154Z_e5a206](../../evidence/runs/h2t6_masked_20261219T062154Z_e5a206/meta.json)
+
+## Claude rerun (2026-12-19, on branch h2t6 a260af9)
+
+All six reproduce Codex's numbers exactly: irq PASS (CRC 448ff8b0, 1,236 cycles, `h2t6_irq_20261219T062950Z_5891be`),
+masked FAIL as designed (0xBAD00000, `h2t6_masked_20261219T063004Z_5ad65f`), c08 PASS (380d3327, 261,089,
+`h2t6_c08_20261219T063020Z_1925c6`), g8d_bsp PASS (dc4fc379, 88,784, `h2t6_g8d_bsp_20261219T063054Z_894415`),
+b9 on K4 FAIL halt cause 7 before output (`h2t6_b9_20261219T063110Z_4ff9b2`), b9_cert PASS (45b46a8e, 668,399,
+`h2t6_b9_cert_20261219T063124Z_aa73a9`). The G8 comparison values come from the archived G8 board-SIM logs
+(`v2/evidence/g8/sim/g8d_*.json`), not from the BOARD_MEASURED receipts, which used other streams.
+The b9 halt on K4 is the h2t_arch §2 item 2 difference (H2 acknowledges +0x408/+0x40C stores on a non-CERT build).
