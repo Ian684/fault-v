@@ -18,7 +18,14 @@ owner approves, and after the items in "Before a manifest" are done.
 | FCLK0 | 76.92 MHz | 62.50 MHz (1000 MHz / 16) |
 | Timing | WNS ≥ 0 at 76.92 | WNS +0.182 / WHS +0.025 ns at 62.5; fails at 66.7 (-0.107), 71.4 (-0.563), 76.9 (-1.153) |
 | Resources | (K4_75 build.json) | LUT 15,610 (29.34 %), FF 8,658, BRAM 14, DSP 25; DRC 0 errors |
-| Cycle counts | C08 258,532, B9 668,298 (SIM) | identical in halt mode (SIM, `regress_h2t5`) |
+| Build generics | `CAND_ID:4 CPU_REQ_REG:1 CPU_REQ_DEC:1` (SEQ_CERT 0) | the same (SEQ_CERT 0) |
+| Cycle counts | SoC SIM: C08 258,532 | SoC SIM identical in halt mode (`regress_h2t5`); through the PL wrapper see H2T-6 below |
+
+Neither build has certificate mode (SEQ_CERT 0), so CERT workloads such as B9 are not board workloads on either.
+The two differ when CERT firmware is loaded anyway: fw2 writes the certificate table ports +0x408/+0x40C at boot;
+H2 (K4_75) accepts those stores on any build, H2T halts with a store access fault (cause 7) on a non-CERT build, the
+listed h2t_arch §2 exception approved 2026-12-17. Seen in H2T-6 (B9 on K4: halt before any output). B9 cycle
+identity (668,298) holds in SIM builds with SEQ_CERT 1.
 
 Wall-clock time per hop is about 23 % longer (76.92 / 62.5) for the same cycle count. Firmware fw2 built for
 `rv32i_zmmul` runs unchanged in halt mode (rv32im_zicsr is a superset, same memory map).
