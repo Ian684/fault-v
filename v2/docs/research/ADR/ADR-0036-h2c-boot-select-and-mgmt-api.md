@@ -68,3 +68,7 @@ relied on. Header-name and LA questions of section 2 are closed. P7: QFN-64 pin 
 reference-board power/clock/reset/flash practice and every BOM part checked; W25Q32JVSSIQ (Winbond: not
 recommended for new design) replaced by the pin-compatible W25Q32RVCSJM; KiCad 10 ERC 0 errors 0 warnings.
 What remains needs the physical chip or board (bench items in BOARD_SPEC.md / PACKAGE.md).
+
+Compile check (same day, owner approved the download): main.c compiles with -Wall -Wextra -Werror and links with the
+upstream vexriscv startup and linker script (caravel_mgmt_soc_litex 503eda0, GCC 13.2), for both images; evidence
+run `mgmt_caravel_cc_20261219T144055Z_00a97d7`. Not executed on a CPU model.

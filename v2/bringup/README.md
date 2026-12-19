@@ -75,6 +75,10 @@ hello_world_uart.c, which includes `<firmware_apis.h>`:
   therefore passes 0 to outputEnable (firmware drives no probe) and all ones to inputEnable.
 * User Wishbone base: `USER_SPACE_ADDR 0x30000000`, the same base main.c uses; `User_enableIF()` sets
   `reg_wb_enable = 1`.
+* Compiled and linked 2026-12-19 (`mgmt/build_caravel.sh`, run `v2/evidence/runs/mgmt_caravel_cc_*`, SIM): main.c
+  builds with -Wall -Wextra -Werror against caravel_mgmt_soc_litex 503eda0 (vexriscv crt0, sections.lds) for the
+  stream and K images; 2.2 KB flash, 288 B of the 1 KB RAM, reproducible hashes. GPIO mode values come from the
+  caravel.h enum (pull-up 0x0800, pull-down 0x0c00; the defs.h comments have them swapped).
 * Still to do on hardware only: linker placement, flash and RAM capacity on the shuttle's management SoC, external
   watchdog, clock/reset timing and RX idle through ownership transfer, debugger access. Compile against the
   shuttle's firmware tree and run the powered harness tests before board use.

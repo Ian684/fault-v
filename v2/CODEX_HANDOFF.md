@@ -340,3 +340,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   breakout symbol; reference-board practice for power/clock/reset/flash; every BOM part checked on manufacturer
   pages (W25Q32JVSSIQ is NRND at Winbond -> W25Q32RVCSJM, same pinout); KiCad 10 ERC 0/0 after two footprint-name
   fixes. Left: bench-only items (need chips and a built board). Next: H2C route c4j -> antenna -> signoff -> Caravel.
+- **2026-12-19 mgmt firmware compiled:** `v2/bringup/mgmt/build_caravel.sh` builds main.c against efabless
+  caravel_mgmt_soc_litex 503eda0 (sparse clone in E:/Codex/Fault_V2_Diamond/data/ext, outside git) with WSL GCC 13.2;
+  -Werror clean, links with crt0_vex/sections.lds, run mgmt_caravel_cc_20261219T144055Z_00a97d7. Next possible step:
+  run the ELF on a VexRiscv/Caravel simulation (needs the full caravel repo, multi-GB).

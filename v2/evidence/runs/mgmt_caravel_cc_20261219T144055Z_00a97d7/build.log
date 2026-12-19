@@ -1,0 +1,21 @@
+﻿riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0
+== stream
+.text               2072   268435456
+.rodata              152   268437528
+.data                  0           0
+.bss                 288           0
+ 0x00000120 _ebss = .
+ 0x00000600 PROVIDE (_fstack = (ORIGIN (dff2) + LENGTH (dff2)))
+rc_stream=0
+3f49fcfcbcf624770ad31c0400c833c40eb3f6c4706940d8a52a7603aa064cf2  run_stream/fw_stream.elf
+6a524677567ff120f11c2d2c889403c96347810d07888742d9acdfd8fa17d716  run_stream/fw_stream.bin
+== k
+.text               1592   268435456
+.rodata              152   268437048
+.data                  0           0
+.bss                  32           0
+ 0x00000020 _ebss = .
+ 0x00000600 PROVIDE (_fstack = (ORIGIN (dff2) + LENGTH (dff2)))
+rc_k=0
+f30c7f2ae547b9c5ed025cf34a5ef3f5eba8fa4bb7d794fb9c090a2cc8ab71fa  run_k/fw_k.elf
+db5a2bcc985d883b6ee8d6b41de91f92704ea409ae3ee6fda9c6c1ee253afb30  run_k/fw_k.bin
