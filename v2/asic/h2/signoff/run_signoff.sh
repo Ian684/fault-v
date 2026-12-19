@@ -8,17 +8,18 @@
 # Usage (WSL): bash run_signoff.sh <impl> <tag>      (the post run signoff/<tag>/runs/<tag> must exist with exit 0)
 # Progress: <impl>/signoff/logs/<tag>_chain.log; last line SIGNOFF_END ...
 set -uo pipefail
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 S=$(cd "$(dirname "$0")" && pwd) || exit 1
 R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
 export FV2_ASIC_ROOT="$R"
-impl=$1; tag=$2; I=$R/ppa/h2/$impl; WD=/work/ppa/h2/$impl
+impl=$1; tag=$2; I=$R/ppa/$PPA/$impl; WD=/work/ppa/$PPA/$impl
 cd "$I" || exit 1
 mkdir -p signoff/logs || exit 1
 log=signoff/logs/${tag}_chain.log
 say() { echo "$(date -Is) $*" | tee -a "$log"; }
 image='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
 dock() { local n=$1 mem=$2; shift 2
-  docker run --rm --name "fv2h2-so-$tag-$n" --user "$(id -u):$(id -g)" --memory="$mem" --cpus=2 \
+  docker run --rm ${FV2_PPA:+-e FV2_PPA} ${FV2_TOP:+-e FV2_TOP} --name "fv2h2-so-$tag-$n" --user "$(id -u):$(id -g)" --memory="$mem" --cpus=2 \
     -e PYTHONDONTWRITEBYTECODE=1 -v "$R:/work" -v "$S:/so:ro" -w "$WD" "$image" "$@"; }
 say "start $impl $tag" || exit 1
 post=$(cat "signoff/logs/$tag.exit" 2>> "$log") || post=missing
@@ -26,7 +27,7 @@ sdc=skipped; sta_prep=skipped; sta=skipped; ir=skipped
 view=skipped; lvs_prep=skipped; lvs=skipped; bad=skipped; fill=skipped
 D=signoff/$tag
 if [ "$post" = 0 ]; then
-  nl=("$D/runs/$tag/"*-openroad-fillinsertion/fault_v_asic_top.nl.v)
+  nl=("$D/runs/$tag/"*-openroad-fillinsertion/$TOP.nl.v)
   if [ "${#nl[@]}" -eq 1 ] && [ -f "${nl[0]}" ]; then
     (mkdir -p "$D/sdc" && python3 "$S/gen_signoff_sdc.py" "${nl[0]}" "$D/sdc") \
       > "signoff/logs/${tag}_sdc.log" 2>&1; sdc=$?
@@ -42,7 +43,7 @@ if [ "$post" = 0 ]; then
     fi
   fi
 
-  gds=("$D/runs/$tag/"*-klayout-streamout/fault_v_asic_top.gds)
+  gds=("$D/runs/$tag/"*-klayout-streamout/$TOP.gds)
   if [ "${#gds[@]}" -eq 1 ] && [ -f "${gds[0]}" ]; then
     dock view 6000m python3 /so/build_core_lvs_view.py "$WD/${gds[0]}" "$WD/$D/core_lvs.gds" \
       "$WD/$D/badpin_lvs.gds" "$WD/$D/core_lvs_view.json" > "signoff/logs/${tag}_view.log" 2>&1; view=$?

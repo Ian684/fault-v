@@ -6,6 +6,9 @@ Verifies inputs/identity.sha256 relative to the implementation directory and rec
 import argparse, hashlib, json, os, re
 from pathlib import Path
 
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('impl')
 parser.add_argument('out', type=Path)
@@ -14,7 +17,7 @@ parser.add_argument('extra', nargs='*')
 args = parser.parse_args()
 R = Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic').absolute()
 impl = args.impl
-I = R / 'ppa/h2' / impl
+I = R / 'ppa' / PPA / impl
 IMAGE = 'ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
 
 
@@ -38,6 +41,8 @@ files = {}
 cfg_path = I / 'config_route.json'
 cfg_data = cfg_path.read_bytes()
 cfg = json.loads(cfg_data)
+if os.environ.get("FV2_TOP") and cfg["DESIGN_NAME"] != TOP:
+    raise SystemExit(f"Expected DESIGN_NAME={TOP}")
 files[file_key(cfg_path)] = hashlib.sha256(cfg_data).hexdigest()
 state_path = I / 'state_route.json'
 files[file_key(state_path)] = sha(state_path)

@@ -7,8 +7,11 @@ H2 synthesis folds the loader's reset gating into the first stage. The walk allo
 through parsed cells with one output and rejects continuous assignments on any net it visits.
 Usage: python3 gen_signoff_sdc.py <netlist.v> <out_dir>
 """
-import re, sys, json
+import os, re, sys, json
 from pathlib import Path
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+h2c = TOP == 'fault_v_h2c_top'
 net_path, out = Path(sys.argv[1]), Path(sys.argv[2])
 text = re.sub(r'//[^\n]*|/\*.*?\*/', ' ', net_path.read_text(), flags=re.S)
 cells = []
@@ -98,10 +101,25 @@ def second_flop(f):
     # the synchronizer's second stage: the first flop's Q reaches exactly one flop D, possibly through the same kind of
     # folded reset gate (single-fanout combinational stages only)
     return first_flop(drv_out[f]['Q'])[0]
+def uart_flops(net, hops=()):
+    # H2C shares RX between the boot loader and firmware UART. Follow both
+    # branches, including any common input buffers, up to their first D pins.
+    assert len(hops) < 16, (net, hops)
+    loads_here = checked_loads(net)
+    assert 1 <= len(loads_here) <= 2, (net, loads_here)
+    for ref, name, pin in loads_here:
+        if '__df' in ref:
+            assert pin == 'D', (net, ref, pin)
+            yield name, hops
+        else:
+            output, = (v for k, v in drv_out[name].items() if k in OUTS)
+            yield from uart_flops(output, (*hops, (ref, name)))
+
 ports = {}
+sources = {}
 endpoints = {name: f'reset stage {i}' for i, name in enumerate(chain, 1)}
-for p in ('uart_rx', 'gpio_in[0]', 'gpio_in[1]'):
-    f, hops = first_flop(p)
+def add_chain(p, source, f, hops):
+    sources[p] = source
     ports[p] = dict(first=f, second=second_flop(f), path=hops)
     for stage in ('first', 'second'):
         name = ports[p][stage]
@@ -109,7 +127,21 @@ for p in ('uart_rx', 'gpio_in[0]', 'gpio_in[1]'):
         if name in endpoints:
             raise AssertionError(f'Shared synchronizer endpoint {name}: {endpoints[name]} and {endpoint}')
         endpoints[name] = endpoint
-sdc = (Path(__file__).parent.parent / 'constraints.sdc').read_text().replace('set_false_path -from [get_ports reset_n]\n', '').replace(
+
+base = Path(__file__).parent.parent / 'constraints.sdc'
+if h2c:
+    base = Path(__file__).parents[2] / 'h2c/synth/constraints.sdc'
+    print('H2C: TO CHECK Wishbone input delays and output budgets before timing signoff', file=sys.stderr)
+    receivers = list(uart_flops('uart_rx'))
+    assert len(receivers) == 2, receivers
+    for i, receiver in enumerate(receivers):
+        add_chain(f'uart_rx_{i}', 'uart_rx', *receiver)
+else:
+    add_chain('uart_rx', 'uart_rx', *first_flop('uart_rx'))
+for p in ('gpio_in[0]', 'gpio_in[1]'):
+    add_chain(p, p, *first_flop(p))
+
+sdc = base.read_text().replace('set_false_path -from [get_ports reset_n]\n', '').replace(
     '# External reset assertion is asynchronous; release is synchronized internally.\n', '')
 assert 'set_false_path' not in sdc
 sdc += f'''# External reset assertion is asynchronous; release is synchronized internally.
@@ -118,7 +150,7 @@ set reset_targets [get_pins {{{' '.join(n + '/SET_B' for n in chain)}}}]
 if {{[llength $reset_targets] != 3}} {{error "Reset endpoint mismatch"}}
 set_false_path -from [get_ports reset_n] -to $reset_targets
 # External asynchronous inputs terminate only at their first sampling FF.
-foreach {{port pin}} {{{' '.join(('{' + p + '}' if '[' in p else p) + ' ' + v['first'] + '/D' for p, v in ports.items())}}} {{
+foreach {{port pin}} {{{' '.join(('{' + p + '}' if '[' in p else sources[p]) + ' ' + v['first'] + '/D' for p, v in ports.items())}}} {{
     set src [get_ports $port]
     set dst [get_pins $pin]
     if {{[llength $src] != 1 || [llength $dst] != 1}} {{error "CDC endpoint mismatch"}}

@@ -1,9 +1,13 @@
 """Remove complete dummy islands that fail public FOM minimum-width/implant screens."""
 from pathlib import Path
 import hashlib,json,sys,pya
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 basefile,fillfile,target,report=map(Path,sys.argv[1:5]);assert not target.exists()
 base=pya.Layout();fill=pya.Layout();base.read(str(basefile));fill.read(str(fillfile))
-assert base.dbu==fill.dbu;u=fill.dbu;bt=base.cell('fault_v_asic_top');ft=fill.top_cell()
+assert base.dbu==fill.dbu;u=fill.dbu;bt=base.cell(TOP);ft=fill.top_cell()
 assert bt is not None and ft is not None
 def region(layout,cell,spec,box=None):
     r=pya.Region()

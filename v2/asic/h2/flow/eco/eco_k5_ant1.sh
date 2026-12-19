@@ -5,7 +5,8 @@
 # so this starts from the latest second-pass snapshot (diodes already placed), clears no nets, repairs no antennas,
 # and runs a bounded native detailed route with DRT_THREADS; drt_eco.tcl then records DRC and check_antennas.
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/h2/p860x590k5
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/$PPA/p860x590k5
 D=$I/runs/h2_route/06-openroad-detailedrouting
 src=${1:-drt_iter25.odb}
 mkdir -p $I/eco $I/inputs; : > $I/eco/clear_none.txt

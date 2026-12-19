@@ -20,6 +20,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 HERE = Path(__file__).resolve().parent.parent / "gls"
 PEAK = Path(__file__).resolve().parent
 V2 = HERE.parents[4]
@@ -27,7 +31,7 @@ ROOT = V2.parent
 SRC = ROOT.parent / "gls_inputs_so2"
 RTL = ROOT.parent / "fault-v/v2/verify/soc/work_dse_C08_sp"
 VIV = Path("D:/Xilinx/Vivado/2022.2/bin")
-NET = "fault_v_asic_top.nl.v"
+NET = f"{TOP}.nl.v"
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 out = V2 / "evidence/runs" / f"p6_peak_gls_{stamp}_{uuid4().hex[:6]}"
 out.mkdir(parents=True)
@@ -175,7 +179,11 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
         (work / model).write_text((SRC / model).read_text().replace("`default_nettype none", "`default_nettype wire"))
     run("xvlog", "-d", "FUNCTIONAL", "-d", "UNIT_DELAY", "primitives.v", "sky130_fd_sc_hd.v",
         next(SRC.glob("*sim_model.v")), SRC / NET, log="cells")
-    run("xvlog", "--sv", "-i", work, HERE / "tb_gls.sv")
+    defines = []
+    if os.environ.get("FV2_TOP"):
+        (work / "top.sv").write_text(f"`define FV2_TOP {TOP}\n")
+        defines.append("top.sv")
+    run("xvlog", "--sv", "-i", work, *defines, HERE / "tb_gls.sv")
     run("xelab", "tb_gls", "-s", "gls", "--debug", "typical", "--timescale", "1ns/1ps")
     run("xsim", "gls", "-runall", log="check")
     cycles, idle = compare("check", expected)

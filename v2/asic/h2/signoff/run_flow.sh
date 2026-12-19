@@ -5,14 +5,15 @@
 # Run directory: <dir of config>/runs/<tag> (LibreLane's design dir); log/exit: <impl>/signoff/logs/<tag>.{log,exit}.
 # Refuses to rerun a tag.
 set -uo pipefail
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 S=$(cd "$(dirname "$0")" && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
 impl=$1; tag=$2; config=$3; state=$4; cli=${5:-/so/plain_cli.py}; mem=${6:-8000m}; cpus=${7:-4}
-I=$R/ppa/h2/$impl; WD=/work/ppa/h2/$impl
+I=$R/ppa/$PPA/$impl; WD=/work/ppa/$PPA/$impl
 [[ "$tag" =~ ^[a-z0-9_]+$ ]] || { echo "bad tag"; exit 1; }
 cd "$I"; mkdir -p signoff/logs
 if [ -e "$(dirname "$config")/runs/$tag" ] || [ -e "signoff/logs/$tag.exit" ]; then echo "$tag already ran"; exit 1; fi
 image='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
-docker run --rm --name "fv2h2-so-$tag" --user "$(id -u):$(id -g)" --memory="$mem" --cpus="$cpus" \
+docker run --rm ${FV2_PPA:+-e FV2_PPA} ${FV2_TOP:+-e FV2_TOP} --name "fv2h2-so-$tag" --user "$(id -u):$(id -g)" --memory="$mem" --cpus="$cpus" \
     -e PYTHONDONTWRITEBYTECODE=1 -v "$R:/work" -v "$S:/so:ro" -w "$WD" "$image" \
     python3 "$cli" --pdk-root /work/pdk --pdk sky130A --scl sky130_fd_sc_hd \
     --with-initial-state "$WD/$state" --run-tag "$tag" "$WD/$config" > "signoff/logs/$tag.log" 2>&1

@@ -6,11 +6,12 @@
 # negative control, native fill + density screens, verdict).
 # Usage (WSL): bash g9_k5r_so1.sh        Progress: <impl>/signoff/logs/so1*.log
 set -u
-S=$(cd "$(dirname "$0")" && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; impl=p860x590k5r; I=$R/ppa/h2/$impl; tag=so1
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+S=$(cd "$(dirname "$0")" && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; impl=p860x590k5r; I=$R/ppa/$PPA/$impl; tag=so1
 D=$I/runs/h2_eco_r8/01-openroad-detailedrouting
 in=inputs/k5r_so1_frozen.odb
-cp -n "$D/fault_v_asic_top.odb" "$I/$in" && sha256sum "$D/fault_v_asic_top.odb" "$I/$in" || exit 1
-python3 "$S/prepare_post.py" $impl "$D/state_out.json" /work/ppa/h2/$impl/$in $tag || exit 1
+cp -n "$D/$TOP.odb" "$I/$in" && sha256sum "$D/$TOP.odb" "$I/$in" || exit 1
+python3 "$S/prepare_post.py" $impl "$D/state_out.json" /work/ppa/$PPA/$impl/$in $tag || exit 1
 nice -n 10 bash "$S/run_flow.sh" $impl $tag signoff/$tag/config_post.json signoff/$tag/state_post.json /so/plain_cli.py 9000m 4
 echo "post exit $?"
 bash "$S/run_signoff.sh" $impl $tag

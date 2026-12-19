@@ -1,6 +1,6 @@
 """PRESILICON P1: so2 gate-level simulation with SDF back-annotation (C08, as E45's functional GLS).
 Usage (repo root, PowerShell): ../venv/Scripts/python.exe -B v2/asic/h2/signoff/sdf/run_sdf_gls.py <tt_nom|ff_min|ss_max> <period_ns>
-The SDF files are written by run_sdf_h2.sh (WSL) into ~/fv2_asic/ppa/h2/p860x590k5r/signoff/so2/sdf/ and read from there.
+The SDF files are written by run_sdf_h2.sh (WSL) into ~/fv2_asic/ppa/<FV2_PPA>/p860x590k5r/signoff/so2/sdf/ and read from there.
 Cell models: sky130_fd_sc_hd.v WITHOUT FUNCTIONAL/UNIT_DELAY (specify blocks and timing checks active). The SRAM simulation
 model has no specify block: its delays are the model's own constants, not annotated (stated limitation).
 """
@@ -9,16 +9,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parents[3]
 ROOT = V2.parent
 SRC = ROOT.parent / "gls_inputs_so2"
 RTL = ROOT.parent / "fault-v/v2/verify/soc/work_dse_C08_sp"
 VIV = Path("D:/Xilinx/Vivado/2022.2/bin")
-NET = "fault_v_asic_top.nl.v"
+NET = f"{TOP}.nl.v"
 CORNER, PERIOD = sys.argv[1], float(sys.argv[2])
 assert CORNER in ("tt_nom", "ff_min", "ss_max")
-SDF = Path(r"\\wsl.localhost\Ubuntu-D\home") / "anton/fv2_asic/ppa/h2/p860x590k5r/signoff/so2/sdf" / f"so2_{CORNER}.sdf"
+SDF = Path(r"\\wsl.localhost\Ubuntu-D\home") / f"anton/fv2_asic/ppa/{PPA}/p860x590k5r/signoff/so2/sdf" / f"so2_{CORNER}.sdf"
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 out = V2 / "evidence/runs" / f"p1_sdf_gls_{CORNER}_{int(PERIOD)}ns_{stamp}_{uuid4().hex[:6]}"
 out.mkdir(parents=True)
@@ -163,7 +166,11 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     probe = os.environ.get("SDF_PROBE") == "1"
     meta["probe"] = probe
     (work / "defs.sv").write_text(f"`define HALF {PERIOD/2}\n" + ("`define PROBE\n" if probe else ""))
-    run("xvlog", "--sv", "-i", work, "defs.sv", HERE / "tb_sdf.sv")
+    defines = []
+    if os.environ.get("FV2_TOP"):
+        (work / "top.sv").write_text(f"`define FV2_TOP {TOP}\n")
+        defines.append("top.sv")
+    run("xvlog", "--sv", "-i", work, *defines, "defs.sv", HERE / "tb_sdf.sv")
     kind = "-sdfmin" if CORNER == "ff_min" else "-sdfmax"
     # xelab.bat also splits at "=", so the SDF option goes through an options file.
     (work / "elab.f").write_text(f"{kind} /tb_gls/dut=so2.sdf\n")

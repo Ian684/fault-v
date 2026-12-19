@@ -3,7 +3,8 @@
 # 1645..1730 x 2280..2340 um (top-right corner of dmem banks[2]). Stop round 2, freeze its newest snapshot, clear
 # the wires of the nets in that box, and re-route (bounded native DRT). Runs beside the k6 re-implementation.
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/h2/p860x590k5
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/$PPA/p860x590k5
 docker stop -t 5 fv2h2-eco-r2 2>/dev/null || true
 sleep 5; [ -e $I/eco/r2.exit ] || echo "stopped by hand at a plateau (1469 at iters 8-9)" > $I/eco/r2.exit
 src=$(ls -t $I/runs/h2_eco_r2/01-openroad-detailedrouting/drt_iter*.odb | sed -n 2p)   # newest may be partial

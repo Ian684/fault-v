@@ -3,9 +3,13 @@ H2 copy (G9) of W24 closure_c/scripts/check_full_fom.py: the only change is that
 the core GDS prBoundary (235/4) instead of the hard-coded H0 extent 2500 x 3300 um (H2 dies are larger)."""
 from pathlib import Path
 import hashlib,json,sys,pya
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 basefile,fillfile,report=map(Path,sys.argv[1:4])
 base=pya.Layout();fill=pya.Layout();base.read(str(basefile));fill.read(str(fillfile))
-assert base.dbu==fill.dbu;u=base.dbu;bt=base.cell('fault_v_asic_top');ft=fill.top_cell();assert bt and ft
+assert base.dbu==fill.dbu;u=base.dbu;bt=base.cell(TOP);ft=fill.top_cell();assert bt and ft
 def region(layout,cell,spec,box=None):
     r=pya.Region()
     for a,z in spec:

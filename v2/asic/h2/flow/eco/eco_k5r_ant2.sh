@@ -4,7 +4,8 @@
 # eco_k5r_ant1.sh (diode-only, margin 0, bounded 64-iteration DRT, drt_eco.tcl records DRC and check_antennas after) on r5's
 # frozen 0-DRC output. No plateau watcher: r1 was stopped by it at 107 and r4 later showed the route keeps improving.
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/h2/p860x590k5r
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/$PPA/p860x590k5r
 R=$I/runs/h2_eco_r5/01-openroad-detailedrouting
 grep -q "ECO_RESULT DRC=0 " $I/eco/r5.log || { echo "r5 did not end at DRC 0"; exit 1; }
 in=inputs/eco_r5_drc0_frozen.odb

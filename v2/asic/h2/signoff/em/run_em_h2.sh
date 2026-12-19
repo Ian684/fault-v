@@ -2,12 +2,13 @@
 # Usage (WSL): bash run_em_h2.sh <impl> <tag> [saif]  -> <impl>/signoff/<tag>/em/{em-VPWR.rpt,em-VGND.rpt,v-*.csv,em.log}
 # With a SAIF (E45 workload activity) the output goes to em_saif/ instead of em/.
 set -euo pipefail
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 impl=$1; tag=$2; saif=${3:-}; E=em; SM=(); SE=""
 if [[ -n "$saif" ]]; then saif=$(realpath "$saif"); E=em_saif; SM=(-v "$(dirname "$saif"):/saif:ro"); SE=/saif/$(basename "$saif"); fi
  R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; H=$(cd "$(dirname "$0")" && pwd)
-I=$R/ppa/h2/$impl; WD=/work/ppa/h2/$impl/signoff/$tag; S=$I/signoff/$tag
-odb=$(cd "$S" && ls runs/$tag/*-openroad-fillinsertion/fault_v_asic_top.odb)
-spef=$(cd "$S" && ls runs/$tag/*-openroad-rcx/nom/fault_v_asic_top.nom.spef)
+I=$R/ppa/$PPA/$impl; WD=/work/ppa/$PPA/$impl/signoff/$tag; S=$I/signoff/$tag
+odb=$(cd "$S" && ls runs/$tag/*-openroad-fillinsertion/$TOP.odb)
+spef=$(cd "$S" && ls runs/$tag/*-openroad-rcx/nom/$TOP.nom.spef)
 tt=$(cd "$R" && ls pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
 sram=$(cd "$R" && ls macros/sky130_sram_2kbyte_1rw1r_32x512_8*TT*1p8V*25C*.lib 2>/dev/null || ls macros/*.lib | head -1)
 mkdir -p "$S/$E"

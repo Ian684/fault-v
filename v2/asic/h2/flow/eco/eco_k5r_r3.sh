@@ -6,7 +6,8 @@
 # bounded displacement (10 um), incremental GRT, clear the wires of every net on a moved cell, then a bounded DRT round
 # with no new diodes. No cell is added or removed.
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; A=$E/../analysis; I=$HOME/fv2_asic/ppa/h2/p860x590k5r
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; A=$E/../analysis; I=$HOME/fv2_asic/ppa/$PPA/p860x590k5r
 in=inputs/eco_r1_drt_iter30_frozen.odb; out=inputs/k5r_place_eco_r3.odb
 sha256sum $I/$in
 [ -e $I/$out ] || bash $E/run_place_eco.sh p860x590k5r $in $out eco/clear_r3.txt 1640 2285 1715 2365 2 10 10

@@ -11,6 +11,10 @@ import json, sys
 from collections import Counter
 import pya
 
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 src_p, view_p, bad_p, out_p = sys.argv[1:5]
 NAME = "sky130_sram_2kbyte_1rw1r_32x512_8"
 src, view, bad = pya.Layout(), pya.Layout(), pya.Layout()
@@ -44,7 +48,7 @@ def compare(a, b, label):
         checked += 1
     # every non-SRAM cell of the source must also be present in the view (nothing dropped)
     def reachable(layout):  # from the top, without descending into the SRAM macro (its interior is opaque in the view)
-        seen, todo = set(), [layout.cell("fault_v_asic_top")]
+        seen, todo = set(), [layout.cell(TOP)]
         while todo:
             c = todo.pop()
             if c.name in seen:

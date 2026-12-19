@@ -8,7 +8,10 @@ module tb_gls;
     always #(`HALF) clk = ~clk;
     wire running, boot_error;
     wire [31:0] status;
-    fault_v_asic_top dut(.clk(clk), .reset_n(reset_n), .uart_rx(1'b1),
+`ifndef FV2_TOP
+`define FV2_TOP fault_v_asic_top
+`endif
+    `FV2_TOP dut(.clk(clk), .reset_n(reset_n), .uart_rx(1'b1),
         .gpio_in(2'b00), .running(running), .boot_error(boot_error), .debug_status(status));
 
     logic [31:0] samples [0:127];

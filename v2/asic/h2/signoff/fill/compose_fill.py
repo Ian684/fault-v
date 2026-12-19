@@ -1,7 +1,11 @@
 from pathlib import Path
 import hashlib,json,sys,pya
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 basefile,fillfile,target=map(Path,sys.argv[1:4]);assert not target.exists()
-layout=pya.Layout();layout.read(str(basefile));top=layout.cell('fault_v_asic_top');assert top is not None
+layout=pya.Layout();layout.read(str(basefile));top=layout.cell(TOP);assert top is not None
 original_names={c.name for c in layout.each_cell()};before=[str(i) for i in top.each_inst()]
 fill=pya.Layout();fill.read(str(fillfile));fill_names={c.name for c in fill.each_cell()}
 assert not (original_names&fill_names) and fill.dbu==layout.dbu

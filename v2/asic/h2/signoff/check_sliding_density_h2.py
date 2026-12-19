@@ -8,9 +8,13 @@ Thresholds, windows and die handling are unchanged."""
 from pathlib import Path
 import hashlib,json,math,re,sys,pya
 
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 basefile,fillfile,reportfile,deffile=map(Path,sys.argv[1:5])
 base=pya.Layout();fill=pya.Layout();base.read(str(basefile));fill.read(str(fillfile))
-top=base.cell('fault_v_asic_top');ftop=fill.top_cell();assert top is not None and ftop is not None
+top=base.cell(TOP);ftop=fill.top_cell();assert top is not None and ftop is not None
 assert base.dbu==fill.dbu
 u=base.dbu;pitch=round(70/u)
 pr=pya.Region(top.begin_shapes_rec(base.find_layer(235,4)));pr.merge();assert pr.count()==1 and pr.is_box()

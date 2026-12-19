@@ -3,7 +3,8 @@
 # per-iteration snapshot (the newest may be partial). No nets cleared, no antenna repair.
 # Usage (WSL): bash resume_snap.sh <impl> <run tag holding the snapshots> <new round> [mem]
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/h2/$1
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/$PPA/$1
 src=$(ls -t $I/runs/$2/*-openroad-detailedrouting/drt_iter*.odb | sed -n 2p)
 in=inputs/${2}_$(basename ${src%.odb})_frozen.odb
 mkdir -p $I/eco $I/inputs; : > $I/eco/clear_none.txt

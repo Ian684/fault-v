@@ -6,12 +6,13 @@
 # sdc -> sta_prep -> sta -> ir steps of run_signoff.sh on so1 and then the verdict with the chain's other step codes.
 # Usage (WSL): bash g9_k5r_so1_sta.sh   (after the so1 chain has ended)
 set -uo pipefail
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 S=$(cd "$(dirname "$0")" && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; export FV2_ASIC_ROOT="$R"
-impl=p860x590k5r; tag=so1; I=$R/ppa/h2/$impl; cd "$I" || exit 1
+impl=p860x590k5r; tag=so1; I=$R/ppa/$PPA/$impl; cd "$I" || exit 1
 log=signoff/logs/${tag}_chain.log; say() { echo "$(date -Is) $*" | tee -a "$log"; }
 end=$(grep -a "SIGNOFF_END" "$log" | tail -1); [ -n "$end" ] || { echo "so1 chain has not ended"; exit 1; }
 code() { sed -n "s/.* $1=\([^ ]*\).*/\1/p" <<< "$end"; }
-D=signoff/$tag; nl=("$D/runs/$tag/"*-openroad-fillinsertion/fault_v_asic_top.nl.v)
+D=signoff/$tag; nl=("$D/runs/$tag/"*-openroad-fillinsertion/$TOP.nl.v)
 sdc=1; sta_prep=skipped; sta=skipped; ir=skipped
 rm -rf "$D/sdc"; (mkdir -p "$D/sdc" && python3 "$S/gen_signoff_sdc.py" "${nl[0]}" "$D/sdc") > "signoff/logs/${tag}_sdc2.log" 2>&1; sdc=$?
 say "rerun sdc rc=$sdc"

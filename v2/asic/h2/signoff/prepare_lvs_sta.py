@@ -7,6 +7,9 @@ and their manifest. With no stage option, prepare both sets of inputs.
 import argparse, hashlib, json, os
 from pathlib import Path
 
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('impl')
 parser.add_argument('tag')
@@ -14,8 +17,8 @@ parser.add_argument('--stage', choices=('sta-ir', 'lvs'))
 args = parser.parse_args()
 impl, tag = args.impl, args.tag
 R = Path(os.environ.get('FV2_ASIC_ROOT') or Path.home() / 'fv2_asic')
-I = R / 'ppa/h2' / impl
-WD = f'/work/ppa/h2/{impl}'
+I = R / 'ppa' / PPA / impl
+WD = f'/work/ppa/{PPA}/{impl}'
 S = I / 'signoff' / tag
 MACRO = 'sky130_sram_2kbyte_1rw1r_32x512_8'
 
@@ -36,11 +39,13 @@ def one(pattern):
 
 assert (I / 'signoff/logs' / f'{tag}.exit').read_text().strip() == '0'
 post = json.loads((S / 'config_post.json').read_text())
+if os.environ.get("FV2_TOP") and post["DESIGN_NAME"] != TOP:
+    raise SystemExit(f"Expected DESIGN_NAME={TOP}")
 outs = {}
 if args.stage in (None, 'sta-ir'):
     fill = one('*-openroad-fillinsertion')
     rcx = json.loads((one('*-openroad-rcx') / 'state_out.json').read_text())
-    nl = f'{WD}/signoff/{tag}/runs/{tag}/{fill.name}/fault_v_asic_top.nl.v'
+    nl = f'{WD}/signoff/{tag}/runs/{tag}/{fill.name}/{TOP}.nl.v'
     assert rcx['nl'] == nl, rcx['nl']
     sdc, extra = S / 'sdc/constraints_reviewed.sdc', S / 'sdc/timing_extra.tcl'
     assert sdc.exists() and extra.exists()
@@ -50,6 +55,8 @@ if args.stage in (None, 'sta-ir'):
 
     h1sta = json.loads((R / 'h1ref/config_sta3.json').read_text())
     sta = dict(h1sta)
+    if os.environ.get("FV2_TOP"):
+        sta["DESIGN_NAME"] = TOP
     sta['MACROS'] = {MACRO: dict(h1sta['MACROS'][MACRO], instances=post['MACROS'][MACRO]['instances'])}
     sta.update(PNR_SDC_FILE=f'{WD}/signoff/{tag}/sdc/constraints_reviewed.sdc',
                SIGNOFF_SDC_FILE=f'{WD}/signoff/{tag}/sdc/constraints_reviewed.sdc',
@@ -63,7 +70,7 @@ if args.stage in (None, 'sta-ir'):
 
 if args.stage in (None, 'lvs'):
     view = json.loads((S / 'core_lvs_view.json').read_text())
-    gds = one('*-klayout-streamout') / 'fault_v_asic_top.gds'
+    gds = one('*-klayout-streamout') / f'{TOP}.gds'
     assert sha(gds) == view['manufacturing_source_GDS_sha256']
     assert len(view['pin_names']) == 125 and view['SRAM_instances'] == 18
     assert sha(S / 'core_lvs.gds') == view['LVS_only_view_sha256']

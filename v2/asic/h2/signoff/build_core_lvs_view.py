@@ -4,12 +4,16 @@ from pathlib import Path
 from collections import Counter
 from decimal import Decimal
 import ast,hashlib,json,re,sys,pya
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 A=Path('/work/signoff_assets')
 source,output,negative,report=map(Path,sys.argv[1:5]);assert not output.exists() and not negative.exists()
 lef=Path('/work/macros/sky130_sram_2kbyte_1rw1r_32x512_8.antenna.lef');name='sky130_sram_2kbyte_1rw1r_32x512_8'
 tree=ast.parse((A/'build_sram_antenna_model.py').read_text());node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='pins');exec(compile(ast.Module(body=[node],type_ignores=[]),'existing_LEF_pin_parser','exec'))
 pin_bodies=pins(lef.read_text());assert len(pin_bodies)==125
-a=pya.Layout();a.read(str(source));macro=a.cell(name);top=a.cell('fault_v_asic_top');assert macro and top
+a=pya.Layout();a.read(str(source));macro=a.cell(name);top=a.cell(TOP);assert macro and top
 mapping={'met1':68,'met2':69,'met3':70,'met4':71,'met5':72,'li1':67};pin_shapes={};pin_labels=default_labels={}
 regions={};interface={};u=Decimal(str(a.dbu))
 for pin,body in pin_bodies.items():
@@ -41,7 +45,7 @@ def create(target,bad):
         delta=pya.Trans(2000,0) if bad and pin=='din0[0]' else pya.Trans()
         for spec,box in rectangles:wm.shapes(work.layer(*spec)).insert(box.transformed(delta))
         for spec,text in pin_labels[pin]:wm.shapes(work.layer(*spec)).insert(text.transformed(delta))
-    result=pya.Layout();result.dbu=work.dbu;rt=result.create_cell('fault_v_asic_top');rt.copy_tree(work.cell('fault_v_asic_top'))
+    result=pya.Layout();result.dbu=work.dbu;rt=result.create_cell(TOP);rt.copy_tree(work.cell(TOP))
     assert result.cell(name) and not any(result.cell(name).each_inst())
     observed=Counter((result.cell(i.cell_index).name,i.cplx_trans.to_s(),i.na,i.nb,i.a.to_s(),i.b.to_s()) for i in rt.each_inst());assert observed==original_top
     # All chip routing/labels and every reachable standard-cell master remain exact.

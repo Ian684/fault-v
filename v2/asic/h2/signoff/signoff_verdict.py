@@ -6,6 +6,9 @@ import math
 import os
 from pathlib import Path
 
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 ANTENNA_METRICS = ('route__antenna_violation__count', 'antenna__violating__nets')
 STA_CORNERS = ('nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80')
 STA_ZERO = ('timing__setup_vio__count', 'timing__hold_vio__count',
@@ -111,7 +114,9 @@ def main():
     parser.add_argument('--step', nargs=2, action='append', default=[], metavar=('NAME', 'STATUS'),
                         help='include an orchestration step status in the verdict')
     args = parser.parse_args()
-    directory = args.root.expanduser() / 'ppa/h2' / args.impl / 'signoff' / args.tag
+    directory = args.root.expanduser() / 'ppa' / PPA / args.impl / 'signoff' / args.tag
+    if TOP == 'fault_v_h2c_top':
+        print('H2C metric screen only. TO CHECK Wishbone timing and PORTING_NOTES.md before qualification.')
     verdict = Verdict(directory)
     verdict.run_metrics(args.tag)
     verdict.fill()

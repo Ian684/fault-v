@@ -4,17 +4,20 @@
 # Env ECO_ANT_MARGIN overrides DRT_ANTENNA_REPAIR_MARGIN for the diode repair.
 # Usage (WSL): bash run_eco_h2.sh <impl> <round> <input odb rel. to impl> <clear list rel. to impl> <iterations> [antenna 0|1]
 set -euo pipefail
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 V2F=$(cd "$(dirname "$0")/.." && pwd); R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
 impl=$1; round=$2; odb=$3; clear=$4; iters=$5; ant=${6:-0}
-I=$R/ppa/h2/$impl; WD=/work/ppa/h2/$impl; tag="h2_eco_r$round"
+I=$R/ppa/$PPA/$impl; WD=/work/ppa/$PPA/$impl; tag="h2_eco_r$round"
 image='ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302'
 cd "$I"
 { [ -e "runs/$tag" ] || [ -e "eco/r$round.exit" ]; } && { echo "round $round already ran"; exit 1; }
 [ -e "$odb" ] && [ -e "$clear" ] || { echo "missing $odb or $clear"; exit 1; }
 mkdir -p eco; cp "$V2F/eco/drt_eco.tcl" "$V2F/eco/eco_cli.py" eco/
 ECO_ROUTE_RUN=${ECO_ROUTE_RUN:-h2_route} python3 - "$WD" "$odb" "eco/state_r$round.json" <<'PY'
-import glob, json, sys
-src = glob.glob('runs/' + __import__('os').environ.get('ECO_ROUTE_RUN', 'h2_route') + '/*-openroad-detailedrouting/state_in.json')   # DRT step input state (ECO_ROUTE_RUN=h2b_route for run_h2b impls)
+import glob, json, os, sys
+if os.environ.get('FV2_TOP') and json.load(open('config_route.json'))['DESIGN_NAME'] != os.environ['FV2_TOP']:
+    raise SystemExit('FV2_TOP does not match config_route.json')
+src = glob.glob('runs/' + os.environ.get('ECO_ROUTE_RUN', 'h2_route') + '/*-openroad-detailedrouting/state_in.json')   # DRT step input state (ECO_ROUTE_RUN=h2b_route for run_h2b impls)
 assert len(src) == 1, src
 s = json.load(open(src[0])); s['odb'] = sys.argv[1] + '/' + sys.argv[2]
 for k in ('def', 'gds', 'klayout_gds', 'spef'): s.pop(k, None)

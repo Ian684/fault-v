@@ -1,7 +1,8 @@
 #!/bin/bash
 # k5r antenna round 4: ant3 (eco round 7) ended DRC 0 (iter 14), antenna 18 -> 4. Same settings on its frozen output.
 set -e
-E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/h2/p860x590k5r
+PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
+E=/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/flow/eco; I=$HOME/fv2_asic/ppa/$PPA/p860x590k5r
 R=$I/runs/h2_eco_r7/01-openroad-detailedrouting
 grep -q "ECO_RESULT DRC=0 " $I/eco/r7.log || { echo "r7 did not end at DRC 0"; exit 1; }
 in=inputs/eco_r7_drc0_frozen.odb

@@ -1,9 +1,13 @@
 """Remove only dummy LI islands that fail the native core-marker intersection rule."""
 from pathlib import Path
 import hashlib,json,sys,pya
+import os
+PPA = os.environ.get('FV2_PPA') or 'h2'
+TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+
 basefile,fillfile,target,report=map(Path,sys.argv[1:5]);assert not target.exists()
 base=pya.Layout();fill=pya.Layout();base.read(str(basefile));fill.read(str(fillfile))
-assert base.dbu==fill.dbu;u=fill.dbu;bt=base.cell('fault_v_asic_top');ft=fill.top_cell()
+assert base.dbu==fill.dbu;u=fill.dbu;bt=base.cell(TOP);ft=fill.top_cell()
 def region(layout,cell,spec):
     result=pya.Region()
     for layer,dt in spec:
