@@ -119,18 +119,28 @@ bench-specific.
   so it is not clear whether these are absolute limits: use 3.3 V), junction -40 to 100 C, V_OH >= 0.8 VDDIO,
   V_OL <= 0.4 V, GPIO 0 to VDDIO and up to 50 MHz, management clock 0-40 MHz from a 3.3 V CMOS source on C9
   (H2C plans 25 MHz), resetb "sense inverted" (active low, our reading). Not on those pages: rail sequencing,
-  ramp rates, inrush, clock duty/jitter/VIH/VIL, reset pulse width; these stay TO VERIFY below.
-- TO VERIFY against the Caravel datasheet — remaining [package items](PACKAGE.md),
-  legal rail combinations and ties, sequencing up/down, ramp rates, operating
-  and absolute limits, current/inrush, temperature, pad thresholds, pulls,
-  injection and isolation, clock amplitude/duty/jitter, PLL/dividers,
-  reset timing, flash voltage/protocol and management handoff.
-- TO VERIFY — every BOM example's availability, exact suffix, pinout,
-  footprint and ratings, adapter mechanics, connector orientation, cables
-  and loose shorting caps (seven local feeds, clock, boot, reset hold and
-  optional RX). Check LDO stability, dropout and thermals, bypass derating,
-  supervisor threshold/delay, TVS polarity, leakage, capacitance and clamp
-  voltage, instrument accuracy/bandwidth, clock integrity and flash image.
-- TO VERIFY — management sender, sampled LA export, isolation, GPIO mux,
-  UART timing, reset and clock propagation with powered harness tests.
-  Approve the sweep grid, interlocks and shutdown procedure before bench use.
+  ramp rates, inrush, clock duty/jitter/VIH/VIL, reset pulse width (see the reference-board item below).
+- CHECKED against the efabless reference board (efabless/caravel_board, hardware/development/caravel-dev-v5-M.2
+  schematic and chipignite README, read 2026-12-19): it powers 1.8 V and 3.3 V from two TAR5S-family LDOs with no
+  sequencer, feeds vccd2/vdda1/vdda2 separately from headers, clocks the chip from a 10 MHz DSC6001 MEMS oscillator
+  (external clock selectable), resets with a pushbutton, and boots from a W25Q32JVSSIQ SPI flash. No sequencing,
+  ramp or reset-width rule is published (caravel-harness has no power or reset page). Our choices follow the
+  reference board: independent feeds, management 3.3 V and 1.8 V first, user domains after, reset held low by
+  J33/MCP120 until all rails are up; 25 MHz clock (inside the documented 0-40 MHz).
+- CHECKED BOM (manufacturer pages or datasheets, 2026-12-19): MCP1700T-1802E/TT and -3302E/TT (In Production;
+  SOT-23 pin 1 GND, 2 VOUT, 3 VIN; VIN 2.3-6.0 V, abs. max 6.5 V; 200 mA below 2.5 V out, 250 mA above; stable
+  with 1 uF ceramic, our 4.7 uF X7R is within that), INA180A2IDBVR (Active; pinout A 1 OUT 2 GND 3 IN+ 4 IN- 5 VS;
+  gain 50; VS 2.7-5.5 V; VCM -0.2-26 V), MCP120T-300I/TT (In Production; open drain, active low, no internal
+  pull-up so R12 10k is needed; trip 2.85/2.925/3.0 V min/typ/max, below the 3.135 V minimum of a 3.3 V +-5 % rail;
+  tRPU 150/350/700 ms; SOT-23 1 RST 2 VDD 3 VSS), Winbond W25Q32RVCSJM (Mass Production; replaces W25Q32JVSSIQ,
+  which Winbond marks N = not recommended for new design; 2.7-3.6 V; SOP-8 208 mil, pins 1 /CS 2 DO 3 /WP 4 VSS
+  5 DI 6 CLK 7 /HOLD 8 VCC as before), Abracon ASE-25.000MHZ-LC-T (Active; 3.3 V CMOS, 3.2 x 2.5 mm; pin 1
+  tri-state: high or open runs; bypass across pins 2 and 4, so 2 GND, 4 VDD; KiCad footprint
+  Oscillator_SMD_Abracon_ASE), Nexperia PESD3V3U1UA,115 (Production; SOD323, 3.3 V, 2.6 pF) and PESD5V0S1BA
+  (Production; SOD323, bidirectional) for the 5 V inputs, Amphenol RF 132134 (Active; straight through-hole SMA,
+  50 ohm). Headers, 0805 resistors/capacitors and test pads are commodity parts.
+- CHECKED: KiCad 10.0.8 ERC on the generated schematic: 0 errors, 0 warnings (footprint names fixed for the XO and
+  the 208-mil SOIC); `check_netlist.py` PASS.
+- BENCH ONLY (needs the chips and a built board): management sender, sampled LA export, isolation with vccd1 off,
+  GPIO mux, UART timing, reset and clock propagation, inrush and rail ramp on the real board. Approve the sweep
+  grid, interlocks and shutdown procedure before bench use.

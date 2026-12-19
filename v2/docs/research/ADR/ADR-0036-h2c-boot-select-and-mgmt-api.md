@@ -56,3 +56,15 @@ inconsistency in the source (ground on D6 vs D7) is noted in PACKAGE.md; the gri
 - No RTL, netlist, route or pinned path changes.
 - Reportable to the ecosystem as a fixed H2C bring-up interface decision (boot: UART at reset, WB by software;
   management API names), with the pin map itself still DRAFT.
+
+## Update 2026-12-19 (later the same day): source read, one fix
+
+Read the API source (efabless/caravel_mgmt_soc_litex `verilog/dv/firmware/APIs/`): `firmware_apis.h` is the
+wrapper header; `USER_SPACE_ADDR` is 0x30000000; `LogicAnalyzer_read` returns `reg_laN_data_in` and needs no
+enable write; `LogicAnalyzer_outputEnable(reg, mask)` stores `~mask` into `reg_laN_oenb`. The first edit of main.c
+passed all ones, which would have enabled every firmware LA output; it now passes 0 (oenb all ones, as in the
+original draft). The "probe should be configured as output" note in the docs does not match the code and is not
+relied on. Header-name and LA questions of section 2 are closed. P7: QFN-64 pin map (efabless breakout symbol),
+reference-board power/clock/reset/flash practice and every BOM part checked; W25Q32JVSSIQ (Winbond: not
+recommended for new design) replaced by the pin-compatible W25Q32RVCSJM; KiCad 10 ERC 0 errors 0 warnings.
+What remains needs the physical chip or board (bench items in BOARD_SPEC.md / PACKAGE.md).

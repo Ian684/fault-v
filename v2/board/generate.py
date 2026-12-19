@@ -41,7 +41,7 @@ def cap(net, value='100n'):
 
 def protect(net, power=False):
     part('D','TVS','5V TVS' if power else 'ESD','Diode_SMD:D_SOD-323',
-         'Clamp '+net,'5V input TVS' if power else 'low C signal TVS',[net,g],['K','A'])
+         'Clamp '+net,'Nexperia PESD5V0S1BA (SOD323, bidirectional)' if power else 'Nexperia PESD3V3U1UA,115 (SOD323, 3.3 V, 2.6 pF)',[net,g],['K','A'])
 
 def tp(net):
     part('TP','Probe',net,'TestPoint:TestPoint_Pad_D1.5mm','Probe '+net,'bare copper pad',[net])
@@ -66,13 +66,13 @@ def circuit():
         protect(src,True)
         cap(src,'4u7')
         part('U','LDO','1V8' if rail.startswith('VCCD') else '3V3',sot,
-             'Local supply '+rail,'MCP1700 family',[g,reg,src],['GND','OUT','IN'])
+             'Local supply '+rail,'MCP1700T-1802E/TT' if rail.startswith('VCCD') else 'MCP1700T-3302E/TT',[g,reg,src],['GND','OUT','IN'])
         cap(reg,'4u7')
         jack('FEED_'+rail,[reg,pre,g],'1-2 local or 2-3 external adjustable PSU (+ then return)')
         protect(reg)
         protect(pre)
         resistor(pre,rail,'0R1','Kelvin sense '+rail)
-        part('U','Sense','50V/V',sot+'-5','Current '+rail,'INA180A2',
+        part('U','Sense','50V/V',sot+'-5','Current '+rail,'INA180A2IDBVR',
              [read,g,pre,rail,aux],['OUT','GND','IN+','IN-','VS'])
         cap(aux)
         cap(rail)
@@ -91,11 +91,11 @@ def circuit():
     resistor('IO08',io,'47k','Idle high')
     for net in ['IO10','IO11']:
         resistor(net,g,'47k','Default low')
-    part('Y','XO','25MHz','Oscillator:Oscillator_SMD_3225-4Pin_3.2x2.5mm',
-         'Clock source','3V3 LVCMOS XO',[aux,g,'XO_OUT',aux],['OE','GND','OUT','VDD'])
+    part('Y','XO','25MHz','Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm',
+         'Clock source','Abracon ASE-25.000MHZ-LC-T',[aux,g,'XO_OUT',aux],['OE','GND','OUT','VDD'])
     cap(aux)
     part('J','Coax','EXT_CLK','Connector_Coaxial:SMA_Amphenol_132134_Vertical',
-         'External sweep clock','50 ohm SMA',['SMA_IN',g],['SIG','SHIELD'])
+         'External sweep clock','Amphenol RF 132134',['SMA_IN',g],['SIG','SHIELD'])
     jack('CLK_SEL',['XO_OUT','CLK_SRC','SMA_IN'],'One shunt only')
     protect('SMA_IN')
     protect('XO_OUT')
@@ -105,11 +105,11 @@ def circuit():
          'NO momentary',['RESET_N',g])
     resistor('RESET_N',io,'10k','Reset pull-up')
     jack('HOLD',['RESET_N',g],'Reset hold shunt or external open drain sequencer')
-    part('U','Supervisor','OD RESET',sot,'IO brownout','MCP120 family',
+    part('U','Supervisor','OD RESET',sot,'IO brownout','MCP120T-300I/TT (trip 2.85-3.0 V)',
          ['RESET_N',io,g],['RESET_N','VDD','GND'])
     cap(io)
-    part('U','Flash','SPI NOR','Package_SO:SOIC-8_5.23x5.23mm_P1.27mm',
-         'Management boot','W25Q32JV family',
+    part('U','Flash','SPI NOR','Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
+         'Management boot','Winbond W25Q32RVCSJM',
          ['CS_N','MISO','WP_N',g,'MOSI','SCK','HOLD_N',io],
          ['CS_N','DO','WP_N','GND','DI','CLK','HOLD_N','VCC'])
     for net in ['CS_N','WP_N','HOLD_N']:
@@ -148,7 +148,7 @@ def render():
     for ref,(kind,value,fp,purpose,example,nets,pins) in parts.items():
         prefix = ref.rstrip('0123456789')
         library.setdefault(kind,definition(kind,prefix,value,fp,pins))
-        rows.append([ref,value,fp,purpose,example+' - TO VERIFY availability'])
+        rows.append([ref,value,fp,purpose,example])
         if y+len(nets)*2.54>790:
             x,y = x+101.6,25.4
         assert x < 1140

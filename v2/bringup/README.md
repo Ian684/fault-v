@@ -64,15 +64,20 @@ and replays the successful sequence with immediate stream service. It does
 not execute C, model timing or test the wrapper. See the [plan](BRINGUP_PLAN.md)
 for the separate RTL receipts and negative controls.
 
-**TO VERIFY** against the selected Caravel board and management SoC revision
+**Checked 2026-12-19 (ADR-0036)** against efabless/caravel_mgmt_soc_litex `verilog/dv/firmware/APIs/`
+(firmware_apis.h, la.h, gpios.h, mgmt_gpio.h, user_space.h, uart_api.h) and the caravel_user_project cocotb test
+hello_world_uart.c, which includes `<firmware_apis.h>`:
 
-* Check firmware_apis.h, startup, GPIO helper spelling, pad modes, user bus
-  enable, full byte address delivery, word strobes and ordered volatile I/O.
-* Confirm LA register names, word order, output disable and input enable
-  polarity, isolation and debugger access to management RAM.
-* Check linker placement, flash and RAM capacity, poll bounds, external
-  watchdog, clock/reset timing and RX idle through ownership transfer.
-  Compile and run powered harness tests before board use. No SDK included.
+* Function names and spellings in main.c exist as used. `firmware_apis.h` is a wrapper that includes defs.h,
+  gpios.h, la.h, mgmt_gpio.h, uart_api.h and user_space.h.
+* LA: `LogicAnalyzer_read` returns `reg_laN_data_in` and touches no enable; `inputEnable` writes `reg_laN_iena`
+  directly (1 = sample); `outputEnable` writes `reg_laN_oenb = ~mask` (all ones passed = all outputs on). main.c
+  therefore passes 0 to outputEnable (firmware drives no probe) and all ones to inputEnable.
+* User Wishbone base: `USER_SPACE_ADDR 0x30000000`, the same base main.c uses; `User_enableIF()` sets
+  `reg_wb_enable = 1`.
+* Still to do on hardware only: linker placement, flash and RAM capacity on the shuttle's management SoC, external
+  watchdog, clock/reset timing and RX idle through ownership transfer, debugger access. Compile against the
+  shuttle's firmware tree and run the powered harness tests before board use.
 
 ## Owner-controlled work
 

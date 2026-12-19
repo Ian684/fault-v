@@ -1,7 +1,6 @@
-// Caravel management SoC draft, not compiled. API names checked 2026-12-19 against the Caravel firmware C API
-// (caravel-sim-infrastructure.readthedocs.io/en/latest/C_api.html): ManagmentGpio_*, GPIOs_configure/loadConfigs,
-// GPIO_MODE_USER_STD_*, User_enableIF, LogicAnalyzer_* all exist with these names (ADR-0036). Header name
-// firmware_apis.h as in the ChipFoundry caravel_user_project cocotb tests; compile against the shuttle's version.
+// Caravel management SoC draft, not compiled. API names and register behaviour checked 2026-12-19 against
+// efabless/caravel_mgmt_soc_litex verilog/dv/firmware/APIs (firmware_apis.h wrapper, la.h, gpios.h, mgmt_gpio.h,
+// user_space.h: USER_SPACE_ADDR 0x30000000) and caravel_user_project hello_world_uart.c (ADR-0036).
 #include <stdint.h>
 #include <firmware_apis.h>
 #include "image.h"
@@ -36,7 +35,9 @@ static uint32_t sample(unsigned i) {
 }
 
 static void wait_level(uint32_t mask, uint32_t want) {
-    // TO VERIFY poll budget. A hung bus also needs an external watchdog.
+    // Poll budget: 100,000 iterations of two Wishbone reads, at least ~16 ms at a 25 MHz management clock, against
+    // a per-word echo of tens of core cycles in the RTL stream test (THEORETICAL margin > 1000x). A bus that never
+    // acks hangs inside REG() before this counter helps: that case needs the external watchdog (bench item).
     for (unsigned n = 0; n < 100000u; ++n) {
         if (REG(STATUS) != 1) finish(10);
         if ((REG(LEVEL) & mask) == want) return;
@@ -75,10 +76,11 @@ void main(void) {
         GPIOs_configure(pad, GPIO_MODE_USER_STD_OUTPUT);
     GPIOs_loadConfigs();
     User_enableIF();
-    // C API polarity: outputEnable is low-to-enable (all ones = firmware drives no probe; the wrapper ignores
-    // la_data_in anyway), inputEnable is high-to-enable (all ones = sample user -> firmware).
+    // la.h source: outputEnable(reg, mask) writes reg_laN_oenb = ~mask, so mask 0 leaves oenb all ones and the
+    // firmware drives no probe (the wrapper ignores la_data_in anyway); inputEnable writes reg_laN_iena = mask,
+    // so all ones samples user -> firmware. Same register state as the original draft.
     for (int r = LA_REG_0; r <= LA_REG_3; ++r) {
-        LogicAnalyzer_outputEnable((enum la_reg_number)r, 0xffffffffu);
+        LogicAnalyzer_outputEnable((enum la_reg_number)r, 0u);
         LogicAnalyzer_inputEnable((enum la_reg_number)r, 0xffffffffu);
     }
     ManagmentGpio_write(1);

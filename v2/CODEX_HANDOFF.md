@@ -335,3 +335,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   main.c now uses LogicAnalyzer_*; check_wb.py PASS). P7: PACKAGE.md has the WLCSP 6x10 ball for every row,
   BOARD_SPEC.md the documented rails/clock/GPIO/reset values; QFN-64 map, sequencing, ramp, clock jitter and BOM
   availability still TO VERIFY. Open owner questions: none.
+- **2026-12-19 late, open items closed (owner: "不確定的都要弄好"):** ADR-0036 update. Caravel firmware API read from
+  source (fixed an LA output-enable mask that the first edit had inverted); QFN-64 pin column from the efabless
+  breakout symbol; reference-board practice for power/clock/reset/flash; every BOM part checked on manufacturer
+  pages (W25Q32JVSSIQ is NRND at Winbond -> W25Q32RVCSJM, same pinout); KiCad 10 ERC 0/0 after two footprint-name
+  fixes. Left: bench-only items (need chips and a built board). Next: H2C route c4j -> antenna -> signoff -> Caravel.
