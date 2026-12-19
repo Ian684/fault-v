@@ -113,7 +113,14 @@ bench-specific.
 
 ## Verification before release
 
-- TO VERIFY against the Caravel datasheet — all [package items](PACKAGE.md),
+- CHECKED 2026-12-19 (caravel-harness.readthedocs.io latest: pinout.html, maximum-ratings.html,
+  external-clock.html; ADR-0036): ball map in [PACKAGE.md](PACKAGE.md); vccd/vccd1/vccd2 1.8 V (VCCD range
+  1.62-1.98 V), vdda/vdda1/vdda2 and vddio 3.3 V (VDDIO listed 1.8-5.0 V in a table whose columns are min/typ/max,
+  so it is not clear whether these are absolute limits: use 3.3 V), junction -40 to 100 C, V_OH >= 0.8 VDDIO,
+  V_OL <= 0.4 V, GPIO 0 to VDDIO and up to 50 MHz, management clock 0-40 MHz from a 3.3 V CMOS source on C9
+  (H2C plans 25 MHz), resetb "sense inverted" (active low, our reading). Not on those pages: rail sequencing,
+  ramp rates, inrush, clock duty/jitter/VIH/VIL, reset pulse width; these stay TO VERIFY below.
+- TO VERIFY against the Caravel datasheet — remaining [package items](PACKAGE.md),
   legal rail combinations and ties, sequencing up/down, ramp rates, operating
   and absolute limits, current/inrush, temperature, pad thresholds, pulls,
   injection and isolation, clock amplitude/duty/jitter, PLL/dividers,

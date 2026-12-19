@@ -1,4 +1,7 @@
-// Caravel management SoC draft, not compiled. TO VERIFY against target firmware_apis.h.
+// Caravel management SoC draft, not compiled. API names checked 2026-12-19 against the Caravel firmware C API
+// (caravel-sim-infrastructure.readthedocs.io/en/latest/C_api.html): ManagmentGpio_*, GPIOs_configure/loadConfigs,
+// GPIO_MODE_USER_STD_*, User_enableIF, LogicAnalyzer_* all exist with these names (ADR-0036). Header name
+// firmware_apis.h as in the ChipFoundry caravel_user_project cocotb tests; compile against the shuttle's version.
 #include <stdint.h>
 #include <firmware_apis.h>
 #include "image.h"
@@ -18,11 +21,11 @@ volatile uint32_t result, observed_id, last_status, la[4], received[64];
 
 static void finish(uint32_t code) {
     last_status = REG(STATUS);
-    // TO VERIFY register names, order and sampling polarity. Live reads can tear.
-    la[0] = reg_la0_data;
-    la[1] = reg_la1_data;
-    la[2] = reg_la2_data;
-    la[3] = reg_la3_data;
+    // LA_REG_0..3 = probes [31:0]..[127:96]. Live reads can tear (read after halt).
+    la[0] = LogicAnalyzer_read(LA_REG_0);
+    la[1] = LogicAnalyzer_read(LA_REG_1);
+    la[2] = LogicAnalyzer_read(LA_REG_2);
+    la[3] = LogicAnalyzer_read(LA_REG_3);
     result = code;
     for (;;) {}
 }
@@ -72,9 +75,12 @@ void main(void) {
         GPIOs_configure(pad, GPIO_MODE_USER_STD_OUTPUT);
     GPIOs_loadConfigs();
     User_enableIF();
-    // TO VERIFY active-low OENB/field naming and input enable convention.
-    reg_la0_oenb = reg_la1_oenb = reg_la2_oenb = reg_la3_oenb = 0xffffffffu;
-    reg_la0_iena = reg_la1_iena = reg_la2_iena = reg_la3_iena = 0xffffffffu;
+    // C API polarity: outputEnable is low-to-enable (all ones = firmware drives no probe; the wrapper ignores
+    // la_data_in anyway), inputEnable is high-to-enable (all ones = sample user -> firmware).
+    for (int r = LA_REG_0; r <= LA_REG_3; ++r) {
+        LogicAnalyzer_outputEnable((enum la_reg_number)r, 0xffffffffu);
+        LogicAnalyzer_inputEnable((enum la_reg_number)r, 0xffffffffu);
+    }
     ManagmentGpio_write(1);
 
     observed_id = REG(ID);

@@ -49,7 +49,7 @@ remains the reset default. WB boot needs no TX jumper. See
 * Confirm pads, jumper availability, clock rate and management UART
   divider. Keep the map DRAFT until approved for ecosystem reporting.
 * Decide when to integrate H2T/DFT. Confirm the WB register map, FIFO
-  sizes and whether boot needs a strap.
+  sizes. Boot needs no strap (ADR-0036: UART at reset, WB by software).
 * Confirm shuttle power defaults, SRAM views, timing corners and PDN
   hooks. Run the management sender and powered harness tests before
   accepting the interface.

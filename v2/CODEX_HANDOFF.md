@@ -330,3 +330,8 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   receipts_20260930T102758Z.jsonl went with them). H2T manifest 0404403 relayed to the ecosystem session (owner's
   instruction). Docs 6b1835f (STATUS, INDEX, H2C datasheet). Still open owner questions: boot-mode pin, P7 TO VERIFY,
   mgmt C SDK names. E54/E56 wait for H2C (owner agreed).
+- **2026-12-19 late, owner delegated the open questions ("都你決定"):** ADR-0036. Boot: software select, UART at
+  reset, WB by CTRL, no strap pad (no RTL change). Management firmware uses the Caravel C API names (checked online;
+  main.c now uses LogicAnalyzer_*; check_wb.py PASS). P7: PACKAGE.md has the WLCSP 6x10 ball for every row,
+  BOARD_SPEC.md the documented rails/clock/GPIO/reset values; QFN-64 map, sequencing, ramp, clock jitter and BOM
+  availability still TO VERIFY. Open owner questions: none.

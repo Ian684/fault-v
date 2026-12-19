@@ -41,8 +41,8 @@ reports the UART loader and reads zero in WB mode.
 
 * Hardware reset selects UART (CTRL = 0). Keep pad 8 idle high during WB
   bring-up. No new strap is assumed. A UART frame can start the core before
-  management claims ownership. Decide before freeze whether a physical strap
-  or a different power-on policy is needed to prevent this.
+  management claims ownership. Decided (ADR-0036): no strap; pull-up on pad 8,
+  no host during WB bring-up, management writes CTRL = 1 first.
 * Read ID, clear stale flags with STATUS = 0x30, write CTRL = 1 (WB hold).
   The registered owner selects exactly one boot bus. The previous owner
   can finish a write on the selection edge. WB holds the loader in reset,
