@@ -1,0 +1,41 @@
+Task H2T-6: board-level simulation of H2T through the real PYNQ-Z2 PL wrapper, plus an interrupt test for a later board run.
+Repo: this worktree (Fault-V 2.0, branch h2t6). Local only: never push, never touch other worktrees or E:\Codex\fault-v-ecosystem.
+
+Background
+- H2T (v2/rtl/h2t/, spec v2/spec/h2t_arch.md v0.5.0) passes FPGA timing on PYNQ-Z2 at 62.5 MHz
+  (v2/fpga/h2t_board/build_h2t.tcl, tag H2T5_K4_62: CAND_ID 4, CPU_REQ_REG 1, CPU_REQ_DEC 1, core v1_zmmul_p with the
+  rtl/h2t files substituted). A target-manifest draft is in v2/docs/proposals/H2T_TARGET_62_DRAFT.md.
+- The approved G8 target was checked in simulation through the PL wrapper with v2/verify/soc/run_soc.py --tb board
+  (rtl/board/fv2_board_impl.sv + verify/board/tb_board.sv), then on the board (verify/board/board_run.ps1).
+- The H2T sim flow is v2/verify/h2t/run.py (it builds the H2T file list); build_h2t.tcl shows the exact FPGA file list.
+
+Do
+1. A runner v2/verify/h2t/run_board_sim.py that simulates the H2T SoC inside the unchanged rtl/board/fv2_board_impl.sv
+   with the unchanged verify/board/tb_board.sv, using exactly the file list and generics of build_h2t.tcl for H2T5_K4_62
+   (FPGA SRAM model rtl/fpga/sky130_sram_fpga.sv as in the build). Reuse run_soc.py functions by import if it fits;
+   do NOT edit pinned files: v2/rtl/ outside v2/rtl/h2t/ (and do not edit v2/rtl/h2t/ either for this task),
+   v2/verify/board/, v2/verify/soc/run_soc.py is fine to import but not to change, v2/runtime/fw2/, v2/fpga/g8_board/,
+   v2/contracts/, v2/scripts/make_target_manifest.py, v2/spec/.
+2. Run C08 and B9 through it with the same model/stream inputs the G8 board-sim receipts used (find them in
+   v2/evidence/g8 or the run_soc.py usage; cite the receipt you copy the arguments from). Required: logits/classes and
+   OUT_CRC equal to the G8 board-sim results for the same inputs, and cycle counts equal to the H2 values
+   (C08 258,532, B9 668,298, or the board-sim equivalents of those receipts). Report any difference, do not hide it.
+3. An interrupt self-test firmware in v2/verify/h2t/board_irq/ (C or asm, built with riscv64-unknown-elf-gcc 13.2.0,
+   -march=rv32im_zicsr -mabi=ilp32, as other H2T tests are built; find the toolchain path the existing h2t tests use):
+   installs mtvec, clears HALT_ON_TRAP (csrci 0x7C0,1), takes (a) a CLINT timer interrupt, (b) a CLINT software interrupt,
+   (c) a sequencer-done external interrupt through the PLIC (claim/complete, tolerate claim 0 per h2t_arch v0.5.0),
+   writes a pass/fail word to the stream output (abi_v1 §4/§5 record style or a documented simple word list), then ebreak.
+   It must work with the G8 wrapper as is: gpio_in tied to 0 and no UART RX pin, so do not use those sources.
+   Run it through run_board_sim.py and show PASS, and one negative control (for example mie.MTIE left 0 -> the test
+   reports FAIL or times out as designed).
+4. Receipts in v2/evidence/runs/<name>_<utc>_<id>/ with meta.json (commit, dirty, command, hashes) like other runners
+   (see v2/verify/h2t/run.py receipt()). Failed runs are kept.
+5. v2/verify/h2t/RESULTS_H2T6.md: what was run, results table, receipts, exact commands, limits
+   (SIM only, no BOARD_MEASURED; SRAM FPGA model).
+
+Rules
+- Commit on branch h2t6 with messages ending "Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>". Add receipt
+  files with git add -f (v2/evidence/runs is gitignored). Do not add untracked files you did not create.
+- Vivado xsim is at D:\Xilinx\Vivado\2022.2. Vivado sometimes fails at start reading its own install files; keep such a
+  log under v2/verify/h2t/failed_starts/ and retry.
+- If something cannot be done, write it in RESULTS_H2T6.md with the reason instead of guessing.
