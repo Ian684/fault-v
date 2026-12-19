@@ -1,0 +1,22 @@
+Task: make the H2 antenna-ECO and signoff scripts usable for the H2C core, without changing H2 behaviour.
+
+Repo: this worktree (Fault-V 2.0, local only). Never push. Do not run OpenROAD/Docker/WSL flows (a route is running on the host; memory is tight). Commit on this branch only, message ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Background
+- H2 (top fault_v_asic_top) lives in the ASIC workspace under ppa/h2/<impl>; container path /work/ppa/h2/<impl>.
+- H2C (top fault_v_h2c_top) lives under ppa/h2c/<impl>, /work/ppa/h2c/<impl> (see v2/asic/h2c/flow/run_h2c.sh and run_route_variant_h2c.sh for how H2C copies of H2 flow scripts were made).
+- The following scripts hard-code "ppa/h2" and/or "fault_v_asic_top":
+  v2/asic/h2/signoff/prepare_post.py, run_flow.sh, run_signoff.sh, prepare_lvs_sta.py, and any other file under v2/asic/h2/signoff/ that does (grep for them, including gen_signoff_sdc.py, build_core_lvs_view.py, identity_manifest.py, signoff_verdict.py, tops.py)
+  v2/asic/h2/flow/eco/eco_ant.sh, run_eco_h2.sh, drt_eco.tcl, place_eco.tcl, run_place_eco.sh (check each)
+
+What to do
+1. Add two environment variables read by every such script: FV2_PPA (default "h2") and FV2_TOP (default "fault_v_asic_top"). Replace the hard-coded ppa dir and top-cell name with them. Defaults must give byte-for-byte the same commands, paths and generated files as today for H2.
+2. Anything H2-specific that is NOT just the path/top name (e.g. SRAM macro names, pin lists, SDC clock/port names, LVS black-box lists, power-net names) must not be silently reused for H2C: list each such item in a new file v2/asic/h2c/signoff/PORTING_NOTES.md with file:line, what H2 assumes, and what H2C would need (read v2/asic/h2c/ and v2/rtl for the H2C top ports). Do not guess values you cannot confirm from the repo; mark them TO CHECK.
+3. Add v2/asic/h2c/signoff/README.md: the exact command sequence for an H2C impl named h2c_c4j (antenna ECO -> freeze -> prepare_post -> run_flow -> run_signoff), modelled on v2/asic/h2/signoff/g9_k5r_so1.sh and v2/asic/h2/flow/eco/eco_k5j_ant1.sh, with FV2_PPA=h2c FV2_TOP=fault_v_h2c_top. Write it as a script v2/asic/h2c/signoff/h2c_so1.sh too, but do not run it.
+4. Tests (Python only, run with ../venv/Scripts/python.exe from the repo root or plain python if that fails):
+   - For every Python script changed: show that with no env vars set the computed paths/strings equal the old literals, and with FV2_PPA=h2c FV2_TOP=fault_v_h2c_top they point at ppa/h2c and fault_v_h2c_top. Existing test v2/asic/h2/signoff/test_gen_signoff_sdc.py must still pass.
+   - For shell scripts: bash -n syntax check, and a grep showing no remaining literal "ppa/h2/" or "fault_v_asic_top" outside default values.
+5. Write v2/asic/h2c/signoff/RESULTS_PARAMS.md: files changed, test commands and their output, open TO CHECK items.
+
+Do not touch pinned paths: v2/rtl/, v2/runtime/fw2/, v2/fpga/, v2/verify/, v2/tools/fv2c.py, v2/spec/, v2/contracts/, v2/scripts/, v2/models/, v2/reference/, v2/evidence/.
