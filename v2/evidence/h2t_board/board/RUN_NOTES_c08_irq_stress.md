@@ -25,4 +25,9 @@ stamp below is board time.
 - Board-side counts (grep on the board): 699 seg_end records, 0 with an error; the six segment CRCs each repeat
   116 or 117 times and nothing else appears (14ffdabd, 3872fef0, 3a129a99, 6b5a4bbf, 87eaf08c, a50dadb7; run 1's
   segment 5 CRC is 14ffdabd).
-- PC oracle verification: pending the copy to this PC (too large for Git; kept outside the repo as for G8).
+- Copied to this PC through the Jupyter file API as gzip (62,455,253 B, sha256 35ebd73e..., equal on the board);
+  the unzipped file re-hashes to 4324518d... Kept outside the repo as for G8: see
+  `H2T62_speech_test/receipts_stress_20260930T104617Z.EXTERNAL.txt`.
+- PC verify_receipts.py (bundle H2T62_speech_test): **PASS**, 1,398,000 windows (12,000 distinct, 1,386,000 replays),
+  699/699 segments, 0 class / 0 logit mismatches, cycles_per_hop_median 75,757 (run 1: 74,883).
+  `H2T62_speech_test/summary_stress_20260930T104617Z.json`.
