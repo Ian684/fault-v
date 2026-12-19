@@ -309,3 +309,11 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   written by `v2/scripts/make_target_manifest_h2t.py` at 6386e69 (63 bound files + bit/hwh, status APPROVED_PRE_BOARD,
   verify OK, tampered copy FAIL, K4_75 verify still OK). Next for this target: H2T bundle wrapper (non-pinned) and the
   board run (owner + board + new key) -> receipts -> status APPROVED.
+- **2026-12-19 evening (Claude):** h2c_c4 detailed route was OOM-killed at 6 GB in the post-antenna re-route (receipt
+  `p5_h2c_route_c4_oom_20261219T091953Z`, kept); h2c_c4j restarted with the H2 k5j antenna recipe at FV2_MEM=9000m
+  (`v2/asic/h2c/flow/run_route_variant_h2c.sh`, ~8 h+). H2T bundle maker `v2/verify/h2t/make_bundle_h2t.py`; bundle
+  `../data/derived/board/bundles/H2T62_speech_test` (program/stream byte-identical to K4_75_speech_test; record cd2a3a3);
+  PC dry-run (`v2/verify/board/test_host_dryrun.py`) running, slow (full 12,000-hop oracle). Bit difference explained:
+  only the 6-byte header build time (8899311). Codex task `v2/docs/handoff/codex_task_h2c_signoff_params.txt`
+  (worktree wt-h2cso, branch codex/h2cso): FV2_PPA/FV2_TOP env for the H2 ECO/signoff scripts so they run on H2C after
+  c4j; verify H2 defaults unchanged before merging.
