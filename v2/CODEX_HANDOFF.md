@@ -1,6 +1,6 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-14, by Claude, at commit c833b09 + this file. Update it at every milestone.
+Last updated: 2026-12-19, by Claude (H2T board run PASS, target APPROVED). Update it at every milestone.
 
 ## Standing rules (read first)
 - Repo: `E:\Codex\Fault_V2_Diamond\fault-v`, branch `research/fault-v2-diamond`. Local only: **never push**.
@@ -317,3 +317,11 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   only the 6-byte header build time (8899311). Codex task `v2/docs/handoff/codex_task_h2c_signoff_params.txt`
   (worktree wt-h2cso, branch codex/h2cso): FV2_PPA/FV2_TOP env for the H2 ECO/signoff scripts so they run on H2C after
   c4j; verify H2 defaults unchanged before merging.
+- **2026-12-19 night (Claude): H2T board run PASS, target fv2-pynq-h2t-k4_62 now APPROVED (manifest v2).**
+  Owner made the board available and logged in to Jupyter (http://192.168.2.99:9090); the old board key stays revoked.
+  Run 1 by the owner (`v2/verify/h2t/board_run_h2t.ps1`, a62e4cd); runs 2-4 by Claude in the Jupyter terminal
+  (9943863, e59fe7f): C08 380d3327 = SIM, IRQ 0x600D0007 halt 9 = SIM, 30-min stress 1,398,000 windows / 699 segments /
+  0 mismatches (receipts outside Git: `../data/board_runs/h2t_stress/`, EXTERNAL.txt). Codex h2cso merged as ae899cc
+  (FV2_PPA/FV2_TOP env for H2 ECO/signoff; H2 SDC identical). Manifest generator 80e8693, manifest at the next commit
+  (77 bound files incl. board receipts; K4_75 verify still OK). Open: restore the 1.0 demo overlay on the board (not
+  done; ask the owner), optional cleanup of /home/xilinx/fv2_h2t and jupyter_notebooks/fv2_h2t on the board.
