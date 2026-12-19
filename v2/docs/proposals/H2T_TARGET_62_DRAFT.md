@@ -40,6 +40,11 @@ pins never fire; timer, software and sequencer interrupts work.
   `0a11ddc056c1b40bbd59f38f25c40ea780c4b18522799673ab23b3b1b49c6485`; its sources.list points into a removed worktree,
   so it is **not** used for a manifest.
 - Rebuild from main with per-file source hashes: `H2T5_K4_62_main` (see "Rebuild" below).
+- H2T-6 (562588e + 4dc8a8d, `v2/verify/h2t/RESULTS_H2T6.md`), SIM through the unchanged PL wrapper and bench with
+  the exact build file list and generics: G8 speech and fault9 replays equal the archived G8 board-SIM CRCs; C08 on
+  K4 PASS, H2 and H2T agree on every (timestamp, word), CRC 380d3327, 261,089 cycles at the final counter read;
+  interrupt self-test (CLINT timer, CLINT software, sequencer-done through the PLIC) PASS, negative control fails as
+  designed. This is the program for the board run in item 3 below.
 
 ## Before a manifest (owner's call for the board items)
 

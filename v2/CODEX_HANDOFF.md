@@ -299,3 +299,9 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   (`run_h2c.sh h2c_c4 route`). h2c_c3b (stale h2c_s3) detailed route stopped at iteration 4 (~50k violations), kept.
   For reference H2's routes: only k5j (with keep-outs) reached 0 violations (25 iterations); k5a/k4/p860x590 were
   OOM-killed (exit 137), k6 ended at 12,973. If h2c_c4 does not converge: add H2-style keep-outs (run_ko_h2c.sh).
+- **2026-12-19 afternoon (Claude):** H2T 62.5 MHz rebuilt from clean main 2dd5595 (H2T5_K4_62_main, same timing; 41
+  inputs hash-bound, 3f14c5e). Draft target `v2/docs/proposals/H2T_TARGET_62_DRAFT.md` (not a manifest; waits for owner
+  approval + board run). H2T-6 merged (4e9a506, 562588e Codex; 4dc8a8d Claude rerun): board-level SIM through the PL
+  wrapper PASS, IRQ self-test `v2/verify/h2t/board_irq/` PASS; B9 is not a K4 workload (SEQ_CERT 0; H2T halts on the
+  CERT port stores, h2t_arch §2 item 2). H2C h2c_c4 detailed route pass 1 reached 6 violations, antenna diodes inserted,
+  pass 2 running.
