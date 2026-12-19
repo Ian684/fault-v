@@ -1,0 +1,57 @@
+{
+ "tag": "H2T62_c08",
+ "target": "fv2-pynq-h2t-k4_62",
+ "build": "H2T5_K4_62_main",
+ "build_result": {
+  "tag": "H2T5_K4_62_main",
+  "pass_": true,
+  "timing_ok": true,
+  "wns": 0.182,
+  "whs": 0.025,
+  "actual_mhz": 62.5,
+  "generics": [
+   "CAND_ID:4",
+   "CPU_REQ_REG:1",
+   "CPU_REQ_DEC:1"
+  ],
+  "drc_errors": 0,
+  "build_dict_sha256": "cf726060717f5263db0ad65cad307ba65a5b625f87bd1b5ad5d5268908f56280"
+ },
+ "model": "models/speech_pilot/kws10_c/model_flat_s1.json",
+ "model_sha256": "478419981b90922688fd71c6d0b8df8fea6da97db3d9d63da726d26d9d686416",
+ "stream_source": "E:\\Codex\\Fault_V2_Diamond\\data\\derived\\speech_tune_stream.npy",
+ "run_soc_options": [
+  "--rtl-params=CPU_REQ_REG:1,CPU_REQ_DEC:1"
+ ],
+ "hop": 256,
+ "K": 10,
+ "hops": 12,
+ "segments": [
+  [
+   0,
+   12
+  ]
+ ],
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 14336,
+  "scratch_total": 4096,
+  "model_scratch_used": 2640,
+  "model_total": 16976,
+  "model_capacity": 18432,
+  "weights_bytes": 15008,
+  "bias_bytes": 328,
+  "ring_bytes": 1560
+ },
+ "sha256": {
+  "bit": "b261e2cc345f433e21514bdecbb09d6afe2451cbb36be7d43ab2135004cfeb2a",
+  "hwh": "8a826300e548ebe7374900283d20d867e82ae47601a665a8779ac60a02e49b5c",
+  "imem": "7a780e0674197c2b770655a623c411507f2c915f0b3e61e5d8c7977794c33b4a",
+  "dmem": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+  "scratch": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+  "stream": "d8414f170daeaa4b396172b10767934d41a68b8412464769ea6040e35c5615ed",
+  "job": "c14e3630fb08f030779a1a577fc292147fbb579458591daa5d6669e2b26f7405",
+  "host": "728e81520b013a2bf745c99983cdb1526d540c0822007a01cab81b325afd0496"
+ }
+}
