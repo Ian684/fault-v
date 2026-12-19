@@ -344,3 +344,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   caravel_mgmt_soc_litex 503eda0 (sparse clone in E:/Codex/Fault_V2_Diamond/data/ext, outside git) with WSL GCC 13.2;
   -Werror clean, links with crt0_vex/sections.lds, run mgmt_caravel_cc_20261219T144055Z_00a97d7. Next possible step:
   run the ELF on a VexRiscv/Caravel simulation (needs the full caravel repo, multi-GB).
+- **2026-12-20 H2C c4j route finished (ROUTED, not signoff):** DRT 134,047 -> 8 at iter 60 (7 met1/met2 Shorts + 1 met1
+  spacing in 1064..1094 x 2327..2360 um, 10 nets); antenna 1,843 nets / 2,827 pins (GRT jumper-only, DRT antenna repair
+  off); pre-signoff STA nom tt: setup WS +9.60 ns, hold WS -0.55 ns (hold fix needed, as H2 so2). GDS written by
+  magic stream-out; the flow then stopped at KLayout render ("multiple top cells", a preview step). Note for signoff:
+  check the top-cell count of the stream-out GDS. ECO r1 (`v2/asic/h2c/flow/eco_c4j_r1.sh`) started: frozen DRT
+  odb `inputs/h2c_c4j_drt60_frozen.odb` (sha256 1d8202df...), clears the 10 marker nets, diode-only margin 0, 64 iters.
+  Next: diode-only rounds (`eco_ant.sh`) to DRC 0 / antenna 0, then `h2c_so1.sh <round>`.
