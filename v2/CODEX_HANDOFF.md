@@ -305,3 +305,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   wrapper PASS, IRQ self-test `v2/verify/h2t/board_irq/` PASS; B9 is not a K4 workload (SEQ_CERT 0; H2T halts on the
   CERT port stores, h2t_arch §2 item 2). H2C h2c_c4 detailed route pass 1 reached 6 violations, antenna diodes inserted,
   pass 2 running.
+- **2026-12-19 owner approved the H2T target (核准).** ADR-0035; manifest `v2/contracts/fv2-pynq-h2t-k4_62.target.json`
+  written by `v2/scripts/make_target_manifest_h2t.py` at 6386e69 (63 bound files + bit/hwh, status APPROVED_PRE_BOARD,
+  verify OK, tampered copy FAIL, K4_75 verify still OK). Next for this target: H2T bundle wrapper (non-pinned) and the
+  board run (owner + board + new key) -> receipts -> status APPROVED.
