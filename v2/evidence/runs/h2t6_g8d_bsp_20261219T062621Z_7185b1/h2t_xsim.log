@@ -1,0 +1,64 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/h2t/xsim_script.tcl
+# xsim {h2t} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+CONFIG          4         542 0           0
+OUT 24248 f2000000
+OUT 24286 ffffff66
+OUT 24353 ffffffe2
+OUT 24426 0000007e
+OUT 24499 00000059
+OUT 24566 ffffffee
+OUT 24633 000000ab
+OUT 24706 ffffffb6
+OUT 24773 ffffff02
+OUT 24840 ffffffdc
+OUT 24907 00000035
+OUT 24962 00000005
+OUT 45383 f2000001
+OUT 45421 ffffff00
+OUT 45488 00000012
+OUT 45561 00000079
+OUT 45634 00000048
+OUT 45701 ffffffc7
+OUT 45768 00000060
+OUT 45835 ffffff95
+OUT 45902 ffffff1c
+OUT 45969 fffffff1
+OUT 46036 0000005a
+OUT 46091 00000002
+OUT 66692 f2000002
+OUT 66730 fffffecb
+OUT 66797 00000006
+OUT 66870 0000006b
+OUT 66943 0000006d
+OUT 67016 ffffffd3
+OUT 67083 000000b3
+OUT 67156 ffffff81
+OUT 67223 ffffff01
+OUT 67290 00000011
+OUT 67357 00000072
+OUT 67412 00000005
+OUT 87977 f2000003
+OUT 88015 fffffe71
+OUT 88082 ffffffd7
+OUT 88155 00000072
+OUT 88228 000000ca
+OUT 88301 ffffff5c
+OUT 88368 00000083
+OUT 88435 ffffffd7
+OUT 88502 ffffff3e
+OUT 88569 0000005a
+OUT 88636 00000096
+OUT 88691 00000003
+BOARD receipts crc=dc4fc379 count=48 consumed=256 polls=5452 errors=0
+END cycles=88784 seq_busy=0 retired=0 hops=4
+$finish called at time : 1386110 ns : File "E:/Codex/Fault_V2_Diamond/wt-h2t6/v2/verify/board/tb_board.sv" Line 108
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 19 14:26:40 2026...
