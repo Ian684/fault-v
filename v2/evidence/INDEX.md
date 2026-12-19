@@ -236,3 +236,8 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G12-E51 | clean-checkout run 5 after the l4 extract fix (all six checks PASS) | `evidence/runs/e51_clean_20261217T064759Z_4e3dfd5/result.json` | `ca521d1c141f223b44d091f9ca285db511656b27d7ac734618bfd307abb4f29b` |
 | EV-R06-ASIC | ROUTED + SIM (H2 vs H1 same capacity, 25 MHz TT) | `evidence/r06/same_capacity.json` | `2fc9bcebf45317bd5fd710101b96ced403f862b2c436362d1570d3204fd97420` |
 | EV-P1-ACT-SPLIT | SIM (riscv-arch-test split parts vs Spike) | `evidence/runs/p1_archtest_split_20261217T075608Z_919cb29/results.json` | `8aae4bd34b342663db3a32231f6584e5f97673a58585287a88e5d01ed8adebd2` |
+| EV-H2T-BOARD | BOARD_MEASURED (H2T run 1, 12,000 windows, oracle PASS) | `evidence/h2t_board/board/H2T62_speech_test/summary_20261219T102947Z.json` | `503caf7f1f1bdbee3b77410e8ecda036203e08b899455f64da0ac8fb06227689` |
+| EV-H2T-BOARD | BOARD_MEASURED (H2T 30-min stress, 1,398,000 windows, oracle PASS; receipts outside git, see EXTERNAL.txt) | `evidence/h2t_board/board/H2T62_speech_test/summary_stress_20260930T104617Z.json` | `9eb81e227272f124f1e1bad3d88e21de34e6d4b2060eee0fbae136755715b175` |
+| EV-H2T-BOARD | BOARD_MEASURED (H2T C08, CRC 380d3327 = SIM) | `evidence/h2t_board/board/H2T62_c08/summary_c08_20260930T111741Z.json` | `5536a91466b5033371e5c77127bc13ea43142c57184deb2fa549e40cc898ca56` |
+| EV-H2T-BOARD | BOARD_MEASURED (H2T IRQ self-test 0x600D0007, halt 9 = SIM) | `evidence/h2t_board/board/irq/irq_receipt_20260930T111749Z.json` | `07029a0a29d7ee93e66625bf59e68153154282f93cf7fc605516d0dc171532a2` |
+| EV-H2T-BOARD | target manifest v2, status APPROVED | `contracts/fv2-pynq-h2t-k4_62.target.json` | `52f4c7619e138ddf4db4415f26af2db184a07efafc9199c162ff02e278236276` |

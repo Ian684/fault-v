@@ -1,6 +1,6 @@
 # Fault-V 2.0 STATUS
 
-- **Updated:** 2026-12-05
+- **Updated:** 2026-12-19
 - **Current gate:** G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9 PASS WITH DOCUMENTED SHORTFALLS (ADR-0033, 2026-12-17; sign-off so2 2026-12-14, ADR-0031; E41-E45 PASS; E45 workload power 42.2 mW active / 40.6 mW idle at 25 MHz from gate-level SAIF). E55 PASS (local rc1). Next: H2T-1, PRESILICON P4-P7, E54/E56, G11.
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
@@ -27,6 +27,7 @@ All PASS rows are self-assessed and await independent review.
 - **G10 (2026-12-09):** stage-1 registration committed before any G10 measurement: ADR-0024, `benchmarks/g10/registry.json`, hash-locked `benchmarks/g10/analyze.py`. B6/B7/B8/B9 firmware still to build (tune-only exactness gate, then stage-2 freeze).
 - **G10 (2026-12-12): PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, G10_REPORT).** Frozen run 1,992 records (OK 1,356 all exact, ERROR 0, MISMATCH 0; 8 named reruns, ADR-0028 §8). R01 SUPPORTED (B6/B10 34.5×), R05 SUPPORTED (MAC −96%); R02 NOT_SUPPORTED (0.98×), R03 NOT_SUPPORTED (B7/B10 1.10×), R04 NOT_SUPPORTED (util 89.9% but engine larger than A0). Shortfalls: board run covers the B10/B7/B6 primary cell only (§5.5; corrected 2026-12-17, this line said NOT_RUN); equal-area comparison added 2026-12-17 (E49 PASS: per-area geomean ahead of B4/B5P/B5, but behind CV32E40P on some small-hop GAP cells).
 - **G9 (2026-12-17): PASS WITH DOCUMENTED SHORTFALLS (ADR-0033, G09_REPORT).** H2 impl p860x590k5r, sign-off so2 (2026-12-14, ADR-0031, EV-G9-SO2): 3-RC TT 25 MHz STA clean (setup +8.40 ns, hold +0.137 ns), KLayout DRC 0, antenna 0, LVS 0 (negative control 43), IR 0.585 mV (0.612 mV with workload activity), EM ≤ 20.2%, density 0 failed windows, BEOL fill DRC 0. GDS sha256 78b6d0f9…, netlist da1173e0…. E41-E45 PASS. Shortfalls: TT only (SS fails at 25 MHz, FF hold +0.0018 ns; repair on H2T), 50 MHz not met, SRAM TT-only liberty with per-clock power, 8 marginal max-cap pins in OpenROAD STA, no silicon. History: `asic/h2/G9_ROUTING_HANDOVER.md`.
+- **H2T board target (2026-12-19): fv2-pynq-h2t-k4_62 APPROVED (ADR-0035, manifest v2 at 0404403).** H2T on the PYNQ-Z2 at 62.5 MHz, BOARD_MEASURED: speech test 12,000 windows and 30-minute stress 1,398,000 windows, both 0 mismatches against the oracle; C08 CRC 380d3327 and the interrupt self-test (0x600D0007, halt 9) equal to SIM. Second, opt-in target; fv2-pynq-k4_75 stays the default. Evidence `evidence/h2t_board/board/`. Not done: restoring the 1.0 demo overlay (owner: not needed).
 
 ## Earlier (2026-12-05, G8: FPGA board)
 

@@ -190,6 +190,17 @@ H2D method evidence (separate netlist):
 | BMC | H2T-2 CSR, trap and PC 33/33. CPU checks carried forward unchanged per ADR | `h2t2_csr_20261217T130016Z_f185ba` |
 | Unbounded ABC PDR | H2T-3 PLIC and I/O passed. UART input abstracted as byte events | `h2t3_formal_20261218T110323Z_7c8c15` · `h2t3_plic/status`, `h2t3_io/status` |
 
+### H2T on the FPGA board (PYNQ-Z2)
+
+**BOARD_MEASURED** · target `fv2-pynq-h2t-k4_62` (status APPROVED, [ADR-0035](../research/ADR/ADR-0035-h2t-board-target.md), `v2/contracts/fv2-pynq-h2t-k4_62.target.json`), 2026-12-19. This is the H2T core with the FPGA PL wrapper at FCLK0 62.5 MHz, not H2C and not silicon. Board cycle counts include Python host pacing and are not SoC cycle counts. Evidence: `v2/evidence/h2t_board/board/`.
+
+| Run | Result |
+|---|---|
+| Speech test, 12,000 windows | PC oracle check PASS, 0 class / 0 logit mismatches |
+| C08 | hardware CRC 380d3327, equal to the H2T-6 simulation |
+| Interrupt self-test | result word 0x600D0007, halt cause 9 (EBREAK), equal to simulation |
+| 30-minute stress | 1,398,000 windows, 699/699 segments, 0 mismatches |
+
 ### H2C core-top tests
 
 **SIM** · Standalone core top: RTL, plus zero-delay gate level on the synthesized netlist where marked (no timing, no routed netlist yet). See `meta.json` and `verdict.txt` in each run and `results.txt` for the WB and image suites. Management firmware, pad mux and powered Caravel remain open.
