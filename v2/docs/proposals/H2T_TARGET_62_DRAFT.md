@@ -53,5 +53,5 @@ DRC 0 errors, LUT 15,610 (29.34 %), FF 8,658, BRAM 14, DSP 25: identical to the 
   `h2t_board/build_h2t.tcl`) hashed, each equal to its Git content at 2dd5595 (line endings normalised; both hashes listed).
 - Bitstream `H2T5_K4_62_main.bit` sha256 `b261e2cc345f433e21514bdecbb09d6afe2451cbb36be7d43ab2135004cfeb2a`
   (4,045,673 B); HWH sha256 `8a826300e548ebe7374900283d20d867e82ae47601a665a8779ac60a02e49b5c` (143,304 B). Not in Git.
-  It differs from the Codex build's bitstream hash although timing and utilisation are identical (Vivado writes build
-  metadata into the file), so a manifest binds this rebuild, not the earlier file.
+  It differs from the Codex build's bitstream hash although timing and utilisation are identical (cause not checked;
+  a Vivado .bit usually carries a build date in its header), so a manifest binds this rebuild, not the earlier file.
