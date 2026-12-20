@@ -1,0 +1,29 @@
+CONTINUATION: an earlier attempt on this task in this same worktree stopped at the usage limit. Its uncommitted files (git status) are a partial draft: review them, keep what is right, finish the task and commit.
+
+Task: prepare the H2C equivalence check (RTL vs placed-and-routed netlist, scan disabled), ready to run, without running it.
+
+Repo: this worktree (Fault-V 2.0, local only), branched from codex/p1eqy, which holds the H2 eqy setup
+(v2/asic/h2/signoff/eqy/: run.py, driver.py, equiv.py, state.py, *.eqy, RESULTS.md, test_receipts.py). Never push. Do
+not run yosys/eqy/Docker/WSL (a 40-hour eqy job and an H2C route are running; memory is tight). Commit on this branch
+only, message ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Read first: v2/CLAUDE.md; v2/asic/h2/signoff/eqy/ (all, especially how cases equiv_rtl, equiv_rtl_bad, h2d_bad are
+defined, how the negative control works, and the receipt format); v2/asic/h2c/ (README.md, rtl/fault_v_h2c_top.sv,
+dft/, synth/, flow/run_h2c.sh) for the H2C top, its scan chain and test-mode ports, and where the synthesized and
+routed netlists land (ppa/h2c/h2c_c4j/...: the final netlist will come from a later ECO round; make it a parameter).
+
+What to do
+1. Add H2C cases to the eqy driver (e.g. h2c_rtl, h2c_rtl_bad) under v2/asic/h2c/signoff/eqy/ (or parameterised in the
+   H2 files if that is cleaner; H2 cases must behave exactly as before): gold = H2C RTL with scan/test inputs tied to
+   functional mode, gate = the PnR netlist path given on the command line, with the same tie-off applied; the _bad case
+   injects one known mutation (as H2's negative control does) and must fail.
+2. Document the scan tie-off (which ports, which values, why this proves functional equivalence only) and the expected
+   memory/runtime by analogy to the H2 runs in RESULTS.md, in v2/asic/h2c/signoff/eqy/README.md, with the exact command
+   Claude will run later.
+3. Tests (Python only, ../venv/Scripts/python.exe): existing test_receipts.py passes; a new unit test checks that the
+   H2C case files are generated with the right top, tie-offs and netlist path, and that the _bad case differs from the
+   good case by exactly the intended mutation.
+
+Do not touch pinned paths: v2/rtl/, v2/runtime/fw2/, v2/fpga/, v2/verify/, v2/tools/fv2c.py, v2/spec/, v2/contracts/,
+v2/scripts/, v2/models/, v2/reference/, v2/evidence/.
