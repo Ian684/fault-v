@@ -147,7 +147,9 @@ Each class and source covers its paragraph and following table unless a row supp
 
 **ROUTED · global route only** · `p5_h2c_grt_20261218T114523Z_a65598/meta.json`. Both trials used **pre-bridge `h2c_s2`**. The `h2c_k5` trial failed congestion with overflow 7,813. The `h2c_c1` floorplan, 2,903 × 3,506 µm within the 2,920 × 3,520 µm Caravel user area, passed with overflow 0 and wirelength 11,565,207 µm. The note naming `h2c_c3` supplies no bridge route result.
 
+<!-- IMPL:BEGIN -->
 **Detailed route, signoff, DRC/LVS, precheck: not done yet.** No H2C operating frequency or power rating is established.
+<!-- IMPL:END -->
 
 ## Design for test
 
