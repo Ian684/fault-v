@@ -351,3 +351,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   check the top-cell count of the stream-out GDS. ECO r1 (`v2/asic/h2c/flow/eco_c4j_r1.sh`) started: frozen DRT
   odb `inputs/h2c_c4j_drt60_frozen.odb` (sha256 1d8202df...), clears the 10 marker nets, diode-only margin 0, 64 iters.
   Next: diode-only rounds (`eco_ant.sh`) to DRC 0 / antenna 0, then `h2c_so1.sh <round>`.
+- **2026-12-20 Codex results (verified, merged):** a401978 `v2/docs/datasheet/fill_impl.py` fills the H2C datasheet
+  between `<!-- IMPL:BEGIN/END -->` from a routed verdict/metrics JSON (3/3 tests vs H2 so2 fixtures). ccfae13 H2 RC
+  scripts take FV2_PPA/FV2_TOP via `rc/rc_env.sh` (H2 defaults unchanged, test_rc_h2 OK) plus
+  `v2/asic/h2c/signoff/h2c_rc1.sh` / `h2c_so2.sh` (not run yet; test_params 4/4). Codex 1c35238 on branch
+  codex/h2c-eqy2 (worktree wt-h2ceqy, stacked on codex/p1eqy) adds the H2C eqy cases h2c_rtl / h2c_rtl_bad (3/3 tests,
+  not run); merge after the H2 eqy run in wt-p1eqy finishes (equiv_rtl, equiv_rtl_bad still running).
+  Order after ECO: h2c_so1 -> h2c_rc1 (hold) -> h2c_so2 -> fill_impl.py -> eqy h2c_rtl/h2c_rtl_bad.
