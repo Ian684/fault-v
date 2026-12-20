@@ -1,0 +1,72 @@
+{
+  "locks": {
+    "objects": {
+      "v2/runtime/fw2": "4a2cacd2c304f5c9608abb47f34921db1f85618b",
+      "v2/tools/fv2c.py": "fda34407ae5a1ec085146a9fc3b2cc2ccd2d7f2a",
+      "v2/rtl": "e864f83b8006f9dd86fb3f5b67ffc3698932aa59",
+      "v2/verify/soc/tb_soc.sv": "183de2f1abdf166dde7f8bebeee3a8b98c2a67d4",
+      "v2/verify/soc/run_soc.py": "349e0cb9e2da82283608ef598505c1c9ecb24106",
+      "v2/benchmarks/g10/run_g10.py": "ed6aa2939d8f121d383d4bb8c7799e4e8dc266db",
+      "v2/reference/oracle.py": "7cde7c3ccb9515f3de61a86cf906023e84e1d026",
+      "v2/tools/fv2c_b7.py": "01b4c508df197e55cbd68aa5c586cce404b7727f",
+      "final/design/macros/model.v": "7637d92c7ba0c6468508cef7999a3d79d475201a",
+      "v2/models/ptbxl/data.py": "9ddaf4866462e0ae548cd994b8468ec471321f45",
+      "v2/benchmarks/g10": "2fb61f22a0f3306883d5690ba4318da1f4cb16bb",
+      "v2/docs/research/ADR/ADR-0037-g10b-ecg-registration.md": "164cb9cf1441ea27d89c92edc51207154699e28c"
+    },
+    "models": {
+      "ecg5_flat": "cb1cc9699ce49ab3b842a8d16582b3391928559449e55a2841c902e8a385aade",
+      "ecg5_gap": "67520164150cb76d842d3f374c7b775157f4bd7664f176fdf8512b82006c284e"
+    },
+    "harness": {
+      "analyze.py": "63be3418891128d4389489af8919098b0f7304c35c761eef4f4e906b53a76942",
+      "common.py": "1b7b5e43498b07736b8d288dee7c9ca893dd36b6baf8d7c4c9df98db4af45fbb",
+      "freeze_stage2.py": "c2112a262bcde7bbd7112418e60fe607248a3dc4dc4740c899d696368bf66f10",
+      "gate.py": "9263afac2a7d526583900f80b86a524acd07caaf7d8ee8c4546f761839626f71",
+      "lab11.svh": "8edc38d6cb4653d5a94c1c92f54984ca299bb5a4f2832a8251468e48d6b18d55",
+      "make_streams.py": "fac24dba3f93e3606d92b70b0afc60b820638c3b13f000bbce487f6041ec1d26",
+      "runner.py": "cb55a95de786810cdd4fc8650450cbc739b7c9c5ba769b47ff15944e05cd0b37",
+      "run_frozen.py": "48a5deb28af8cf7d5f364a8605311a023e1fce264c5a30ecde0fb59d13fcab55",
+      "session.py": "9c9944e464200bdfea5c9b06e100313829170616c2889e8d37ffa02e3ad8588c",
+      "speech_supplement.py": "c4c4e4ab21a9807d43c59b4330283929002de888c9701916527ed5fc6b6aa7ed",
+      "test_g10b.py": "3af1a34338d4c6617fcc228c803f7518e9899988d9fc24a851bab9e1b54c34de"
+    },
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "numpy": "2.5.5"
+  },
+  "registry": "8991b781ace446899cd7531b3e075b45cd1267047952dfb46106aee3f8a67355",
+  "streams": {
+    "models": {
+      "ecg5_flat": "cb1cc9699ce49ab3b842a8d16582b3391928559449e55a2841c902e8a385aade",
+      "ecg5_gap": "67520164150cb76d842d3f374c7b775157f4bd7664f176fdf8512b82006c284e"
+    },
+    "files": {
+      "ecg5_flat": "bdc5e0b7af818f44c3a928798f8b80f3fd6c90d96c3c31c984f5d3c90b8f7a06",
+      "ecg5_gap": "bdc5e0b7af818f44c3a928798f8b80f3fd6c90d96c3c31c984f5d3c90b8f7a06"
+    },
+    "records": [
+      8,
+      10,
+      26,
+      28,
+      30,
+      41,
+      47,
+      48,
+      49,
+      51,
+      62
+    ]
+  },
+  "overhead": false,
+  "evidence_class": "SIM",
+  "label": "SIM",
+  "commit": "74b09b12d46f5bf3580257f9c294ce2b4e065fe0",
+  "dirty": "",
+  "command": [
+    "C:\\Users\\anton\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-I",
+    "v2\\benchmarks\\g10b\\gate.py"
+  ],
+  "started": "2026-12-20T13:35:01.853625+00:00"
+}
