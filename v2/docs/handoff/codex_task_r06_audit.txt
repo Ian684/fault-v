@@ -1,0 +1,30 @@
+Task: independent audit of R06 (ablation, strong controls, ASIC same-capacity). You are the auditor, not the author.
+
+Repo: this worktree (Fault-V 2.0, local only). Never push. No Docker/WSL/EDA/simulation runs. Commit on this branch
+only, message ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Read first: v2/CLAUDE.md (evidence classes must not be mixed); v2/G10_REPORT.md; v2/docs/research/hypotheses.yaml;
+ADR-0024 .. ADR-0028 in v2/docs/research/ADR/; v2/benchmarks/r06/R06_ABLATION_CONTROLS.md (the claims under audit);
+v2/asic/r06/R06_SAME_CAPACITY.md; v2/docs/reviews/R07_AUDIT.md (the format to follow).
+
+What to do
+1. Recompute independently. Do NOT import or run v2/benchmarks/r06/ablation.py or v2/benchmarks/g10/analyze.py.
+   From the raw frozen records v2/evidence/runs/g10_frozen_20261210T085408Z_e2cd0de/runs/*.json (check a sample against
+   v2/evidence/g10/records.sha256 and all of the ones you use), rebuild with your own code, following the registered
+   rules in ADR-0024 (3 warm-up hops excluded, per-unit median, paired ratio, then median over units), the per-unit
+   medians of L2(base)/L2(cand) for B6->B7, B7->B10, B6->B10, B10->B9, B7->B9, B6->B8 on every cell, and B0..B5/B5P->B10.
+   Compare with v2/evidence/r06/ablation.json and v2/evidence/g10/summary.json. Report every difference > 0.1%.
+   You may skip the bootstrap CI; say so.
+2. Check every number and statement in R06_ABLATION_CONTROLS.md against its cited source (ADR, G10_REPORT section,
+   receipt). Mark each as CONFIRMED, WRONG (with the right value) or UNSUPPORTED (no source). Flag any overclaim, e.g. a
+   claim of strength the evidence does not show, a comparison that mixes evidence classes, or a weakness left out.
+3. Recompute the arithmetic of v2/evidence/r06/same_capacity.json from the inputs the script states (areas, power,
+   B0..B2 pair medians). The W24 report path may be absent in this worktree; say so if so.
+4. Write v2/docs/reviews/R06_AUDIT.md: reviewed commit, hashes checked, method, a table of findings, and a
+   recommendation for the R06 row: PASS, PARTIAL (say exactly what is missing) or NOT_SUPPORTED, with reasons.
+   Put your recompute script under v2/docs/reviews/r06_audit/ (it may write a small JSON next to it).
+   Tests are not required; the recompute itself is the check.
+
+Do not touch: v2/rtl/, v2/runtime/, v2/fpga/, v2/verify/, v2/tools/, v2/spec/, v2/contracts/, v2/scripts/,
+v2/models/, v2/reference/, v2/evidence/, v2/benchmarks/, v2/asic/, v2/docs/acceptance/. Python: ../venv/Scripts/python.exe -B.
