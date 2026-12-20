@@ -22,7 +22,7 @@ benefit. This file covers the ASIC part only. Evidence class: ROUTED (area, powe
 
 Against B1 (custom ISA firmware) the ratios are 16.8× speed and 13.5× energy; against B0 (plain RV32I) they are 546× and 438×.
 H2 costs 20% more die area and 25% more power. It is faster, uses less energy per inference and does more work per area in
-**every** one of the 10 cells. The ASIC same-capacity Pareto benefit is therefore supported by these tool results.
+**every** one of the 10 cells. After the R06 audit (2026-12-20) the claim is restricted, by owner decision, to these efficiency objectives (speed SIM; energy per inference and work per die area ASIC_ESTIMATED) at 1.20x die area and 1.25x active power. It is not a dominance claim on raw area or power.
 
 ## Limits
 - H1's power comes from its own workload, not the G10 cells. The SRAM (25.2 mW on both, per clock) dominates both chips,

@@ -365,3 +365,4 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   land, the handoff entry must list (1) the commit, (2) the raw report paths (STA per corner, psm IR/EM, power), and
   (3) the sha256 of each file. Ecosystem recomputes from the raw files and does not use our summaries. If SS fails at
   25 MHz, say so plainly; it becomes a listed limitation.
+- **2026-12-20 R06 PASS** (owner accepted the restricted ASIC wording after the Codex audit, f57a402/1d92346): efficiency objectives only, 1.20x area / 1.25x power stated, energy ASIC_ESTIMATED. EV-R06-ABL in INDEX.
