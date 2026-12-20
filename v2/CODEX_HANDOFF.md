@@ -358,3 +358,6 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   codex/h2c-eqy2 (worktree wt-h2ceqy, stacked on codex/p1eqy) adds the H2C eqy cases h2c_rtl / h2c_rtl_bad (3/3 tests,
   not run); merge after the H2 eqy run in wt-p1eqy finishes (equiv_rtl, equiv_rtl_bad still running).
   Order after ECO: h2c_so1 -> h2c_rc1 (hold) -> h2c_so2 -> fill_impl.py -> eqy h2c_rtl/h2c_rtl_bad.
+- **2026-12-20 owner: E52 and E53 removed from scope** -> ACCEPTANCE.csv status WAIVED (HUMAN WAIVER, reviewer owner,
+  like E07). Closure = H2C P5-P8 + E54/E56; E54 counts the non-waived E rows. R02-R04/R07 NOT_SUPPORTED stay as
+  negative results; R06 stays PARTIAL. H2C ECO r2 running (`v2/asic/h2c/flow/eco_c4j_r2.sh`, from r1 iter 41, 139 nets).
