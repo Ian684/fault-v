@@ -6,7 +6,8 @@ frozen so1 baseline. A new name does not continue a previous round.
 
 ```bash
 export FV2_ASIC_ROOT="$HOME/fv2_asic"
-I="$FV2_ASIC_ROOT/ppa/h2/p860x590k5r"
+source v2/asic/h2/flow/rc/rc_env.sh
+I="$FV2_ASIC_ROOT/ppa/$PPA/$impl"
 S=v2/asic/h2/flow/rc
 (cd "$S" && python3 test_rc_h2.py)
 bash "$S/run_rc_h2.sh" rc1
@@ -22,7 +23,7 @@ digest with at most 8000m per container.
 * `inputs/k5r_so1_frozen.odb` must match the ODB referenced by
   `runs/h2_eco_r8/01-openroad-detailedrouting/state_out.json` under `$I`.
   Keep `config_route.json` and the original `runs/h2b_route` DRT input state.
-* The host parser reads `signoff/so1/runs/so1/1-openroad-fillinsertion/fault_v_asic_top.nl.v`
+* The host parser reads `signoff/so1/runs/so1/1-openroad-fillinsertion/$top.nl.v`
   and `signoff/so1/runs/so1_sta/1-openroad-staprepnr/{nom,min,max}_tt_025C_1v80/`.
   It maps `checks.rpt` pins to nets, takes hold data pins from `min.rpt`,
   and merges `violator_list.rpt` to cover truncated path lists. Diode pins count
@@ -36,7 +37,7 @@ For a Python-only preview without physical wire lengths, use a fresh directory.
 ```bash
 P=$(mktemp -d)
 python3 "$S/rc_inventory_h2.py" "$I/signoff/so1/runs/so1_sta/1-openroad-staprepnr" \
-  "$I/signoff/so1/runs/so1/1-openroad-fillinsertion/fault_v_asic_top.nl.v" "$P/reports.json"
+  "$I/signoff/so1/runs/so1/1-openroad-fillinsertion/$top.nl.v" "$P/reports.json"
 python3 "$S/rc_plan_h2.py" "$P/reports.json" \
   "$FV2_ASIC_ROOT"/pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib "$P/plan"
 ```

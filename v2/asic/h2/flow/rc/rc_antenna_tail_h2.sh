@@ -11,8 +11,9 @@ trap finish EXIT
 next() { codes[$stage]=0; stage=$1; }
 src=$(cd "$(dirname "$0")" && pwd); so=$(cd "$src/../../signoff" && pwd)
 export FV2_ASIC_ROOT="${FV2_ASIC_ROOT:-$HOME/fv2_asic}" PYTHONDONTWRITEBYTECODE=1
-root=$FV2_ASIC_ROOT; impl=p860x590k5r; wd=/work/ppa/h2/$impl; top=fault_v_asic_top
-cd "$root/ppa/h2/$impl"
+source "$src/rc_env.sh"
+root=$FV2_ASIC_ROOT; wd=/work/ppa/$PPA/$impl
+cd "$root/ppa/$PPA/$impl"
 [[ $1 =~ ^rc[0-9]+[a-z]*$ ]] || { echo "usage: bash rc_antenna_tail_h2.sh rc1 [rounds]" >&2; exit 2; }
 tag=$1; max=${2:-4}; dir=rc/$tag; post=signoff/$tag
 [[ -s $dir/reguide.odb && ! -e $post ]] || { echo "rc $tag not at the antenna stop" >&2; exit 1; }
@@ -25,7 +26,7 @@ for k in $(seq 1 "$max"); do
     cp -n runs/$prev/01-openroad-detailedrouting/eco_final.odb "$in"; sha256sum "$in"
     r=${tag}a$k
     if [[ -e eco/r$r.exit ]]; then prev=h2_eco_r$r; continue; fi   # resumed run: round already done
-    ECO_ROUTE_RUN=h2b_route ECO_ANT_MODE=diode_only ECO_ANT_MARGIN=0 FV2_MEM=8000m \
+    ECO_ROUTE_RUN=$route_run ECO_ANT_MODE=diode_only ECO_ANT_MARGIN=0 FV2_MEM=8000m \
         bash "$src/../eco/run_eco_h2.sh" "$impl" "$r" "$in" eco/clear_none.txt 64 1 || true
     prev=h2_eco_r$r
 done

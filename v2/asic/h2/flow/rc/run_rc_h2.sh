@@ -16,12 +16,12 @@ next() { codes[$stage]=0; stage=$1; }
 src=$(cd "$(dirname "$0")" && pwd)
 so=$(cd "$src/../../signoff" && pwd)
 export FV2_ASIC_ROOT="${FV2_ASIC_ROOT:-$HOME/fv2_asic}" PYTHONDONTWRITEBYTECODE=1
-export FV2_MEM=8000m ECO_ROUTE_RUN=h2b_route
+source "$src/rc_env.sh"
+export FV2_MEM=8000m ECO_ROUTE_RUN=$route_run
 root=$FV2_ASIC_ROOT
-impl=p860x590k5r
-wd=/work/ppa/h2/$impl
+wd=/work/ppa/$PPA/$impl
 image=ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302
-cd "$root/ppa/h2/$impl"
+cd "$root/ppa/$PPA/$impl"
 [[ $# == 1 && $1 =~ ^rc[0-9]+[a-z]*$ ]] || { echo "usage: bash run_rc_h2.sh rc1" >&2; exit 2; }
 tag=$1
 dir=rc/$tag
@@ -30,15 +30,17 @@ for path in "$dir" "$post" runs/h2_eco_r"$tag" eco/r"$tag".* eco/state_r"$tag".j
             signoff/logs/"$tag".* signoff/logs/"${tag}_sta".*; do
     if [[ -e $path || -L $path ]]; then echo "already exists: $path" >&2; exit 1; fi
 done
+if [[ $PPA == h2c ]]; then
+    : "${RC_IN_ODB:?use h2c_rc1.sh or specify all RC inputs}" "${RC_IN_STATE:?}" "${RC_IN_STA:?}" "${RC_IN_NL:?}"
+fi
 mkdir -p rc
 mkdir "$dir"
 # Inputs default to signoff so1 (eco round 8). A later round sets all four (paths relative to the impl directory), e.g. rc2:
 # RC_IN_ODB=inputs/rc1a2_route_frozen.odb RC_IN_STATE=runs/h2_eco_rrc1a2/01-openroad-detailedrouting/state_out.json
-# RC_IN_NL=signoff/rc1/runs/rc1/<n>-openroad-fillinsertion/fault_v_asic_top.nl.v RC_IN_STA=signoff/rc1/runs/rc1_sta/<n>-openroad-staprepnr
+# RC_IN_NL=signoff/rc1/runs/rc1/<n>-openroad-fillinsertion/$top.nl.v RC_IN_STA=signoff/rc1/runs/rc1_sta/<n>-openroad-staprepnr
 frozen=${RC_IN_ODB:-inputs/k5r_so1_frozen.odb}
 sta=${RC_IN_STA:-signoff/so1/runs/so1_sta/1-openroad-staprepnr}
-nl=${RC_IN_NL:-signoff/so1/runs/so1/1-openroad-fillinsertion/fault_v_asic_top.nl.v}
-top=fault_v_asic_top
+nl=${RC_IN_NL:-signoff/so1/runs/so1/1-openroad-fillinsertion/$top.nl.v}
 lib=("$root"/pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib)
 [[ ${#lib[@]} == 1 && -s ${lib[0]} ]] || { echo "expected one TT library" >&2; exit 1; }
 state() { python3 "$src/rc_state_h2.py" "$1" "$tag" "${@:2}"; }
@@ -46,7 +48,7 @@ state prepare "$frozen" "${RC_IN_STATE:-runs/h2_eco_r8/01-openroad-detailedrouti
     config_route.json "$nl" "${lib[0]}" "$sta"/{nom,min,max}_tt_025C_1v80/{checks,min,violator_list}.rpt
 
 dock() {
-    docker run --rm --name "fv2h2-$tag-$stage" --user "$(id -u):$(id -g)" --memory=8000m --cpus=8 \
+    docker run --rm --name "fv2$PPA-$tag-$stage" --user "$(id -u):$(id -g)" --memory=8000m --cpus=8 \
         -v "$root:/work" -v "$src:/rc:ro" -w "$wd" -e PYTHONDONTWRITEBYTECODE=1 \
         -e WD="$wd" -e RC_PLAN_TCL="$wd/$dir/plan.tcl" -e RC_TAG="$tag" "$@"
 }

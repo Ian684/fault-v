@@ -157,3 +157,41 @@ This comparison excludes actual tool output. Self-reported script digests in nat
 ## Open TO CHECK items
 
 See [PORTING_NOTES.md](PORTING_NOTES.md) for locations and evidence. Review the route and base identity, diode and PG connections, actual macro views and pin labels, deck and fill settings, mapped reset and both RX chains, synchronous Wishbone budgets and unconstrained paths, H1 STA fields, corner libraries, IR limits and EM assumptions. Separate activity, power, SDF and GLS studies still need H2C fixtures and a verified netlist. No clean route, measured timing, or signoff pass is claimed.
+
+## RC parameterisation (2026-12-20)
+
+Under `v2/asic/h2/flow/rc/` changed README.md, g9_rc2.sh, g9_rc3.sh, g9_rc4.sh, g9_rc_next.sh, rc_antenna_tail_h2.sh, run_rc_h2.sh and rc_state_h2.py. Added rc_env.sh. Under `v2/asic/h2c/signoff/` added h2c_rc1.sh and h2c_so2.sh and updated test_params.py, PORTING_NOTES.md and RESULTS_PARAMS.md.
+
+PowerShell from the repo root, using Git Bash for syntax only. Python output below omits the existing per-script path listing.
+
+```powershell
+../venv/Scripts/python.exe -B v2/asic/h2/flow/rc/test_rc_h2.py
+# .........
+# Ran 9 tests in 0.095s
+# OK
+../venv/Scripts/python.exe -B v2/asic/h2c/signoff/test_params.py
+# ....
+# Ran 4 tests in 4.446s
+# OK
+$r="v2/asic/h2/flow/rc"; $s="v2/asic/h2c/signoff"
+$files=Get-ChildItem "$r/*.sh","$s/h2c_rc1.sh","$s/h2c_so2.sh"; foreach($f in $files){ & 'C:/Program Files/Git/bin/bash.exe' -n $f.FullName; if ($LASTEXITCODE) {exit 1}; "OK $($f.Name)" }; git grep --untracked -nE 'ppa/h2/|fault_v_asic_top' -- $r
+# OK g9_rc2.sh
+# OK g9_rc3.sh
+# OK g9_rc4.sh
+# OK g9_rc_next.sh
+# OK rc_antenna_tail_h2.sh
+# OK rc_env.sh
+# OK run_rc_h2.sh
+# OK h2c_rc1.sh
+# OK h2c_so2.sh
+# v2/asic/h2/flow/rc/rc_env.sh:4:top=${FV2_TOP:-fault_v_asic_top}
+# v2/asic/h2/flow/rc/rc_state_h2.py:9:TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
+```
+
+The RC fixture checks both implementations and tops, post and route identity, changed frozen bytes, residual antennas, and failing versus passing hold. A separate inline `../venv/Scripts/python.exe -B -` comparison ran prepare and grt with both variables unset on identical synthetic inputs against pre-change HEAD and the working tree.
+
+```text
+H2 byte-identical ['clock.json', 'config_clock.json', 'config_grt.json', 'config_repair.json', 'grt.json', 'inputs.json', 'repair.json']
+```
+
+TO CHECK on the actual run per [RC rounds](PORTING_NOTES.md#rc-rounds) are route and tail identities, step numbering, TT libraries and three SPEFs, SRAM and clock mapping, hold cells and skipped pins, split geometry, placement and routing hotspots, PG/diode checks, setup and hold, UART and WB constraints, FOM-c density, memory and full signoff. No driver, Docker, WSL or OpenROAD flow was run. No physical result is claimed.

@@ -1,6 +1,6 @@
 """Offline path tests. Never import the EDA tools or execute a shell script."""
 import ast
-from contextlib import redirect_stdout, redirect_stderr
+from contextlib import chdir, redirect_stdout, redirect_stderr
 import io
 import json
 import os
@@ -86,6 +86,74 @@ class Parameters(unittest.TestCase):
             self.assertCountEqual(names, [top + '.gds'] * 3 + [top + '_fill_pattern_*_*.mag',
                                                               top + '_fill_pattern.gds.gz'])
         print(script, 'ppa/' + ppa, top)
+
+    def test_rc_state(self):
+        script = SO.parent / 'flow/rc/rc_state_h2.py'
+        for env, ppa, top in CASES:
+            impl = 'h2c_c4j' if env else 'p860x590k5r'
+            wd = f'/work/ppa/{ppa}/{impl}'
+            with self.subTest(ppa=ppa), tempfile.TemporaryDirectory(dir=HERE) as tmp:
+                root = Path(tmp) / 'ppa' / ppa / impl
+                root.mkdir(parents=True)
+                with patch.dict(os.environ, env, clear=True), chdir(root):
+                    rc = runpy.run_path(str(script))
+                    self.assertEqual((rc['WD'], rc['TOP']), (wd, top))
+                    self.check_rc_input(script, rc, wd, impl, top)
+
+    def check_rc_input(self, script, rc, wd, impl, top):
+        def put(path, data):
+            path = Path(path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data))
+
+        step = 'runs/h2_eco_rrc1a1/01-openroad-detailedrouting'
+        odb = f'{step}/{top}.odb'
+        state = step + '/state_out.json'
+        result = step + '/eco_result.json'
+        post = 'signoff/rc1'
+        put('config_route.json', dict(DESIGN_NAME=top))
+        put(odb, 'route')
+        digest = rc['sha'](odb)
+        put(state, dict(odb=f'{wd}/{odb}', metrics=dict(route__drc_errors=0, antenna__violating__nets=0)))
+        put(result, dict(native_DRC=0, antenna_nets=0))
+        put(post + '/state_post.json', dict(odb=f'{wd}/{odb}'))
+        put(post + '/post_input.json', dict(tag='rc1', impl=impl, dry_run=False,
+            routed_state=state, odb=f'{wd}/{odb}', odb_sha256=digest))
+        put('rc/rc1/route_sha256.json', {odb: digest})
+        for path in ('eco/rrc1a1.exit', 'signoff/logs/rc1.exit', 'signoff/logs/rc1_sta.exit'):
+            put(path, 0)
+        put(post + '/runs/rc1/final/metrics.json',
+            dict(klayout__drc_error__count=0, antenna__violating__nets=0))
+        verdict = runpy.run_path(str(SO / 'signoff_verdict.py'))
+        sta = {key + suffix: 0 for key in verdict['STA_ZERO'] + verdict['STA_SLACK']
+               for suffix in ['', *('__corner:' + c for c in verdict['STA_CORNERS'])]}
+        report = post + '/runs/rc1_sta/final/metrics.json'
+        put(report, dict(sta, timing__hold__ws=-0.55))
+        source = rc['source_odb']
+        self.assertEqual(source('rc1', False), odb)
+        with self.assertRaisesRegex(SystemExit, 'hold'):
+            source('rc1', True)
+        put(report, sta)
+        self.assertEqual(source('rc1', True), odb)
+        frozen = f'inputs/{impl}_so1_frozen.odb'
+        put(frozen, 'route')
+        put(post + '/state_post.json', dict(odb=f'{wd}/{frozen}'))
+        put(post + '/post_input.json', dict(tag='rc1', impl=impl, dry_run=False,
+            routed_state=str(Path(state).resolve()), odb=f'{wd}/{frozen}', odb_sha256=digest))
+        self.assertEqual(source('rc1', False), frozen)
+        put(frozen, 'changed')
+        with self.assertRaisesRegex(SystemExit, 'ODB mismatch'):
+            source('rc1', False)
+        put(frozen, 'route')
+        put(result, dict(native_DRC=0, antenna_nets=1))
+        with self.assertRaisesRegex(SystemExit, 'unclean'):
+            source('rc1', False)
+
+        args = [str(script), 'prepare', 'rc2', odb, state, 'config_route.json']
+        Path('rc/rc2').mkdir()
+        with patch.object(sys, 'argv', args):
+            runpy.run_path(str(script), run_name='__main__')
+        self.assertEqual(rc['read']('rc/rc2/repair.json'), dict(odb=f'{wd}/{odb}', metrics={}))
 
     def test_sdc(self):
         fixture = runpy.run_path(str(SO / 'test_gen_signoff_sdc.py'))['NETLIST']
