@@ -1,0 +1,19 @@
+model int8 weight bytes 9872 (+ int32 biases)
+epoch 0 loss 1.1971 tune_fp32_acc 0.6206
+epoch 1 loss 0.9317 tune_fp32_acc 0.6627
+epoch 2 loss 0.7891 tune_fp32_acc 0.6757
+epoch 3 loss 0.6964 tune_fp32_acc 0.6708
+epoch 4 loss 0.7375 tune_fp32_acc 0.6791
+epoch 5 loss 0.8236 tune_fp32_acc 0.6817
+epoch 6 loss 0.6384 tune_fp32_acc 0.6639
+epoch 7 loss 0.8870 tune_fp32_acc 0.6781
+epoch 8 loss 0.9822 tune_fp32_acc 0.6836
+epoch 9 loss 0.7755 tune_fp32_acc 0.6832
+epoch 10 loss 0.6802 tune_fp32_acc 0.6828
+epoch 11 loss 0.8346 tune_fp32_acc 0.6806
+early-stop: restored epoch 8 tune_fp32_acc 0.6836
+qat epoch 0 loss 0.7742 tune_fakequant_acc 0.6836
+qat epoch 1 loss 0.6492 tune_fakequant_acc 0.6863
+qat epoch 2 loss 0.7100 tune_fakequant_acc 0.6840
+wrote v2\models\ptbxl\ecg5\model_flat_s1.json 2cfc7761aadee185d9ca4524f752126b75e0420a2a19a5b2777e25644b3b976d
+relabelled v2\models\ptbxl\ecg5\model_flat_s1.json 08795aebca9f613a3b638285e30e571a023f05421cd3144e076d6f25236afdb3

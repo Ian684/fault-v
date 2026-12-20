@@ -27,6 +27,11 @@
   `models/ptbxl/train.py`, which loads the frozen G1 trainer unchanged and swaps in `models/ptbxl/data.py`.
   Candidates: flat and GAP heads, seeds 1-3, picked on the tune fold only (as G1 did). First compile check: flat s1
   uses 10,872 B of 18,432 B at hop 32.
+- **Tune-only selection (2026-12-20, `evidence/runs/g10b_tune_select_20261220T120221Z_ab1cdde/`):** six candidates,
+  tune-fold INT8 accuracy (runtime stream engine) 68.2-69.0%, INT8 minus FP32 between -0.35 and +0.04 pp, macro-F1
+  0.46-0.48 (the classes are imbalanced, NORM is 56% of records, and HYP is rarely recognised). Selected:
+  **ecg5_flat = `models/ptbxl/ecg5/model_flat_s1.json`** (primary, 68.69%) and **ecg5_gap =
+  `models/ptbxl/ecg5/model_gap_s2.json`** (69.01%). The unselected four stay in the repo. Fold 10 was not opened.
 - Task: the five diagnostic superclasses (NORM, MI, STTC, CD, HYP), records with exactly one superclass. If that leaves
   too few training records, fall back to NORM vs abnormal (binary), decided on train/tune counts before stage 2.
 - Capacity: the model must fit the existing 2.0 SoC budget (model ≤ 18,432 B, the G10 limit). It is not enlarged; a

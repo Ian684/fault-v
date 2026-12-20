@@ -1,0 +1,42 @@
+{
+ "name": "g10b_tune_select",
+ "commit": "ab1cdde",
+ "dirty": [
+  "?? v2/models/ptbxl/ecg5/",
+  "?? v2/models/ptbxl/eval.py"
+ ],
+ "evidence_class": "SIM (tune fold only; FP32 torch and the INT8 runtime stream engine)",
+ "dataset": {
+  "zip_sha256": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812",
+  "sha256sums_check": "87203/87203 OK"
+ },
+ "commands": [
+  "python -I v2/models/ptbxl/train.py --out v2/models/ptbxl/ecg5/model_<head>_s<seed>.json --classset ecg5 --seed <seed> --epochs 12 --qat-epochs 3 --early-stop --train-stride 512 --head <head>",
+  "python -I v2/models/ptbxl/eval.py tune v2/models/ptbxl/ecg5/model_*.json"
+ ],
+ "selection_rule": "highest tune-fold INT8 accuracy per head; flat is the primary instance (as G10)",
+ "selected": {
+  "ecg5_flat": "v2/models/ptbxl/ecg5/model_flat_s1.json (tune INT8 0.6869)",
+  "ecg5_gap": "v2/models/ptbxl/ecg5/model_gap_s2.json (tune INT8 0.6901)"
+ },
+ "test_fold_opened": false,
+ "hashes": {
+  "v2/models/ptbxl/ecg5\\model_flat_s1.json": "cb1cc9699ce49ab3b842a8d16582b3391928559449e55a2841c902e8a385aade",
+  "v2/models/ptbxl/ecg5\\model_flat_s1_fp32.pt": "93066392e1f6a6897804f2cd3a1c7d2e43d5709cd7502efea333ff477c6e5196",
+  "v2/models/ptbxl/ecg5\\model_flat_s2.json": "89c5121b3a92524656566f78caa5ae38cc594486d203c5a54c43a74b157fb223",
+  "v2/models/ptbxl/ecg5\\model_flat_s2_fp32.pt": "b7ca1b110b7ea92fb72052d5b73e9d40af0b948d56e9ad9fb490b10a310c1d89",
+  "v2/models/ptbxl/ecg5\\model_flat_s3.json": "0dbe2047740f00d20dab5eef2b7817fd38f67b7999ec6f81c8d26cd636b81b40",
+  "v2/models/ptbxl/ecg5\\model_flat_s3_fp32.pt": "4f4fad456d1e0b195d9ddcfefc7d4cd35cd0466a9dbc4af202ab6962a1cd96e6",
+  "v2/models/ptbxl/ecg5\\model_gap_s1.json": "6d141b2c0d76cad256f46132af7c76835a06b685386d96d22dc9894ea91cfdcb",
+  "v2/models/ptbxl/ecg5\\model_gap_s1_fp32.pt": "3ab2b82a52f78a09e2be24b8ec3ba1ffa8affe82c1d4a3217ffe1db6163df142",
+  "v2/models/ptbxl/ecg5\\model_gap_s2.json": "67520164150cb76d842d3f374c7b775157f4bd7664f176fdf8512b82006c284e",
+  "v2/models/ptbxl/ecg5\\model_gap_s2_fp32.pt": "e8f8fc7155f0a106c4db90cb9fe351f0eb126bf9c52b3087913ebcd99b2b3ca3",
+  "v2/models/ptbxl/ecg5\\model_gap_s3.json": "7e2236e034849238957e170b3a3002ee2c7c8454479e8e5a3b0ad45c38e4c885",
+  "v2/models/ptbxl/ecg5\\model_gap_s3_fp32.pt": "a76fa029701f9c5e909c297b7f028e1380c9cde8e4fa0adb34c71ffae3eae259",
+  "v2/models/ptbxl/data.py": "e7656a5392346d7efe13c5a6e495ad122ef43fd83a14d1877f5300f435812e2d",
+  "v2/models/ptbxl/train.py": "ad3913309e5b605ff23f8e70b3908e0b4e01e85b4d9aff10937017f6338ce434",
+  "v2/models/ptbxl/eval.py": "93182005dc66d1887bc1e9e42bf35d93fe3b23fa5b5b328a312d22e383f8be21",
+  "v2/models/cwru_pilot/train.py": "18d01da1be949fed9d16205ca8e5216bd03ae27a58b16f7e707df01190e7d9d7",
+  "v2/scripts/pu_eval.py": "ac108d14407ea6059b2d21535ee250b29572e6457c5288067a63e218281ef707"
+ }
+}
