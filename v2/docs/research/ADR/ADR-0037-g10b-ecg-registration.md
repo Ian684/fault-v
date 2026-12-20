@@ -44,8 +44,11 @@
 - **Hops:** 32 (primary), 64, 128, 256 samples at 500 Hz (64-512 ms). The primary hop is fixed here, before any timing.
   (The first draft listed hop 16; fv2c rejects it because a hop must be a multiple of the total stride 32. Found on the
   tune-only compile check 2026-12-20, before any timing run.)
-- **100,000 windows:** a separate exactness-only stream over all of fold 10 (about 2,200 records), B10 against the oracle,
-  every hop, no timing claim. At hop 32 this is about 275,000 distinct windows.
+- **100,000 windows (BOARD_MEASURED):** a separate exactness-only run over all of fold 10 (about 2,200 records), B10
+  on the PYNQ-Z2 (active K4 target, no new bitstream) against the oracle, every hop, no timing claim. At hop 32 this is
+  about 272,000 distinct windows. It runs on the board because RTL SIM of that many hops would take on the order of
+  100 hours. Run by the ecosystem session with the owner's approval; the receipt and the oracle comparison come back to
+  this repo as evidence.
 
 ## 4. Configurations
 
@@ -66,7 +69,7 @@ G10 or G10b verdict.
 |---|---|---|
 | G10b-R / H-R on ECG | B6/B10 L2 ≥ 2.0 on the primary ECG cell, CI excluding 1, B10 exact on every hop | not supported |
 | G10b-J / H-J2 on ECG | B7/B10 L2 ≥ 1.20 on the primary ECG cell, CI excluding 1 | not supported; CI straddling 1.20 is indeterminate |
-| G10b-X / exactness at scale | 0 class and 0 logit mismatches against the oracle over all fold-10 windows | not supported |
+| G10b-X / exactness at scale (BOARD_MEASURED) | 0 class and 0 logit mismatches against the oracle over all fold-10 windows on the board | not supported |
 
 Statistics as ADR-0024 §6 (30 units, 3 warm-up hops, per-unit median, paired bootstrap 2,000 draws, seed 20261203;
 "improvement" needs a CI excluding 1 and ≥ 5%). The analysis script is hash-locked in the registry at stage 2.

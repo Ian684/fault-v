@@ -1,0 +1,49 @@
+Task: the G10b benchmark harness for the PTB-XL ECG domain (ADR-0037), reusing the frozen G10 harness without changing it.
+
+Repo: this worktree (Fault-V 2.0, local only). Never push. Do NOT run xsim, Vivado, Docker, WSL or any EDA, and never
+open the PTB-XL test fold (fold 10): tests use synthetic data or the tune fold only. Commit on this branch only, message
+ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Read first: v2/CLAUDE.md; v2/docs/research/ADR/ADR-0037-g10b-ecg-registration.md (the registration this implements);
+ADR-0024 (boundaries §5, statistics §6, gate §4), ADR-0025, ADR-0028; v2/benchmarks/g10/ (gate.py, run_g10.py,
+run_frozen.py, freeze_stage2.py, analyze.py, registry.json); v2/scripts/make_pu_tune_stream.py; v2/models/ptbxl/data.py;
+v2/G10_REPORT.md §7 (the overhead metrics G10 never collected).
+
+Rules
+- v2/benchmarks/g10/ is frozen (hash-locked). Do not edit it. Import from it, or copy with a comment naming the source.
+- Do not touch pinned paths: v2/rtl/, v2/runtime/fw2/, v2/fpga/, v2/verify/fw_v1/, v2/verify/board/, v2/tools/, v2/spec/,
+  v2/contracts/, v2/scripts/, v2/models/, v2/reference/, v2/evidence/.
+- Python: ../venv/Scripts/python.exe -I (the dataset is untrusted input). Raw-derived data goes outside the repo, under
+  E:/Codex/Fault_V2_Diamond/data/derived/ (as G10 did).
+
+What to build, all under v2/benchmarks/g10b/
+1. make_streams.py
+   - tune: tune-fold records (data.recordings("tune","ecg5")) in ecg_id order, concatenated, quantized with the model's
+     input_scale, long enough for >= 200 hops at the largest hop (256) plus the window; prints the records used.
+   - test: the first 30 usable fold-10 records in ecg_id order, one .npy per unit (unit id = ecg_id). It must refuse
+     unless benchmarks/g10b/registry.json has "frozen": true, and only then set FAULTV2_UNSEAL_TEST=1 for itself.
+   - board: the same for all fold-10 records (the 100k-window board run), also refused before the freeze.
+2. gate.py: the ADR-0024 §4 exactness gate on the tune stream for configurations B10, B7, B6 (no B8/B9) on the ECG model
+   instances listed in registry.json, hops 32, 64, 128, 256, EPOCH at hop 100, reset at start; reuse g10 gate.py
+   functions (compiles, run cells through g10/run_g10.py). Resumable, records like g10's gate.
+3. registry.json (frozen: false) plus freeze_stage2.py modelled on g10's: dataset hashes (ZIP sha256
+   2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812 and the per-file SHA256SUMS.txt digest), model
+   hashes, firmware/tool/RTL hashes, analysis script hash, run order (seed 20261209). It refuses to freeze unless every
+   gate cell is exact.
+4. run_frozen.py and analyze.py: run the 30 units x configs x hops (resumable), then the decision rules of ADR-0037 §6
+   (G10b-R B6/B10 >= 2.0, G10b-J B7/B10 >= 1.20, CI excluding 1, >= 5% for improvement) with the ADR-0024 §6 statistics
+   (3 warm-up hops, per-unit median, paired bootstrap 2,000 draws seed 20261203). Reuse g10 analyze.py functions where
+   they fit.
+5. Overhead counters (LAB11, ADR-0037 §5): an opt-in path that adds L1 per sequencer job, bytes read/written per memory
+   region, and the stack high-water mark by stack painting. Do it in the testbench/harness side only (v2/verify/soc/ is
+   allowed; firmware v2/runtime/fw2/ is not). The default run (opt-in off) must give byte-identical records to today.
+   Also a supplementary script for the G10 primary speech cell (B6, B7, B10, hop 256) that writes to a separate output
+   marked "supplementary, not frozen".
+6. Tests (unittest, ../venv/Scripts/python.exe -I): synthetic records for analyze.py (known ratios give known verdicts);
+   make_streams refuses test/board before the freeze; a tune-fold stream builds and has the right length; the opt-in
+   counters are off by default (show the code path that proves byte-identity). Do not run xsim.
+
+Write v2/benchmarks/g10b/README.md: exact commands in order (gate -> freeze -> streams -> run_frozen -> analyze), what
+each writes, expected runtime if known from G10, and what is still open. Then the handoff line for v2/CODEX_HANDOFF.md
+in your final message (do not edit that file).
