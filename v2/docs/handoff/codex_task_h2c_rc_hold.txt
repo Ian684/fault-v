@@ -1,0 +1,32 @@
+Task: make the H2 RC (repair/hold-fix) round machinery usable for the H2C core, without changing H2 behaviour.
+
+Repo: this worktree (Fault-V 2.0, local only). Never push. Do not run OpenROAD/Docker/WSL flows (an H2C ECO route is
+running on the host and memory is tight). Commit on this branch only, message ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Read first: v2/CLAUDE.md; v2/asic/h2/flow/rc/ (README.md and every script); v2/asic/h2/signoff/g9_k5r_so2.sh;
+v2/asic/h2/G9_ROUTING_HANDOVER.md (the so1 -> rc1..rc5 -> so2 history: hold 57 violations, max slew 3,040 pins, max cap
+278 fixed by RC rounds); v2/asic/h2c/signoff/ (README.md, PORTING_NOTES.md, h2c_so1.sh, test_params.py) which already
+did the same parameterisation (FV2_PPA / FV2_TOP) for the ECO and signoff scripts.
+
+Why: the H2C route (impl h2c_c4j, top fault_v_h2c_top, ppa/h2c) ends with hold WS -0.55 ns (nom TT), so after its
+antenna ECO and signoff attempt 1 it will need the same RC rounds as H2.
+
+What to do
+1. Every script under v2/asic/h2/flow/rc/ that hard-codes "ppa/h2", "fault_v_asic_top", the impl name p860x590k5r, or
+   other H2-only values: read FV2_PPA (default "h2") and FV2_TOP (default "fault_v_asic_top") like the signoff scripts
+   do. Defaults must produce byte-identical commands, paths and files for H2.
+2. H2-specific content that is not just a path/name (hold buffer choices, clock net names such as clknet_1_0_0_clk,
+   SRAM macro names, hotspot boxes, corner lists): add each to v2/asic/h2c/signoff/PORTING_NOTES.md (new section
+   "RC rounds") with file:line, what H2 assumes, what H2C needs; TO CHECK where the repo cannot confirm it.
+3. Write v2/asic/h2c/signoff/h2c_rc1.sh (not run): RC round 1 for h2c_c4j from a signoff tag's post state (modelled on
+   g9_rc2.sh / g9_rc_next.sh), and the so2 script v2/asic/h2c/signoff/h2c_so2.sh modelled on g9_k5r_so2.sh, both with
+   FV2_PPA=h2c FV2_TOP=fault_v_h2c_top and guards that refuse to run on an unclean input.
+4. Tests (Python only; ../venv/Scripts/python.exe from the repo root): v2/asic/h2/flow/rc/test_rc_h2.py must still
+   pass; extend v2/asic/h2c/signoff/test_params.py so every changed Python file computes the old literals with no env
+   vars and ppa/h2c + fault_v_h2c_top with them; bash -n on every changed or new shell script; a grep showing no literal
+   "ppa/h2/" or "fault_v_asic_top" left outside defaults in the rc folder.
+5. Append the files changed, test commands and output, and open TO CHECK items to v2/asic/h2c/signoff/RESULTS_PARAMS.md.
+
+Do not touch pinned paths: v2/rtl/, v2/runtime/fw2/, v2/fpga/, v2/verify/, v2/tools/fv2c.py, v2/spec/, v2/contracts/,
+v2/scripts/, v2/models/, v2/reference/, v2/evidence/.

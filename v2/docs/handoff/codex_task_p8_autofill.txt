@@ -1,0 +1,25 @@
+Task: a script that fills the H2C implementation numbers in the datasheet from signoff outputs, tested on H2's results.
+
+Repo: this worktree (Fault-V 2.0, local only). Never push. No Docker/WSL/EDA runs. Commit on this branch only,
+message ending with:
+Co-Authored-By: Codex (gpt-6.3-astra) <noreply@openai.com>
+
+Read first: v2/CLAUDE.md (evidence classes must not be mixed: SIM, THEORETICAL, SYNTH, ROUTED, BOARD_MEASURED,
+ASIC_ESTIMATED); v2/docs/datasheet/ (H2_DATASHEET.md, H2C_DATASHEET.md, LIMITS.md); v2/asic/h2/signoff/signoff_verdict.py
+and how it writes signoff/<tag>/verdict.json; v2/asic/h2/G9_ROUTING_HANDOVER.md and the G9 report for the H2 so2 numbers
+that the H2 datasheet quotes; v2/evidence/INDEX.md.
+
+What to do
+1. v2/docs/datasheet/fill_impl.py: input a verdict.json (plus optional metrics/state JSON paths), output a Markdown
+   table block (area, utilisation, cell/flop counts, setup/hold WS per corner, max slew/cap/fanout violations, DRC,
+   LVS, antenna, IR drop, power if present, density/fill result) where every row carries its evidence class and the
+   source file + sha256. Missing values print as "not available", never a guess. With --write it replaces only the
+   block between markers <!-- IMPL:BEGIN --> and <!-- IMPL:END --> in a given datasheet file.
+2. Add those markers (with the current text unchanged between them) to H2C_DATASHEET.md where the implementation
+   numbers belong.
+3. Tests (../venv/Scripts/python.exe): fixtures copied from H2's so2 verdict/metrics (small JSON; if the real file is
+   not in git, build a fixture with the numbers the H2 datasheet already quotes and say so); check the generated table
+   matches the H2 datasheet's numbers; check --write is idempotent and touches only the marked block.
+
+Do not touch pinned paths: v2/rtl/, v2/runtime/fw2/, v2/fpga/, v2/verify/, v2/tools/fv2c.py, v2/spec/, v2/contracts/,
+v2/scripts/, v2/models/, v2/reference/, v2/evidence/.
