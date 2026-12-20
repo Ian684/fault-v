@@ -1,0 +1,19 @@
+{
+  "adr": "ADR-0037",
+  "frozen": false,
+  "dataset": {
+    "version": "PTB-XL 1.0.3",
+    "zip_sha256": "2d98687a9c69c8df03dbd69e0c569b3363981a0f667861c279c747d4aec29812",
+    "sums_sha256": "b7224b92b341511ec3ceb13dc6652079b2c36a06504bcb49506f157f51dc695d"
+  },
+  "models": {
+    "ecg5_flat": "models/ptbxl/ecg5/model_flat_s1.json",
+    "ecg5_gap": "models/ptbxl/ecg5/model_gap_s2.json"
+  },
+  "primary": {"model": "ecg5_flat", "hop": 32, "metric": "l2"},
+  "configs": ["B10", "B7", "B6"],
+  "hops": [32, 64, 128, 256],
+  "units": 30,
+  "order_seed": 20261209,
+  "statistics": {"warmup": 3, "draws": 2000, "seed": 20261203, "min_diff": 0.05}
+}
