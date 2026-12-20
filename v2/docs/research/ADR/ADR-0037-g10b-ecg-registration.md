@@ -22,7 +22,11 @@
 
 ## 2. Task and model (fixed on the tune fold only, then frozen at stage 2)
 
-- Input: one lead (II), 500 Hz, the same INT8 Conv1D streaming model family as speech and Paderborn (`tools/fv2c.py`).
+- Input: one lead (II), 500 Hz, the same INT8 Conv1D streaming model family as speech and Paderborn (`tools/fv2c.py`):
+  the G1 trainer's default CWRU-style stack (3 causal convs, total stride 32, T = 32 frames), trained through
+  `models/ptbxl/train.py`, which loads the frozen G1 trainer unchanged and swaps in `models/ptbxl/data.py`.
+  Candidates: flat and GAP heads, seeds 1-3, picked on the tune fold only (as G1 did). First compile check: flat s1
+  uses 10,872 B of 18,432 B at hop 32.
 - Task: the five diagnostic superclasses (NORM, MI, STTC, CD, HYP), records with exactly one superclass. If that leaves
   too few training records, fall back to NORM vs abnormal (binary), decided on train/tune counts before stage 2.
 - Capacity: the model must fit the existing 2.0 SoC budget (model ≤ 18,432 B, the G10 limit). It is not enlarged; a
@@ -35,9 +39,11 @@
 - **Unit:** one test patient (one record in fold 10; for a patient with several records in fold 10, the first by
   `ecg_id`). Units are drawn from fold 10 in `ecg_id` order, the first 30 usable records (file order, not chosen by
   result).
-- **Stream:** the 10 s record streamed sample by sample. The model's receptive field is about 1-2 s, so one record gives
-  about 125 hops at hop 32 (≥ 40 warm hops, the ADR-0024 minimum).
-- **Hops:** 16, 32 (primary), 64, 128 samples at 500 Hz. The primary hop is fixed here, before any timing.
+- **Stream:** the 10 s record streamed sample by sample. The model window is 1,024 samples (2.05 s; receptive field
+  window + 68), so one record gives about 124 hops at hop 32 (≥ 40 warm hops, the ADR-0024 minimum).
+- **Hops:** 32 (primary), 64, 128, 256 samples at 500 Hz (64-512 ms). The primary hop is fixed here, before any timing.
+  (The first draft listed hop 16; fv2c rejects it because a hop must be a multiple of the total stride 32. Found on the
+  tune-only compile check 2026-12-20, before any timing run.)
 - **100,000 windows:** a separate exactness-only stream over all of fold 10 (about 2,200 records), B10 against the oracle,
   every hop, no timing claim. At hop 32 this is about 275,000 distinct windows.
 
