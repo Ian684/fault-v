@@ -1,8 +1,9 @@
-# ADR-0037: G10b registration, third domain (PTB-XL ECG) and overhead counters (DRAFT)
+# ADR-0037: G10b registration, third domain (PTB-XL ECG) and overhead counters (registered 2026-12-20)
 
 - **Date:** 2026-12-20
-- **Status:** DRAFT. Not registered and not frozen. Nothing is downloaded or measured until the owner approves the
-  download, and no test data is opened until this ADR is registered and stage 2 is frozen.
+- **Status:** REGISTERED (stage 1 of 2), approved by the owner 2026-12-20, before any G10b timing run and before
+  fold 10 was opened. Stage 2 (`benchmarks/g10b/registry.json` -> `frozen: true`) follows the tune-fold exactness gate.
+  The title's "DRAFT" refers to its history; the sections below are binding from this commit.
 - **Why:** owner decision 2026-12-20. O07 scope is a third domain with ≥ 30 test units (statistical power for LAB04),
   the overhead records that G10 registered but never collected (LAB11, G10_REPORT §7.3), and ≥ 100,000 distinct real
   windows. The fourth dataset, an extra external core and 100 MHz are not done (low value for the claims; 100 MHz needs
