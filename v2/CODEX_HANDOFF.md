@@ -361,3 +361,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
 - **2026-12-20 owner: E52 and E53 removed from scope** -> ACCEPTANCE.csv status WAIVED (HUMAN WAIVER, reviewer owner,
   like E07). Closure = H2C P5-P8 + E54/E56; E54 counts the non-waived E rows. R02-R04/R07 NOT_SUPPORTED stay as
   negative results; R06 stays PARTIAL. H2C ECO r2 running (`v2/asic/h2c/flow/eco_c4j_r2.sh`, from r1 iter 41, 139 nets).
+- **2026-12-20 ecosystem request (owner: H2C counts toward ecosystem INT05 PPA, class ROUTED):** when P5-3, P6 and P8
+  land, the handoff entry must list (1) the commit, (2) the raw report paths (STA per corner, psm IR/EM, power), and
+  (3) the sha256 of each file. Ecosystem recomputes from the raw files and does not use our summaries. If SS fails at
+  25 MHz, say so plainly; it becomes a listed limitation.
