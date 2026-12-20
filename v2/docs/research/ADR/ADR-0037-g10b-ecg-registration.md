@@ -2,8 +2,7 @@
 
 - **Date:** 2026-12-20
 - **Status:** REGISTERED (stage 1 of 2), approved by the owner 2026-12-20, before any G10b timing run and before
-  fold 10 was opened. Stage 2 (`benchmarks/g10b/registry.json` -> `frozen: true`) follows the tune-fold exactness gate.
-  The title's "DRAFT" refers to its history; the sections below are binding from this commit.
+  fold 10 was opened. Stage 2 (`benchmarks/g10b/registry.json` -> `frozen: true`) follows the tune-fold exactness gate. The sections below are binding from this commit.
 - **Why:** owner decision 2026-12-20. O07 scope is a third domain with ≥ 30 test units (statistical power for LAB04),
   the overhead records that G10 registered but never collected (LAB11, G10_REPORT §7.3), and ≥ 100,000 distinct real
   windows. The fourth dataset, an extra external core and 100 MHz are not done (low value for the claims; 100 MHz needs
