@@ -1,0 +1,45 @@
+Task: a new method for H2 RTL -> s1 (post-synthesis netlist) logical equivalence (Fault-V 2.0, P1).
+Work on branch codex/p1eqy in worktree wt-p1eqy. You write scripts and docs only; the owner's agent runs them in WSL/Docker
+and verifies the results. Do not edit v2/rtl/, v2/evidence/, or the receipts of earlier runs.
+
+Why: the whole-design approach (v2/asic/h2/signoff/eqy/equiv.py) cannot close. Read
+v2/evidence/runs/p1_eqy_equiv_rtl_20261218T164640Z_737c915/STOPPED.md, status_make.txt, status_simple.txt and
+yosys_full_at_stop.log.gz.
+- equiv_make paired 7,466 cells by name.
+- equiv_simple -seq 5 proved only 158 of them.
+- equiv_induct -seq 5 failed jointly at every step. Per cell, it proved 1,274 and failed 2,104 of the first 3,378.
+- The yosys process held 7 GB, and the WSL has 15 GB that the routing jobs share.
+- The unproven cells are mostly flop outputs. The big groups sit in the multipliers (u_cpu.mul_p1/p2,
+  u_seq.u_eng.prod1/p2/mag2/rmag3), the u_custom datapath, and the counters and queues fed by them.
+The partitioned eqy run in RESULTS.md (683 proved / 79 FAIL / 70 timeout of 832) did not close either.
+
+Wanted: register-correspondence combinational equivalence. Both sides are flattened. Each name-matched flop pair becomes a
+cut point: Q is a shared free input, and D/enable/reset are compared outputs. The SRAM macros stay exposed as now. Each
+compared output cone is then proved combinationally, preferably with ABC (&cec / cec / dsec via yosys abc or
+write_aiger + yosys-abc, all inside the pinned LibreLane image
+ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302, Yosys 0.62).
+This is sound for a flop-for-flop netlist only if (a) every gold flop has exactly one gate partner and vice versa, with the
+same reset value and clock, and (b) the unmatched flops are listed and handled explicitly. Unmatched flops fail the run;
+they are never dropped silently.
+
+Steps:
+1. Read v2/asic/h2/flow config and the LibreLane synthesis settings used for s1 (SYNTH_* options, any booth or abc
+   script choice). Make the gold side go through the same Yosys synthesis options where that helps the structures match.
+   State which options and why. The gold must still come from v2/rtl only.
+2. Write v2/asic/h2/signoff/eqy/rc_cec.py plus a launcher like launch.sh, run the same way as run.py (new evidence dir,
+   meta.json, hashes). It should:
+   - build the flop correspondence and write mapping.tsv (gold flop, gate flop, reset value, clock) plus lists of the
+     unmatched flops on each side;
+   - cut at the matched flops and build one miter per compared output (or per small output group);
+   - prove each group with a per-group time limit, keeping memory under 5 GB (docker --memory=5000m);
+   - write a per-group result table (PROVED / FAIL with counterexample / TIMEOUT) and counts.json.
+   Nothing is waived: a TIMEOUT counts as open.
+3. Handle the multipliers explicitly. If a multiplier cone times out, do not weaken the check. Options, in order:
+   prove it with ABC dch/fraig and a longer limit; if gold and gate share a technology-independent structure after the
+   same synthesis, use that; otherwise list it as open with its size.
+4. Add a negative control rc_cec_bad: one flipped gate in a known cone that must FAIL, and one renamed flop that must
+   show up as unmatched.
+5. Add unit tests runnable with `python -I -m unittest` (no pytest), on a tiny synthetic gold/gate pair
+   (a small counter + multiplier), so that the logic can be checked without the full design.
+6. Write v2/asic/h2/signoff/eqy/RC_CEC.md: the method, why it is sound, its limits, and exact commands.
+7. Commit on codex/p1eqy. Do not run the full design yourself if you cannot reach WSL; say what you ran.
