@@ -1,0 +1,45 @@
+Codex task: H2C (h2c_c4j) routing hotspot -> DRC 0 and antenna 0 (P5-1 + P5-2). 2026-12-21.
+
+Context
+- Design fault_v_h2c_top, run dir in WSL: $HOME/fv2_asic/ppa/h2c/h2c_c4j (Ubuntu-D, reach it with
+  `wsl -d Ubuntu-D -- bash <script>`; Git Bash mangles /mnt paths). WSL now has 24 GB + 8 GB swap. Run only ONE
+  detailed-routing job at a time. Containers you start: name them fv2h2c-*. Do not stop any container or process you
+  did not start (localai-native, ollama are not yours).
+- Flow scripts: v2/asic/h2/flow/eco/ (run_eco_h2.sh, run_place_eco.sh, place_eco.tcl, drt_eco.tcl, drc_bins.py,
+  hotspot_nets.tcl, marker_nets.*), v2/asic/h2c/flow/eco_c4j_r{1,2,3}.sh (read their headers: history and lessons).
+- History: r1 77,794 -> 259 at iter 41 (best checkpoint: inputs/eco_r1_drt_iter41_frozen.odb). r2 (clear nets only)
+  plateau 379. r3 (placement ECO on two boxes, pad 2, disp 25 um, then DRT) 42k -> 817 at iter 26, then 1,902 / 1,134 /
+  1,067 / 988 at iter 29; stopped by hand (eco/r3.exit). In iter 29, 885 of 988 violations (all met1 Short / Metal
+  Spacing) sit in x 1050..1150, y 2200..2450 um (u_soc.u_dmem bank-data / m_req_wdata cells). Same corner as r1.
+  Lesson so far: more DRT iterations and light padding do not fix it; it is a local density / pin-access problem.
+
+Goal
+- A routed odb of h2c_c4j with 0 detailed-route DRC violations and 0 antenna violations (OpenROAD check_antennas),
+  same logic. Then this is the input to P5-3 sign-off (not part of this task).
+
+Do
+1. Diagnose the hotspot first (cheap, no DRT): from r1 iter 41 and r3 iter 26/29 reports and odbs, find what is in
+   the box: cell density / utilisation, which instances and pins, nearby macro (SRAM) pins or blockages, PDN straps,
+   met1/met2 track supply vs demand (GRT congestion). Write the finding down.
+2. Pick the fix the diagnosis points to. Options in order of preference: (a) a placement blockage or partial
+   (density-limited) blockage over the box and incremental re-place / re-legalise of the cells in it, then
+   incremental GRT + DRT on the cleared nets; (b) GRT region layer adjustment for met1/met2 in the box so global
+   routing sends less demand there; (c) cell padding / spreading over a larger box than r3; (d) anything else the
+   diagnosis shows. Start from the r1 iter 41 checkpoint unless you show a better one.
+3. Bounded DRT rounds. If a round plateaus (no new best for ~4 iterations) stop it and change the method; do not wait
+   for 64 iterations. Keep every failed attempt (log + a line in the report); never delete run dirs.
+4. When DRC is 0: run antenna check; fix with the H2-proven diode ECO (eco_ant.sh / eco_k5r_ant*.sh pattern) until 0,
+   re-checking DRC after each diode round.
+
+Rules
+- No RTL change. No cell removed. Allowed netlist changes: antenna diodes, and buffers/resizes only if the diagnosis
+  needs them (list every such change; it will be checked by a later equivalence run).
+- Do not lower any DRC/antenna rule or add waivers. No downloads.
+- Commit only your own new files under v2/asic/h2c/flow/ (scripts) and v2/asic/h2c/flow/HOTSPOT_R4.md (report).
+  Paths written in this repo stay as text (no large binaries). Commit messages end with
+  "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" is NOT yours to add; end them with "Codex".
+
+Report (HOTSPOT_R4.md)
+- Diagnosis, every attempt with its DRC curve and why it was stopped, the final odb path in WSL with sha256, the
+  final DRC report path (0) and antenna report path (0) with sha256, and the list of netlist changes.
+- If you cannot reach 0, say the best result, where it stands and what you would try next.
