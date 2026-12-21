@@ -41,4 +41,9 @@ All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,che
 * r8 tries 25 nm with horizontal gap fill on the three left-edge contacts. Result 248, 11 added and 10 removed. Reject.
 * r9 (li_c4j.py argument -25) moved contacts vertically, 255 (21 added, 13 removed), including PG spacing. Reject.
 * r10 (argument 0) used 10 nm offsets, 25 nm extensions and lateral alignment, 242 (8 added, 13 removed). runs/h2c_r10/edit.odb aa08dc185a8861a388ffd462e5aa87aca1db96aeb44525cb7d69f05aebd08a3f and check.drc 77d9181896e6c0970185e2b32fb64a4785804af2b291411ebadf53d0facb536e.
-* r11 (argument 1) adjusts the lateral offsets for edge contacts. All contact trials still use r5 as input.
+* r11 (argument 1) adjusts the lateral offsets for edge contacts. All contact trials still use r5 as input. Result 251 (17 added, 13 removed), rejected.
+* r12 clean_c4j.py selected six clean net edits from r10 on top of r5. eco/r12.prep lists the nets. Full DRC 247 → 241 with zero additions. runs/h2c_r12/edit.odb SHA256 2185404e33e9ef2f560d5571421b281a0bf0719557b89156aad80266750789ec and runs/h2c_r12/check.drc SHA256 5615878e1a05d036e0176e4123fc9ee1a8d1afdbdaa7926f2cb1d60f040cdfd3. No new diodes, buffers, resizes or cell removals.
+
+### r13
+
+continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4.

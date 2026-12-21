@@ -1,5 +1,5 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-21 15:00 UTC · r10 manual pass · best full DRC 242 (204/242 in x1050–1150 y2200–2450), down from 262 on r1/42 under the same check. Antenna pending.
+2026-12-21 15:02 UTC · r13 starting from r12 · best full DRC 241 (204/241 in x1050–1150 y2200–2450), down from 262 on r1/42. Antenna pending.
 
-Checking r11 contact offsets, then a short intact-wire DRT trial on the best candidate.
+Watching intact-wire DRT (cap 4). Next, compare the remaining crossings with r12 and avoid whole-net clearing.
