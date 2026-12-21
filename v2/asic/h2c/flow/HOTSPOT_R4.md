@@ -46,4 +46,10 @@ All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,che
 
 ### r13
 
-continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4. Native iteration 0 reports 234, matching the r12 standalone total minus seven li1 markers (r12 has 134 met1, 87 met2, 5 met3 and 8 met4). Native iterations 1–3 gave 234 → 234 → 231.
+continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4. Native iteration 0 reports 234, matching the r12 standalone total minus seven li1 markers (r12 has 134 met1, 87 met2, 5 met3 and 8 met4). Native iterations 1–3 gave 234 → 234 → 231. Iteration 4 held at 231, stopped at cap. Full check via verify_c4j.sh r13 r12 final and eco/r13.verify gave 241 → 238, 3 removed and zero additions. design_is_routed passed. Inventory comparison to r12 passed. The remaining 204 shorts, 30 spacing and 4 NS Metal span li1/met1/met2/met3/met4 (7/133/87/5/6). No rule change or waiver. No antenna result until DRC is clean.
+
+| Best available r13 artifact under runs/h2c_r13 | SHA256 |
+|---|---|
+| final.odb | 64949357a76557f51807a71262e3d1128b618d7e9328bfe8a7a1cd15248ad8f4 |
+| continue.drc (231 native) | 9220b018899e347f481ac44add09036539a1019c433acbb805b53149d2e379fa |
+| check.drc (238 standalone) | ada726f18f9d4cb0d296985282e667e06f62f2746790c3dccf9e43657bd4251f |
