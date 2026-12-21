@@ -393,3 +393,4 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - codex/h2c-eqy2 (old eqy partition cases for H2C) was merged as 7e541e1 and has not been run. For H2C, adapt rc_cec.py: FV2_TOP fault_v_h2c_top, the H2C s1 netlist, and the expected pair count read from the run.
   - Worktrees wt-p1eqy and wt-h2ceqy were removed.
   - The WSL .wslconfig 24 GB change still waits for ECO r3 to finish.
+- **2026-12-21 owner: energy measurement dropped from O07** (not recorded in ADR-0037, which is hash-locked by the G10b registry; recorded in G10B_REPORT and here). O07 left for ecosystem: G10b-X board run, paired board timing, recompute (see `v2/docs/handoff/ecosystem_o07_g10b.md`).

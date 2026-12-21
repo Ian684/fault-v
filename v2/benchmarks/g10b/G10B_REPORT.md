@@ -112,5 +112,5 @@ testbench copy over 5 units. They do not replace the frozen G10 speech results.
 - G10b-X (BOARD_MEASURED, about 272k fold-10 windows) is not run. The board streams are prepared in
   `data/derived/g10b/board/` (2,198 records, 4,396 files; manifest in the frozen-run evidence directory). The run
   needs the owner and ecosystem.
-- Energy is not measured. It waits on the owner's decision about an instrument.
+- Energy: dropped from O07 by the owner (2026-12-21). No measured energy is claimed.
 
