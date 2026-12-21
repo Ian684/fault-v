@@ -65,4 +65,4 @@ groups_c4j.py on r13 found 33 non-li1 marker groups by shared net. The largest h
 ### r17–r19
 
 * r17 upper_c4j.py runs/h2c_r17 runs/h2c_r15 and r18 with --wide were geometry searches only. No accepted path using met5 with the measured PG and signal shapes, even with 21 µm extra margin per side, finer pitch and higher endpoint preference. No DRT launched. Logs eco/r17.prep and eco/r18.prep. These searches are heuristic and do not demonstrate infeasibility.
-* r19 notches_c4j.py runs/h2c_r15 runs/h2c_r19 adds small metal rectangles at seven same-net gaps. eco/r19.prep records anchors and gap bounds. Recheck with chains.sh r19 r15, eco/r19.import.
+* r19 notches_c4j.py runs/h2c_r15 runs/h2c_r19 adds small metal rectangles at seven same-net gaps. eco/r19.prep records anchors and gap bounds. Recheck with chains.sh r19 r15, eco/r19.import. Full check 236 → 228, eight removals and no additions. All seven patches retained. runs/h2c_r19/edit.odb SHA256 d030a1cf53f7a2c3a392d3a9eb0e47223aa5fd718078648090d21e29851e3890 and check.drc SHA256 18cd883a78649badc0dfea59f3f7b4aba82027b390e8bd5f102530b1743059ae.
