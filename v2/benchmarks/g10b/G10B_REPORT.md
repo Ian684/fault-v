@@ -8,7 +8,7 @@ ecosystem board run.
 |---|---|
 | Registration | ADR-0037, registered 2026-12-20 (stage 1); stage-2 freeze 0353f7b (`registry.json` frozen true, run order seed 20261209) |
 | Exactness gate (tune fold) | `evidence/runs/g10b_gate_20261220T143133Z_74b09b1/`: 24/24 cells exact, 200/200 hops each, EPOCH at hop 100 |
-| Frozen SIM run (fold 10) | `evidence/runs/g10b_frozen_20261221T015517Z_2f2a079/`: 720/720 cells OK, 0 failures; raw per-cell JSON (354 MB) in `data/derived/g10b/frozen/runs`, pinned by `raw_cells.sha256` |
+| Frozen SIM run (fold 10) | `evidence/runs/g10b_frozen_20261221T015517Z_2f2a079/`: 720/720 cells OK, 0 failures; raw per-cell JSON (369.72 MB) in `data/derived/g10b/frozen/runs`, pinned by `raw_cells.sha256` |
 | Fold-10 accuracy (once) | `evidence/runs/g10b_test_accuracy_20261221T015848Z_86d6433/` |
 
 ## Decision rows (pre-registered, ADR-0037 §6)
@@ -22,8 +22,8 @@ base/candidate L2.
 | G10b-J | B7/B10 ≥ 1.20, CI excludes 1 | **0.84×**, CI [0.84, 0.84] | **NOT_SUPPORTED** |
 | G10b-X | 0 class / 0 logit mismatches over all fold-10 windows on the board | not run | open (board) |
 
-The CI has zero width because the cycle count per hop does not depend on the signal values in this workload: all 30
-units give the same ratio. This is a property of the workload, not a lack of units.
+The CI has zero width because the unit ratios are heavily tied: 26/30 R ratios and 25/30 J ratios equal their
+medians (R spans 18.655-18.693, J 0.8407-0.8419), and all 2,000 bootstrap resamples return those medians.
 
 ## All cells (secondary, not decision rows)
 
@@ -45,9 +45,9 @@ Geometric means over the 8 cells: B6/B10 8.69, B7/B10 1.14.
 Median warm L2 (cycles per hop): flat hop 32 is B10 5,675, B7 4,771, B6 106,080; flat hop 256 is B10 12,186, B7 19,349,
 B6 106,448.
 
-Reading (an interpretation, not a decision row): B10's advantage over B7 grows with the hop. At hop 32, B7 moves
-only a little new data per hop through its scratch path, and that costs less than B10's per-hop bookkeeping. At
-hop 256 the order reverses. The registered primary is hop 32, so G10b-J is NOT_SUPPORTED on ECG. That verdict stands.
+Observation (not a decision row): B10's advantage over B7 grows with the hop. Flat B7 scratch traffic rises from
+6,088 to 45,960 B/hop between hop 32 and hop 256; B7 takes 904 fewer cycles than B10 at hop 32 and 7,163 more at
+hop 256. No isolated per-hop bookkeeping cost was measured, so this is not a causal attribution. The registered primary is hop 32, so G10b-J is NOT_SUPPORTED on ECG. That verdict stands.
 Choosing another cell after seeing the data would be a post-hoc change, and the ADR forbids it.
 
 ## LAB11 overhead counters (supplementary)
@@ -84,6 +84,13 @@ comes from a patient bootstrap (2,000 draws, seed 20261203).
 Tune fold, for comparison: 68.69% (flat s1) and 69.01% (gap s2). HYP is almost never predicted (flat: 0 of 392
 windows correct), so the macro-F1 is low. The model is constrained to the 2.0 SoC budget (≤ 18,432 B). It is not
 enlarged, as the ADR fixed. These numbers describe the model only; they are not a hardware claim.
+
+## Audit
+
+Independent Codex audit (`v2/docs/reviews/G10B_AUDIT.md`, recompute `v2/docs/reviews/g10b_audit/recompute.py`):
+all 720 raw hashes verified, every ratio, median, geometric mean, LAB11 value and INT8 metric reproduced; the three
+wording findings are fixed above. FP32 accuracy and the patient CI are transcribed from the evidence (not
+reconstructable from the INT8 confusion matrices).
 
 ## Not covered here
 
