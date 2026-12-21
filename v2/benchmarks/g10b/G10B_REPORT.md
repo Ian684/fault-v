@@ -111,6 +111,12 @@ b52a285): it reproduces all 48 ratios and CIs exactly, with G10b-R SUPPORTED and
 depend on the unit order. Ordering the units as strings moved one CI endpoint by 3e-6; the registered `ecg_id` order
 reproduces the values exactly. Any recompute must use the registered order.
 
+## Status
+
+Owner decision 2026-12-21: **O07 and LAB11 PASS**. The rows are tracked in the ecosystem ACCEPTANCE. Limits: G10b-J is
+NOT_SUPPORTED (a registered negative result, in SIM and on the board), energy is not measured (dropped by the owner),
+and the speech LAB11 supplement is 15 cells (an owner-decided subset).
+
 ## Board (BOARD_MEASURED, 2026-12-21)
 
 Ecosystem ran this on the PYNQ-Z2 through the ADR 0044 relay with the owner's approval. Setup: K4_50 (bit d2ac044e…, fclk0 50.0 MHz),
