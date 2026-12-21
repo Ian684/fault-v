@@ -1,0 +1,37 @@
+Task: board tooling for G10b (ECG, ADR-0037) on the PYNQ-Z2. You write code only. The owner runs the board, and the owner's agent verifies the dry runs.
+
+Base it on v2/benchmarks/g10/board/ (make_g10_bundle.py, board_run_g10.ps1, fv2_host_g10.py, verify_g10_receipts.py,
+test_g10_board.py, README.md, f09fb96). Those files are frozen G10 evidence tooling: do not edit them. Write new files under
+v2/benchmarks/g10b/board/. Reuse by import where that is clean; copy where G10 assumptions (speech registry, hop 256)
+are baked in.
+
+Read first: v2/docs/research/ADR/ADR-0037-g10b-ecg-registration.md, v2/benchmarks/g10b/{README.md,registry.json,run_order.json,
+common.py,runner.py,make_streams.py}, v2/benchmarks/g10b/G10B_REPORT.md, v2/docs/handoff/ecosystem_o07_g10b.md, and the G10 board
+section of v2/G10_REPORT.md §5.5.
+
+Bitstream: K4_50 (v2/fpga/g8_board/out/K4_50, bit sha256 d2ac044e...), as in G10. Also accept --build=K4_75 (same sources
+and generics, other clock). The bundle maker must check the route pass flag, generics and bit/HWH hashes, as G10 does.
+
+Two modes:
+(a) paired: ecg5_flat (models/ptbxl/ecg5/model_flat_s1.json), hop 32, B10, B7 and B6, the 30 units of the G10b frozen
+    run in registry order. Streams: data/derived/g10b/test/ecg5_flat/<unit>.npy, verified against
+    v2/evidence/runs/g10b_frozen_20261221T015517Z_2f2a079/test_streams_manifest.json.
+    Verifier: exactness against the oracle on every hop. Board L2 is compared with the frozen SIM L2 per unit and hop
+    (raw SIM records: data/derived/g10b/frozen/runs/<cfg>_ecg5_flat_32_<unit>.json). The B7/B10 pair uses the
+    registered statistics. B6 is exactness only, because its L2 is host-limited (same rule as G10).
+(b) scale (G10b-X): B10 only, ecg5_flat, hop 32, every record in data/derived/g10b/board/ecg5_flat/ (2,198 files),
+    verified against board_streams_manifest.json in the same evidence dir, run in batches (--batch-size, default 200,
+    --batch N). Each batch is a separate bundle and receipt, so a broken SSH session costs one batch.
+    Verifier: 0 class mismatches and 0 logit mismatches on every hop. Report the total number of records, hops and
+    distinct windows (no timing claim). A summary tool merges the batch receipts and checks that every record
+    appears exactly once.
+
+Also:
+- An owner-facing OWNER_STEPS_zh.md (Traditional Chinese, plain wording) with the exact PowerShell commands for each mode,
+  like v2/benchmarks/g10/board/OWNER_STEPS_zh.md. Passwords are typed by the owner; no agent key.
+- A dry run without a board (like test_g10_board.py): replay saved SIM words and cycle stamps from a G10b frozen-run
+  soc.log for one paired unit, and a synthetic two-record batch for mode (b). Tests run with `python -I`, unittest
+  only (no pytest).
+- Every output records evidence class BOARD_MEASURED and the hashes of bit, hwh, firmware images, streams and model.
+- Commit only under v2/benchmarks/g10b/board/ on your branch. Do not touch v2/rtl, v2/runtime, v2/tools, v2/models,
+  v2/evidence or the G10 files.
