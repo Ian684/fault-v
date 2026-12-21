@@ -99,11 +99,14 @@ Owner decision 2026-12-21: 15 cells instead of 90 (90 would take about 100 h). T
 
 | Config | Median L2 | dmem r+w | scratch r+w | imem read | stack peak |
 |---|---|---|---|---|---|
-| B10 | 17,913 | 35,892 | 73,024 | 12,744 | 92 |
+| B10 | 17,916 | 35,892 | 73,024 | 12,744 | 92 |
 | B7 | 19,556 | 36,212 | 73,200 | 12,292 | 80 |
 | B6 | 615,330 | 921,508 | 2,131,288 | 346,136 | 108 |
 
-These are bytes per warm hop (medians). Not a decision row. The L2 values come from the counter-instrumented
+These are bytes per warm hop (medians). Not a decision row. Median L2 is the median over units of each unit's warm-hop
+median. Correction 2026-12-21 (found by the ecosystem LAB11 audit): the first version printed 17,913 for B10. That value
+included the 3 warm-up hops, as does `l2_median_of_unit_medians` in the committed `lab11_summary.json`. Excluding them
+gives 17,916. B7 and B6 are unchanged. The L2 values come from the counter-instrumented
 testbench copy over 5 units. They do not replace the frozen G10 speech results.
 
 Ecosystem independent recompute (ecosystem 841c5c5, `evidence/k5-g10b-audit-20261221T111136Z-1d95988b`, bound to
