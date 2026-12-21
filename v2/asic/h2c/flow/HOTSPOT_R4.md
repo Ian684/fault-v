@@ -24,4 +24,10 @@ eco/r4.log failed before DRT (missing Tcl Rect constructor). eco/r4b.log failed 
 
 After r4 started, a read-only probe (eco/check42.log) confirmed runs/h2_eco_r1/01-openroad-detailedrouting/drt_iter42.odb loads, has 159691 instances and 96438 routed nets and returns design_is_routed 1. SHA256 7b8121cd281373270dfa9ef7c1f0d77657c8e4fb18b70d6add780efc27ed49fc. Adjacent fault_v_h2c_top.drc-42.rpt has 249 markers, 219 in the main box, SHA256 1667dbacd1e5e48d6e7dbe89a5ec70c9f1dbac806dc1756c7363c5f09dc5abdf. The Tcl introspection probe eco/check42b.log stopped on a native command with no Tcl body.
 
-r4 DRC from iteration 0 onward is 8203 → 5435 → 5086 → 3893.
+r4 DRC from iteration 0 onward is 8203 → 5435 → 5086 → 3893 → 3501. Stopped during iteration 5 because the main box barely moved (2429 → 2216 → 2205 → 2199) and total exceeded even r2 at the same iteration (2623).
+
+### r5
+
+Use trace42.tcl to export the recovered DEF and probe_def.tcl (eco/def.log) to measure via enclosures. detour.py runs/h2c_r5 searches a two-layer grid for detours between unchanged vertices. The obstacle model is approximate. eco/r5.prep selected 18 candidate nets including trivial replacements. Incremental DEF import left 18 unwired nets (eco/r5.import), rejected. Wire encoder import via patch_c4j.tcl (eco/r5.importb) passed design_is_routed and identical before/after instance, location, orientation, terminal and wire-presence inventories. No logic changes. First shell loop for standalone checks had an empty argument (eco/.full.log), retried explicitly.
+
+Full drt::check_drc (eco/check42full.log and eco/check5full.log) gives 262 → 247. Baseline includes 8 li1 NS Metal and 39 spacing versus 34 spacing in the archived DRT report. No exclusions. compare_c4j.py found 15 removals, zero additions. r5 has 206 shorts, 33 spacing and 8 NS Metal. runs/h2c_r5/edit.odb SHA256 5665c1e7748bcc88b00b51f7aa7fa40c4023b0af4a24152df1f0d73794da1236 and runs/h2c_r5/check.drc f86d06eb1fb8cf23156b0718013f6c395710814d882f6bd5d56f44c47a08599b. Candidate only, no antenna check yet.
