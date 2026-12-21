@@ -96,3 +96,12 @@ r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_
 The r20 non-li1 marker graph has 29 components. The largest connects 41 nets with 103 violations, including bank_data[182], m_req_wdata[90] and _050820_. The next two contain 36 and 19. Changing only two entire routes moved the conflicts onto other occupied tracks. The empty placement halo, full local track rows and unsuccessful individual detours suggest the next experiment should reroute a group of crossing segments together.
 
 Start at r20. Extract the 41-net component with boundary vertices fixed just outside the congested turn. Include existing via cuts, pin shapes and neighboring wires as obstacles. Negotiate tracks jointly across the component, then transplant only verified segments into a copy and repeat the inventory, standalone DRC and native checks. The current single-chain search cannot allocate shared tracks jointly. Once DRC reaches zero, run check_antennas and the H2 diode loop with DRC rechecks.
+
+## Round 2, 2026-12-21
+
+Rehashed r20 final.odb before starting. No active router. Paths remain relative to the same WSL implementation. No netlist changes.
+
+* r23 joint_c4j.sh r23 r20 0 final failed in mask construction on met5. r23b keeps met5 wires fixed, includes the met4 landing metal and uses the existing via enclosures as cut keepouts. Pin boxes are conservative met1 keepouts. This is an approximate search, with full DRC required before acceptance. On each pass rip up one fixed-end chain per active net, allocate paths in marker-count order, restore failed chains and repeat. eco/r23b.prep shows 41 -> 20 -> 7 -> 2 -> 0 viable replacements.
+* r24 and r25 use component indices 1 and 2. eco/r24.prep and eco/r25.prep give 10 -> 3 -> 0 and 7 -> 2 -> 0. No surviving transplant on any of the three groups. No ODB edits or DRC runs for these empty patches.
+* r26 widened the two DMEM region adjustments and raised all three to 45%. Stopped during GRT after met2 resources increased from 1501741 to 1763548 (eco/r26.log).
+* r27 reruns global and detailed routing from r20 placement with r21c channel derating. All 96438 nets globally routed with zero overflow. met1/met2 resources 1714603/1501644. See eco/r27.log and runs/h2c_r27. No changes to placement, logic or rules.
