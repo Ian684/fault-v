@@ -15,3 +15,7 @@ Original GRT log gives chip-wide met1 31.60%, met2 38.24%, zero overflow. The sa
 ## Attempts
 
 Baseline inputs/eco_r1_drt_iter41_frozen.odb has 259 markers and includes r1's 8868 native diodes. r2 net clearing plateaued around 379. r3 placement regressed as above. Preserve these runs.
+
+### r4
+
+eco/r4.log failed before DRT (missing Tcl Rect constructor). eco/r4b.log failed before DRT (dbGuide::create crashed with NULL via layer). eco/r4c.log uses a guide rectangle copy and explicit same-layer argument. Shift 43 long met1 marker-net guides to interior rows with met2 connections at both ends. Clear those wires only. Run command from the implementation directory after creating runs/h2c_r4 once is bash <absolute-flow-dir>/hot.sh run r4. Native DRT cap 8, plateau watch. No netlist changes.
