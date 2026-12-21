@@ -53,3 +53,11 @@ continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks.
 | final.odb | 64949357a76557f51807a71262e3d1128b618d7e9328bfe8a7a1cd15248ad8f4 |
 | continue.drc (231 native) | 9220b018899e347f481ac44add09036539a1019c433acbb805b53149d2e379fa |
 | check.drc (238 standalone) | ada726f18f9d4cb0d296985282e667e06f62f2746790c3dccf9e43657bd4251f |
+
+### r14–r16
+
+groups_c4j.py on r13 found 33 non-li1 marker groups by shared net. The largest had 43 nets and 107 violations. Next two had 10 nets/36 and 7 nets/19. bank_data[182] and m_req_wdata[90] each appear in 14. 
+
+* r14 fine_c4j.py runs/h2c_r14 runs/h2c_r13 split long segments and searched at 230 × 170 nm pitch. chains.sh r14 r13 final gave 238 → 241 (13 removed, 16 added, including spacing and instance conflicts). Rejected. Logs eco/r14.prep and eco/r14.import.
+* r15 accept_c4j.py runs/h2c_r15 runs/h2c_r13 runs/h2c_r14 isolated _072200_ and _050778_. chains.sh r15 r13 final gave 238 → 236 (2 removed, none added), inventory unchanged. eco/r15.prep and eco/r15.import. runs/h2c_r15/edit.odb SHA256 91d3509030d0a979521314d65e74ec14755dd726029477998d51f46ab88ae6ce and check.drc 3ffbe0753fabf119b0fcbfc9cfeda6f95287906cb68428d7f84a6c346cfbe140.
+* r16 continue_c4j.sh r16 r15 intact-wire DRT to check the native count after segment repairs. eco/r16.log.
