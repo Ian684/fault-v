@@ -12,6 +12,19 @@ section of v2/G10_REPORT.md §5.5.
 Bitstream: K4_50 (v2/fpga/g8_board/out/K4_50, bit sha256 d2ac044e...), as in G10. Also accept --build=K4_75 (same sources
 and generics, other clock). The bundle maker must check the route pass flag, generics and bit/HWH hashes, as G10 does.
 
+Transport (ecosystem, 2026-12-21): there is NO SSH key, NO sudo rule and NO scp/PowerShell wrapper to the board any more
+(revoked 2026-12-13). The board is reached through the ecosystem relay (ecosystem ADR 0044): an HMAC-signed agent runs in the
+owner's root Jupyter terminal on the board; commands and files go through http://192.168.2.1:48232 using ecosystem's
+tests/board_relay.py remote()/upload(). You do not have that code; do not depend on it. So the tooling is THREE
+independent parts:
+  (1) board side: one Python 3.6 script (standard library + pynq only, no numpy features newer than the board's) that
+      loads the overlay, runs one bundle (or one batch) and writes ONE receipts file per run/batch;
+  (2) host side: the bundle maker (Windows, ../venv), which writes a self-contained bundle directory
+      (bit, hwh, firmware images, stream data, job description, SHA256SUMS) to upload;
+  (3) host side: the receipt verifier (and the batch merger for mode b).
+No PowerShell copy/run/fetch wrapper. Document the command for each part; the operator moves files with the relay.
+Check fv2_host_g10.py for Python 3.6 compatibility and keep the board script to what G10's host script proved works on the board.
+
 Two modes:
 (a) paired: ecg5_flat (models/ptbxl/ecg5/model_flat_s1.json), hop 32, B10, B7 and B6, the 30 units of the G10b frozen
     run in registry order. Streams: data/derived/g10b/test/ecg5_flat/<unit>.npy, verified against
@@ -27,8 +40,8 @@ Two modes:
     appears exactly once.
 
 Also:
-- An owner-facing OWNER_STEPS_zh.md (Traditional Chinese, plain wording) with the exact PowerShell commands for each mode,
-  like v2/benchmarks/g10/board/OWNER_STEPS_zh.md. Passwords are typed by the owner; no agent key.
+- A README.md with the exact commands for each of the three parts and each mode (bundle on the PC, run on the board via
+  the relay, verify on the PC), including which files to upload and which single file to fetch back per run/batch.
 - A dry run without a board (like test_g10_board.py): replay saved SIM words and cycle stamps from a G10b frozen-run
   soc.log for one paired unit, and a synthetic two-record batch for mode (b). Tests run with `python -I`, unittest
   only (no pytest).
