@@ -1,8 +1,7 @@
 # G10b report: ECG (PTB-XL) third domain, ADR-0037
 
 Evidence class: **SIM** (RTL simulation, cycles) for G10b-R / G10b-J and the LAB11 counters; accuracy is a model
-property evaluated once on fold 10. G10b-X (exactness at scale, BOARD_MEASURED) is **not run**: it needs the
-ecosystem board run.
+property evaluated once on fold 10. G10b-X and the paired board timing are **BOARD_MEASURED** (see Board).
 
 | Item | Evidence |
 |---|---|
@@ -20,7 +19,7 @@ base/candidate L2.
 |---|---|---|---|
 | G10b-R | B6/B10 ≥ 2.0, CI excludes 1, B10 exact on every hop | **18.69×**, CI [18.69, 18.69], 30/30 OK, all exact | **SUPPORTED** |
 | G10b-J | B7/B10 ≥ 1.20, CI excludes 1 | **0.84×**, CI [0.84, 0.84] | **NOT_SUPPORTED** |
-| G10b-X | 0 class / 0 logit mismatches over all fold-10 windows on the board | not run | open (board) |
+| G10b-X | 0 class / 0 logit mismatches over all fold-10 windows on the board | **0 / 0** over 2,198 records, 342,888 hops, 274,750 distinct windows (BOARD_MEASURED) | **SUPPORTED** |
 
 The CI has zero width because the unit ratios are heavily tied: 26/30 R ratios and 25/30 J ratios equal their
 medians (R spans 18.655-18.693, J 0.8407-0.8419), and all 2,000 bootstrap resamples return those medians.
@@ -112,9 +111,26 @@ b52a285): it reproduces all 48 ratios and CIs exactly, with G10b-R SUPPORTED and
 depend on the unit order. Ordering the units as strings moved one CI endpoint by 3e-6; the registered `ecg_id` order
 reproduces the values exactly. Any recompute must use the registered order.
 
+## Board (BOARD_MEASURED, 2026-12-21)
+
+Ecosystem ran this on the PYNQ-Z2 through the ADR 0044 relay with the owner's approval. Setup: K4_50 (bit d2ac044e…, fclk0 50.0 MHz),
+board tooling 4bf3529. Ecosystem evidence: afc10c7, `evidence/k8-g10b-board-20261221` (receipts tgz c7067edf…) and the
+independent audit `evidence/k8-g10b-board-audit-20261221T130748Z-0c4e47f1`, which uses its own PTB-XL rebuild and NumPy
+oracle. Hardware-side re-verification: `evidence/runs/g10b_board_verify_*_4bf3529/`.
+
+| Run | Result |
+|---|---|
+| G10b-X (B10, all fold 10, 11 batches) | 2,198 records, 342,888 hops, 274,750 distinct full windows; 0 class and 0 logit mismatches -> **SUPPORTED** |
+| Paired B10 / B7 (30 patients) | 4,680/4,680 hops exact each; board L2 equals frozen SIM L2 on every hop (4,680/4,680 each) |
+| Paired B6 | 4,680/4,680 hops exact (L2 host-limited, exactness only) |
+| B7/B10 on the board | 0.8407, CI [0.8407, 0.8407] -> G10b-J **NOT_SUPPORTED** on the board too |
+
+The first board run (tooling 3fe49b2) stopped at unit 9, hop 27 with STAT 0x140: the host fed 64 hops ahead at hop 32, and
+the 256-word output FIFO overflowed. The tooling was fixed in 4bf3529 to keep at most 21 hops in flight; the peak output
+level in run 2 was 235 words. The failed receipts are kept by ecosystem.
+
 ## Not covered here
 
-- G10b-X (BOARD_MEASURED, about 272k fold-10 windows) is not run. The board streams are prepared in
   `data/derived/g10b/board/` (2,198 records, 4,396 files; manifest in the frozen-run evidence directory). The run
   needs the owner and ecosystem.
 - Energy: dropped from O07 by the owner (2026-12-21). No measured energy is claimed.
