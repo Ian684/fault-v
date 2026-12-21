@@ -1,0 +1,13 @@
+read_liberty -ignore_miss_func -ignore_miss_dir /work/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog /work/design_h2/macros/blackbox.v flipped.v
+hierarchy -check -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+flatten
+
+opt_clean
+check -assert
+dffunmap
+aigmap
+check -assert
+write_json gate.json
