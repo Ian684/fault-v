@@ -83,4 +83,4 @@ Separate GRT copies only. eco/r21.log skipped all wired nets. r21b cleared wires
 
 ### r22
 
-r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_req_wdata[90] (31 guides) only. Both nets had 14 marker occurrences in the earlier grouping. Log eco/r22.log. Native cap 4.
+r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_req_wdata[90] (31 guides) only. Both nets had 14 marker occurrences in the earlier grouping. Log eco/r22.log. Native cap 4. Iterations 0–2 gave 623 → 516 → 561.
