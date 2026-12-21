@@ -66,3 +66,17 @@ groups_c4j.py on r13 found 33 non-li1 marker groups by shared net. The largest h
 
 * r17 upper_c4j.py runs/h2c_r17 runs/h2c_r15 and r18 with --wide were geometry searches only. No accepted path using met5 with the measured PG and signal shapes, even with 21 µm extra margin per side, finer pitch and higher endpoint preference. No DRT launched. Logs eco/r17.prep and eco/r18.prep. These searches are heuristic and do not demonstrate infeasibility.
 * r19 notches_c4j.py runs/h2c_r15 runs/h2c_r19 adds small metal rectangles at seven same-net gaps. eco/r19.prep records anchors and gap bounds. Recheck with chains.sh r19 r15, eco/r19.import. Full check 236 → 228, eight removals and no additions. All seven patches retained. runs/h2c_r19/edit.odb SHA256 d030a1cf53f7a2c3a392d3a9eb0e47223aa5fd718078648090d21e29851e3890 and check.drc SHA256 18cd883a78649badc0dfea59f3f7b4aba82027b390e8bd5f102530b1743059ae.
+
+### r20 verification
+
+continue_c4j.sh r20 r19 1 gave 221 → 221. Stopped at the verification cap. verify_c4j.sh r20 r19 final found the same 228 standalone markers as r19, including seven li1 markers. The inventory runs/h2c_r20/audit matches runs/h2c_r5/before from r1/42 byte for byte. Logs eco/r20.log and eco/r20.verify. No antenna check yet.
+
+| r20 artifact under runs/h2c_r20 | SHA256 |
+|---|---|
+| final.odb | a3d885e98b4cd43891ec05ece6594c88f42b16a864c7c66d5b0493eeb06aaea0 |
+| continue.drc (221 native) | 654549447a7e095dc201c1b12ad50b722d1feb343c2dbe998a0d781f06819c3a |
+| check.drc (228 standalone) | 18cd883a78649badc0dfea59f3f7b4aba82027b390e8bd5f102530b1743059ae |
+
+### r21 regional planning
+
+Separate GRT copies only. eco/r21.log skipped all wired nets. r21b cleared wires and guides in memory, applied 30% met1/met2 adjustment to boxes (1083 2379 1125 2412), (1083 2241 1125 2260), (1785 1812 1815 1837). Rejected due to implausible met1 resource increase of 38.18% (eco/r21b.log). r21c region_c4j.tcl sets macro extension and layer adjustment to zero and restricts boxes to the channels. eco/r21c.log has 96438 routed nets, 0 overflow and reductions of 417 met1 and 97 met2 resources. cuts_c4j.py compares eco/guide41 with runs/h2c_r21c/region.guide. Across the three highest y rows cited above met1 went from 21/20/20 to 13/10/17 and the met2 peak across y2394.3 from 19 to 15. These are planning counts only.
