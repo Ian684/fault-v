@@ -17,6 +17,11 @@ for line in open(base/'edit.def'):
         a,b,c,d=target[n]
         if abs(a-x)<400 and abs(b-y)<400:
             length=int(sys.argv[3])
+            if length==5:
+                z=x-(c-a)-(5 if c<=x-85 else 0)
+                lines[n].append(f"      NEW met1 ( {z} {y} ) ( {x} * )\n")
+                lines[n].append(line.replace(f" {x} ",f" {z} "))
+                continue
             if length==4:
                 # Bridge the full horizontal gap without reducing vertical spacing.
                 if c<=x-85:
