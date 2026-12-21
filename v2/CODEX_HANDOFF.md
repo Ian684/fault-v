@@ -386,3 +386,10 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - Speech LAB11 supplement cut to 15 cells: `speech_supplement.py --units 5` (4e4cee6), using the first 5 units in G10 order, output in `data/derived/g10b/speech_supplement_subset/`. Running from wt-g10brun at 9fcd36c. The 2 finished B6 cells were reused.
   - H2 eqy equiv_rtl stopped: equiv_induct could not close. Of 3,378 cells tried, 1,274 were proven and 2,104 failed; the log then stalled for 19 h while WSL swapped. Kept as a failed run (wt-p1eqy 6679f78, STOPPED.md); the equiv_h2d_bad control is also recorded there. The eqy launcher was committed (be79917).
   - New method: register-correspondence CEC (brief `codex_task_p1eqy_rc_cec.txt`, Codex running on codex/p1eqy). Verify the method and run it before merging codex/p1eqy and codex/h2c-eqy2.
+- **2026-12-21 P1 eqy H2 RTL -> s1 PROVED (RC-CEC).**
+  - Result: 7,292 flop pairs, 0 unmatched, 8,457/8,457 cones, 0 FAIL, 0 TIMEOUT. The control is CONTROL_DETECTED.
+  - Commits: Codex 40d9687, merged as 060fc41; evidence 24c367c; PRESILICON_PLAN 0a9520c.
+  - Together with s1 -> so2 (178/178), this closes RTL -> routed netlist for H2.
+  - codex/h2c-eqy2 (old eqy partition cases for H2C) was merged as 7e541e1 and has not been run. For H2C, adapt rc_cec.py: FV2_TOP fault_v_h2c_top, the H2C s1 netlist, and the expected pair count read from the run.
+  - Worktrees wt-p1eqy and wt-h2ceqy were removed.
+  - The WSL .wslconfig 24 GB change still waits for ECO r3 to finish.
