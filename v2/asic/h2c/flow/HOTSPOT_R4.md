@@ -24,4 +24,4 @@ eco/r4.log failed before DRT (missing Tcl Rect constructor). eco/r4b.log failed 
 
 After r4 started, a read-only probe (eco/check42.log) confirmed runs/h2_eco_r1/01-openroad-detailedrouting/drt_iter42.odb loads, has 159691 instances and 96438 routed nets and returns design_is_routed 1. SHA256 7b8121cd281373270dfa9ef7c1f0d77657c8e4fb18b70d6add780efc27ed49fc. Adjacent fault_v_h2c_top.drc-42.rpt has 249 markers, 219 in the main box, SHA256 1667dbacd1e5e48d6e7dbe89a5ec70c9f1dbac806dc1756c7363c5f09dc5abdf. The Tcl introspection probe eco/check42b.log stopped on a native command with no Tcl body.
 
-r4 DRC from iteration 0 onward is 8203 → 5435.
+r4 DRC from iteration 0 onward is 8203 → 5435 → 5086.
