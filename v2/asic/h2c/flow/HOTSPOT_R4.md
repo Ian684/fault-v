@@ -46,4 +46,4 @@ All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,che
 
 ### r13
 
-continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4. Native iteration 0 reports 234, matching the r12 standalone total minus seven li1 markers (r12 has 134 met1, 87 met2, 5 met3 and 8 met4).
+continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4. Native iteration 0 reports 234, matching the r12 standalone total minus seven li1 markers (r12 has 134 met1, 87 met2, 5 met3 and 8 met4). Native iterations 1–3 gave 234 → 234 → 231.
