@@ -1,7 +1,5 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-21 15:35 UTC · Incomplete. No router active. r22 iteration 4 finished at 329 native DRC, 276/329 in x1050–1150 y2200–2450. Rejected.
+2026-12-21 15:53 UTC. r23 preparation from verified r20. Last trial r22 iteration 4 rejected at 329 native (276 in box). Building a joint segment search for the 103-marker component, then inventory and full DRC.
 
-**Retained r20 iteration 1** at 221 native DRC (193/221 in box), 228 standalone (193/228). Best ODB is `~/fv2_asic/ppa/h2c/h2c_c4j/runs/h2c_r20/final.odb`. Inventory matches r1/42. Antenna untested pending DRC zero.
-
-Next experiment is joint rerouting of the 41-net component responsible for 103 markers, keeping endpoints outside the corner fixed. HOTSPOT_R4.md records the attempts and hashes.
+Retained r20 iteration 1, 221 native (193 in box), 228 standalone (193 in box). WSL ~/fv2_asic/ppa/h2c/h2c_c4j/runs/h2c_r20/final.odb. Antenna pending DRC zero. No netlist changes.
