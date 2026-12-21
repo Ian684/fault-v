@@ -1,0 +1,36 @@
+{
+  "label": "supplementary, not frozen",
+  "evidence_class": "SIM",
+  "model": "kws10_primary_flat",
+  "hop": 256,
+  "warm_hops_excluded": 3,
+  "configs": {
+    "B10": {
+      "units": 5,
+      "all_exact": true,
+      "l2_median_of_unit_medians": 17913.0,
+      "dmem_rw_median": 35892,
+      "scratch_rw_median": 73024,
+      "imem_read_median": 12744,
+      "stack_peak_max": 92
+    },
+    "B7": {
+      "units": 5,
+      "all_exact": true,
+      "l2_median_of_unit_medians": 19556.0,
+      "dmem_rw_median": 36212,
+      "scratch_rw_median": 73200,
+      "imem_read_median": 12292,
+      "stack_peak_max": 80
+    },
+    "B6": {
+      "units": 5,
+      "all_exact": true,
+      "l2_median_of_unit_medians": 615330.0,
+      "dmem_rw_median": 921508,
+      "scratch_rw_median": 2131288,
+      "imem_read_median": 346136,
+      "stack_peak_max": 108
+    }
+  }
+}

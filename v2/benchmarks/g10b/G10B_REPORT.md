@@ -92,10 +92,25 @@ all 720 raw hashes verified, every ratio, median, geometric mean, LAB11 value an
 wording findings are fixed above. FP32 accuracy and the patient CI are transcribed from the evidence (not
 reconstructable from the INT8 confusion matrices).
 
+## LAB11 speech supplement (supplementary, not frozen)
+
+Owner decision 2026-12-21: 15 cells instead of 90 (90 would take about 100 h). The cells are the first 5 units in G10 run order (speech_test_16, 20, 28, 15, 08) x B6/B7/B10, using the G10 primary kws10_primary_flat model at hop 256. Evidence:
+`evidence/runs/g10b_speech_subset_20261221T110007Z_9fcd36c/` (`lab11_summary.json`; raw per-cell JSON in
+`data/derived/g10b/speech_supplement_subset/runs`, pinned by `raw_cells.sha256`). All 15 cells are exact on every hop.
+
+| Config | Median L2 | dmem r+w | scratch r+w | imem read | stack peak |
+|---|---|---|---|---|---|
+| B10 | 17,913 | 35,892 | 73,024 | 12,744 | 92 |
+| B7 | 19,556 | 36,212 | 73,200 | 12,292 | 80 |
+| B6 | 615,330 | 921,508 | 2,131,288 | 346,136 | 108 |
+
+These are bytes per warm hop (medians). Not a decision row. The L2 values come from the counter-instrumented
+testbench copy over 5 units. They do not replace the frozen G10 speech results.
+
 ## Not covered here
 
 - G10b-X (BOARD_MEASURED, about 272k fold-10 windows) is not run. The board streams are prepared in
   `data/derived/g10b/board/` (2,198 records, 4,396 files; manifest in the frozen-run evidence directory). The run
   needs the owner and ecosystem.
 - Energy is not measured. It waits on the owner's decision about an instrument.
-- Speech LAB11 supplement: see `speech_supplement/` when it is present (supplementary, not frozen).
+
