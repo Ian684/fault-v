@@ -1,6 +1,6 @@
 # H2C c4j routing ECO
 
-All WSL paths relative to ~/fv2_asic/ppa/h2c/h2c_c4j. No RTL, cell, connectivity or rule changes in r4.
+All WSL paths relative to ~/fv2_asic/ppa/h2c/h2c_c4j. No RTL, cell, connectivity or rule changes in r4–r16.
 
 ## Diagnosis
 
@@ -18,7 +18,7 @@ Baseline inputs/eco_r1_drt_iter41_frozen.odb has 259 markers and includes r1's 8
 
 ### r4
 
-eco/r4.log failed before DRT (missing Tcl Rect constructor). eco/r4b.log failed before DRT (dbGuide::create crashed with NULL via layer). eco/r4c.log uses a guide rectangle copy and explicit same-layer argument. Shift 43 long met1 marker-net guides to interior rows with met2 connections at both ends. Clear those wires only. Run command from the implementation directory after creating runs/h2c_r4 once is bash <absolute-flow-dir>/hot.sh run r4. Native DRT cap 8, plateau watch. No netlist changes.
+eco/r4.log failed before DRT (missing Tcl Rect constructor). eco/r4b.log failed before DRT (dbGuide::create crashed with NULL via layer). eco/r4c.log uses a guide rectangle copy and explicit same-layer argument. Shift 43 long met1 marker-net guides to interior rows with met2 connections at both ends. Clear those wires only. Run command from the implementation directory after creating runs/h2c_r4 once is `bash <absolute-flow-dir>/hot.sh run r4`. Native DRT cap 8, plateau watch. No netlist changes.
 
 ### Recovered baseline
 
@@ -32,7 +32,7 @@ Use trace42.tcl to export the recovered DEF and probe_def.tcl (eco/def.log) to m
 
 Full drt::check_drc (eco/check42full.log and eco/check5full.log) gives 262 → 247. Baseline includes 8 li1 NS Metal and 39 spacing versus 34 spacing in the archived DRT report. No exclusions. compare_c4j.py found 15 removals, zero additions. r5 has 206 shorts, 33 spacing and 8 NS Metal. runs/h2c_r5/edit.odb SHA256 5665c1e7748bcc88b00b51f7aa7fa40c4023b0af4a24152df1f0d73794da1236 and runs/h2c_r5/check.drc f86d06eb1fb8cf23156b0718013f6c395710814d882f6bd5d56f44c47a08599b. Candidate only, no antenna check yet.
 
-### r6–r8
+### r6–r12
 
 All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,check.drc,before,after}. chains.sh imports a wire patch, compares inventories and runs full DRC.
 
@@ -56,8 +56,8 @@ continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks.
 
 ### r14–r16
 
-groups_c4j.py on r13 found 33 non-li1 marker groups by shared net. The largest had 43 nets and 107 violations. Next two had 10 nets/36 and 7 nets/19. bank_data[182] and m_req_wdata[90] each appear in 14. 
+groups_c4j.py on r13 found 33 non-li1 marker groups by shared net. The largest had 43 nets and 107 violations. Next two had 10 nets/36 and 7 nets/19. bank_data[182] and m_req_wdata[90] each appear in 14.
 
 * r14 fine_c4j.py runs/h2c_r14 runs/h2c_r13 split long segments and searched at 230 × 170 nm pitch. chains.sh r14 r13 final gave 238 → 241 (13 removed, 16 added, including spacing and instance conflicts). Rejected. Logs eco/r14.prep and eco/r14.import.
 * r15 accept_c4j.py runs/h2c_r15 runs/h2c_r13 runs/h2c_r14 isolated _072200_ and _050778_. chains.sh r15 r13 final gave 238 → 236 (2 removed, none added), inventory unchanged. eco/r15.prep and eco/r15.import. runs/h2c_r15/edit.odb SHA256 91d3509030d0a979521314d65e74ec14755dd726029477998d51f46ab88ae6ce and check.drc 3ffbe0753fabf119b0fcbfc9cfeda6f95287906cb68428d7f84a6c346cfbe140.
-* r16 continue_c4j.sh r16 r15 intact-wire DRT to check the native count after segment repairs. eco/r16.log.
+* r16 continue_c4j.sh r16 r15 intact-wire DRT to check the native count after segment repairs. eco/r16.log. Iteration 0 reports 229. SRAM master probe macro_c4j.tcl (eco/macro15.log) confirms one 283176.458 µm² obstruction each on met1 and met2, 61 on met3 and 143 on met4. No met5 master obstruction. The two met5 PG strap pairs in the main box span y2215.1–2218.1 / 2221.1–2224.1 and y2365.1–2368.1 / 2371.1–2374.1.

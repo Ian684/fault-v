@@ -148,4 +148,3 @@ with (out/'patch.def').open('w') as f:
     for n in changed: f.writelines(lines[n])
     print('END NETS\nEND DESIGN',file=f)
 (out/'names').write_text(''.join(n+'\n' for n in changed))
-
