@@ -2,7 +2,11 @@ Codex task: H2C P5-1/P5-2 continuation (round 3). 2026-12-22. Read first: codex_
 codex_task_h2c_hotspot2.txt (all rules, ownership, status-file duty, "do not stop before 0") and HOTSPOT_R4.md /
 HOTSPOT_STATUS.md.
 
-Round 2 ended on a usage limit (not a decision) at 2026-12-21 16:07 UTC. Your commits are merged (f892c2e).
-Your r27 full reroute with channel derating kept running in container fv2h2c-r27 (log eco/r27.log). It is yours:
+Round 2 ended on a usage limit (not a decision) at 2026-12-21 16:07 UTC; a 01:40 relaunch also hit the limit. Your commits are merged (f892c2e).
+Your r27 full reroute died at ~00:08 UTC+8 (DRT iter 1, 70%): the WSL VM shuts down when the last wsl.exe process
+exits, and that happened when you exited. Claude kept it (runs/h2c_r27_killed, eco/r27_killed.log, KILLED.txt) and
+reran identical r27.tcl at 01:45 (log eco/r27.log, exit code in eco/r27.exit when done). A hidden Windows keepalive
+(`wsl -d Ubuntu-D -- sleep infinity`) now keeps the VM up; do not stop it. Still, start long routing runs so they do not
+depend on your shell. The rerun r27 is yours:
 first read its DRC curve and corner share, decide whether it is converging (keep watching) or plateaued (stop it,
 keep it, change the method), and continue from there exactly as the round-2 plan says.
