@@ -1,0 +1,14 @@
+Task: independent audit of v2/benchmarks/g10b/G10B_REPORT.md (Fault-V 2.0, G10b ECG, ADR-0037). Read-only on data; write only the files named below.
+
+Inputs (do not modify):
+- v2/docs/research/ADR/ADR-0037-g10b-ecg-registration.md (the registered rules)
+- v2/benchmarks/g10b/registry.json, run_order.json, analyze.py, common.py
+- v2/evidence/runs/g10b_frozen_20261221T015517Z_2f2a079/ (summary.json, meta.json, raw_cells.sha256, run.log)
+- v2/evidence/runs/g10b_test_accuracy_20261221T015848Z_86d6433/accuracy.json
+- raw per-cell JSON: E:/Codex/Fault_V2_Diamond/data/derived/g10b/frozen/runs/*.json (720 files, 354 MB). First verify every file against raw_cells.sha256.
+
+Do:
+1. Write v2/docs/reviews/g10b_audit/recompute.py (stdlib + numpy only, run with python -I). It must recompute from the raw cell JSON, independently of analyze.py: every decision row and secondary ratio, the warm-L2 medians, the geometric means, and the LAB11 table (median per warm hop, first 3 hops excluded, dmem r+w, scratch r+w, imem read, max stack). It must also recompute accuracy, CI and macro-F1 from the confusion matrices in accuracy.json, wherever that is possible from a confusion matrix.
+2. Check every number and every sentence in G10B_REPORT.md against the recompute and ADR-0037. Check in particular that the verdicts follow the registered rules, that no post-hoc cell choice is made, and that the evidence classes are kept apart (SIM / BOARD_MEASURED / model property).
+3. Write v2/docs/reviews/G10B_AUDIT.md: a table of each claim with OK / WRONG / UNSUPPORTED, the recomputed value, and a fix for each non-OK. End with an overall recommendation.
+4. Commit only those files, on your branch. Do not edit the report, the ADR, the evidence, or the benchmark code.

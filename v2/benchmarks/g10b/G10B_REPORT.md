@@ -1,0 +1,94 @@
+# G10b report: ECG (PTB-XL) third domain, ADR-0037
+
+Evidence class: **SIM** (RTL simulation, cycles) for G10b-R / G10b-J and the LAB11 counters; accuracy is a model
+property evaluated once on fold 10. G10b-X (exactness at scale, BOARD_MEASURED) is **not run**: it needs the
+ecosystem board run.
+
+| Item | Evidence |
+|---|---|
+| Registration | ADR-0037, registered 2026-12-20 (stage 1); stage-2 freeze 0353f7b (`registry.json` frozen true, run order seed 20261209) |
+| Exactness gate (tune fold) | `evidence/runs/g10b_gate_20261220T143133Z_74b09b1/`: 24/24 cells exact, 200/200 hops each, EPOCH at hop 100 |
+| Frozen SIM run (fold 10) | `evidence/runs/g10b_frozen_20261221T015517Z_2f2a079/`: 720/720 cells OK, 0 failures; raw per-cell JSON (354 MB) in `data/derived/g10b/frozen/runs`, pinned by `raw_cells.sha256` |
+| Fold-10 accuracy (once) | `evidence/runs/g10b_test_accuracy_20261221T015848Z_86d6433/` |
+
+## Decision rows (pre-registered, ADR-0037 §6)
+
+Primary cell: `ecg5_flat`, hop 32, L2 (cycles per hop), 30 patients. Each ratio is the median over the 30 units of
+base/candidate L2.
+
+| Row | Rule | Result | Verdict |
+|---|---|---|---|
+| G10b-R | B6/B10 ≥ 2.0, CI excludes 1, B10 exact on every hop | **18.69×**, CI [18.69, 18.69], 30/30 OK, all exact | **SUPPORTED** |
+| G10b-J | B7/B10 ≥ 1.20, CI excludes 1 | **0.84×**, CI [0.84, 0.84] | **NOT_SUPPORTED** |
+| G10b-X | 0 class / 0 logit mismatches over all fold-10 windows on the board | not run | open (board) |
+
+The CI has zero width because the cycle count per hop does not depend on the signal values in this workload: all 30
+units give the same ratio. This is a property of the workload, not a lack of units.
+
+## All cells (secondary, not decision rows)
+
+Median base/B10 L2 ratio.
+
+| Model | Hop | B6/B10 | B7/B10 |
+|---|---|---|---|
+| ecg5_flat | 32 (primary) | 18.69 | 0.84 |
+| ecg5_flat | 64 | 16.14 | 1.04 |
+| ecg5_flat | 128 | 12.54 | 1.30 |
+| ecg5_flat | 256 | 8.74 | 1.59 |
+| ecg5_gap | 32 | 7.47 | 1.05 |
+| ecg5_gap | 64 | 6.56 | 1.08 |
+| ecg5_gap | 128 | 5.27 | 1.14 |
+| ecg5_gap | 256 | 3.79 | 1.19 |
+
+Geometric means over the 8 cells: B6/B10 8.69, B7/B10 1.14.
+
+Median warm L2 (cycles per hop): flat hop 32 is B10 5,675, B7 4,771, B6 106,080; flat hop 256 is B10 12,186, B7 19,349,
+B6 106,448.
+
+Reading (an interpretation, not a decision row): B10's advantage over B7 grows with the hop. At hop 32, B7 moves
+only a little new data per hop through its scratch path, and that costs less than B10's per-hop bookkeeping. At
+hop 256 the order reverses. The registered primary is hop 32, so G10b-J is NOT_SUPPORTED on ECG. That verdict stands.
+Choosing another cell after seeing the data would be a post-hoc change, and the ADR forbids it.
+
+## LAB11 overhead counters (supplementary)
+
+Median bytes per warm hop (the first 3 hops of each unit are excluded), and the peak stack depth.
+
+| Model | Hop | Config | dmem r+w | scratch r+w | imem read | stack peak |
+|---|---|---|---|---|---|---|
+| flat | 32 | B10 | 22,468 | 0 | 3,668 | 92 |
+| flat | 32 | B7 | 16,544 | 6,088 | 3,120 | 88 |
+| flat | 32 | B6 | 212,500 | 0 | 63,472 | 104 |
+| flat | 256 | B10 | 62,444 | 0 | 9,460 | 88 |
+| flat | 256 | B7 | 17,244 | 45,960 | 11,864 | 88 |
+| flat | 256 | B6 | 213,360 | 0 | 63,700 | 108 |
+| gap | 32 | B10 | 8,492 | 0 | 12,940 | 84 |
+| gap | 32 | B7 | 1,716 | 7,112 | 13,600 | 112 |
+| gap | 32 | B6 | 204,324 | 0 | 101,044 | 164 |
+| gap | 256 | B10 | 51,164 | 0 | 27,296 | 84 |
+| gap | 256 | B7 | 5,128 | 46,984 | 30,716 | 112 |
+| gap | 256 | B6 | 205,224 | 0 | 101,284 | 168 |
+
+The counters are recorded on a copy of the testbench (`lab11.svh`). The frozen RTL is not changed.
+
+## Accuracy on fold 10 (evaluated once)
+
+The task is ecg5 (NORM, MI, STTC, CD, HYP; single superclass), lead II at 500 Hz. Fold 10 has 11,550 windows. The 95% CI
+comes from a patient bootstrap (2,000 draws, seed 20261203).
+
+| Model | FP32 | INT8 | INT8 − FP32 | INT8 95% CI | INT8 macro-F1 |
+|---|---|---|---|---|---|
+| flat s1 (primary) | 67.68% | 67.67% | −0.01 pp | [65.6, 69.6]% | 0.454 |
+| gap s2 | 68.00% | 67.77% | −0.23 pp | [65.7, 69.8]% | 0.469 |
+
+Tune fold, for comparison: 68.69% (flat s1) and 69.01% (gap s2). HYP is almost never predicted (flat: 0 of 392
+windows correct), so the macro-F1 is low. The model is constrained to the 2.0 SoC budget (≤ 18,432 B). It is not
+enlarged, as the ADR fixed. These numbers describe the model only; they are not a hardware claim.
+
+## Not covered here
+
+- G10b-X (BOARD_MEASURED, about 272k fold-10 windows) is not run. The board streams are prepared in
+  `data/derived/g10b/board/` (2,198 records, 4,396 files; manifest in the frozen-run evidence directory). The run
+  needs the owner and ecosystem.
+- Energy is not measured. It waits on the owner's decision about an instrument.
+- Speech LAB11 supplement: see `speech_supplement/` when it is present (supplementary, not frozen).
