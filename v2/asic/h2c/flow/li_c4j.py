@@ -17,6 +17,29 @@ for line in open(base/'edit.def'):
         a,b,c,d=target[n]
         if abs(a-x)<400 and abs(b-y)<400:
             length=int(sys.argv[3])
+            if length in (0,1):
+                if b-y==-105:
+                    lines[n].append(f'      NEW li1 ( {x} {y-25} ) ( * {y} )\n')
+                elif b-y in (-86,-85) and n.startswith('_'):
+                    z=y+(15 if length and n=="_064506_" else 10)
+                    lines[n].append(f'      NEW met1 ( {x} {y} ) ( * {z} )\n')
+                    line=line.replace(f' {y} ',f' {z} ')
+                else:
+                    z=x+(c-a if a<=x-85 else a-c)
+                    if length:
+                        if c<=x-85: z=x-(c-a)-5
+                        elif "groups" in n: z=x+50
+                        else: z+=5 if z>x else -5
+                    lines[n].append(f'      NEW met1 ( {min(x,z)} {y} ) ( {max(x,z)} * )\n')
+                    line=line.replace(f' {x} ',f' {z} ')
+                lines[n].append(line)
+                continue
+            if length<0 and b-y!=-105:
+                z=y+(-length if b<y else length)
+                lines[n].append(f'      NEW met1 ( {x} {min(y,z)} ) ( * {max(y,z)} )\n')
+                lines[n].append(line.replace(f' {y} ',f' {z} '))
+                continue
+            length=abs(length)
             if c<=x-85:
                 lines[n].append(f'      NEW li1 ( {a+85} {y} ) ( {x} * )\n')
                 lines[n].append(line)

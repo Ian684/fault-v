@@ -38,4 +38,7 @@ All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,che
 
 * r6 chains.py extended the search across vias and up to met4 (eco/r6.prep). First import failed because the image lacks cmp (eco/r6.import.fail). Retried with Tcl comparison. 247 → 247, one removal and one addition. Rejected.
 * r7 li_c4j.py with 100 nm vertical extensions on 13 li1 contacts gave 247 → 258 (13 removed, 24 new). Rejected due to nearby pin spacing. Original implementation used vertical extensions for all 13.
-* r8 tries 25 nm with horizontal gap fill on the three left-edge contacts.
+* r8 tries 25 nm with horizontal gap fill on the three left-edge contacts. Result 248, 11 added and 10 removed. Reject.
+* r9 (li_c4j.py argument -25) moved contacts vertically, 255 (21 added, 13 removed), including PG spacing. Reject.
+* r10 (argument 0) used 10 nm offsets, 25 nm extensions and lateral alignment, 242 (8 added, 13 removed). runs/h2c_r10/edit.odb aa08dc185a8861a388ffd462e5aa87aca1db96aeb44525cb7d69f05aebd08a3f and check.drc 77d9181896e6c0970185e2b32fb64a4785804af2b291411ebadf53d0facb536e.
+* r11 (argument 1) adjusts the lateral offsets for edge contacts. All contact trials still use r5 as input.
