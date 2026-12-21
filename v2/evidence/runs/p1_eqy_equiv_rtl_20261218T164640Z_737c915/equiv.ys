@@ -1,0 +1,31 @@
+
+plugin -i /nix/store/07xn6zd11qvkp8h65gwycfisr3x9hk4f-yosys-slang/share/yosys/plugins/slang.so
+read_slang --top fault_v_asic_top -DPDK_sky130A -DSCL_sky130_fd_sc_hd -D__librelane__ -D__pnr__ /work/design_h2/rtl/v1_zmmul_p/fault_v_pkg.sv /work/design_h2/rtl/v1_zmmul_p/a_stream_pkg.sv /work/design_h2/rtl/v1_zmmul_p/alu.sv /work/design_h2/rtl/v1_zmmul_p/branch_compare.sv /work/design_h2/rtl/v1_zmmul_p/control_fsm.sv /work/design_h2/rtl/v1_zmmul_p/custom_exec.sv /work/design_h2/rtl/v1_zmmul_p/decoder.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_accelerator.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_cpu.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_dma.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_dot_pipeline.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_io.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_job_regs.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_loader.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_mem_arbiter.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_memory.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_uart_rx.sv /work/design_h2/rtl/v1_zmmul_p/imm_gen.sv /work/design_h2/rtl/v1_zmmul_p/load_extract.sv /work/design_h2/rtl/v1_zmmul_p/pc_reg.sv /work/design_h2/rtl/v1_zmmul_p/regfile.sv /work/design_h2/rtl/v1_zmmul_p/store_align.sv /work/design_h2/rtl/v1_zmmul_p/uart_tx.sv /work/design_h2/rtl/v1_zmmul_p/fault_v_asic_top.sv /work/design_h2/rtl/feed/fv2_dot_engine2.sv /work/design_h2/rtl/state/fv2_ring_chk.sv /work/design_h2/rtl/bounds/fv2_cert_unit.sv /work/design_h2/rtl/state/fv2_seq.sv /work/design_h2/rtl/soc/fv2_mem.sv /work/design_h2/rtl/soc/fv2_mmio.sv /work/design_h2/rtl/soc/fv2_soc.sv /work/design_h2/macros/blackbox.v
+synth -flatten -noabc -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+splitnets
+async2sync
+opt_clean
+rename fault_v_asic_top gold
+design -stash gold
+
+read_liberty -ignore_miss_func -ignore_miss_dir /work/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog /work/design_h2/macros/blackbox.v s1.v
+hierarchy -check -top fault_v_asic_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+flatten
+async2sync
+opt_clean
+rename fault_v_asic_top gate
+
+design -copy-from gold -as gold gold
+equiv_make gold gate equiv
+hierarchy -top equiv
+opt_clean
+tee -o status_make.txt equiv_status
+equiv_simple -seq 5
+tee -o status_simple.txt equiv_status
+equiv_induct -seq 5
+tee -o status_final.txt equiv_status
