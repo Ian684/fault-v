@@ -1,5 +1,11 @@
 # H2C c4j routing ECO
 
+**Incomplete P5-1 and P5-2.** Best checkpoint `~/fv2_asic/ppa/h2c/h2c_c4j/runs/h2c_r20/final.odb` is routed with **221 native DRC** and **228 standalone markers**. Refer to the r20 table below for hashes. Do not use for P5-3. No zero report, antenna check or diode round was reached.
+
+Relative to the recovered r1/42, native DRC fell from 249 to 221. The independent whole-chip check went from 262 to 228 with 34 removals and no new markers. The remaining full count is 203 shorts, 21 spacing and 4 NS Metal. Hotspot shares are 193/221 native and 193/228 standalone. No changes to cells or logical connections. The 8868 diodes in r1 were inherited. No new diodes, buffers, resizes, removals, RTL edits, rule changes or waivers.
+
+Retained path is r1/42 → r5 → r12 → r13 → r15 → r19 → r20. Inventory equality and design_is_routed do not establish electrical equivalence or sign-off. All run directories remain in WSL.
+
 All WSL paths relative to ~/fv2_asic/ppa/h2c/h2c_c4j. No RTL, cell, connectivity or rule changes in r4–r16.
 
 ## Diagnosis
@@ -83,4 +89,10 @@ Separate GRT copies only. eco/r21.log skipped all wired nets. r21b cleared wires
 
 ### r22
 
-r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_req_wdata[90] (31 guides) only. Both nets had 14 marker occurrences in the earlier grouping. Log eco/r22.log. Native cap 4. Iterations 0–2 gave 623 → 516 → 561. Iteration 3 recovered to 346 but the main box held at 276. Hotspot counts at 1–3 were 249, 276 and 276.
+r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_req_wdata[90] (31 guides) only. Both nets had 14 marker occurrences in the earlier grouping. Log eco/r22.log. Native cap 4. Iterations 0–2 gave 623 → 516 → 561. Iteration 3 recovered to 346 but the main box held at 276. Hotspot counts at 1–3 were 249, 276 and 276. Iteration 4 ended at 329 with 276 in the box. Stopped at cap and rejected because it removed 27 but introduced 135 native markers relative to r20. No routing container remains active.
+
+## Remaining work
+
+The r20 non-li1 marker graph has 29 components. The largest connects 41 nets with 103 violations, including bank_data[182], m_req_wdata[90] and _050820_. The next two contain 36 and 19. Changing only two entire routes moved the conflicts onto other occupied tracks. The empty placement halo, full local track rows and unsuccessful individual detours suggest the next experiment should reroute a group of crossing segments together.
+
+Start at r20. Extract the 41-net component with boundary vertices fixed just outside the congested turn. Include existing via cuts, pin shapes and neighboring wires as obstacles. Negotiate tracks jointly across the component, then transplant only verified segments into a copy and repeat the inventory, standalone DRC and native checks. The current single-chain search cannot allocate shared tracks jointly. Once DRC reaches zero, run check_antennas and the H2 diode loop with DRC rechecks.
