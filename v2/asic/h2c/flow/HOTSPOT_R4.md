@@ -1,0 +1,17 @@
+# H2C c4j routing ECO
+
+All WSL paths relative to ~/fv2_asic/ppa/h2c/h2c_c4j. No RTL, cell, connectivity or rule changes in r4.
+
+## Diagnosis
+
+Run hot.sh run survey and hot.sh run guides with absolute script paths in Ubuntu-D, then density.py and profile_c4j.py from the implementation directory. The first survey probe is in eco/survey.log, completed extraction in eco/survey2.log and eco/local{41,26,29}. Coordinates in µm. Report suffixes in runs/h2_eco_r*/01-openroad-detailedrouting are authoritative. The r3 minimum 817 is suffix 24, followed by 1902, 1134, 1091, 1067 and 988. Suffix 26 has 1134.
+
+In x1050–1150 y2200–2450 the r1/41 clipped standard-cell footprint including taps and diodes occupies 28.6% of non-SRAM area (1064 intersecting cells, 322 diodes, 1831 signal terminals). Both r3/26 and /29 give 28.7%, 1057 cells, 322 diodes and 1835 terminals. The secondary box x1780–1818 y1805–1840 is 8.2% with 26 cells and no diodes. These are area fractions before row exclusions. The main box contains 220/259 r1 markers and 885/988 r3/29. In the 20 µm bin starting at (1100,2380) alone there are 122, 448 and 444 marker lower corners respectively.
+
+DMEM SRAM banks 2 and 5 start at x1110, with facing edges y2246.54 and 2400. Fixed row ends stop at x1089.74 near bank 5. The hottest bin has no movable cells. No explicit block-level placement or routing obstructions observed in the survey window. Bank 5 csb0, web0 and clk0 touch the main box around y2440–2450. The bank_data[199] sinks include _120362_/A2 and _148439_/A2 with ANTENNA_6154–6159 nearby. bank_data[182] and m_req_wdata[90] appear 14 times each in r1 sources. The box intersects 92 met1 PG shapes (row rails) and four met5 PG shapes, no met2 straps.
+
+Original GRT log gives chip-wide met1 31.60%, met2 38.24%, zero overflow. The saved grid has anomalous met2 usage 255 against capacity 15, identical across snapshots. Use r1 guide crossings as a local proxy, counting segments including possible same-net overlap. At x1110.9 the three rows starting y2380.5, 2387.4, 2394.3 carry 21/20/20 met1 segments against nominal 20–21 tracks. At x1800.9 y1821.6 there are 24. Across y2394.3 met2 reaches 19 at x1055.7 and x1069.5 against 15 tracks. The evidence points to through-route crowding at macro turns. Padding alone scarcely changes density and cannot clear the empty halo.
+
+## Attempts
+
+Baseline inputs/eco_r1_drt_iter41_frozen.odb has 259 markers and includes r1's 8868 native diodes. r2 net clearing plateaued around 379. r3 placement regressed as above. Preserve these runs.
