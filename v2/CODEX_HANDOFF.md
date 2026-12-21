@@ -394,3 +394,4 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   - Worktrees wt-p1eqy and wt-h2ceqy were removed.
   - The WSL .wslconfig 24 GB change still waits for ECO r3 to finish.
 - **2026-12-21 owner: energy measurement dropped from O07** (not recorded in ADR-0037, which is hash-locked by the G10b registry; recorded in G10B_REPORT and here). O07 left for ecosystem: G10b-X board run, paired board timing, recompute (see `v2/docs/handoff/ecosystem_o07_g10b.md`).
+- **2026-12-21 G10b board tooling merged** (3fe49b2, Codex a4b4c93; relay-only, 3 parts; tests 3/3; real bundles built with K4_50 bit d2ac044e). Sent to ecosystem with commands; owner approved the board run (via ecosystem). Receipts come back as G10b-X / paired BOARD_MEASURED evidence.
