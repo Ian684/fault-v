@@ -31,3 +31,11 @@ r4 DRC from iteration 0 onward is 8203 → 5435 → 5086 → 3893 → 3501. Stop
 Use trace42.tcl to export the recovered DEF and probe_def.tcl (eco/def.log) to measure via enclosures. detour.py runs/h2c_r5 searches a two-layer grid for detours between unchanged vertices. The obstacle model is approximate. eco/r5.prep selected 18 candidate nets including trivial replacements. Incremental DEF import left 18 unwired nets (eco/r5.import), rejected. Wire encoder import via patch_c4j.tcl (eco/r5.importb) passed design_is_routed and identical before/after instance, location, orientation, terminal and wire-presence inventories. No logic changes. First shell loop for standalone checks had an empty argument (eco/.full.log), retried explicitly.
 
 Full drt::check_drc (eco/check42full.log and eco/check5full.log) gives 262 → 247. Baseline includes 8 li1 NS Metal and 39 spacing versus 34 spacing in the archived DRT report. No exclusions. compare_c4j.py found 15 removals, zero additions. r5 has 206 shorts, 33 spacing and 8 NS Metal. runs/h2c_r5/edit.odb SHA256 5665c1e7748bcc88b00b51f7aa7fa40c4023b0af4a24152df1f0d73794da1236 and runs/h2c_r5/check.drc f86d06eb1fb8cf23156b0718013f6c395710814d882f6bd5d56f44c47a08599b. Candidate only, no antenna check yet.
+
+### r6–r8
+
+All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,check.drc,before,after}. chains.sh imports a wire patch, compares inventories and runs full DRC.
+
+* r6 chains.py extended the search across vias and up to met4 (eco/r6.prep). First import failed because the image lacks cmp (eco/r6.import.fail). Retried with Tcl comparison. 247 → 247, one removal and one addition. Rejected.
+* r7 li_c4j.py with 100 nm vertical extensions on 13 li1 contacts gave 247 → 258 (13 removed, 24 new). Rejected due to nearby pin spacing. Original implementation used vertical extensions for all 13.
+* r8 tries 25 nm with horizontal gap fill on the three left-edge contacts.
