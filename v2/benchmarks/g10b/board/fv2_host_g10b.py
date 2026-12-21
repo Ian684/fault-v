@@ -15,6 +15,7 @@ OUT_TS, OUT_DATA, OUT_LEVEL, CYC_LO, CYC_HI, OUT_CRC = 24, 28, 32, 36, 40, 44
 OUT_COUNT, IN_CONSUMED, PSTAT, ID, CAND, PARAMS, BUSY, IN_PUSHED = 48, 52, 56, 60, 64, 68, 72, 76
 PL_ID = 0xF2B00100
 IN_DEPTH = 512
+OUT_DEPTH = 256  # output FIFO words (fv2_board_impl OUT_AW 8)
 ARRAY_FACTORY = None  # set by test_g10b_board.py; None on the board
 BAD_STATUS = 0x2E1  # button reset, sticky errors, halted
 FILES = ("fv2.bit", "fv2.hwh", "imem.hex", "dmem.hex", "scratch.hex",
@@ -69,6 +70,10 @@ def run_segment(pl, emit, si, segment, stream, images, fw, terminal_f3=False):
     stamps, frame = [], []
     terminal = None
     target = nh * fw + int(terminal_f3)
+    # Pace the feed by hops in flight, not only by input FIFO space: at ECG hop 32 a full input FIFO (512 words) is 64
+    # hops = 704 output words, which overflows the 256-word output FIFO (first board run 2026-12-21, STAT 0x140).
+    # Hops sent but not yet drained stay <= ahead, so at most ahead * fw (+1 B6 terminal) output words are queued.
+    ahead = max(1, (OUT_DEPTH - 2) // fw - 1)
     err = None if boot_ok else "boot status failed"
     if boot_ok:
         pl.wr(CTRL, 1)
@@ -76,7 +81,7 @@ def run_segment(pl, emit, si, segment, stream, images, fw, terminal_f3=False):
     while err is None and got < target:
         level = pl.rd(IN_LEVEL)
         empty |= level == 0
-        stop = min(count, sent + IN_DEPTH - level)
+        stop = min(count, sent + IN_DEPTH - level, (got // fw + ahead) * count // nh)
         for word in words[sent:stop]:
             pl.wr(IN_DATA, word)
         sent = stop

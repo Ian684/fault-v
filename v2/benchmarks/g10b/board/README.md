@@ -51,6 +51,12 @@ a retry. Stop on any nonzero exit. The board script checks hashes before
 loading the overlay and uses G10's scalar NumPy uint32 MMIO view under
 PYNQ Python 3.6. Each ECG gets a reset and fresh boot.
 
+Feed pacing: the host keeps at most (256 - 2) // fw - 1 hops (21 for fw 11) sent but not yet drained, so the
+256-word output FIFO cannot overflow. The first board run (2026-12-21) filled the 512-word input FIFO in one go, i.e.
+64 ECG hops = 704 output words, and stopped with STAT 0x140 (out_overflow); its receipts are kept by ecosystem
+(`E:/Codex/board-archive-20261221-g10b/failed-run1/`). The offline test models an eager output FIFO and checks both
+the paced feed and that an unpaced feed raises the overflow bit.
+
 ## Paired mode
 
 Build three separate bundles on the PC.

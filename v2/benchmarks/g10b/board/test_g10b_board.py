@@ -6,7 +6,9 @@ import re
 import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+import struct
 import unittest
+import zlib
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
@@ -33,10 +35,39 @@ class Replay(unittest.TestCase):
         traces = iter(frames)
 
         class Board(FakeMMIO):
+            # Eager like the PL: a hop is computed as soon as its input words are in the FIFO, whether or not the host
+            # drains. More than OUT_DEPTH queued output words sets the sticky out_overflow bit 6 (STAT 0x40) and the
+            # extra words are lost, as in fv2_board_impl.sv.
+            overflow = False
+
             def __setitem__(self, index, value):
                 if index * 4 == host.CTRL and value == 1:
                     self.replay = next(traces)
+                if index * 4 == host.CTRL and value & 2:
+                    self.overflow = False
                 super().__setitem__(index, value)
+                while (index * 4 == host.IN_DATA and self.run and self.h < len(self.replay)
+                       and len(self.inq) >= self.checkpoint):
+                    for _ in range(self.checkpoint):
+                        self.inq.popleft()
+                        self.consumed += 1
+                    frame_words = list(self.replay[self.h])
+                    if self.terminal is not None and self.h == len(self.replay) - 1:
+                        frame_words.append(self.terminal)
+                    for ts, word in frame_words:
+                        if len(self.outq) >= 256:  # hardware depth, independent of the host constant
+                            self.overflow = True
+                            continue
+                        self.outq.append((ts, word))
+                        self.crc = zlib.crc32(struct.pack("<I", word), self.crc)
+                        self.count += 1
+                    self.h += 1
+
+            def __getitem__(self, index):
+                value = super().__getitem__(index)
+                if index * 4 == host.STAT and self.overflow:
+                    value |= 0x40
+                return value
 
         board = Board(frames[0], 8, regs)
         modules = {"pynq": SimpleNamespace(Overlay=lambda path: None),
@@ -44,6 +75,27 @@ class Replay(unittest.TestCase):
         with patch.dict(sys.modules, modules), patch.object(host, "ARRAY_FACTORY", lambda: board):
             self.assertEqual(host.run(self.bundle / "job.json", self.receipt), 0)
         self.assertIsNone(next(traces, None))
+
+    def test_out_fifo_pacing(self):
+        # The first board run overflowed the output FIFO at hop 32; the eager fake must catch the unpaced feed.
+        root, manifest, mh = m.roster("paired")
+        unit = manifest["units"][0]
+        sim = m.sim_record("B10", unit, manifest["files"][f"{m.MODEL}/{unit}.npy"])
+        raw = (Path(sim["work"]) / "soc.log").read_text(encoding="utf8")
+        words = [(int(c), int(w, 16)) for c, w in re.findall(r"^OUT (\d+) ([0-9a-fA-F]+)", raw, re.M)]
+        frames = [[words[i:i+11] for i in range(0, len(words), 11)]]
+        with patch.object(m, "roster", return_value=(root, dict(manifest, units=[unit]), mh)):
+            m.make_bundle(self.bundle, "paired", "B10")
+            self.run_host(frames, "K4_50")
+            self.assertEqual(verify(self.bundle)["sim_l2"], dict(equal=156, differing=0))
+            rows = [json.loads(line) for line in self.receipt.read_text().splitlines()]
+            self.assertLessEqual(max(r.get("max_out_level", 0) for r in rows), host.OUT_DEPTH)
+            self.receipt.unlink()
+            with patch.object(host, "OUT_DEPTH", 10 ** 6):  # unpaced feed, as in the first board run
+                with self.assertRaises(AssertionError):
+                    self.run_host(frames, "K4_50")
+            rows = [json.loads(line) for line in self.receipt.read_text().splitlines()]
+            self.assertIn("error status", rows[-2].get("error") or "")
 
     def test_python36(self):
         ast.parse(Path(host.__file__).read_text(encoding="utf8"), feature_version=(3, 6))
