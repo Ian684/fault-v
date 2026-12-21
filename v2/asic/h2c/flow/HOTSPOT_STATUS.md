@@ -1,3 +1,3 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-21 22:50 UTC. r27 iteration 51 active, latest and best native 15 (48-50), DMEM 0/15. Best standalone r32 17 (0 DMEM, 13 secondary, 4 li1). Testing notch fill and +5 nm LI shifts on r32. Next adjust GRT at secondary turn if local search stalls. r20 retained. No netlist changes. Antenna pending.
+2026-12-21 23:03 UTC. r27 stopped during 51 after 42 min without improvement, identical 15 native at 48-50 (0 DMEM). Best r32 17 standalone, 0 DMEM. Checking r35 horizontal contact fixes and met2 notch. Next test secondary GRT derating separately. No netlist changes. Antenna pending.

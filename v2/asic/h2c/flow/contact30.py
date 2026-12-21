@@ -17,6 +17,16 @@ for line in open(base/'edit.def'):
         a,b,c,d=target[n]
         if abs(a-x)<400 and abs(b-y)<400:
             length=int(sys.argv[3])
+            if length==4:
+                # Bridge the full horizontal gap without reducing vertical spacing.
+                if c<=x-85:
+                    lines[n].append(f"      NEW li1 ( {a+85} {y} ) ( {x} * )\n")
+                else:
+                    z=a-90
+                    lines[n].append(f"      NEW met1 ( {z} {y} ) ( {x} * )\n")
+                    line=line.replace(f" {x} ", f" {z} ")
+                lines[n].append(line)
+                continue
             if length==3:
                 z=y+5
                 lines[n].append(f"      NEW met1 ( {x} {y} ) ( * {z} )\n")
@@ -61,5 +71,3 @@ for line in open(base/'edit.def'):
 with (out/'patch.def').open('w') as f:
     for n in lines: f.writelines(lines[n])
 (out/'names').write_text(''.join(n+'\n' for n in lines))
-
-
