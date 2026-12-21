@@ -105,3 +105,22 @@ Rehashed r20 final.odb before starting. No active router. Paths remain relative 
 * r24 and r25 use component indices 1 and 2. eco/r24.prep and eco/r25.prep give 10 -> 3 -> 0 and 7 -> 2 -> 0. No surviving transplant on any of the three groups. No ODB edits or DRC runs for these empty patches.
 * r26 widened the two DMEM region adjustments and raised all three to 45%. Stopped during GRT after met2 resources increased from 1501741 to 1763548 (eco/r26.log).
 * r27 reruns global and detailed routing from r20 placement with r21c channel derating. All 96438 nets globally routed with zero overflow. met1/met2 resources 1714603/1501644. See eco/r27.log and runs/h2c_r27. No changes to placement, logic or rules.
+
+## Round 3, 2026-12-21 UTC
+
+The first r27 died with WSL during iteration 1 (eco/r27_killed.log, runs/h2c_r27_killed/KILLED.txt). Claude restarted identical r27.tcl. Keep the Windows keepalive running. The rerun reports (eco/r27.log, runs/h2c_r27/route.drc-N.rpt) give these totals starting at suffix 1.
+
+    1-10   20083 19907 14317 11865 9480 8429 7770 7099 5572 3032
+    11-20  1775 1221 869 689 581 500 1112 292 201 137
+    21-30  126 114 113 110 109 93 93 33 32 32
+    31-40  32 25 25 25 23 23 23 23 22 22
+    41-50  22 22 17 17 17 16 16 15 15 15
+
+DMEM box peaked at 3690 on 3, dropped to 94 on 14, 5 on 19, 2 on 20-27 and zero from 28. Continue watching after the new best at 48. At 50 all 15 markers (13 shorts and two spacing) lie in the secondary box. The r27 met1 guide counts at x1800.9 in rows 262-265 are 9, 3, 20 and 15. The two rows just above the derated region remain busy.
+
+* r27a links source.odb to runs/h2c_r27/drt_iter50.odb (SHA256 8d0fcdbc29a101ac11d32a54b018793e22dd0a08c77c98b5c8a5a24e00636ff8). Native report SHA256 e1bb5e7a991dee6fff4607181d3f16aab7f7d4304b5a86cf8f7c58b4b6cd1c56. verify_c4j.sh r27a r19 source passed routing and inventory checks. Standalone 24 includes five li1 NS Metal and four li1 spacing. See eco/r27a.verify and eco/r27a.summary.
+* r28 fine_c4j.py on r27a then chains.sh r28 r27a source. Standalone 24 to 22 with no additions. Removed shorts on _031055_ and _071437_. See eco/r28.prep, eco/r28.import and eco/r28.summary.
+* r29 li_c4j.py on r27a with argument 0. Standalone 24 to 21 but six additions including a cross-net spacing violation. Reject. See eco/r29.import and eco/r29.summary.
+* r30 contact30.py on r28 with mode 2 shifted upper contacts down 10 nm. Standalone 22 to 20 with seven additions. Reject aggregate. eco/r30.import and eco/r30.summary.
+* r31 upper_c4j.py --wide on r28 found no replacement via met5. eco/r31.prep. No import.
+* r32 accept_c4j.py with r28 base and r29/r30 trials retained five clean contact shifts. eco/r32.prep, eco/r32.import and eco/r32.summary. The contacts are disjoint from the r28 metal edits. Standalone 22 to 17 with no additions. runs/h2c_r32/edit.odb c32685c1e745ebd3d245bccd7ce3af66efd41daf44b0063039bf18ecf0bb5813 and check.drc 65da13cfb3e31b52ae11709b60094687c10e6b89151e21fe5c837ef6de1c09eb.

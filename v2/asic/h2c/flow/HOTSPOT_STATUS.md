@@ -1,3 +1,3 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-21 22:47 UTC. r27 running iteration 51. Best native 15 at 48-50, DMEM 0/15. Snapshot 50 standalone 24 including 9 li1. r28 wire edits on 50 reached 22 standalone (0 DMEM), no additions. Testing LI contact shifts on a separate copy, then combine clean edits and recheck. No netlist changes. Antenna pending.
+2026-12-21 22:50 UTC. r27 iteration 51 active, latest and best native 15 (48-50), DMEM 0/15. Best standalone r32 17 (0 DMEM, 13 secondary, 4 li1). Testing notch fill and +5 nm LI shifts on r32. Next adjust GRT at secondary turn if local search stalls. r20 retained. No netlist changes. Antenna pending.
