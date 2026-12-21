@@ -382,3 +382,7 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
 - **2026-12-21 H2C ECO.** r2 plateaued at 379, worse than r1 259. Both rounds' violations sit in two met1 hotspots (u_dmem bank data, x 1058-1151 / y 2245-2412; and x 1788-1811 / y 1812-1832).
   - r3 (`v2/asic/h2c/flow/eco_c4j_r3.sh`, 4773a64): placement ECO on r1 iter 41. Cells padded by 2 sites with 25 um displacement (the 10 um attempt failed DPL-0036 on 26 diodes; log kept). 468 + 4 cells moved, 555 nets cleared, then DRT.
   - If r3 plateaus above 259, next step: a wider box or pad 3.
+- **2026-12-21 owner decisions (13:00):**
+  - Speech LAB11 supplement cut to 15 cells: `speech_supplement.py --units 5` (4e4cee6), using the first 5 units in G10 order, output in `data/derived/g10b/speech_supplement_subset/`. Running from wt-g10brun at 9fcd36c. The 2 finished B6 cells were reused.
+  - H2 eqy equiv_rtl stopped: equiv_induct could not close. Of 3,378 cells tried, 1,274 were proven and 2,104 failed; the log then stalled for 19 h while WSL swapped. Kept as a failed run (wt-p1eqy 6679f78, STOPPED.md); the equiv_h2d_bad control is also recorded there. The eqy launcher was committed (be79917).
+  - New method: register-correspondence CEC (brief `codex_task_p1eqy_rc_cec.txt`, Codex running on codex/p1eqy). Verify the method and run it before merging codex/p1eqy and codex/h2c-eqy2.
