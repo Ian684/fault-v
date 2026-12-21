@@ -6,7 +6,7 @@ All WSL paths relative to ~/fv2_asic/ppa/h2c/h2c_c4j. No RTL, cell, connectivity
 
 Run hot.sh run survey and hot.sh run guides with absolute script paths in Ubuntu-D, then density.py and profile_c4j.py from the implementation directory. The first survey probe is in eco/survey.log, completed extraction in eco/survey2.log and eco/local{41,26,29}. Coordinates in µm. Report suffixes in runs/h2_eco_r*/01-openroad-detailedrouting are authoritative. The r3 minimum 817 is suffix 24, followed by 1902, 1134, 1091, 1067 and 988. Suffix 26 has 1134.
 
-In x1050–1150 y2200–2450 the r1/41 clipped standard-cell footprint including taps and diodes occupies 28.6% of non-SRAM area (1064 intersecting cells, 322 diodes, 1831 signal terminals). Both r3/26 and /29 give 28.7%, 1057 cells, 322 diodes and 1835 terminals. The secondary box x1780–1818 y1805–1840 is 8.2% with 26 cells and no diodes. These are area fractions before row exclusions. The main box contains 219/259 r1/41 markers, 1027/1134 r3/26 and 906/988 r3/29 by lower-left coordinate (curve.py). In the 20 µm bin starting at (1100,2380) alone there are 122, 448 and 444 marker lower corners respectively.
+In x1050–1150 y2200–2450 the r1/41 clipped standard-cell footprint including taps and diodes occupies 28.6% of non-SRAM area (1064 intersecting cells, 322 diodes, 1831 signal terminals). Both r3/26 and /29 give 28.7%, 1057 cells, 322 diodes and 1835 terminals. The secondary box x1780–1818 y1805–1840 is 8.2% with 26 cells and no diodes. The archived layer counts are r1/41 met1–4 153/93/5/8 and r3/29 533/352/79/24. The figure 885 equals the r3/29 met1 plus met2 total. Utilizations are area fractions before row exclusions. The main box contains 219/259 r1/41 markers, 1027/1134 r3/26 and 906/988 r3/29 by lower-left coordinate (curve.py). In the 20 µm bin starting at (1100,2380) alone there are 122, 448 and 444 marker lower corners respectively.
 
 DMEM SRAM banks 2 and 5 start at x1110, with facing edges y2246.54 and 2400. Fixed row ends stop at x1089.74 near bank 5. The hottest bin has no movable cells. No explicit block-level placement or routing obstructions observed in the survey window. Bank 5 csb0, web0 and clk0 touch the main box around y2440–2450. The bank_data[199] sinks include _120362_/A2 and _148439_/A2 with ANTENNA_6154–6159 nearby. bank_data[182] and m_req_wdata[90] appear 14 times each in r1 sources. The box intersects 92 met1 PG shapes (row rails) and four met5 PG shapes, no met2 straps.
 
@@ -46,4 +46,4 @@ All use fresh copies of r5. Each has eco/rN.import and runs/h2c_rN/{edit.odb,che
 
 ### r13
 
-continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4.
+continue_c4j.sh r13 r12 uses all wires intact to avoid damaging extended trunks. eco/r13.log, runs/h2c_r13. Cap 4. Native iteration 0 reports 234, matching the r12 standalone total minus seven li1 markers (r12 has 134 met1, 87 met2, 5 met3 and 8 met4).
