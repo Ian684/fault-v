@@ -107,6 +107,11 @@ Owner decision 2026-12-21: 15 cells instead of 90 (90 would take about 100 h). T
 These are bytes per warm hop (medians). Not a decision row. The L2 values come from the counter-instrumented
 testbench copy over 5 units. They do not replace the frozen G10 speech results.
 
+Ecosystem independent recompute (ecosystem 841c5c5, `evidence/k5-g10b-audit-20261221T111136Z-1d95988b`, bound to
+b52a285): it reproduces all 48 ratios and CIs exactly, with G10b-R SUPPORTED and G10b-J NOT_SUPPORTED. One note: the bootstrap resamples
+depend on the unit order. Ordering the units as strings moved one CI endpoint by 3e-6; the registered `ecg_id` order
+reproduces the values exactly. Any recompute must use the registered order.
+
 ## Not covered here
 
 - G10b-X (BOARD_MEASURED, about 272k fold-10 windows) is not run. The board streams are prepared in
