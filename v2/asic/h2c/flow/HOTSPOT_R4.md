@@ -80,3 +80,7 @@ continue_c4j.sh r20 r19 1 gave 221 → 221. Stopped at the verification cap. ver
 ### r21 regional planning
 
 Separate GRT copies only. eco/r21.log skipped all wired nets. r21b cleared wires and guides in memory, applied 30% met1/met2 adjustment to boxes (1083 2379 1125 2412), (1083 2241 1125 2260), (1785 1812 1815 1837). Rejected due to implausible met1 resource increase of 38.18% (eco/r21b.log). r21c region_c4j.tcl sets macro extension and layer adjustment to zero and restricts boxes to the channels. eco/r21c.log has 96438 routed nets, 0 overflow and reductions of 417 met1 and 97 met2 resources. cuts_c4j.py compares eco/guide41 with runs/h2c_r21c/region.guide. Across the three highest y rows cited above met1 went from 21/20/20 to 13/10/17 and the met2 peak across y2394.3 from 19 to 15. These are planning counts only.
+
+### r22
+
+r22.tcl reads r20 and applies the r21c plan to bank_data[182] (20 guides) and m_req_wdata[90] (31 guides) only. Both nets had 14 marker occurrences in the earlier grouping. Log eco/r22.log. Native cap 4.
