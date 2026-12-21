@@ -1,0 +1,27 @@
+Codex task: H2C P5-1/P5-2 continuation (round 2). 2026-12-21. Read first: v2/docs/handoff/codex_task_h2c_hotspot.txt
+(all rules, ownership and the status-file duty still apply) and your own report v2/asic/h2c/flow/HOTSPOT_R4.md.
+
+Where it stands (verified by Claude): r20 final.odb a3d885e9..., 221 native / 228 standalone, 193 of them in
+x1050-1150 y2200-2450 next to DMEM banks 2 and 5. Your scripts are merged (cd19187).
+
+Do not end the session while DRC or antenna is above 0, unless you are blocked by something only the owner can
+decide (then write it in HOTSPOT_STATUS.md and stop). Finishing one experiment is not a reason to stop: pick the
+next one.
+
+Plan
+A. Your recommended next step: joint rerouting of the largest r20 conflict component (41 nets / 103 violations),
+   boundary vertices fixed outside the turn, existing via cuts / pins / neighbouring wires as obstacles, negotiate
+   tracks jointly (e.g. a small negotiated-congestion / rip-up-and-reroute on a fine grid, or OpenROAD DRT on only those
+   nets with all other wires fixed), transplant verified segments into a copy, then inventory + standalone DRC +
+   short native check. Then the 36- and 19-violation components, and so on.
+B. Fallback if A has not brought the box below ~50 after a fair try (about 3 component attempts with no net gain):
+   fix the cause instead: the through-routes squeezed around the DMEM bank 2/5 corners. Options: routing blockage or
+   halo strips that keep through-routes out of the corner channels (honour them in GRT), move or re-space SRAM banks
+   2/5 (and anything the floorplan allows) to widen the channel, then place + route again from the floorplan stage
+   with the existing flow scripts (v2/asic/h2c/flow/run_h2c.sh and the h2 flow). This is a long run; WSL now has 24 GB.
+   Keep r20 as the fallback checkpoint either way.
+C. When DRC is 0: check_antennas, then the H2 diode loop with a DRC recheck after each round, until both are 0.
+
+Same rules: no RTL change, no cell removed, list every netlist change, no rule changes or waivers, keep every failed
+attempt, one big routing job at a time, never stop processes you did not start, commit only under v2/asic/h2c/flow/,
+commit messages end with "Codex". Keep HOTSPOT_STATUS.md current (at least every ~2 h and at every new best).
