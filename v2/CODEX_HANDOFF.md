@@ -367,3 +367,18 @@ Remaining G9 work = T3 bullets below from "Then:" (E41 identity record, E43 aver
   25 MHz, say so plainly; it becomes a listed limitation.
 - **2026-12-20 R06 PASS** (owner accepted the restricted ASIC wording after the Codex audit, f57a402/1d92346): efficiency objectives only, 1.20x area / 1.25x power stated, energy ASIC_ESTIMATED. EV-R06-ABL in INDEX.
 - 2026-12-20 | G10b ADR-0037 harness merged (Codex ce70df3, verified 8/8) | models selected b2c1022 | next: owner registers ADR-0037, then SIM gate (xsim), stage-2 freeze, frozen run; board 100k windows by ecosystem.
+- **2026-12-21 G10b (O07) SIM done.**
+  - Registered and frozen: ADR-0037 registered; stage-2 freeze 0353f7b; gate 24/24 exact.
+  - Frozen run 45d8032, 720/720 cells:
+    - G10b-R SUPPORTED, B6/B10 18.69x.
+    - G10b-J NOT_SUPPORTED, B7/B10 0.84x at the registered primary hop 32. The ratio rises with the hop to 1.59x at flat hop 256. No post-hoc cell change.
+  - Fold-10 accuracy, evaluated once (1832054, eval.py test refuses a second run): flat s1 INT8 67.68% [65.6, 69.6], gap s2 67.77%.
+  - Report: `v2/benchmarks/g10b/G10B_REPORT.md` (536dc91).
+  - Codex audit running on codex/g10b-audit (wt-g10baudit, brief codex_task_g10b_audit.txt). Verify it, then merge.
+  - LAB11 speech supplement (90 cells) running from wt-g10brun (detached; it needs a clean tree).
+  - Open:
+    - G10b-X board run: streams in `data/derived/g10b/board`, 2,198 records. Needs the owner and ecosystem.
+    - Energy: waits on the instrument decision.
+- **2026-12-21 H2C ECO.** r2 plateaued at 379, worse than r1 259. Both rounds' violations sit in two met1 hotspots (u_dmem bank data, x 1058-1151 / y 2245-2412; and x 1788-1811 / y 1812-1832).
+  - r3 (`v2/asic/h2c/flow/eco_c4j_r3.sh`, 4773a64): placement ECO on r1 iter 41. Cells padded by 2 sites with 25 um displacement (the 10 um attempt failed DPL-0036 on 26 diodes; log kept). 468 + 4 cells moved, 555 nets cleared, then DRT.
+  - If r3 plateaus above 259, next step: a wider box or pad 3.
