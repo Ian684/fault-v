@@ -1,0 +1,119 @@
+{
+  "evidence_class": "SIM",
+  "adr": "ADR-0037",
+  "split": "fold 10 (test), ecg5, lead II",
+  "records": 1650,
+  "patients": 1481,
+  "models": {
+    "ecg5_flat": {
+      "model": "models/ptbxl/ecg5/model_flat_s1.json",
+      "windows": 11550,
+      "fp32_acc": 0.6767965367965368,
+      "int8_acc": 0.6767099567099567,
+      "int8_minus_fp32_pp": -0.008658008658013472,
+      "int8_macro_f1": 0.4538595707333192,
+      "confusion_matrix": [
+        [
+          5831,
+          129,
+          269,
+          152,
+          3
+        ],
+        [
+          865,
+          546,
+          257,
+          122,
+          2
+        ],
+        [
+          720,
+          96,
+          838,
+          39,
+          1
+        ],
+        [
+          472,
+          93,
+          117,
+          601,
+          5
+        ],
+        [
+          312,
+          7,
+          46,
+          27,
+          0
+        ]
+      ],
+      "int8_acc_ci95_patient_bootstrap": [
+        0.6560665665857206,
+        0.6963963983045232
+      ],
+      "bootstrap": {
+        "draws": 2000,
+        "seed": 20261203,
+        "unit": "patient"
+      },
+      "primary": true
+    },
+    "ecg5_gap": {
+      "model": "models/ptbxl/ecg5/model_gap_s2.json",
+      "windows": 11550,
+      "fp32_acc": 0.68,
+      "int8_acc": 0.6776623376623376,
+      "int8_minus_fp32_pp": -0.23376623376624162,
+      "int8_macro_f1": 0.46939224166130733,
+      "confusion_matrix": [
+        [
+          5758,
+          210,
+          306,
+          110,
+          0
+        ],
+        [
+          766,
+          685,
+          255,
+          86,
+          0
+        ],
+        [
+          743,
+          145,
+          775,
+          29,
+          2
+        ],
+        [
+          434,
+          111,
+          141,
+          601,
+          1
+        ],
+        [
+          297,
+          15,
+          45,
+          27,
+          8
+        ]
+      ],
+      "int8_acc_ci95_patient_bootstrap": [
+        0.6570345910147788,
+        0.6983180361314376
+      ],
+      "bootstrap": {
+        "draws": 2000,
+        "seed": 20261203,
+        "unit": "patient"
+      },
+      "primary": false
+    }
+  }
+}
