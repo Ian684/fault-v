@@ -13,6 +13,15 @@ Context
   Spacing) sit in x 1050..1150, y 2200..2450 um (u_soc.u_dmem bank-data / m_req_wdata cells). Same corner as r1.
   Lesson so far: more DRT iterations and light padding do not fix it; it is a local density / pin-access problem.
 
+Ownership (owner decision 2026-12-21)
+- You own all of P5-1 (and the antenna part, P5-2) until DRC 0 + antenna 0: run DRT, watch it yourself, and when the
+  violation count drops too slowly (no new best for ~4 iterations, or a bounce that does not recover within ~3), stop
+  that run and fix the remaining spots by hand (placement / blockage / region adjustment / targeted net clearing),
+  then continue. Do not idle-wait on a plateau.
+- Progress reporting: keep v2/asic/h2c/flow/HOTSPOT_STATUS.md current (overwrite, commit it at least every ~2 hours and
+  at every new best / method change): UTC time, run name, iteration, current and best violation count, hotspot share,
+  what you are doing now, next step. Claude reads this file to report to the owner.
+
 Goal
 - A routed odb of h2c_c4j with 0 detailed-route DRC violations and 0 antenna violations (OpenROAD check_antennas),
   same logic. Then this is the input to P5-3 sign-off (not part of this task).
@@ -36,8 +45,8 @@ Rules
   needs them (list every such change; it will be checked by a later equivalence run).
 - Do not lower any DRC/antenna rule or add waivers. No downloads.
 - Commit only your own new files under v2/asic/h2c/flow/ (scripts) and v2/asic/h2c/flow/HOTSPOT_R4.md (report).
-  Paths written in this repo stay as text (no large binaries). Commit messages end with
-  "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" is NOT yours to add; end them with "Codex".
+  Paths written in this repo stay as text (no large binaries). End commit messages with
+  "Codex".
 
 Report (HOTSPOT_R4.md)
 - Diagnosis, every attempt with its DRC curve and why it was stopped, the final odb path in WSL with sha256, the
