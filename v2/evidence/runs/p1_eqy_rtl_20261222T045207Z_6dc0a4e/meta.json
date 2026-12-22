@@ -1,0 +1,26 @@
+{
+  "commit": "a733efcf6e4f825e0135c495daeb9f9a963039b7",
+  "dirty": "?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/sources.txt\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/methodology.rpt\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/util_hier.rpt\n?? v2/fpga/h2t_board/out/H2T_K4_75/\n?? v2/fpga/h2t_board/proj/\n?? v2/fpga/h2t_board/vivado_H2T5_K4_62_main.log\n?? v2/fpga/h2t_board/vivado_H2T_K4_75.log\n?? v2/fpga/h2t_board/wd/",
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu-D",
+    "--",
+    "bash",
+    "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2c/signoff/eqy/launch_rc.sh",
+    "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2c/signoff/eqy",
+    "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/p1_eqy_rtl_20261222T045207Z_6dc0a4e",
+    "rtl",
+    "design_h2c/mapped_top_h2c_s4.v"
+  ],
+  "input_sha256": {
+    "driver.py": "77339b9fef378e9eb21db4537981d4798a95d33e0fb5e2e08cc1981e0fe9cee9",
+    "launch.sh": "6502fddc1b0b4b0881ca598ccc9e312642bb8fc2affc2512dd5ef4a1f0dde74e",
+    "launch_rc.sh": "88ca0d1128c2be5ad6a7cfbf12a58c687016036ef517db7a97c305b81369694d",
+    "private.json": "7c1fcf7d05452b3e73bae9fc3dcb38ffd52e894ef17825f53a5a922c14fac399",
+    "rc_h2c.py": "de2519f271cb585638d07b7ae56890d8c9c3430714007bbd8eeb2cd001380d02",
+    "run.py": "fc47eb8cf9008f2d446c51249b9df9ee03fc5e2071a270b948c44e3018d38d09",
+    "test_h2c.py": "ae3518ce86ae3108d7e4a71dbb21330f4e9f9918412a7fd2509429f2b0f3baea",
+    "rc_cec.py": "5676746488fa1c43209028f78f605e8d5d8c70961bf899862aaec17db1204770"
+  }
+}

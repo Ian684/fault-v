@@ -13,7 +13,7 @@ collect() {
     [ "$2" = - ] || cp "$name"/cex*.json "$2/" 2>/dev/null || true
 }
 trap 'collect "$@"' EXIT
-docker run --rm --name "fv2h2c-eqy-$3" --memory=9g --memory-swap=9g --cpus=4 --network none --pull never \
+docker run --rm --name "fv2h2c-eqy-$3" --memory=11g --memory-swap=11g --cpus=5 --network none --pull never \
     -u "$(id -u):$(id -g)" -v "$PWD:/work:ro" -v "$v2:/v2:ro" -v "$PWD/$name:/job" -w /job \
     ghcr.io/librelane/librelane@sha256:02d50f259d483979e126ef188a50f5b61e1d285b9d538312f280b087439b0302 \
     python3 -u rc_h2c.py "$3" "$4" > "$name/driver.log" 2>&1 || { tail "$name/driver.log"; exit 1; }

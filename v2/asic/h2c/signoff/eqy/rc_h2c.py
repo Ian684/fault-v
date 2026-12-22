@@ -4,16 +4,20 @@ python3 rc_h2c.py pair|rtl|rtl_bad <gate netlist under /work>
 /work is ~/fv2_asic (ro), /v2 is the checkout's v2 (ro), cwd is a fresh job directory.
 pair stops after flop matching and lists what is left (used to derive private.json).
 """
+from collections import Counter
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
+import time
 
 import rc_cec as rc
 
 TOP = "fault_v_h2c_top"
 FLOPS = 11334
+WORKERS = 4
 CONFIG = "71b352b4632655ebe39c225bb89932b760dbcffd08cb2a2266e3214d73e34d83"
 LIB = "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135"
 # cells without a logic function: stripped from a routed netlist, none exist in the synthesis netlist
@@ -48,6 +52,67 @@ def control(a, b, private):
                                status="CONTROL_DETECTED" if ok else "CONTROL_MISSED"))
     print(result, method, len(after), "CONTROL_DETECTED" if ok else "CONTROL_MISSED")
     return ok
+
+
+def worker(w, graph, roots):
+    """Every WORKERS-th cone in a private directory (rc.prove uses fixed file names)."""
+    d = Path(f"w{w}")
+    d.mkdir()
+    os.chdir(d)
+    totals = Counter()
+    with open("results.tsv", "w", buffering=1) as table:
+        for i, name, x, y in roots:
+            start = time.monotonic()
+            root = graph.xor(x, y)
+            tag = f"cex{i:05d}"
+            result, method = rc.prove(graph, root, tag)
+            totals[result] += 1
+            print(i, name, result, method, *(len(graph.cone(n)) for n in (x, y, root)), round(time.monotonic()-start, 3),
+                  f"w{w}/{tag}.json" if result == "FAIL" else "-", file=table, sep="\t")
+    rc.dump("totals.json", totals)
+    os._exit(0)
+
+
+def compare(a, b):
+    """rc.compare for the full proof, with the cones shared between forked workers. Same pairs, graph and prove()."""
+    pairs = rc.pair(a, b)
+    counts = dict(matched=len(pairs), unmatched_gold=len(a.ff)-len(pairs), unmatched_gate=len(b.ff)-len(pairs), status="OPEN")
+    rc.dump("counts.json", counts)
+    rc.require(a.signature == b.signature, "different interfaces")
+    if not len(pairs) == len(a.ff) == len(b.ff) == FLOPS:
+        return False
+    g = rc.AIG()
+    left, right = {}, {}
+    for name, bit in a.inputs.items():
+        left[bit] = right[b.inputs[name]] = g.input("PI " + name)
+    for q, (r, name) in pairs.items():
+        left[q] = right[r] = g.input("Q " + name)
+    gold, gate = g.evaluate(a, left), g.evaluate(b, right)
+    jobs = [("D " + name, gold(a.ff[q][1]["D"]), gate(b.ff[r][1]["D"])) for q, (r, name) in pairs.items()]
+    jobs += [("OUT " + name, gold(bit), gate(b.outputs[name])) for name, bit in a.outputs.items()]
+    jobs = [(i, *j) for i, j in enumerate(jobs)]
+    counts["groups"] = len(jobs)
+    rc.dump("counts.json", counts)
+    a.logic.clear(), b.logic.clear()
+    pids = []
+    for w in range(WORKERS):
+        pid = os.fork()
+        if not pid:
+            worker(w, g, jobs[w::WORKERS])
+        pids.append(pid)
+    clean = all(os.waitpid(pid, 0)[1] == 0 for pid in pids)
+    rows = sorted((line for w in range(WORKERS) for line in Path(f"w{w}/results.tsv").read_text().splitlines()),
+                  key=lambda line: int(line.split("\t")[0]))
+    Path("results.tsv").write_text("id\toutput\tresult\tmethod\tgold_nodes\tgate_nodes\tmiter_nodes\tseconds\tcex\n" + "\n".join(rows) + "\n")
+    totals = Counter(PROVED=0, FAIL=0, TIMEOUT=0)
+    totals.update(line.split("\t")[2] for line in rows)
+    ids = [int(line.split("\t")[0]) for line in rows]
+    counts.update(totals)
+    passed = clean and ids == list(range(len(jobs))) and totals["PROVED"] == len(jobs)
+    counts["status"] = "PROVED" if passed else "OPEN"
+    rc.dump("counts.json", counts)
+    print(counts)
+    return passed
 
 
 def main(case, netlist):
@@ -104,7 +169,7 @@ hierarchy -check -top {TOP}
         pairs = rc.pair(gold, gate)
         print("gold", len(gold.ff), "gate", len(gate.ff), "pairs", len(pairs), "same ports", gold.signature == gate.signature)
         return True
-    return control(gold, gate, private) if case == "rtl_bad" else rc.compare(gold, gate, expected=FLOPS)
+    return control(gold, gate, private) if case == "rtl_bad" else compare(gold, gate)
 
 
 if __name__ == "__main__":

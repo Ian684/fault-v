@@ -1,0 +1,14 @@
+plugin -i /nix/store/07xn6zd11qvkp8h65gwycfisr3x9hk4f-yosys-slang/share/yosys/plugins/slang.so
+read_slang --top fault_v_h2c_top -DPDK_sky130A -DSCL_sky130_fd_sc_hd -D__librelane__ -D__pnr__ /v2/rtl/v1_zmmul_p/fault_v_pkg.sv /v2/rtl/v1_zmmul_p/a_stream_pkg.sv /v2/rtl/h2t/h2t_csr.sv /v2/rtl/h2t/h2t_clint.sv /v2/rtl/h2t/h2t_plic.sv /v2/rtl/h2t/h2t_div.sv /v2/rtl/h2t/h2t_pmp.sv /v2/rtl/v1_zmmul_p/alu.sv /v2/rtl/v1_zmmul_p/branch_compare.sv /v2/rtl/h2t/control_fsm.sv /v2/rtl/v1_zmmul_p/custom_exec.sv /v2/rtl/v1_zmmul_p/decoder.sv /v2/rtl/v1_zmmul_p/fault_v_accelerator.sv /v2/rtl/h2t/fault_v_cpu.sv /v2/rtl/v1_zmmul_p/fault_v_dma.sv /v2/rtl/v1_zmmul_p/fault_v_dot_pipeline.sv /v2/rtl/h2t/fault_v_io.sv /v2/rtl/v1_zmmul_p/fault_v_job_regs.sv /v2/rtl/v1_zmmul_p/fault_v_loader.sv /v2/rtl/v1_zmmul_p/fault_v_mem_arbiter.sv /v2/rtl/v1_zmmul_p/fault_v_memory.sv /v2/rtl/v1_zmmul_p/fault_v_uart_rx.sv /v2/rtl/v1_zmmul_p/imm_gen.sv /v2/rtl/v1_zmmul_p/load_extract.sv /v2/rtl/v1_zmmul_p/pc_reg.sv /v2/rtl/v1_zmmul_p/regfile.sv /v2/rtl/v1_zmmul_p/store_align.sv /v2/rtl/v1_zmmul_p/uart_tx.sv /v2/rtl/feed/fv2_dot_engine2.sv /v2/rtl/state/fv2_ring_chk.sv /v2/rtl/bounds/fv2_cert_unit.sv /v2/rtl/h2t/fv2_seq.sv /v2/rtl/soc/fv2_mem.sv /v2/rtl/h2t/fv2_mmio.sv /v2/rtl/h2t/fv2_soc.sv /v2/asic/h2c/rtl/fault_v_h2c_top.sv /work/design_h2c/macros/blackbox.v
+synth -flatten -noabc -top fault_v_h2c_top
+select -assert-count 18 t:sky130_sram*
+expose -evert t:sky130_sram*
+splitnets
+setundef -zero
+
+opt_clean
+check -assert
+dffunmap
+aigmap
+check -assert
+write_json gold.json
