@@ -1,0 +1,123 @@
+{
+  "run_id": "cnn10_20261222T182744Z_9752c4",
+  "timestamp_utc": "20261222T182744Z",
+  "commit": "55b913587d1c67b37018ca3d03ed9a6107be7be2",
+  "dirty": "M v2/asic/h2c/signoff/power/run_gls.py\n M v2/asic/h2c/signoff/power/tb_gls.sv\n M v2/evidence/INDEX.md",
+  "command": "python v2/benchmarks/cnn10/run_cnn10.py 1000",
+  "evidence": "SIM",
+  "tool": "Vivado xsim 2022.2",
+  "status": "PASS",
+  "errors": [],
+  "wall_s": 102.7,
+  "result": {
+    "new": {
+      "windows": 1004,
+      "wrong": 0,
+      "l2_demo_cases": [
+        852,
+        858,
+        858,
+        858
+      ],
+      "l2_median": 858.0,
+      "l2_min": 852,
+      "l2_max": 864,
+      "window_period_median": 1289,
+      "engine_busy_per_window": 334,
+      "engine_macs_per_window": 672,
+      "cycles_from_reset_to_first_stamp": 2676,
+      "rtl_params": {
+        "CPU_REQ_REG": 1,
+        "CPU_REQ_DEC": 1
+      },
+      "fw_flags": "-DSTAMP",
+      "budget": {
+        "dmem_total": 16384,
+        "firmware_reserved": 2048,
+        "model_dmem_used": 632,
+        "scratch_total": 4096,
+        "model_scratch_used": 0,
+        "model_total": 632,
+        "model_capacity": 18432,
+        "weights_bytes": 416,
+        "bias_bytes": 80,
+        "ring_bytes": 64
+      },
+      "sha256": {
+        "imem.hex": "f1cb33e979e0715e927cbcb1770e2b3ff0d39680f28670f4dc73be1cfaf1f2af",
+        "dmem.hex": "5468b64d28e65d16d9d81434c64a7069bd8c6acb3cc856eb29f7cb65be95b386",
+        "stream.hex": "c6d0cc9c06975cd0aac602c65fb23da1b7eb62df67b41f93f4f84b9f2b79be0b",
+        "compiled/fw.elf": "5626570ba8fa458e8af04b4296e467a725c4b91426e4b985ac43569162b4f90e"
+      }
+    },
+    "old": {
+      "rv32i": [
+        58791,
+        58995,
+        58893,
+        58971
+      ],
+      "custom": [
+        11541,
+        11577,
+        11559,
+        11577
+      ],
+      "stream": [
+        11304,
+        11340,
+        11322,
+        11340
+      ],
+      "rom_sha256": "300c4d908fec20bd5fcf1fbf93adbd49fa48de2181727f79437ef88ff069002f"
+    },
+    "cases": [
+      {
+        "case": 0,
+        "rv32i": 58791,
+        "custom": 11541,
+        "stream": 11304,
+        "new": 852,
+        "new_vs_stream": 13.27,
+        "fewer_cycles_percent": 92.5
+      },
+      {
+        "case": 1,
+        "rv32i": 58995,
+        "custom": 11577,
+        "stream": 11340,
+        "new": 858,
+        "new_vs_stream": 13.22,
+        "fewer_cycles_percent": 92.4
+      },
+      {
+        "case": 2,
+        "rv32i": 58893,
+        "custom": 11559,
+        "stream": 11322,
+        "new": 858,
+        "new_vs_stream": 13.2,
+        "fewer_cycles_percent": 92.4
+      },
+      {
+        "case": 3,
+        "rv32i": 58971,
+        "custom": 11577,
+        "stream": 11340,
+        "new": 858,
+        "new_vs_stream": 13.22,
+        "fewer_cycles_percent": 92.4
+      }
+    ]
+  },
+  "sources": {
+    "v2/benchmarks/cnn10/port_cnn10.py": "17e19c67ff4cbe2f1f7ede3ca86ea2f6e0109e192b900a07f948c32a13f319b8",
+    "v2/benchmarks/cnn10/run_cnn10.py": "7baa57b305a345b6d9eb7a7213c7f725433dff9cc4c3c1745ac86e4ba4740aa2",
+    "v2/verify/soc/run_soc.py": "ab154d9c54fdb14bc11f9ec5411df7f8d2fa2f0907a634cfcb85cb3486affa24",
+    "v2/verify/soc/tb_soc.sv": "00630e818f741a5399618eddd88c0d1422e3e577d603559d64a91fef01902fe8",
+    "v2/tools/fv2c.py": "19ca3118b423e0c3524438e6997e1addeb9a934fd3d950812ef40f9d6e4ffe97",
+    "v2/runtime/fw2/fv2_main.c": "124680d1d7f755e314637937aaf45e8426b3d8a92b67536655a77379b67f6a53",
+    "v2/rtl/soc/fv2_soc.sv": "6aa090233bdf24f0fadaaf5bf106f7fc6e89a55c8b90024bb1cb1b12c8015687",
+    "v2/rtl/state/fv2_seq.sv": "69f28460dc0e54056ffe47285ca3fca45caa31a04ac07219fdb065c638d5d58c"
+  }
+}

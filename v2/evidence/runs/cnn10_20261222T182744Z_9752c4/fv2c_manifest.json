@@ -1,0 +1,137 @@
+{
+ "abi": "fv2-abi-v1",
+ "tool": "fv2c 1",
+ "model": "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\evidence\\runs\\cnn10_20261222T182744Z_9752c4\\model.json",
+ "model_sha256": "39c550d98511d010cb0c2f52e5eae2a29dbd6ba3a3159ad6969a5685dec50d54",
+ "status": "OK",
+ "hop": 20,
+ "S": 4,
+ "T": 5,
+ "C": 8,
+ "H": 8,
+ "K": 4,
+ "gap": false,
+ "P": 1,
+ "W": 16,
+ "n_conv": 1,
+ "cums": [
+  4
+ ],
+ "rings": [
+  {
+   "C": 24,
+   "fb": 1,
+   "base": 148
+  },
+  {
+   "C": 5,
+   "fb": 8,
+   "base": 112
+  }
+ ],
+ "hbuf": 160,
+ "lbuf": 96,
+ "e_fc1": 1,
+ "e_fc2": 2,
+ "adv": 5,
+ "budget": {
+  "dmem_total": 16384,
+  "firmware_reserved": 2048,
+  "model_dmem_used": 632,
+  "scratch_total": 4096,
+  "model_scratch_used": 0,
+  "model_total": 632,
+  "model_capacity": 18432,
+  "weights_bytes": 416,
+  "bias_bytes": 80,
+  "ring_bytes": 64
+ },
+ "checks": [
+  "graph: 1 causal conv layers, S=4, T=5, hop=20 (multiple of S)",
+  "rings: capacities [24, 5] (Theorem R \u00a75), all < 2^(W-2) = 16384",
+  "budget: model 632 B of 18432 B (DMEM 632/14336, scratch 0/4096); firmware 2048 B at DMEM top"
+ ],
+ "blobs": [
+  {
+   "name": "fc1.weight",
+   "word": 0,
+   "words": 80,
+   "bytes": 320,
+   "region": "DMEM",
+   "sha256": "a6bc4f009c9a8c65"
+  },
+  {
+   "name": "conv0.weight",
+   "word": 80,
+   "words": 16,
+   "bytes": 64,
+   "region": "DMEM",
+   "sha256": "18bbeb894f83c5ea"
+  },
+  {
+   "name": "logits",
+   "word": 96,
+   "words": 16,
+   "bytes": 64,
+   "region": "DMEM",
+   "sha256": "4f53cda18c2baa0c"
+  },
+  {
+   "name": "ring1",
+   "word": 112,
+   "words": 10,
+   "bytes": 40,
+   "region": "DMEM",
+   "sha256": "4f53cda18c2baa0c"
+  },
+  {
+   "name": "conv0.bias",
+   "word": 124,
+   "words": 8,
+   "bytes": 32,
+   "region": "DMEM",
+   "sha256": "c14bc7d02c76f1ae"
+  },
+  {
+   "name": "fc1.bias",
+   "word": 132,
+   "words": 8,
+   "bytes": 32,
+   "region": "DMEM",
+   "sha256": "325efa33d60e4193"
+  },
+  {
+   "name": "fc2.weight",
+   "word": 140,
+   "words": 8,
+   "bytes": 32,
+   "region": "DMEM",
+   "sha256": "09476da8b6420990"
+  },
+  {
+   "name": "ring0",
+   "word": 148,
+   "words": 6,
+   "bytes": 24,
+   "region": "DMEM",
+   "sha256": "4f53cda18c2baa0c"
+  },
+  {
+   "name": "fc2.bias",
+   "word": 156,
+   "words": 4,
+   "bytes": 16,
+   "region": "DMEM",
+   "sha256": "a90d007c2fc57df6"
+  },
+  {
+   "name": "h",
+   "word": 160,
+   "words": 2,
+   "bytes": 8,
+   "region": "DMEM",
+   "sha256": "4f53cda18c2baa0c"
+  }
+ ],
+ "cfg_words": 30
+}
