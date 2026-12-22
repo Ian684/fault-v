@@ -10,7 +10,7 @@ if docker ps --format '{{.Names}}' | grep -q '^fv2h2c-'; then
   exit 1
 fi
 mode=${5:-continue}
-[[ $mode == continue || $mode == diode ]]
+[[ $mode == continue || $mode == diode || $mode == clear ]]
 out=runs/h2c_$1
 base=runs/h2c_$2/$3.odb
 test -s "$base"

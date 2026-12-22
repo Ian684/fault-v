@@ -21,15 +21,19 @@ def git(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("case", choices=["h2c_rtl", "h2c_rtl_bad"])
+    parser.add_argument("case", choices=["h2c_rtl", "h2c_rtl_bad", "rtl", "rtl_bad"],
+                        help="rtl/rtl_bad: register-correspondence CEC (rc_h2c.py); h2c_*: old induction flow")
     parser.add_argument("--netlist", required=True, help="path relative to ~/fv2_asic or under /work/")
     args = parser.parse_args()
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     out = ROOT / "v2/evidence/runs" / f"p1_eqy_{args.case}_{stamp}_{uuid.uuid4().hex[:7]}"
     cmd = ["wsl", "-d", "Ubuntu-D", "--", "bash", linux(HERE / "launch.sh"),
            linux(HERE), linux(out), args.netlist, args.case]
+    if args.case in ("rtl", "rtl_bad"):
+        cmd = cmd[:5] + [linux(HERE / "launch_rc.sh"), linux(HERE), linux(out), args.case, args.netlist]
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-              for p in HERE.iterdir() if p.suffix in (".py", ".sh")}
+              for p in HERE.iterdir() if p.suffix in (".py", ".sh", ".json")}
+    hashes["rc_cec.py"] = hashlib.sha256((ROOT / "v2/asic/h2/signoff/eqy/rc_cec.py").read_bytes()).hexdigest()
     meta = dict(commit=git("rev-parse", "HEAD"), dirty=git("status", "--porcelain"),
                 command=cmd, input_sha256=hashes)
     out.mkdir(parents=True)
