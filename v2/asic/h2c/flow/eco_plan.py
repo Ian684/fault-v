@@ -1,23 +1,28 @@
-"""Turn an early STA look (signoff/early) into eco_c4j.py edits. Run in the implementation directory.
+"""Turn STA violators into eco_c4j.py edits. Run in the implementation directory.
 
-eco_plan.py <early dir> <netlist> <ops.json> [hold margin ns] [behind|wire]
-Slew: the driver of every violating net gets a buffer sized by the RC-max load. Hold: Wishbone inputs and failing register pairs
-get dlygate4sd3_1 cells (0.50 ns at TT).
+eco_plan.py <sta dir> <netlist> <ops.json> elec=<report>[,...] size=<tt|ss> hold=<report>[,...] need=<ns> [wire=1]
+Slew and capacitance: the driver of every violating net gets a buffer sized by its RC-max load for the slower of the two size tables.
+Hold: endpoints and Wishbone inputs below `need` get dlygate4sd3_1 cells (about 0.50 ns TT, 0.33 ns FF, 0.85 ns SS each).
+SRAM input pins (0.04 ns slew limit of the TT-only macro model) are left out and counted.
 """
 import collections
 import json
 import math
-import os
 import re
 import sys
 
-early, nl, out = sys.argv[1:4]
-margin = float(sys.argv[4]) if len(sys.argv) > 4 else 0.3
+sta, nl, out = sys.argv[1:4]
+opt = dict(a.split("=", 1) for a in sys.argv[4:])
+need = float(opt.get("need", 0.05))
 OUT = {"X", "Y", "Q", "Q_N", "HI", "LO", "COUT", "SUM", "COUT_N"}
 HD = "sky130_fd_sc_hd__"
-pin, drv, loads = {}, {}, collections.defaultdict(list)
-for m in re.finditer(r"\n\s*(sky130_fd_sc_hd__\w+)\s+(\S+)\s*\((.*?)\);", open(nl).read(), re.S):
-    i, r = m[2].lstrip("\\"), m[1][len(HD):]
+DELAY = {"tt": .50, "ff": .33, "ss": .85, "ma": .50, "ho": .50, "po": .50}  # by report name prefix
+pin, drv, loads, sram = {}, {}, collections.defaultdict(list), set()
+for m in re.finditer(r"\n\s*(sky130_\w+)\s+(\S+)\s*\((.*?)\);", open(nl).read(), re.S):
+    i, r = m[2].lstrip("\\"), m[1].removeprefix(HD)
+    if "sram" in r:
+        sram.add(i)
+        continue
     for k, v in re.findall(r"\.(\w+)\(\s*([^()]*?)\s*\)", m[3]):
         v = v.strip().lstrip("\\")
         pin[i, k] = v
@@ -26,7 +31,7 @@ for m in re.finditer(r"\n\s*(sky130_fd_sc_hd__\w+)\s+(\S+)\s*\((.*?)\);", open(n
         elif k[0] != "V":
             loads[v].append((i, k, r))
 cap, names, mapping = {}, {}, False
-for line in open(early+"/max.spef"):
+for line in open(sta+"/max.spef"):
     if line.startswith("*NAME_MAP"):
         mapping = True
     elif mapping and re.match(r"\*\d+ ", line):
@@ -35,17 +40,24 @@ for line in open(early+"/max.spef"):
     elif line.startswith("*D_NET"):
         _, a, c = line.split()
         cap[names.get(a, a).replace("\\", "")] = float(c)
-bad = collections.defaultdict(float)
-for line in open(early+"/max.electrical.rpt"):
-    p = line.split()
-    if "VIOL" in line:
+bad, macro = collections.defaultdict(float), 0
+for f in filter(None, opt.get("elec", "").split(",")):
+    for line in open(f"{sta}/{f}"):
+        p = line.split()
+        if "VIOL" not in line:
+            continue
         i, k = p[0].replace("\\", "").rsplit("/", 1)
+        if i in sram:
+            macro += 1
+            continue
         n = pin.get((i, k))
         if n:
             bad[n] = max(bad[n], float(p[2])/float(p[1]))
-SIZE = [(.10, "buf_2"), (.28, "buf_4"), (.42, "buf_6"), (.65, "buf_8"), (1.0, "buf_12"), (9, "buf_16")]
+SIZES = {"tt": [(.10, "buf_2"), (.28, "buf_4"), (.42, "buf_6"), (.65, "buf_8"), (1.0, "buf_12"), (9, "buf_16")],
+         "ss": [(.13, "buf_2"), (.25, "buf_4"), (.35, "buf_6"), (.48, "buf_8"), (.72, "buf_12"), (9, "buf_16")]}
+size = SIZES[opt.get("size", "tt")]
 RANK = {f"{a}{n}": n for a in ("buf_", "clkbuf_") for n in (1, 2, 4, 6, 8, 12, 16)}
-UP = {1: "buf_2", 2: "buf_4", 4: "buf_8", 6: "buf_8", 8: "buf_12"}
+UP = {1: "buf_2", 2: "buf_4", 4: "buf_8", 6: "buf_8", 8: "buf_12", 12: "buf_16"}
 ops, left = [], []
 for n, v in sorted(bad.items(), key=lambda x: -x[1]):
     if n not in drv:
@@ -59,45 +71,37 @@ for n, v in sorted(bad.items(), key=lambda x: -x[1]):
         else:
             left.append((n, i, r, "clock", round(c, 3), round(v, 2)))
         continue
-    want = next(b for lim, b in SIZE if c <= lim)
+    want = next(b for lim, b in size if c <= lim)
     if r in RANK:
         if RANK[r] >= RANK[want]:
             want = UP.get(RANK[r])
-        if not want:
+        if not want or c > .9:
             ops.append(["repeat", i, n, HD+"buf_12", "half"])
-            continue
-        ops.append(["swap", i, HD+want])
+        else:
+            ops.append(["swap", i, HD+want])
     else:
         ops.append(["insert", i, k, HD+want])
-print("nets", len(bad), "edits", collections.Counter((o[0], o[-1][len(HD):]) for o in ops))
+print("nets", len(bad), "SRAM pins left out", macro, "edits", collections.Counter((o[0], o[-1].removeprefix(HD)) for o in ops))
 print("left", len(left), left[:60])
 worst, ends = {}, {}
-for line in open(early+"/hold_sum.rpt"):
-    p = line.split()
-    if len(p) < 4 or not re.fullmatch(r"-?\d+\.\d+", p[-1]):
-        continue
-    s = float(p[-1])
-    if p[1] == "(input)":
-        worst[p[0]] = min(s, worst.get(p[0], 9))
-    elif s < .08:
-        ends[p[2]] = p[0]
-if os.path.exists(early+"/port_hold.rpt"):  # worst path of every Wishbone input, also those hidden behind a worse input
-    for line in open(early+"/port_hold.rpt"):
+for f in filter(None, opt.get("hold", "").split(",")):
+    d = DELAY[f[:2]]
+    for line in open(f"{sta}/{f}"):
         p = line.split()
-        if len(p) > 3 and p[1] == "(input)" and re.fullmatch(r"-?\d+\.\d+", p[-1]) and float(p[-1]) < .15:
-            worst[p[0]] = min(float(p[-1]), worst.get(p[0], 9))
+        if len(p) < 4 or not re.fullmatch(r"-?\d+\.\d+", p[-1]) or float(p[-1]) >= need:
+            continue
+        cells = math.ceil((need-float(p[-1]))/d)
+        if p[1] == "(input)":
+            worst[p[0]] = max(cells, worst.get(p[0], 0))
+        else:
+            ends[p[2]] = max(cells, ends.get(p[2], 0))
 hold = []
-for q, s in worst.items():
+for q, count in worst.items():
     use = [x for x in loads[q] if "diode" not in x[2]]
     assert len(use) == 1, (q, use)
-    if sys.argv[5:] == ["wire"]:  # both ends are full: put the delay cells into the wire behind the input buffer
-        hold.append(["repeat", use[0][0], "", HD+"dlygate4sd3_1", "only", math.ceil((margin-s)/.5)])
-        continue
-    if len(sys.argv) > 5:  # the pad side is full: delay the pins behind the input buffer instead
-        use = [x for x in loads[pin[use[0][0], "X"]] if "diode" not in x[2]]
-    hold += [["delay", *u[:2], HD+"dlygate4sd3_1", math.ceil((margin-s)/.5)] for u in use]
-for e, start in ends.items():
-    hold.append(["insert", *start.rsplit("/", 1), HD+"dlygate4sd3_1"] if sys.argv[5:] == ["wire"] else ["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", 1])
-print("hold", len(hold), "cells", sum(x[-1] if type(x[-1]) is int else 1 for x in hold))
-late = {x[1] for x in hold}  # an input buffer that gets delay cells keeps its name in this round
+    hold.append(["repeat", use[0][0], "", HD+"dlygate4sd3_1", "only", count])
+for e, count in ends.items():
+    hold.append(["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", count])
+print("hold", len(hold), "inputs", len(worst), "endpoints", len(ends), "cells", sum(x[-1] for x in hold))
+late = {x[1] for x in hold}  # a cell that gets delay cells keeps its name in this round
 json.dump([o for o in ops if o[1] not in late]+hold, open(out, "w"))

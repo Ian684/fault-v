@@ -879,6 +879,9 @@ def do(op, tag):
             del edits[e0:]
             touched.clear()
             touched.update(t0)
+        n = conn[inst][op[2]]  # the pin is walled in: cut the wire instead, if nothing else hangs on it
+        if len([q for q in netpins[n] if q[1] not in OUTPUTS and q[0] in insts and "diode" not in insts[q[0]][0]]) == 1:
+            return repeat(n, op[3], "only", tag)
         return why
     return "skipped"
 

@@ -21,7 +21,7 @@ def git(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("case", choices=["h2c_rtl", "h2c_rtl_bad", "rtl", "rtl_bad"],
+    parser.add_argument("case", choices=["h2c_rtl", "h2c_rtl_bad", "rtl", "rtl_bad", "route", "route_bad"],
                         help="rtl/rtl_bad: register-correspondence CEC (rc_h2c.py); h2c_*: old induction flow")
     parser.add_argument("--netlist", required=True, help="path relative to ~/fv2_asic or under /work/")
     args = parser.parse_args()
@@ -29,7 +29,7 @@ def main():
     out = ROOT / "v2/evidence/runs" / f"p1_eqy_{args.case}_{stamp}_{uuid.uuid4().hex[:7]}"
     cmd = ["wsl", "-d", "Ubuntu-D", "--", "bash", linux(HERE / "launch.sh"),
            linux(HERE), linux(out), args.netlist, args.case]
-    if args.case in ("rtl", "rtl_bad"):
+    if args.case in ("rtl", "rtl_bad", "route", "route_bad"):
         cmd = cmd[:5] + [linux(HERE / "launch_rc.sh"), linux(HERE), linux(out), args.case, args.netlist]
     hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
               for p in HERE.iterdir() if p.suffix in (".py", ".sh", ".json")}

@@ -1,6 +1,7 @@
 """H2C register-correspondence CEC. The proof core is H2's rc_cec.py, unchanged; only the inputs differ.
 
 python3 rc_h2c.py pair|rtl|rtl_bad <gate netlist under /work>
+python3 rc_h2c.py route|route_bad <routed netlist under /work>   gold is the s4 synthesis netlist that the rtl case proved
 /work is ~/fv2_asic (ro), /v2 is the checkout's v2 (ro), cwd is a fresh job directory.
 pair stops after flop matching and lists what is left (used to derive private.json).
 """
@@ -19,9 +20,10 @@ TOP = "fault_v_h2c_top"
 FLOPS = 11334
 WORKERS = 4
 CONFIG = "71b352b4632655ebe39c225bb89932b760dbcffd08cb2a2266e3214d73e34d83"
+S4 = "c4f67eaa304e79d643c503b4b4871e8e4c42a8b4296c46e9b096eed2efd87fae"  # mapped_top_h2c_s4.v, proved in p1_eqy_rtl_20261222T065322Z_b23ff1d
 LIB = "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135"
 # cells without a logic function: stripped from a routed netlist, none exist in the synthesis netlist
-PHYSICAL = re.compile(r"^[ \t]*sky130_fd_sc_hd__(?:decap_(?:3|4|6|8|12)|fill_[12]|tapvpwrvgnd_1|diode_2)\s+[^;]+;", re.M)
+PHYSICAL = re.compile(r"^[ \t]*sky130_fd_sc_hd__(?:decap_(?:3|4|6|8|12)|fill_[1248]|tapvpwrvgnd_1|diode_2)\s+[^;]+;", re.M)
 
 
 def sha(p):
@@ -73,9 +75,30 @@ def worker(w, graph, roots):
     os._exit(0)
 
 
-def compare(a, b):
+def pair_instances(a, b, renamed):
+    """Routed against synthesised netlist: the same flop instance on both sides, or its recorded new name after a resize.
+
+    A pairing is only a hypothesis: every next-state function and output is proved with it. Clock and reset must match exactly.
+    """
+    left = {name: q for q, name in a.instances.items()}
+    pairs, seen = {}, set()
+    with open("mapping.tsv", "w") as f:
+        print("gold", "gate", "reset_value", sep="\t", file=f)
+        for r, name in b.instances.items():
+            q = left.get(renamed.get(name, name))
+            if q is None or q in pairs or a.control(q) != b.control(r) or not a.control(q)[0] or not a.control(q)[2]:
+                continue
+            pairs[q] = (r, a.instances[q])
+            seen.add(r)
+            print(a.instances[q], name, "1" if a.control(q)[1] else "-", sep="\t", file=f)
+    Path("unmatched_gold.txt").write_text("".join(a.instances[q] + "\n" for q in a.ff if q not in pairs))
+    Path("unmatched_gate.txt").write_text("".join(b.instances[r] + "\n" for r in b.ff if r not in seen))
+    return pairs
+
+
+def compare(a, b, pairs=None):
     """rc.compare for the full proof, with the cones shared between forked workers. Same pairs, graph and prove()."""
-    pairs = rc.pair(a, b)
+    pairs = rc.pair(a, b) if pairs is None else pairs
     counts = dict(matched=len(pairs), unmatched_gold=len(a.ff)-len(pairs), unmatched_gate=len(b.ff)-len(pairs), status="OPEN")
     rc.dump("counts.json", counts)
     rc.require(a.signature == b.signature, "different interfaces")
@@ -116,7 +139,7 @@ def compare(a, b):
 
 
 def main(case, netlist):
-    rc.require(case in ("pair", "rtl", "rtl_bad"), case)
+    rc.require(case in ("pair", "rtl", "rtl_bad", "route", "route_bad"), case)
     design = Path("/work/design_h2c")
     config = design / "runs/h2c_s4/06-yosys-synthesis/config.json"
     manifest = design / "source_identity_h2c_s4.sha256"
@@ -144,7 +167,17 @@ def main(case, netlist):
     rc.PRIVATE.clear()
     rc.PRIVATE.update(private["map"])
     expose = "select -assert-count 18 t:sky130_sram*\nexpose -evert t:sky130_sram*\n"
-    gold = rc.prepare("gold", f"""plugin -i {slang}
+    route = case.startswith("route")
+    synth = design / "mapped_top_h2c_s4.v"
+    if route:  # the netlist the rtl case proved equal to the RTL
+        hashes[str(synth)] = sha(synth)
+        rc.require(hashes[str(synth)] == S4, "not the proved s4 netlist")
+        rc.dump("inputs.json", hashes)
+    gold = rc.prepare("gold", f"""read_liberty -ignore_miss_func -ignore_miss_dir {lib}
+read_verilog {bb} {synth}
+hierarchy -check -top {TOP}
+{expose}flatten
+""", TOP) if route else rc.prepare("gold", f"""plugin -i {slang}
 read_slang --top {TOP} -DPDK_sky130A -DSCL_sky130_fd_sc_hd -D__librelane__ -D__pnr__ {' '.join(map(str, sources))}
 synth -flatten -noabc -top {TOP}
 {expose}splitnets
@@ -153,11 +186,12 @@ setundef -zero
     original = net.read_text()
     raw, stripped = PHYSICAL.subn("", original)
     print("stripped physical cells", stripped)
-    if case == "rtl_bad":  # invert the D pin of one flop and nothing else
+    if case.endswith("_bad"):  # invert the D pin of one flop and nothing else
         raw, n = re.subn(rf"(sky130_fd_sc_hd__df\w+ {private['target']} \([^;]*?\.D\()(.*?)\)",
                          r"\1ctl_n)", raw, flags=re.S)
         old = re.search(rf"sky130_fd_sc_hd__df\w+ {private['target']} \([^;]*?\.D\((.*?)\)", original, re.S)[1]
         rc.require(n == 1 and raw.count("endmodule") == 1 and "ctl_n" not in original, "control edit")
+        print("control: inverted the D pin of", private["target"], "net", old)
         raw = raw.replace("endmodule", f" wire ctl_n;\n sky130_fd_sc_hd__inv_1 ctl_inv (.A({old}), .Y(ctl_n));\nendmodule")
     Path("gate.v").write_text(raw)
     gate = rc.prepare("gate", f"""read_liberty -ignore_miss_func -ignore_miss_dir {lib}
@@ -169,6 +203,20 @@ hierarchy -check -top {TOP}
         pairs = rc.pair(gold, gate)
         print("gold", len(gold.ff), "gate", len(gate.ff), "pairs", len(pairs), "same ports", gold.signature == gate.signature)
         return True
+    if route:
+        renamed = json.loads(Path("renamed.json").read_text()) if Path("renamed.json").exists() else {}
+        pairs = pair_instances(gold, gate, renamed)
+        print("gold", len(gold.ff), "gate", len(gate.ff), "pairs", len(pairs), "renamed", len(renamed))
+        ok = compare(gold, gate, pairs)
+        if case == "route":
+            return ok
+        # control: exactly the inverted flop fails, everything else is still proved
+        bad = [line.split("\t")[1] for line in Path("results.tsv").read_text().splitlines()[1:] if line.split("\t")[2] != "PROVED"]
+        counts = json.loads(Path("counts.json").read_text())
+        hit = bad == ["D " + private["target"]] and counts["FAIL"] == 1
+        rc.dump("counts.json", {**counts, "status": "CONTROL_DETECTED" if hit else "CONTROL_MISSED", "failing": bad})
+        print("failing", bad, "CONTROL_DETECTED" if hit else "CONTROL_MISSED")
+        return hit
     return control(gold, gate, private) if case == "rtl_bad" else compare(gold, gate)
 
 

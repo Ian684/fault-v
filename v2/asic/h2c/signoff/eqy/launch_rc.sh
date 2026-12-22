@@ -6,8 +6,9 @@ cd ~/fv2_asic
 if [ "$2" = - ]; then name=h2c_rc_$3_$(date +%H%M%S); else name=${2##*/}; fi
 mkdir "$name"
 cp "$1/rc_h2c.py" "$1/private.json" "$v2/asic/h2/signoff/eqy/rc_cec.py" "$name/"
+r=$(dirname "$4")/renamed.json; [ ! -e "$r" ] || cp "$r" "$name/"   # flops renamed by a resize, written beside the netlist
 collect() {
-    [ "$2" = - ] || for f in inputs.json private.json driver.log counts.json mapping.tsv before_rename.tsv unmatched_gold.txt unmatched_gate.txt results.tsv gold.ys gate.ys; do
+    [ "$2" = - ] || for f in inputs.json private.json renamed.json driver.log counts.json mapping.tsv before_rename.tsv unmatched_gold.txt unmatched_gate.txt results.tsv gold.ys gate.ys; do
         if test -f "$name/$f"; then cp "$name/$f" "$2/"; fi
     done
     [ "$2" = - ] || cp "$name"/cex*.json "$2/" 2>/dev/null || true
