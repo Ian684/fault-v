@@ -183,7 +183,7 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
         res = check("check")
         meta.update(status="matched", result=res)
     else:
-        (work / "boot.tcl").write_text(f"run {12000*period} ns\nquit\n")
+        (work / "boot.tcl").write_text(f"run {36000*period} ns\nquit\n")
         tool(work, "xsim", "gls", "-tclbatch", "boot.tcl", log="check")
     save()
     if sdf:
@@ -196,12 +196,18 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
         meta["annotation"] = [l for l in elab.splitlines() if "sdf" in l.lower()][:10]
         meta.update(corner=corner, timing_violations=len(bad), first_violations=bad[:20], status="matched, timing violations" if bad else "PASS")
         if period != 40:
-            meta["status"] = "control: violations reported" if bad else "control FAILED: no violation"
+            # Too fast on purpose, until the first hop is due (cycle 33,590). A change inside the setup window is reported. Data that comes after
+            # the clock edge is not: the flop keeps the old value and the output is wrong or missing. So both count.
+            rows = re.findall(r"^OUT \d+ ([0-9a-fx]{8})", text, re.M)
+            right = len(rows) >= FRAME and logits(rows[:FRAME]) == logits(expect[:FRAME])
+            meta["first_hop_right"] = right
+            meta["status"] = "control FAILED: first hop right, no violation" if right and not bad else \
+                f"control: {len(bad)} violations, first hop {'right' if right else 'wrong or missing'}"
         save()
         if not delays_act:
             meta["status"] = "delays not in the simulation"
             save()
-        if bool(bad) == (period == 40) or not meta["annotation"] or not delays_act:
+        if (bad if period == 40 else "FAILED" in meta["status"]) or not meta["annotation"] or not delays_act:
             raise SystemExit(f"{len(bad)} timing violations, delays {got} expected {want}, annotation {meta['annotation'][:2]}")
     if mode == "gate":
         # active: from the class of hop 1 to the class of the last hop, samples always available, results read as they come.

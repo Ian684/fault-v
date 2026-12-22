@@ -90,7 +90,7 @@ if wrap:
     put(I.parent/f"wrap/eqv/{tag}/equiv.json", "equiv.json")
     for p in sorted((S/"precheck").rglob("*")):
         q = p.relative_to(S/"precheck")
-        if p.is_file() and q.parts[0] not in ("project", "bin", "caravel", "rootbin") and "tmp" not in q.parts and p.suffix != ".gds":
+        if q.parts[0] not in ("project", "bin", "caravel", "rootbin") and "tmp" not in q.parts and p.suffix != ".gds" and p.is_file():   # rootbin links into /root
             if p.stat().st_size < 2 << 20:
                 put(p, f"precheck/{q}")
             else:
