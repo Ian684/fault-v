@@ -1,0 +1,21 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/gls/xsim_script.tcl
+# xsim {gls} -autoloadwcfg -tclbatch {boot.tcl}
+Time resolution is 1 ps
+source boot.tcl
+## run 240000.0 ns
+PROBE clkbuf_regs_0_core_clk 491.0 ps
+PROBE clkbuf_leaf_6_clk 1230.0 ps
+PROBE clkbuf_leaf_1_clk 1245.0 ps
+Fatal: load status 00000010
+Time: 174540 ns  Iteration: 0  Process: /tb_gls/Initial63_99  Scope: tb_gls  File: E:/Codex/Fault_V2_Diamond/fault-v/tmpw4w14qka/tb_gls.sv Line: 81
+$finish called at time : 174540 ns
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:04:07 . Memory (MB): peak = 758.105 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 333816 KB (Peak: 333816 KB), Simulation CPU Usage: 236702 ms
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 02:57:57 2026...

@@ -1,0 +1,74 @@
+{
+  "commit": "16b6cd1c3ce81ba81ba1d1a12ddc8318424fb2e0",
+  "dirty": "",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2c/signoff/power/run_gls.py sdf v2/verify/soc/work_g10_B10_model_flat_s1_256_h2cpwr E:/Codex/Fault_V2_Diamond/gls_inputs_h2c_so3/fault_v_h2c_top.nl.v //wsl.localhost/Ubuntu-D/home/anton/fv2_asic/ppa/h2c/h2c_c4j/signoff/so3/sdf/so3_ff_min.sdf ff_min",
+  "evidence": "SIM",
+  "mode": "sdf",
+  "period_ns": 40.0,
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2c\\signoff\\power\\tb_gls.sv": "a75a27a6d6117e384d9bc1fe518163784fcfe41cc1e7ae029d83b44dcd268ac6",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2c\\signoff\\power\\run_gls.py": "4b4aec0c58a88343026f403ea4c0ca511389c89ad2457a001a9621f0bd9566ae",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2\\signoff\\sdf\\wire_delays.py": "4646712bc95ba41259e678e18bbf69c0f3d5d850801dced76e666f82af39caa6",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\imem.hex": "ea05f5baa8fa2f47aaadeb641cebf213b998a9eb3c5da5dbc5dd961b4a621ad7",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\stream.hex": "0d3c567a36d84c70f1502ef065260353d33b0a67dd853394b7c8d775efedb9e2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\soc.log": "e3417e78b6b8dddb6bcbd1aa96a612a80360c8d07f9ecf612d45a9af7d81fc89",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_h2c_so3\\fault_v_h2c_top.nl.v": "e688ca4dfe37cdfa27e9f5eadd47c4ebbd8dd63145086e481ce99e3b9063bcd3",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae",
+    "\\\\wsl.localhost\\Ubuntu-D\\home\\anton\\fv2_asic\\ppa\\h2c\\h2c_c4j\\signoff\\so3\\sdf\\so3_ff_min.sdf": "cbab4343beb546e418e9836d2da2bd90b8155a96db1851e6527e88c3fa276850"
+  },
+  "status": "PASS",
+  "sdf": {
+    "header_typ_filled": 3,
+    "sram_cell_blocks_dropped": 18,
+    "cell_blocks_kept": 99235,
+    "triples_scaled": 1087998,
+    "xsim_value_scale": 1000,
+    "wire_delays": 258742,
+    "paths_with_wire_delay": 250179,
+    "checks_with_wire_delay": 45342
+  },
+  "delay_probe_expected_ps": {
+    "clkbuf_regs_0_core_clk": 197.5,
+    "clkbuf_leaf_1_clk": 405.0,
+    "clkbuf_leaf_6_clk": 388.0
+  },
+  "result": {
+    "ok": true,
+    "words": 64,
+    "hops": 4,
+    "classes": [
+      5,
+      2,
+      5,
+      3
+    ],
+    "class_cycles": [
+      33532,
+      54634,
+      75928,
+      97180
+    ],
+    "marks": {
+      "BOOTED": 8724,
+      "FED": 58860,
+      "DONE": 97242,
+      "QUIET": 99242
+    }
+  },
+  "delay_probe_simulated_ps": {
+    "clkbuf_regs_0_core_clk": 197.0,
+    "clkbuf_leaf_6_clk": 388.0,
+    "clkbuf_leaf_1_clk": 405.0
+  },
+  "annotation": [
+    "INFO: [XSIM 43-3451] SDF backannotation process started with SDF file \"h2c.sdf\", for root module \"/tb_gls/dut\".",
+    "INFO: [XSIM 43-3452] SDF backannotation was successful for SDF file \"h2c.sdf\", for root module \"/tb_gls/dut\"."
+  ],
+  "corner": "ff_min",
+  "timing_violations": 0,
+  "first_violations": []
+}
