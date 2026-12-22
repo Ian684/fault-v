@@ -207,7 +207,7 @@ int main(void) {
 #if FV2_GAP && defined(FAST_GAP)
         for (u32 e = 0; e + 1 < FV2_NCONV; e++) cmd(OP_RUN, e, t / fv2_cums[e]);
         {
-            int n0 = (int)((t - FV2_HOP) / FV2_S), n1 = (int)(t / FV2_S);
+            int n1 = (int)(t / FV2_S), n0 = n1 - FV2_ADV;       /* not from t - FV2_HOP: right also where t passes 2^32 */
             for (int idx = n0; idx < n1; idx++) frame_acc(idx - FV2_T, -1);   /* still resident: overwritten next */
             cmd(OP_RUN, FV2_NCONV - 1, t / fv2_cums[FV2_NCONV - 1]);
             for (int idx = n0; idx < n1; idx++) frame_acc(idx, +1);
