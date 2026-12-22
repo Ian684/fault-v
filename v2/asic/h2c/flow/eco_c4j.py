@@ -7,6 +7,8 @@ ops:
   ["insert", inst, pin, buffer master]  driver pin -> new net -> buffer -> the old net
   ["resize", inst, new master]          replace any cell by another drive strength (also the fallback of a failed insert)
   ["repeat", driver, net, buffer master, "near" | "half"]   cut a wire of the net and put a buffer there
+  ["move", inst]                        same cell, another site with a gap on both sides
+  ["remove", inst]                      a cell whose output reaches no load, with its output net
   ["delay", inst, pin, master, count]   old net -> count delay cells -> load pin
 An edit that finds no legal site and stubs is undone completely and reported. Wires are only removed from the edited pin back
 to the next junction, at most PRUNE nm. Same spacing model as hook_c4j.py; the real check is check_drc after import.
@@ -551,7 +553,10 @@ ORI = {"N": ("R0", "MY"), "FS": ("MX", "R180"), "FN": ("MY", "R0"), "S": ("R180"
 edits, touched = [], set()
 
 
-def sites(x, y, master, reach):
+BLOCK = 48300  # the native router works in blocks of 7 GCells; a pin across a block edge can end up without an access point
+
+
+def sites(x, y, master, reach, gap=0):
     w = macros[master]["size"][0]
     out = []
     for ry in row_at:
@@ -561,7 +566,9 @@ def sites(x, y, master, reach):
         for rx, n, ro in row_at[ry]:
             for i in range(max(0, (x-reach-rx)//460), min(n-w//460, (x+reach-rx)//460)+1):
                 sx = rx+460*i
-                if all(b[1] <= sx or b[0] >= sx+w for b in taken):
+                if gap and (sx//BLOCK != (sx+w)//BLOCK or ry//BLOCK != (ry+2720)//BLOCK):
+                    continue
+                if all(b[1]+gap <= sx or b[0]-gap >= sx+w for b in taken):
                     out.append((abs(sx+w//2-x)+abs(ry+1360-y), sx, ry, ro))
     return sorted(out)
 
@@ -653,10 +660,10 @@ def clash(master, x, y, o):
     return False
 
 
-def put(inst, master, x, y, links, tries=25, reach=16000, later=None):
+def put(inst, master, x, y, links, tries=25, reach=16000, later=None, gap=0, avoid=None):
     """Place one cell near (x, y); links = [(pin, net, goal rectangles or None)]. All stubs or nothing."""
     WHY.clear()
-    options = [(sx, sy, o) for _, sx, sy, ro in spread(sites(x, y, master, reach), 400) for o in ORI[ro]]
+    options = [(sx, sy, o) for _, sx, sy, ro in spread(sites(x, y, master, reach, gap), 400) if (sx, sy) != avoid for o in ORI[ro]]
     for radius in (6000, 13000):
         used = 0
         for sx, sy, o in options:
@@ -685,7 +692,7 @@ def put(inst, master, x, y, links, tries=25, reach=16000, later=None):
     return False
 
 
-def resize(inst, master, tag):
+def resize(inst, master, tag, gap=0):
     """Replace a cell by a stronger variant next to it; every pin gets a new stub."""
     pins = dict(conn[inst])
     rects = {p: pin_rects(inst, p) for p in pins if macros[insts[inst][0]]["pins"].get(p)}
@@ -695,10 +702,11 @@ def resize(inst, master, tag):
     for p, n in pins.items():
         detach(n, rects[p])
     x, y = centre([r for R in rects.values() for r in R])
+    here = insts[inst][1:3]
     del_inst(inst)
     edits.append(("DEL", inst))
     touched.update(pins.values())
-    if not put(inst, master, x, y, [(p, n, None) for p, n in pins.items()]):
+    if not put(inst, master, x, y, [(p, n, None) for p, n in pins.items()], gap=gap, avoid=here if gap else None):
         return f"resize: no site {dict(WHY)}"
     return ""
 
@@ -744,7 +752,9 @@ def repeat(net, master, where, tag):
         add_elem(net, wire(l, x+gx, y+gy, e[4], e[5], "", e[8]))
         parts = pieces(net)
         side = next((p for p in parts if driver[0] in p), None)
-        if len(parts) != 2 or not side:
+        if len(parts) != 2 or not side or not any(  # a cut that leaves no load behind it drives nothing
+                q in netpins[net] and q[1] not in OUTPUTS and q[0] in insts and "diode" not in insts[q[0]][0]
+                for part in parts if part is not side for q in part):
             undo(mark)
             continue
         length = sum(elems[net][q][4]-elems[net][q][2]+elems[net][q][5]-elems[net][q][3]
@@ -841,6 +851,25 @@ def do(op, tag):
         return ""
     if kind == "resize":
         return resize(inst, op[2], tag)
+    if kind == "move":  # same cell, another site with free space on both sides (the native router found no pin access)
+        return resize(inst, insts[inst][0], tag, 920)
+    if kind == "remove":  # a cell whose output reaches no load: take out the cell, its output net and its input stub
+        n, x = next((n, p) for p, n in conn[inst].items() if p in OUTPUTS)
+        if any(q != (inst, x) and "diode" not in insts[q[0]][0] for q in netpins[n] if q[0] in insts) or ("PIN", n) in netpins[n]:
+            return "remove: has a load"
+        diodes = [q[0] for q in netpins[n] if q[0] != inst]
+        for p, m in list(conn[inst].items()):
+            if p != x:
+                detach(m, pin_rects(inst, p))
+                touched.add(m)
+        for k in list(elems[n]):
+            del_elem(n, k)
+        for c in [inst, *diodes]:
+            del_inst(c)
+            edits.append(("DEL", c))
+        edits.append(("DELNET", n))
+        touched.discard(n)
+        return ""
     if kind == "insert":
         pin, master = op[2:]
         mark0 = len(journal)

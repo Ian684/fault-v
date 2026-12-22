@@ -20,6 +20,7 @@ while {[gets $f line] >= 0} {
    foreach t [$i getITerms] {$t disconnect}
    odb::dbInst_destroy $i
   }
+  DELNET {odb::dbNet_destroy [$b findNet [lindex $e 1]]}
   INST {
    lassign $e _ name master x y orient
    set i [odb::dbInst_create $b [[ord::get_db] findMaster $master] $name]
