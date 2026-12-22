@@ -17,6 +17,12 @@ scratch path for logs; adjust `S=`). Export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top
   no new DRC marker against r97; connectivity audit 99,190 nets, 0 split. Early checks, not the formal sign-off.
 - `check_full_fom_h2.py`: a last strip under 100 um joins its neighbour; every tile must still hold fill. Passes on so2's fill (25 tiles).
 
+**so3 (r106) so far, 19:52**: KLayout DRC 0, antenna 0, STA at the three TT corners 0 setup, hold, slew, cap and fanout violations (worst setup
++10.66, hold +0.196), IR worst drop 0.457 mV, LVS 0 errors, LVS control 71 mismatches (detected). Fill generation was running; no verdict yet.
+
+**New open item**: the BEOL interaction DRC on so2's UNREPAIRED fill finished with 72 markers, all `li.1` (LI width). The first ones sit at
+(2502, 1960), inside an SRAM; 55 nm apart. Cause not looked at yet. Probably needs LI fill islands removed there, as `repair_li_fill.py` does for li.8.
+
 **Running when written (19:2x)**
 - so3 = full chain on r106 (`h2c_signoff.sh r106 so3`, log `h2c_helpers` name `so3.txt` in the old scratch folder, and `signoff/logs/`). so2 took 53 min.
   It WILL fail on fill density: so2's fill has 57 LI windows above 0.60 (max 0.634) and 15 MET2 windows below 0.35 (min 0.346).
