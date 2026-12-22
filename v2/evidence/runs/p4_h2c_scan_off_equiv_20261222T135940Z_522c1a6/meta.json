@@ -1,0 +1,20 @@
+{
+ "run": "p4_h2c_scan_off_equiv_20261222T135940Z_522c1a6",
+ "evidence": "formal (structure), SYNTH netlists",
+ "utc": "2026-12-22T14:00:06Z",
+ "commit": "937bb6b2eceb6f2497af4c09c5a9d2de7beb03ed",
+ "dirty": " M v2/asic/h2/signoff/check_sliding_density_h2.py\n M v2/asic/h2/signoff/fill/repair_density.py\n M v2/asic/h2/signoff/fill/run_fill.sh\n M v2/asic/h2/signoff/prepare_lvs_sta.py\n M v2/asic/h2/signoff/run_signoff.sh\n M v2/asic/h2c/flow/HOTSPOT_R4.md\n M v2/asic/h2c/flow/HOTSPOT_STATUS.md\n M v2/asic/h2c/flow/eco_c4j.py\n M v2/asic/h2c/flow/eco_plan.py\n M v2/asic/h2c/pinmap.md\n M v2/asic/h2c/signoff/early/corner.tcl\n M v2/asic/h2c/signoff/h2c_signoff.sh\n M v2/asic/h2c/wrapper/plan.py\n?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/fill/clip_fill.py\n?? v2/asic/h2/signoff/fill/mk_beol_deck.sh\n?? v2/asic/h2/sources.txt\n?? v2/asic/h2c/dft/scan_off_equiv.py\n?? v2/asic/h2c/signoff/collect_so.py\n?? v2/asic/h2c/signoff/h2c_env.sh\n?? v2/asic/h2c/signoff/h2c_refill.sh\n?? v2/asic/h2c/signoff/ocv_so.sh\n?? v2/asic/h2c/wrapper/equiv.py\n?? v2/asic/h2c/wrapper/precheck.sh\n?? v2/asic/h2c/wrapper/precheck/\n?? v2/asic/h2c/wrapper/prepare_signoff.py\n?? v2/asic/h2c/wrapper/signoff.sh\n?? v2/asic/h2c/wrapper/user_defines.v\n?? v2/asic/h2c/wrapper/wrapper_sdc.py\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/methodology.rpt\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/util_hier.rpt\n?? v2/fpga/h2t_board/out/H2T_K4_75/\n?? v2/fpga/h2t_board/proj/\n?? v2/fpga/h2t_board/vivado_H2T5_K4_62_main.log\n?? v2/fpga/h2t_board/vivado_H2T_K4_75.log\n?? v2/fpga/h2t_board/wd/",
+ "command": [
+  "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2c/dft/scan_off_equiv.py",
+  "/home/anton/fv2_asic/design_h2c/runs/h2c_s4/06-yosys-synthesis/fault_v_h2c_top.nl.v",
+  "/home/anton/fv2_asic/ppa/h2c_dft/scan_8/h2c_scan.nl.v",
+  "/home/anton/fv2_asic/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+  "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/evidence/runs/p4_h2c_scan_off_equiv_20261222T135940Z_522c1a6"
+ ],
+ "hashes": {
+  "/home/anton/fv2_asic/design_h2c/runs/h2c_s4/06-yosys-synthesis/fault_v_h2c_top.nl.v": "fe4cf66af3352c733dcc601bb37c782c4d1dbc69aa22863d3a48eba48206638f",
+  "/home/anton/fv2_asic/ppa/h2c_dft/scan_8/h2c_scan.nl.v": "dd6a3cf1d9b5697b6358fe78148344406ceb18dd3542354d7ff5ba59d26a5de8",
+  "/home/anton/fv2_asic/pdk/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+  "/mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2c/dft/scan_off_equiv.py": "d31fce5a97ce4c2a7afe865955717bdca819ab02446e020f9c11bf35a13efbe1"
+ }
+}
