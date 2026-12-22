@@ -242,3 +242,4 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-H2T-BOARD | BOARD_MEASURED (H2T C08, CRC 380d3327 = SIM) | `evidence/h2t_board/board/H2T62_c08/summary_c08_20260930T111741Z.json` | `5536a91466b5033371e5c77127bc13ea43142c57184deb2fa549e40cc898ca56` |
 | EV-H2T-BOARD | BOARD_MEASURED (H2T IRQ self-test 0x600D0007, halt 9 = SIM) | `evidence/h2t_board/board/irq/irq_receipt_20260930T111749Z.json` | `07029a0a29d7ee93e66625bf59e68153154282f93cf7fc605516d0dc171532a2` |
 | EV-H2T-BOARD | target manifest v2, status APPROVED | `contracts/fv2-pynq-h2t-k4_62.target.json` | `52f4c7619e138ddf4db4415f26af2db184a07efafc9199c162ff02e278236276` |
+| EV-P4-ATPG | SIM + SAT (stuck-at ATPG on the H2D and H2C scan netlists, SRAM boundary open / unknown; not routed) | `evidence/runs/p4_atpg_20261222T135713Z_c192521/results.json` | `16fb840b79e71d5517af16417296d9a96f119bd101a4d9c974b0f6f4909c0217` |

@@ -1,0 +1,90 @@
+{
+ "h2c_open": {
+  "ram_outputs": "free, inputs observed",
+  "netlist": "/home/anton/fv2_asic/ppa/h2c_dft/scan_8/h2c_scan.nl.v",
+  "faults": 624238,
+  "equivalence_classes": 414318,
+  "detected": 620075,
+  "untestable": 4159,
+  "untestable_without_path_to_observed_net": 0,
+  "aborted": 4,
+  "fault_coverage_percent": 99.3331,
+  "test_coverage_percent": 99.9994,
+  "patterns": 8598,
+  "seconds": 196.6,
+  "left_out_faults": {
+   "flop clock, set and scan pins": 68010,
+   "SRAM macro pins": 4428
+  },
+  "flops": 11334,
+  "logic_cells": 79340,
+  "sram_macros": 18,
+  "verilog_cross_check": "VERILOG PASS ram open faults 800 patterns 64 comparisons 51200 detections 10832 not seen by Icarus 0 only seen by Icarus 0 patterns with unknown outputs 0"
+ },
+ "h2c_x": {
+  "ram_outputs": "unknown, inputs not observed",
+  "netlist": "/home/anton/fv2_asic/ppa/h2c_dft/scan_8/h2c_scan.nl.v",
+  "faults": 624238,
+  "equivalence_classes": 414318,
+  "detected": 588851,
+  "untestable": 35383,
+  "untestable_without_path_to_observed_net": 11626,
+  "aborted": 4,
+  "fault_coverage_percent": 94.3312,
+  "test_coverage_percent": 99.9993,
+  "patterns": 8697,
+  "seconds": 193.6,
+  "left_out_faults": {
+   "flop clock, set and scan pins": 68010,
+   "SRAM macro pins": 4428
+  },
+  "flops": 11334,
+  "logic_cells": 79340,
+  "sram_macros": 18,
+  "verilog_cross_check": "VERILOG PASS ram x faults 800 patterns 64 comparisons 51200 detections 9719 not seen by Icarus 0 only seen by Icarus 0 patterns with unknown outputs 55"
+ },
+ "h2d_open": {
+  "ram_outputs": "free, inputs observed",
+  "netlist": "/home/anton/fv2_asic/ppa/h2d/scan_8/h2d_scan.nl.v",
+  "faults": 465836,
+  "equivalence_classes": 314750,
+  "detected": 462792,
+  "untestable": 3037,
+  "untestable_without_path_to_observed_net": 0,
+  "aborted": 7,
+  "fault_coverage_percent": 99.3466,
+  "test_coverage_percent": 99.9985,
+  "patterns": 5272,
+  "seconds": 67.4,
+  "left_out_faults": {
+   "flop clock, set and scan pins": 43758,
+   "SRAM macro pins": 4428
+  },
+  "flops": 7292,
+  "logic_cells": 60104,
+  "sram_macros": 18,
+  "verilog_cross_check": "VERILOG PASS ram open faults 800 patterns 64 comparisons 51200 detections 10767 not seen by Icarus 0 only seen by Icarus 0 patterns with unknown outputs 0"
+ },
+ "h2d_x": {
+  "ram_outputs": "unknown, inputs not observed",
+  "netlist": "/home/anton/fv2_asic/ppa/h2d/scan_8/h2d_scan.nl.v",
+  "faults": 465836,
+  "equivalence_classes": 314748,
+  "detected": 431704,
+  "untestable": 34119,
+  "untestable_without_path_to_observed_net": 11138,
+  "aborted": 13,
+  "fault_coverage_percent": 92.673,
+  "test_coverage_percent": 99.997,
+  "patterns": 5414,
+  "seconds": 77.8,
+  "left_out_faults": {
+   "flop clock, set and scan pins": 43758,
+   "SRAM macro pins": 4428
+  },
+  "flops": 7292,
+  "logic_cells": 60104,
+  "sram_macros": 18,
+  "verilog_cross_check": "VERILOG PASS ram x faults 798 patterns 64 comparisons 51072 detections 9240 not seen by Icarus 0 only seen by Icarus 0 patterns with unknown outputs 58"
+ }
+}

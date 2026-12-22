@@ -1,0 +1,17 @@
+{
+ "run": "p4_atpg_20261222T135713Z_c192521",
+ "evidence": "SIM + SAT (stuck-at faults on the synthesized scan netlist; not routed, no timing, no silicon)",
+ "utc": "2026-12-22T13:57:13Z",
+ "commit": "2c86d31d5dfe17c1eeddb2ce66768918303c843c",
+ "dirty": " M v2/asic/h2/signoff/check_sliding_density_h2.py\n M v2/asic/h2/signoff/fill/repair_density.py\n M v2/asic/h2/signoff/fill/run_fill.sh\n M v2/asic/h2/signoff/prepare_lvs_sta.py\n M v2/asic/h2/signoff/run_signoff.sh\n M v2/asic/h2c/flow/HOTSPOT_R4.md\n M v2/asic/h2c/flow/HOTSPOT_STATUS.md\n M v2/asic/h2c/flow/eco_c4j.py\n M v2/asic/h2c/flow/eco_plan.py\n M v2/asic/h2c/pinmap.md\n M v2/asic/h2c/signoff/early/corner.tcl\n M v2/asic/h2c/signoff/h2c_signoff.sh\n M v2/asic/h2c/wrapper/plan.py\n?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/fill/clip_fill.py\n?? v2/asic/h2/signoff/fill/mk_beol_deck.sh\n?? v2/asic/h2/sources.txt\n?? v2/asic/h2c/signoff/collect_so.py\n?? v2/asic/h2c/signoff/h2c_env.sh\n?? v2/asic/h2c/signoff/h2c_refill.sh\n?? v2/asic/h2c/signoff/ocv_so.sh\n?? v2/asic/h2c/wrapper/equiv.py\n?? v2/asic/h2c/wrapper/precheck.sh\n?? v2/asic/h2c/wrapper/precheck/\n?? v2/asic/h2c/wrapper/prepare_signoff.py\n?? v2/asic/h2c/wrapper/signoff.sh\n?? v2/asic/h2c/wrapper/user_defines.v\n?? v2/asic/h2c/wrapper/wrapper_sdc.py\n?? v2/asic/h2d/atpg/\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/methodology.rpt\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/util_hier.rpt\n?? v2/fpga/h2t_board/out/H2T_K4_75/\n?? v2/fpga/h2t_board/proj/\n?? v2/fpga/h2t_board/vivado_H2T5_K4_62_main.log\n?? v2/fpga/h2t_board/vivado_H2T_K4_75.log\n?? v2/fpga/h2t_board/wd/",
+ "command": "bash v2/asic/h2d/atpg/run_atpg.sh r1",
+ "checks_pass": true,
+ "wsl_dir": "/home/anton/fv2_asic/ppa/atpg/r1",
+ "sources": {
+  "atpg.cpp": "b7025804903df34bc0b2cc0b19fcb95c58efaf42f5d5f8e4548b462d6240d3a8",
+  "net.py": "284db2df6acbdd7d26a4a6096c2b41f528cd0ada1b0b47af5c4505f9fb43ba2e",
+  "selftest.py": "bcaf12dccfd79471bdce6cc1d6b161696d6513a2d51f0ad2853bdfca24cbada5",
+  "check_verilog.py": "859d9375a945a6264bd6a6aa61e14f55e79d031952892135f3cb2212f0ccb2b7",
+  "run_atpg.sh": "d6a80fa40db9df6a6ffa202a7cbafdba378f21aff4c34eceed05b1fa650e7488"
+ }
+}
