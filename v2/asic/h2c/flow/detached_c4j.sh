@@ -5,7 +5,7 @@ cd ~/fv2_asic/ppa/h2c/h2c_c4j
 E=$(cd "$(dirname "$0")" && pwd)
 img=$(sed -n "s/^img='\(.*\)'/\1/p" "$E/../../h2/flow/eco/run_place_eco.sh")
 [[ $1 =~ ^r[0-9]+[a-z]?$ && $2 =~ ^r[0-9]+[a-z]?$ && $3 =~ ^[a-zA-Z0-9_]+$ && $4 =~ ^[0-9]+$ ]]
-if docker ps --format '{{.Names}}' | grep -q '^fv2h2c-'; then
+if docker ps --format '{{.Names}}' | grep -q '^fv2h2c-r'; then
   echo "H2C container still running" >&2
   exit 1
 fi

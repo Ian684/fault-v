@@ -131,7 +131,6 @@ def add_chain(p, source, f, hops):
 base = Path(__file__).parent.parent / 'constraints.sdc'
 if h2c:
     base = Path(__file__).parents[2] / 'h2c/synth/constraints.sdc'
-    print('H2C: TO CHECK Wishbone input delays and output budgets before timing signoff', file=sys.stderr)
     receivers = list(uart_flops('uart_rx'))
     assert len(receivers) == 2, receivers
     for i, receiver in enumerate(receivers):
@@ -157,6 +156,21 @@ foreach {{port pin}} {{{' '.join(('{' + p + '}' if '[' in p else sources[p]) + '
     set_false_path -from $src -to $dst
 }}
 '''
+if h2c:
+    # Wishbone budgets of the Caravel template (efabless caravel_user_project, openlane/user_project_wrapper/
+    # base_user_project_wrapper.sdc, read 2026-12-22): port, delay max/min, transition max/min.
+    # The template's 2-cycle paths through cyc/stb/ack are not used, so these paths are timed in one cycle.
+    wb_in = [('wbs_cyc_i', 4.74, 1.69, 0.17, 0.09), ('wbs_stb_i', 4.13, 1.86, 0.15, 0.15), ('wbs_we_i', 3.74, 1.65, 0.14, 0.09),
+             ('wbs_sel_i[*]', 3.17, 1.19, 0.18, 0.09), ('wbs_adr_i[*]', 3.89, 0.79, 0.92, 0.07),
+             ('wbs_dat_i[*]', 4.61, 1.04, 0.84, 0.07)]
+    for port, dmax, dmin, tmax, tmin in wb_in:
+        sdc += (f'set_input_delay -max {dmax} -clock core_clk [get_ports {{{port}}}]\n'
+                f'set_input_delay -min {dmin} -clock core_clk [get_ports {{{port}}}]\n'
+                f'set_input_transition -max {tmax} [get_ports {{{port}}}]\nset_input_transition -min {tmin} [get_ports {{{port}}}]\n')
+    for port, dmax, dmin in [('wbs_ack_o', 8.41, 1.37), ('wbs_dat_o[*]', 3.62, 1.13)]:
+        # never looser than the 4.0 / 0.5 ns the layout was built with; a smaller min output delay is the stricter hold check
+        sdc += (f'set_output_delay -max {max(dmax, 4.0)} -clock core_clk [get_ports {{{port}}}]\n'
+                f'set_output_delay -min {min(dmin, 0.5)} -clock core_clk [get_ports {{{port}}}]\nset_load 0.19 [get_ports {{{port}}}]\n')
 pairs = [chain[0], chain[1], chain[1], chain[2]] + [x for v in ports.values() for x in (v['first'], v['second'])]
 extra = f'''source /work/h1ref/propagate_clock.tcl
 puts "FAULTV_SYNCHRONIZER_PATHS_CURRENT_CORNER"

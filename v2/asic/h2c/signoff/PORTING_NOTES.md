@@ -50,3 +50,10 @@ Locations in this table are relative to `v2/asic/h2/flow/rc/`. H2 so1 had 57 hol
 After the route stops and resources are available, run `bash v2/asic/h2c/signoff/h2c_rc1.sh so1` from the repo root. The tag defaults to so1. Post and STA must have completed successfully with clean physical metrics. Timing failures are expected repair inputs. Inspect RC_CHAIN_END and plan.json.
 
 For manual continuation export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top` in the calling shell. Only at a DRC-zero antenna stop use `bash v2/asic/h2/flow/rc/rc_antenna_tail_h2.sh rc1`. For remaining electrical violations use g9_rc_next.sh with the previous post tag, its actual clean route round and a fresh tag. Once all RC metrics pass, run `bash v2/asic/h2c/signoff/h2c_so2.sh rc1`, replacing rc1 with the passing post tag. Its manifest selects the route including any antenna tail.
+
+## Wishbone budgets, 2026-12-22
+
+`gen_signoff_sdc.py` now adds input delay, input transition, output delay and load for every `wbs_*` port when the top is H2C. The
+numbers are the Caravel template's (efabless `caravel_user_project`, `openlane/user_project_wrapper/base_user_project_wrapper.sdc`),
+which are given at the wrapper boundary. The template's two-cycle paths through cyc, stb and ack are not used. This closes the
+"omits delay and transition constraints" item above for the core. The wrapper still needs its own STA with the harness clock latency.
