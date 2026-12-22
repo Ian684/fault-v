@@ -8,8 +8,8 @@ n=$1
 for round in 1 2 3 4 5 6; do
   while [ ! -e eco/r$n.exit ]; do
     sleep 20
-    # hand over early: no new best for 2 iterations at 60 or less, or for 5 iterations anywhere
-    why=$(grep DRT-0199 eco/r$n.log | awk '{v=$NF+0; if (NR==1 || v<b) {b=v; k=NR}} END {if (NR && b>0 && ((b<=60 && NR-k>=2) || NR-k>=5)) print "best " b " at iteration " k-1 ", now " NR-1}')
+    # hand over early: below 1000 (owner rule 2026-12-22), or no new best for 5 iterations anywhere
+    why=$(grep DRT-0199 eco/r$n.log | awk '{v=$NF+0; if (NR==1 || v<b) {b=v; k=NR}} END {if (NR && b>0 && (b<1000 || NR-k>=5)) print "best " b " at iteration " k-1 ", now " NR-1}')
     if [ -n "$why" ]; then
       docker stop -t 10 fv2h2c-r$n; echo "$why" > runs/h2c_r$n/STOPPED.txt; echo "MANUAL r$n $why"; exit 2
     fi
