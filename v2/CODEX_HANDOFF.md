@@ -15,7 +15,12 @@ Last updated: 2026-12-22 22:35, by Claude (H2C core so3 PASS, wrapper ws2 runnin
   <ws1>` (claim map, changelog, plan). (6) `fin.py` fills `v2/FINAL_REPORT.md` (uncommitted draft; also needs one sentence on H2's `_wp` result and one on the release).
   (7) STATUS.md top and matrix (57 PASS, 4 NOT_SUPPORTED, 3 WAIVED once E54/E56 close), ACCEPTANCE rows E54/E56, audit, `test_release_check`, RUNBOOK 1 to 4 as rc2, commit.
 - The WSL crash at 22:02 came from Windows memory running out next to another session's tests; keep at least 4 GB of Windows commit free.
-- **Questions for the owner (ask once at the end):** OpenRAM ban (keep as a study, or rebuild with CF_SRAM_1024x32 / SRAM22), LAB04 (a) to (c), optional cvc_rv download for the
+- **Reported by the ecosystem session 2026-12-22 (not verified here yet; affects E54 and FINAL_REPORT section 6):** pinned firmware `v2/runtime/fw2/fv2_main.c`, 32-bit
+  sample counter `t`. After 2^32 samples of one stream (about 74 h at 16 kHz) a `-DFAST_GAP` build skips one update and later classes are wrong without an error; with
+  a total stride that is not a power of two the sequencer stops with BADCMD (0xEE). Default GAP and flat builds are not affected. Workaround: one EPOCH before the
+  wrap. Their proof: ecosystem `docs/adr/0050-gate-tests-and-sequencer-model.md` (99dda60). First verify it here and rate its severity; a fix touches a pinned path
+  and is the owner's decision (fix fw2 and rerun the regressions, or keep the firmware and document the limit).
+- **Questions for the owner (ask once at the end):** the fw2 counter above; OpenRAM ban (keep as a study, or rebuild with CF_SRAM_1024x32 / SRAM22), LAB04 (a) to (c), optional cvc_rv download for the
   OEB check, wording of E56's "four status classes" (the spec file is not on this machine), approval of the pin map and pad modes.
 
 ## Update 2026-12-22 evening (H2C physical sign-off)
