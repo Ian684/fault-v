@@ -1,8 +1,24 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-22 evening, by Claude (H2C r106 ready, so3 running). Update it at every milestone.
+Last updated: 2026-12-22 22:35, by Claude (H2C core so3 PASS, wrapper ws2 running). Update it at every milestone.
 
-## Update 2026-12-22 evening (latest; H2C physical sign-off, read this first)
+## Update 2026-12-22 22:35 (latest, read this first)
+- **H2C core sign-off so3 PASS** (r106, 59 checks), committed in 9acd9f3 with P1, P3, P6, the failed so2 and ws1. so2's li.1 markers came from the tiled
+  deck; `mk_beol_deck.sh` makes the exact `_wp` deck. The 57 m2.2 markers after it came from the density correction (squares of neighbouring free places);
+  `repair_density.py` now keeps them apart. `run_fill.sh`: `FILL_ONLY=beol|density` repeats only that part; `clip_fill.py` removes fill outside the die.
+- **Wrapper:** ws1 failed (321 unused frame pins without a via, m2.x/m3.x); `pin_vias.tcl` made w16, same netlist. **ws2 is running** in the background with the
+  precheck; then `after.sh` runs corners, derate, EM and the precheck's lvs group. Final netlist proved equal (`wrap/eqv/ws2/equiv.json`).
+- `IMPL=h2c_wrap` (in `h2c_env.sh`) switches refill, ocv and collect scripts to the wrapper. `h2wp.sh`: H2 so2's fill through the `_wp` deck, running.
+- Helpers and logs: `E:/Codex/Fault_V2_Diamond/h2c_helpers_20261222/close/`; logs `ws2.txt`, `pcv.txt`, `after.txt`, `h2wp.txt` in the scratchpad they name.
+- **Next, in this order:** (1) ws2 verdict PASS and `after.txt` clean; else find the cause, never relax a check. (2) `IMPL=h2c_wrap col.sh ws2 w16`; verify the receipt.
+  (3) `idx.py` rows EV-P5-WRAP-WS2 (verdict, meta, equiv, precheck). (4) `p8.py <so3> <ws2>`, then `docs/datasheet/fill_impl.py`, reread. (5) `docs2.py <so3> <ws2>
+  <ws1>` (claim map, changelog, plan). (6) `fin.py` fills `v2/FINAL_REPORT.md` (uncommitted draft; also needs one sentence on H2's `_wp` result and one on the release).
+  (7) STATUS.md top and matrix (57 PASS, 4 NOT_SUPPORTED, 3 WAIVED once E54/E56 close), ACCEPTANCE rows E54/E56, audit, `test_release_check`, RUNBOOK 1 to 4 as rc2, commit.
+- The WSL crash at 22:02 came from Windows memory running out next to another session's tests; keep at least 4 GB of Windows commit free.
+- **Questions for the owner (ask once at the end):** OpenRAM ban (keep as a study, or rebuild with CF_SRAM_1024x32 / SRAM22), LAB04 (a) to (c), optional cvc_rv download for the
+  OEB check, wording of E56's "four status classes" (the spec file is not on this machine), approval of the pin map and pad modes.
+
+## Update 2026-12-22 evening (H2C physical sign-off)
 Owner's order: finish the whole Fault-V list (P5-3, P5-4, P3, P6, P4-ATPG, P8, E54/E56), collect the decisions that need the owner, ask once.
 Implementation dir in WSL Ubuntu-D: `~/fv2_asic/ppa/h2c/h2c_c4j`. Helper scripts: `E:/Codex/Fault_V2_Diamond/h2c_helpers_20261222/` (they use the old
 scratch path for logs; adjust `S=`). Export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top`. WSL needs a keepalive (`wsl -d Ubuntu-D -- sleep infinity`).
