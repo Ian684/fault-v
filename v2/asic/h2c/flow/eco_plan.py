@@ -1,12 +1,13 @@
 """Turn an early STA look (signoff/early) into eco_c4j.py edits. Run in the implementation directory.
 
-eco_plan.py <early dir> <netlist> <ops.json> [hold margin ns] [behind]
+eco_plan.py <early dir> <netlist> <ops.json> [hold margin ns] [behind|wire]
 Slew: the driver of every violating net gets a buffer sized by the RC-max load. Hold: Wishbone inputs and failing register pairs
 get dlygate4sd3_1 cells (0.50 ns at TT).
 """
 import collections
 import json
 import math
+import os
 import re
 import sys
 
@@ -79,15 +80,24 @@ for line in open(early+"/hold_sum.rpt"):
     if p[1] == "(input)":
         worst[p[0]] = min(s, worst.get(p[0], 9))
     elif s < .08:
-        ends[p[2]] = s
+        ends[p[2]] = p[0]
+if os.path.exists(early+"/port_hold.rpt"):  # worst path of every Wishbone input, also those hidden behind a worse input
+    for line in open(early+"/port_hold.rpt"):
+        p = line.split()
+        if len(p) > 3 and p[1] == "(input)" and re.fullmatch(r"-?\d+\.\d+", p[-1]) and float(p[-1]) < .15:
+            worst[p[0]] = min(float(p[-1]), worst.get(p[0], 9))
 hold = []
 for q, s in worst.items():
     use = [x for x in loads[q] if "diode" not in x[2]]
     assert len(use) == 1, (q, use)
+    if sys.argv[5:] == ["wire"]:  # both ends are full: put the delay cells into the wire behind the input buffer
+        hold.append(["repeat", use[0][0], "", HD+"dlygate4sd3_1", "only", math.ceil((margin-s)/.5)])
+        continue
     if len(sys.argv) > 5:  # the pad side is full: delay the pins behind the input buffer instead
         use = [x for x in loads[pin[use[0][0], "X"]] if "diode" not in x[2]]
     hold += [["delay", *u[:2], HD+"dlygate4sd3_1", math.ceil((margin-s)/.5)] for u in use]
-hold += [["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", 1] for e in ends]
-print("hold", len(hold), "cells", sum(x[-1] for x in hold))
+for e, start in ends.items():
+    hold.append(["insert", *start.rsplit("/", 1), HD+"dlygate4sd3_1"] if sys.argv[5:] == ["wire"] else ["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", 1])
+print("hold", len(hold), "cells", sum(x[-1] if type(x[-1]) is int else 1 for x in hold))
 late = {x[1] for x in hold}  # an input buffer that gets delay cells keeps its name in this round
 json.dump([o for o in ops if o[1] not in late]+hold, open(out, "w"))

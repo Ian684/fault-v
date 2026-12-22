@@ -399,7 +399,15 @@ def conflicts(new_elems, own):
     for l, *a in new:
         for b in cover[l]:
             gx, gy = max(a[0]-b[2], b[0]-a[2], 0), max(a[1]-b[3], b[1]-a[3], 0)
-            if not (gx or gy) or gx*gx+gy*gy >= SP[l]**2:
+            if not (gx or gy):  # joined: the overlap must not be a neck thinner than the minimum width
+                ox = (max(a[0], b[0]), min(a[2], b[2]))
+                oy = (max(a[1], b[1]), min(a[3], b[3]))
+                if (ox[1]-ox[0])**2+(oy[1]-oy[0])**2 < (2*HW[l])**2 and not any(
+                        c[0] <= ox[0]-35 and c[2] >= ox[1]+35 and c[1] <= oy[0]-35 and c[3] >= oy[1]+35
+                        for c in cover[l]):
+                    bad.append((l, tuple(a)))
+                continue
+            if gx*gx+gy*gy >= SP[l]**2:
                 continue
             X = sorted((max(a[0], b[0]), min(a[2], b[2])))
             Y = sorted((max(a[1], b[1]), min(a[3], b[3])))
@@ -690,7 +698,7 @@ def resize(inst, master, tag):
     del_inst(inst)
     edits.append(("DEL", inst))
     touched.update(pins.values())
-    if not put(tag, master, x, y, [(p, n, None) for p, n in pins.items()]):
+    if not put(inst, master, x, y, [(p, n, None) for p, n in pins.items()]):
         return f"resize: no site {dict(WHY)}"
     return ""
 
@@ -701,7 +709,8 @@ OUTPUTS = {"X", "Y", "Q", "Q_N", "HI", "LO", "COUT", "SUM", "COUT_N"}
 def repeat(net, master, where, tag):
     """Cut a wire of the net and put a buffer there. The driver side becomes a new net.
 
-    where: "near" cuts close to the driver (weak driver), "half" in the middle of the wire length (long wire).
+    where: "near" cuts close to the driver (weak driver), "half" in the middle of the wire length (long wire), "only" like near
+    but without falling back to "half" (delay cells).
     """
     driver = [q for q in netpins[net] if q[1] in OUTPUTS]
     if len(driver) != 1 or any(q[0] == "PIN" for q in netpins[net]) and where == "half":
@@ -711,9 +720,9 @@ def repeat(net, master, where, tag):
     cuts = []
     for k, e in elems[net].items():
         size = e[4]-e[2]+e[5]-e[3] if e[0] == "seg" else 0
-        if size < 3400 or e[1] > 3:
+        if size < (1500 if where == "only" else 3400) or e[1] > 3:
             continue
-        for f in {1500, size//2, size-1500} if size < 20000 else range(1500, size-1400, max(4000, size//12)):
+        for f in {size//2} if size < 3400 else {1500, size//2, size-1500} if size < 20000 else range(1500, size-1400, max(4000, size//12)):
             x, y = (e[2]+f//5*5, e[3]) if e[4] > e[2] else (e[2], e[3]+f//5*5)
             cuts.append((abs(x-dx)+abs(y-dy), k, x, y))
     cuts.sort()
@@ -721,7 +730,7 @@ def repeat(net, master, where, tag):
         middle = max((c[0] for c in cuts), default=0)/2
         cuts.sort(key=lambda c: abs(c[0]-middle))
     new, tries = tag+"_n", 0
-    for _, key, x, y in cuts[:60]:
+    for _, key, x, y in cuts[:200 if where == "half" else 60]:
         mark, e0, t0 = len(journal), len(edits), set(touched)
         e = elems[net][key]
         l, gx, gy = e[1], (HW[e[1]]*2+SP[e[1]]+40 if e[4] > e[2] else 0), (HW[e[1]]*2+SP[e[1]]+40 if e[5] > e[3] else 0)
@@ -740,7 +749,7 @@ def repeat(net, master, where, tag):
             continue
         length = sum(elems[net][q][4]-elems[net][q][2]+elems[net][q][5]-elems[net][q][3]
                      for q in side if q in elems[net] and elems[net][q][0] == "seg")
-        if length > total*(.35 if where == "near" else .75) or where == "half" and length < total*.25:
+        if where != "only" and length > total*(.35 if where == "near" else .75) or where == "half" and length < total*.25:
             undo(mark)
             continue
         edits.append(("NET", new))
@@ -760,9 +769,34 @@ def repeat(net, master, where, tag):
         touched.clear()
         touched.update(t0)
         tries += 1
-        if tries > 10:
+        if tries > (30 if where == "half" else 12):
             break
+    if where == "near":
+        return repeat(net, master, "half", tag)
     return f"repeat: no site after {tries} cuts {dict(WHY)}"
+
+
+def chain(inst, pin, master, count, tag):
+    """count delay cells between a net and one load pin."""
+    n, r = conn[inst][pin], pin_rects(inst, pin)
+    if not detach(n, r):
+        return "pin contact not found"
+    link(inst, pin, None)
+    touched.add(n)
+    src, goal = n, None
+    for k in range(count):
+        cell, out = f"{tag}_{k}", f"{tag}_n{k}"
+        edits.append(("NET", out))
+        if k == count-1:
+            link(inst, pin, out)
+        links = [("A", src, goal)] + ([("X", out, r)] if k == count-1 else [])
+        if not put(cell, master, *centre(goal or r), links, reach=60000, later=None if k == count-1 else "X"):
+            return f"no site for delay {k} {dict(WHY)}"
+        edits.append(("CONN", cell, "X", out))
+        link(cell, "X", out)
+        src, goal = out, pin_rects(cell, "X")
+    edits.append(("CONN", inst, pin, src))
+    return ""
 
 
 def do(op, tag):
@@ -785,7 +819,26 @@ def do(op, tag):
             return "no site" if "clkbuf" in inst else repeat(b, op[2], "near", tag)
         return ""
     if kind == "repeat":
-        return repeat(next(n for p, n in conn[inst].items() if p in OUTPUTS), op[3], op[4], tag)
+        src, count = inst, op[5] if len(op) > 5 else 1
+        for k in range(count):  # a chain is cut into the wire one cell after the other; keep what fits
+            cell = tag if count == 1 else f"{tag}_{k}"
+            why = repeat(next(n for p, n in conn[src].items() if p in OUTPUTS), op[3], op[4], cell)
+            if why and not k and op[4] == "only":  # no room in the wire: at the load pin, then at the pad side
+                n = next(n for p, n in conn[inst].items() if p in OUTPUTS)
+                loads = [q for q in netpins[n] if q[1] not in OUTPUTS and "diode" not in insts[q[0]][0]]
+                for q in ([*loads] if len(loads) == 1 else [])+[(inst, "A")]:
+                    mark, e0, t0 = len(journal), len(edits), set(touched)
+                    why = do(["delay", *q, op[3], count], tag)
+                    if not why:
+                        return ""
+                    undo(mark)
+                    del edits[e0:]
+                    touched.clear()
+                    touched.update(t0)
+            if why:
+                return why if not k else ""
+            src = cell
+        return ""
     if kind == "resize":
         return resize(inst, op[2], tag)
     if kind == "insert":
@@ -806,7 +859,8 @@ def do(op, tag):
             del edits[e0:]
             touched.clear()
             touched.update(t0)
-            why = resize(inst, big, tag) if big in macros and big != insts[inst][0] else why
+            if big in macros and big != insts[inst][0] and "dly" not in master:
+                why = resize(inst, big, tag)
             if why:
                 undo(mark0)
                 del edits[e0:]
@@ -816,26 +870,16 @@ def do(op, tag):
             return why
         return ""
     if kind == "delay":
-        pin, master, count = op[2:]
-        n, r = conn[inst][pin], pin_rects(inst, pin)
-        if not detach(n, r):
-            return "pin contact not found"
-        link(inst, pin, None)
-        touched.add(n)
-        src, goal = n, None
-        for k in range(count):
-            cell, out = f"{tag}_{k}", f"{tag}_n{k}"
-            edits.append(("NET", out))
-            if k == count-1:
-                link(inst, pin, out)
-            links = [("A", src, goal)] + ([("X", out, r)] if k == count-1 else [])
-            if not put(cell, master, *centre(goal or r), links, reach=60000, later=None if k == count-1 else "X"):
-                return f"no site for delay {k} {dict(WHY)}"
-            edits.append(("CONN", cell, "X", out))
-            link(cell, "X", out)
-            src, goal = out, pin_rects(cell, "X")
-        edits.append(("CONN", inst, pin, src))
-        return ""
+        for count in range(op[4], 0, -1):  # fewer cells rather than none; the next round adds the rest
+            mark, e0, t0 = len(journal), len(edits), set(touched)
+            why = chain(inst, op[2], op[3], count, tag)
+            if not why:
+                return ""
+            undo(mark)
+            del edits[e0:]
+            touched.clear()
+            touched.update(t0)
+        return why
     return "skipped"
 
 
