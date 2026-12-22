@@ -1,7 +1,7 @@
 # H2C first-silicon kit
 
 Start with the [bench sequence and stop conditions](BRINGUP_PLAN.md). The Caravel
-[map](../asic/h2c/pinmap.md) is DRAFT. This directory supplies host utilities and
+[map](../asic/h2c/pinmap.md) is approved (ADR-0039). This directory supplies host utilities and
 small IMEM images and [management firmware](mgmt/main.c) (draft, **not compiled**).
 No board access is assumed.
 

@@ -27,7 +27,7 @@ management code, wrapper LA reads, real clock rates and board steps are **not si
 * **Images** — [p5_h2c_images_20261218T111814Z_9edfc0](../evidence/runs/p5_h2c_images_20261218T111814Z_9edfc0/results.txt),
   10/10 UART cases including a separate rejected frame.
 
-[Wishbone draft](../asic/h2c/wishbone.md) at management byte base `0x30000000`.
+[Wishbone map](../asic/h2c/wishbone.md) at management byte base `0x30000000`.
 Use classic aligned 32-bit transfers with SEL=0xf. Hold CYC, STB, address,
 WE, SEL and data stable through ACK sampling. Edge one commits, edge two
 samples ACK, a held request repeats on edge three. Invalid requests still
@@ -48,7 +48,7 @@ ACK, return zero and set error. Bound all waits with an external watchdog.
 
 1. **Unpowered inspection and continuity (not simulated).** Confirm die variant, orientation,
    board revision, BOM, solder joints, decoupling, connectors, jumpers and
-   [DRAFT pad assignments](../asic/h2c/pinmap.csv) against the released schematic.
+   [approved pad assignments](../asic/h2c/pinmap.csv) against the released schematic.
    With cables and supplies isolated, check each rail to ground and adjacent
    rails for shorts, then continuity to supply pins, returns and each accessible
    signal. Record settled resistance and compare with the approved board reference.

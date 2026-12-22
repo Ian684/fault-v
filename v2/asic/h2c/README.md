@@ -1,6 +1,7 @@
 # P5 / H2C
 
-Interface and boot notes. Pads and boot are still a draft for the owner. Results of the routed and signed layout are in the
+Interface and boot notes. The layout (core so3, wrapper ws3), the pin map and the pad modes are final since 2026-12-23
+([ADR-0039](../../docs/research/ADR/ADR-0039-h2c-final.md)). Results of the routed and signed layout are in the
 [datasheet](../../docs/datasheet/H2C_DATASHEET.md), open points in the [limits](../../docs/datasheet/LIMITS.md#h2c), the layout work in
 [HOTSPOT_R4.md](flow/HOTSPOT_R4.md) and [wrapper/](wrapper/). The [wrapper](rtl/user_project_wrapper.v) uses the ChipFoundry
 caravel_user_project port list and instantiates [fault_v_h2c_top](rtl/fault_v_h2c_top.sv)
@@ -11,7 +12,7 @@ IMEM/DMEM loading, core release and bidirectional stream access. UART
 remains the reset default. WB boot needs no TX jumper. See
 [run_wb.py](tests/run_wb.py) for the standalone RTL regression.
 
-* [Draft pin and LA map](pinmap.md) and [CSV](pinmap.csv)
+* [Pin and LA map](pinmap.md) and [CSV](pinmap.csv), approved; [check](check_pinmap.py) against RTL and pad modes
 * [Clock, reset and CDC review](cdc.md)
 * [Floorplan and staging](floorplan.md) and [draft LibreLane config](config.json)
 * [Untested cocotb and management firmware scaffold](tests/README.md)
@@ -45,12 +46,11 @@ remains the reset default. WB boot needs no TX jumper. See
    entire frame from sync. After success reset to reload. There is no
    loader ACK on TX.
 
-## Owner decisions before freeze
+## Decided, and still to do before silicon
 
-* Confirm pads, jumper availability, clock rate and management UART
-  divider. Keep the map DRAFT until approved for ecosystem reporting.
-* Decide when to integrate H2T/DFT. Confirm the WB register map, FIFO
-  sizes. Boot needs no strap (ADR-0036: UART at reset, WB by software).
-* Confirm shuttle power defaults, SRAM views, timing corners and PDN
-  hooks. Run the management sender and powered harness tests before
-  accepting the interface.
+Decided: pads and pad modes, the layout with its OpenRAM memories as a finished study
+(ADR-0039), boot without a strap (ADR-0036: UART at reset, WB by software), scan not in the layout.
+
+Still to do before anyone builds it: other memories (the shuttle refuses OpenRAM), jumper and
+management UART divider on a real board, shuttle power defaults, SRAM models for slow and fast
+corners, and the management sender and powered harness tests.

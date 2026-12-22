@@ -1,7 +1,7 @@
 ﻿# P7 | Caravel carrier and bond worksheet
 
 **THEORETICAL · DRAFT · no physical package release.** The [H2C map](../asic/h2c/pinmap.csv)
-specifies wrapper indices. The [wrapper](../asic/h2c/rtl/user_project_wrapper.v)
+(approved 2026-12-23) specifies wrapper indices. The [wrapper](../asic/h2c/rtl/user_project_wrapper.v)
 also names four user supplies and four returns under USE_POWER_PINS. Neither
 source specifies lead numbers. A chipIgnite order code, bond drawing and
 revision-matched Caravel datasheet are absent from this design basis.

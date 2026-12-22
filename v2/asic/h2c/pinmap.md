@@ -1,4 +1,7 @@
-# DRAFT H2C interface
+# H2C interface
+
+**Approved by the owner on 2026-12-23** and built into the signed wrapper ws3 ([ADR-0039](../../docs/research/ADR/ADR-0039-h2c-final.md)).
+A change needs a new approval and a new wrapper sign-off. `check_pinmap.py` compares the table with the RTL and the pad modes.
 
 [CSV](pinmap.csv) lists every pad from the wrapper's perspective.
 OEB 1 disables the user driver. All are 1 during reset and until the

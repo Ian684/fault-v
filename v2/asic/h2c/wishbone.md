@@ -1,4 +1,6 @@
-# H2C management Wishbone (P5 draft)
+# H2C management Wishbone
+
+This is the register map in the signed layout so3/ws3 (ADR-0039).
 
 The wrapper connects the Caravel slave directly to fault_v_h2c_top. Its
 fault_v_h2c_wb module lives in the same file to keep the existing compile

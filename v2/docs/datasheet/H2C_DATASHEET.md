@@ -1,6 +1,6 @@
 # Fault-V H2C · preliminary datasheet
 
-**Pre-silicon tape-out candidate. No silicon has been fabricated.** H2C pairs the H2T core with the Caravel `user_project_wrapper`. The core (`so3`) and the wrapper (`ws3`) passed the project's sign-off chain at 25 MHz, TT, 25 °C, 1.80 V. A shuttle would **not accept this layout as it is**: the precheck refuses OpenRAM macros, and all 18 memories are OpenRAM. The pin map is **DRAFT**. See [H2C limitations](LIMITS.md#h2c) before planning bring-up.
+**Pre-silicon tape-out candidate. No silicon has been fabricated.** H2C pairs the H2T core with the Caravel `user_project_wrapper`. The core (`so3`) and the wrapper (`ws3`) passed the project's sign-off chain at 25 MHz, TT, 25 °C, 1.80 V. A shuttle would **not accept this layout as it is**: the precheck refuses OpenRAM macros, and all 18 memories are OpenRAM. The layout and the pin map are final since 2026-12-23, as a finished study ([ADR-0039](../research/ADR/ADR-0039-h2c-final.md)). See [H2C limitations](LIMITS.md#h2c) before planning bring-up.
 
 ### Reading the evidence
 
@@ -13,7 +13,7 @@ Each class and source covers its paragraph and following table unless a row supp
 | Top | `v2/asic/h2c/rtl/user_project_wrapper.v`, `v2/asic/h2c/rtl/fault_v_h2c_top.sv`, `v2/rtl/h2t/fv2_soc.sv` |
 | Pins | `v2/asic/h2c/pinmap.md`, `v2/asic/h2c/cdc.md` |
 | Boot | `v2/asic/h2c/README.md`, `v2/rtl/v1_zmmul_p/fault_v_loader.sv`, `v2/bringup/BRINGUP_PLAN.md` (UART frame only) |
-| WB | [Wishbone draft](../../asic/h2c/wishbone.md), `v2/asic/h2c/wishbone.md` |
+| WB | [Wishbone map](../../asic/h2c/wishbone.md), `v2/asic/h2c/wishbone.md` |
 
 ## Core
 
@@ -78,7 +78,7 @@ Each class and source covers its paragraph and following table unless a row supp
 
 **THEORETICAL** · Arch §§6.2–6.3, 8. Set wins over simultaneous clear for GPIO and sequencer flags. The single-byte RX register drops a new byte on overrun but accepts a simultaneous arrival and pop. Framing errors deliver no byte.
 
-## Caravel interface · DRAFT
+## Caravel interface
 
 **THEORETICAL** · Pins and Top. These are `mprj_io` indices. Management still controls the pad mux. OEB high disables the user driver. Analog pins are untouched and wrapper IRQ is tied low.
 
