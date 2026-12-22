@@ -147,3 +147,15 @@ DRT-0199 counts 0 through 28 are 135055 86625 83199 20346 10687 8156 6552 5616 4
 ### r38
 
 detached_c4j.sh r38 r37 final 64 diode. eco/r38.log. Native diode_only at ratio margin 0 then global_connect. Inserted 7735 sky130_fd_sc_hd__diode_2 instances ANTENNA_8869 through ANTENNA_16603. Each location and terminal net listed in runs/h2c_r38/diodes.tsv SHA256 14754c2307e4d21d93abe8ab1e2915b8dad64847a2e996f44edff7919f61eac9. No original instances missing or resized. No new buffers.
+
+## Round 4, 2026-12-22, Claude (Codex usage limit until 12-27)
+
+* r38 stopped by hand at one identical short from iteration 39 to 52 (bank_data[206] / net749, met1, 1793.2 2399.8). STOPPED.txt.
+* r39 clear_c4j.tcl on r38 iteration 51, both nets cleared whole. 376 110 99 85 68, worse. Stopped. Antenna base of r38: 206 nets.
+* r40 r38 iteration 52 exported and checked: 14 standalone markers, the short plus 13 li1 (most are 2 nm slivers; Magic/KLayout
+  in P5-3 decides on them).
+* r41 fine_c4j.py found no detour.
+* r42 swap_c4j.py, hand edit. The two nets must cross once; the crossing moves from the corner to x 1777.67, where [206] already
+  hops on met2, and the tracks swap from there on. Standalone 14 to 13, 0 added, inventory unchanged.
+  edit.odb SHA256 e60530c8cd36dd490005b737e66b1ffd35adf58e13f8ad0a92e1066681496102.
+* r43 diode round 2 from r42: 206 antenna nets, 498 diodes. Running, driven by ant_loop_c4j.sh.
