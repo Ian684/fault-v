@@ -1,0 +1,74 @@
+{
+  "commit": "3cf4032c6a55b44f79015883303c742baf4de8d6",
+  "dirty": "",
+  "command": "E:\\Codex\\Fault_V2_Diamond\\venv\\Scripts\\python.exe -B v2/asic/h2c/signoff/power/run_gls.py gate v2/verify/soc/work_g10_B10_model_flat_s1_256_h2cpwr E:/Codex/Fault_V2_Diamond/gls_inputs_h2c_so2/fault_v_h2c_top.nl.v",
+  "evidence": "SIM",
+  "mode": "gate",
+  "period_ns": 40,
+  "hashes": {
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2c\\signoff\\power\\tb_gls.sv": "da7660085818261119d377042c32ffdcd15a564a1c615d96db019b73bda01b8f",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\asic\\h2c\\signoff\\power\\run_gls.py": "316d20bc460dd3e6eb95bc215ade13eed451ef854013da073b3e206673c954a4",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\imem.hex": "ea05f5baa8fa2f47aaadeb641cebf213b998a9eb3c5da5dbc5dd961b4a621ad7",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\dmem.hex": "4d1f9857b3a12563bcf50edf91516c6d44aecc891464239c8eb77b9d9f411208",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\compiled\\scratch.hex": "34620534259419cdf1fdf55e34005501bd3ac89757b5e22ca075f9b2b5f8ffd2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\stream.hex": "0d3c567a36d84c70f1502ef065260353d33b0a67dd853394b7c8d775efedb9e2",
+    "E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\verify\\soc\\work_g10_B10_model_flat_s1_256_h2cpwr\\soc.log": "e3417e78b6b8dddb6bcbd1aa96a612a80360c8d07f9ecf612d45a9af7d81fc89",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_h2c_so2\\fault_v_h2c_top.nl.v": "8cec4dad302da5d553f88652d50c67d0788ecf0798733fc7318fb354735ee38d",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_fd_sc_hd.v": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "E:\\Codex\\Fault_V2_Diamond\\gls_inputs_so2\\sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v": "7ac78a401f144ef19c165f82a75d7cba287bd678a69f50dd6afcfbc2ec6335ae"
+  },
+  "status": "captured",
+  "result": {
+    "ok": true,
+    "words": 64,
+    "hops": 4,
+    "classes": [
+      5,
+      2,
+      5,
+      3
+    ],
+    "class_cycles": [
+      33532,
+      54634,
+      75928,
+      97180
+    ],
+    "marks": {
+      "BOOTED": 8724,
+      "FED": 58860,
+      "DONE": 97242,
+      "QUIET": 99242
+    }
+  },
+  "windows": {
+    "active": [
+      54634,
+      97180
+    ],
+    "active_hops": 2,
+    "idle": [
+      97742,
+      98742
+    ]
+  },
+  "saif": {
+    "active": {
+      "sha256": "5e994c55b4301518f9d29c69c55464938a6ee72ef2b0bdb21e70d7d57275324c",
+      "nets": 99090,
+      "pins": 358248,
+      "instances": 116134,
+      "pins_without_net": 0,
+      "toggling": 37273
+    },
+    "idle": {
+      "sha256": "fe73a74571d252666c9246b4099334c80dd96de4ca9a20d18b593b1a46927bef",
+      "nets": 99090,
+      "pins": 358248,
+      "instances": 116134,
+      "pins_without_net": 0,
+      "toggling": 1679
+    }
+  }
+}

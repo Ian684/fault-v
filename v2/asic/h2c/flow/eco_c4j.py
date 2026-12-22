@@ -125,6 +125,8 @@ def metal(e):
         _, l, x, y, X, Y = e[:6]
         w = HW[l]
         return [(l, x-w, y-w, X+w, Y+w)]
+    if e[0] == "port":
+        return [(e[1], *e[2:6])]
     if e[0] == "rect":
         _, l, x, y, r = e[:5]
         return [(l, x+r[0], y+r[1], x+r[2], y+r[3])]
@@ -221,10 +223,28 @@ for line in open(run / "after"):
     else:
         add_inst(inst, master, x, y, o, False)
 rows, section, net, header = [], None, None, False
+DIE = (0, 0, 1 << 30, 1 << 30)
 for line in open(run / "edit.def"):
+    if line.startswith("DIEAREA"):
+        DIE = tuple(int(v) for v in re.findall(r"-?\d+", line))
     if line.startswith("ROW "):
         p = line.split()
         rows.append((int(p[4]), int(p[3]), int(p[7]), p[5]))
+    if line.startswith("PINS "):
+        section = "PINS"
+        continue
+    if section == "PINS":  # block pins: fixed metal of their net
+        p = line.split()
+        if line.startswith("    - "):
+            net, boxes = p[p.index("NET")+1] if "SPECIAL" not in p else None, []
+        elif net and p[:2] == ["+", "LAYER"]:
+            boxes.append((int(p[2][3])-1, int(p[4]), int(p[5]), int(p[8]), int(p[9])))
+        elif net and p[1] in ("PLACED", "FIXED"):
+            for l, *b in boxes:
+                add_elem(net, ("port", l, b[0]+int(p[3]), b[1]+int(p[4]), b[2]+int(p[3]), b[3]+int(p[4])), False)
+        elif line.startswith("END "):
+            section = None
+        continue
     if line.startswith(("SPECIALNETS ", "NETS ")):
         section = line.split()[0]
         continue
@@ -309,6 +329,9 @@ def touching(net, l, x, y):
         if e[0] == "seg":
             if e[1] == l and e[2] <= x <= e[4] and e[3] <= y <= e[5]:
                 out.append(k)
+        elif e[0] == "port":
+            if e[1] == l and e[2] <= x <= e[4] and e[3] <= y <= e[5]:
+                out.append(k)
         elif e[0] == "via" and l in layers_of(e) and e[2] == x and e[3] == y:
             out.append(k)
     return out
@@ -356,6 +379,8 @@ def detach(net, rects):
                               for s in bins[x//TILE, y//TILE]):
                 break
             f = elems[net][t[0]]
+            if f[0] == "port":
+                break
             if f[0] == "via":
                 if f[1][:4] == "L1M1":
                     break
@@ -460,6 +485,16 @@ PATH, TARGET = arr([0]*12000), ctypes.c_int()
 LIB = ctypes.CDLL(sys.argv[3])
 
 
+def line_of(e):
+    """Centre line of a wire, or of a block pin inside the die, as a routing target."""
+    if e[0] == "seg":
+        return e
+    _, l, x, y, X, Y = e
+    x, y, X, Y = max(x, DIE[0]), max(y, DIE[1]), min(X, DIE[2]), min(Y, DIE[3])
+    cx, cy, w = (x+X)//10*5, (y+Y)//10*5, HW[l]
+    return ("seg", l, cx, y+w, cx, Y-w) if l % 2 else ("seg", l, x+w, cy, X-w, cy)
+
+
 def route(net, start, goal_rects=None, radius=6000, only=None):
     """Stub from a pin (li1 rectangles) to the net's existing metal, or to another pin. None if there is no clean one."""
     cx, cy = centre(start)
@@ -476,8 +511,8 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
         for k, e in elems[net].items():
             if only is not None and k not in only:
                 continue
-            if e[0] == "seg" and e[1] < 4 and e[2] <= x1 and e[4] >= x0 and e[3] <= y1 and e[5] >= y0:
-                mine.append((k, e))
+            if e[0] in ("seg", "port") and e[1] < 4 and e[2] <= x1 and e[4] >= x0 and e[3] <= y1 and e[5] >= y0:
+                mine.append((k, line_of(e)))
             elif e[0] == "via" and x0 <= e[2] <= x1 and y0 <= e[3] <= y1:
                 spots.append(e)
         if not mine and not spots:
@@ -499,11 +534,11 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
              len(points), arr(sum(points, ()))]
     pens = []
     for attempt in range(12):
-        n = LIB.find_path(*fixed, len(pens)//5, arr(pens), 4000, PATH, ctypes.byref(TARGET))
+        n = LIB.find_path(*fixed, len(pens)//5, arr(pens), 4000, PATH, ctypes.byref(TARGET), 0, None, None)
         if n < 0 and not pens:  # the other contact shapes (wide or tall met1 pad) at either end
             for contact in list(HALF)[1:4 if goal_rects else 2]:
                 fixed[6] = HALF[contact]
-                n = LIB.find_path(*fixed, 0, arr(pens), 4000, PATH, ctypes.byref(TARGET))
+                n = LIB.find_path(*fixed, 0, arr(pens), 4000, PATH, ctypes.byref(TARGET), 0, None, None)
                 if n >= 0:
                     break
         if n <= 0:
@@ -536,7 +571,7 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
     l, x, y = pts[-1]
     if TARGET.value >= 0:
         k, e = mine[TARGET.value]
-        if (x, y) not in ((e[2], e[3]), (e[4], e[5])):  # the junction becomes a wire vertex
+        if elems[net][k][0] == "seg" and (x, y) not in ((e[2], e[3]), (e[4], e[5])):  # the junction becomes a wire vertex
             del_elem(net, k)
             add_elem(net, wire(l, e[2], e[3], x, y, e[7], ""))
             add_elem(net, wire(l, x, y, e[4], e[5], "", e[8]))
@@ -1045,6 +1080,7 @@ with open(run / "patch.def", "w") as f:
     for n in sorted(touched | {e[1] for e in edits if e[0] == "NET"}):
         print("    -", n, file=f)
         for e in elems[n].values():
-            print("     ", raw_of(e), file=f)
+            if e[0] != "port":
+                print("     ", raw_of(e), file=f)
 bad = [r for r in report if r[-1]]
 print("done", len(ops), "failed", len(bad), round(time.time()-t0), "s", bad[:40])

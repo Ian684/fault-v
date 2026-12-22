@@ -11,11 +11,12 @@ static const int SP[4] = {140, 140, 300, 300};
 // rects: layer x0 y0 x1 y1 of foreign metal. cuts: kind(0 L1M1,1..3) x y of the net's own vias. half: hx hy for wire l0..l3 (0-3),
 // start contact on met1 (4), via k lower and upper pad (5+2k, 6+2k), landing contact (11). starts/lands: centre ranges of L1M1 contacts.
 // segs: layer x0 y0 x1 y1 (target wires), points: layer x y (target vias), pens: layer x0 y0 x1 y1 (+400 each).
+// wires: existing metal of the net to start from instead of a pin; source: index into wires, or -1.
 // Returns the path length written to path (layer, i, j), 0 no path, -1 start pin blocked, -2 goal blocked. target: index into segs, -1 via or vertex, -2 pin contact.
 extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, const int* rects, const int* half, int nc,
                          const int* cuts, const int* cutdist, int ns, const int* starts, int nl, const int* lands, int ng,
                          const int* segs, int np, const int* points, int npen, const int* pens, int maxpath, int* path,
-                         int* target) {
+                         int* target, int nw, const int* wires, int* source) {
   const int N = nx * ny;
   auto lo = [](const int* v, int n, int a) { return int(lower_bound(v, v + n, a) - v); };
   auto hi = [](const int* v, int n, int a) { return int(upper_bound(v, v + n, a) - v); };
@@ -64,6 +65,16 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
   typedef pair<int, int> P;
   priority_queue<P, vector<P>, greater<P>> q;
   contacts(ns, starts, con, [&](int u) { if (pen[u] < cost[u]) { cost[u] = pen[u]; q.push({pen[u], u}); } });
+  vector<int> from;  // starts on existing wire: layer x0 y0 x1 y1, cost 0
+  if (nw) from.assign(4 * N, -1);
+  for (int k = 0; k < nw; k++) {
+    const int* s = wires + 5 * k;
+    int i0 = lo(xs, nx, s[1]), i1 = hi(xs, nx, s[3]), j0 = lo(ys, ny, s[2]), j1 = hi(ys, ny, s[4]);
+    for (int i = i0; i < i1; i++) for (int j = j0; j < j1; j++) {
+      int u = s[0] * N + i * ny + j;
+      if (from[u] < 0) { from[u] = k; cost[u] = pen[u]; q.push({pen[u], u}); }
+    }
+  }
   if (q.empty()) return -1;
   int end = -1;
   while (!q.empty()) {
@@ -81,6 +92,7 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
   }
   if (end < 0) return 0;
   *target = goal[end];
+  if (nw) { int u = end; while (prev[u] >= 0) u = prev[u]; *source = from[u]; }
   vector<int> back;
   for (int u = end; u >= 0; u = prev[u]) back.push_back(u);
   if ((int)back.size() > maxpath) return 0;
