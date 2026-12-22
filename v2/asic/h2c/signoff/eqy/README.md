@@ -1,6 +1,16 @@
 # H2C functional equivalence after routing
 
-Prepared only. No H2C proof result is claimed. This standalone driver follows
+**Proved (2026-12-22)** with the register-correspondence method (`rc_h2c.py`, cases `rtl` and `route` of `run.py`), receipts under
+`v2/evidence/runs/`:
+
+| Step | Result | Receipt | Control |
+|---|---|---|---|
+| RTL to the synthesized `h2c_s4` | 12,565 of 12,565 cones, 11,334 flop pairs, 0 unmatched | `p1_eqy_rtl_20261222T065322Z_b23ff1d` | found, `p1_eqy_rtl_bad_20261222T141043Z_e56f8b6` |
+| `h2c_s4` to the routed core of so3 (r106) | 12,565 of 12,565 | `p1_eqy_route_20261222T122311Z_e7b5f99` | found, `p1_eqy_route_bad_20261222T122313Z_5e07810` |
+| routed core and wrapper RTL to the wrapper | `../../wrapper/equiv.py` | `equiv.json` of the wrapper's sign-off receipt | 3 found |
+
+The rest of this file describes the older induction flow (cases `h2c_rtl`, `h2c_rtl_bad`), which was prepared and not run.
+This standalone driver follows
 H2's `equiv_rtl` Yosys flow. It does not require the H2 Python files or a
 checkout of the H2C RTL on the launcher branch.
 

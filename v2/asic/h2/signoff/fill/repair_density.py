@@ -7,7 +7,7 @@ metal, 0.2 um to other fill). Circuit shapes and all other fill layers stay as t
 follow decide; this script only prepares the fill.
 """
 from pathlib import Path
-import hashlib, json, math, sys, pya
+import collections, hashlib, json, math, sys, pya
 import os
 TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
 basefile, fillfile, density, target, report = map(Path, sys.argv[1:6]); assert not target.exists()
@@ -64,6 +64,19 @@ def squares(free, side, gap):
     return out
 
 
+def apart(boxes, gap):
+    """Only those at least `gap` from every one kept before: squares() places each free polygon on its own, and two can be neighbours."""
+    g, cell, grid, out = round(gap/u), round(2/u), collections.defaultdict(list), pya.Region()
+    for a in (p.bbox() for p in boxes.each()):
+        near = [(i, j) for i in range((a.left-g)//cell, (a.right+g)//cell+1) for j in range((a.bottom-g)//cell, (a.top+g)//cell+1)]
+        if any(max(0, b.left-a.right, a.left-b.right)**2+max(0, b.bottom-a.top, a.bottom-b.top)**2 < g*g for k in near for b in grid[k]):
+            continue
+        for k in near:
+            grid[k].append(a)
+        out.insert(a)
+    return out
+
+
 result = {}
 for name, layer in old['layers'].items():
     lo, hi = layer['limits']
@@ -108,6 +121,9 @@ for name, layer in old['layers'].items():
             inner = pya.Region(b.enlarged(-round(.1/u)))  # half the gap to the next tile
             first = squares(inner-metal.sized(round(.5/u))-other.sized(round(.2/u)), .58, .2)
             both = first+squares(inner-metal.sized(round(.3/u))-other.sized(round(.2/u))-first.sized(round(.2/u)), .30, .2)
+            both = apart(both, .2)
+            assert (both.space_check(round(.2/u)).is_empty() and both.separation_check(other, round(.2/u)).is_empty()
+                    and both.separation_check(metal, round(.3/u)).is_empty() and (both & (metal+other)).is_empty()), (name, t)
             room[t] = both.area()*u*u
             change += both
             print('ROOM', name, t, round(room[t], 1), flush=True)

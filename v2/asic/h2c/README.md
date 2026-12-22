@@ -1,10 +1,11 @@
-# P5 / H2C preparation — DRAFT
+# P5 / H2C
 
-Design files only. No H2C simulation, synthesis, routing or sign-off
-results. The [wrapper](rtl/user_project_wrapper.v) uses the ChipFoundry
+Interface and boot notes. Pads and boot are still a draft for the owner. Results of the routed and signed layout are in the
+[datasheet](../../docs/datasheet/H2C_DATASHEET.md), open points in the [limits](../../docs/datasheet/LIMITS.md#h2c), the layout work in
+[HOTSPOT_R4.md](flow/HOTSPOT_R4.md) and [wrapper/](wrapper/). The [wrapper](rtl/user_project_wrapper.v) uses the ChipFoundry
 caravel_user_project port list and instantiates [fault_v_h2c_top](rtl/fault_v_h2c_top.sv)
 (2026-12-18, Claude): the H2 ASIC top with the H2T SoC (compile with the H2T source list), uart_rx also feeding the
-H2T UART RX, and trap_cause on LA[127:96]. The H2 RTL is unchanged. P4 DFT (H2D scan) is not in yet.
+H2T UART RX, and trap_cause on LA[127:96]. The H2 RTL is unchanged. Scan is not in the layout ([dft/RESULTS.md](dft/RESULTS.md)).
 The [Wishbone bridge](wishbone.md) at 0x3000_0000 supports management
 IMEM/DMEM loading, core release and bidirectional stream access. UART
 remains the reset default. WB boot needs no TX jumper. See

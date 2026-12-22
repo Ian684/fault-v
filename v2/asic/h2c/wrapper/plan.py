@@ -123,7 +123,7 @@ for p in [f"wbs_dat_o[{i}]" for i in range(32)]+["wbs_ack_o"]:
     H_(p, "S", port[p][0], old[p][0]); at_pin(p, p)
     later(buf, "core_"+p.replace("[", "_").replace("]", ""), p, old[p])
 # ---- clock and reset
-V("wb_clk_i", "W", 1500, old["clk"][1]+3000); at_pin("wb_clk_i", "wb_clk_i"); at_pin("wb_clk_i", None, old["clk"])
+V("wb_clk_i", "W", 1500, old["clk"][1]+3000); join("wb_clk_i", 0, 0, 20000, 88000); at_pin("wb_clk_i", None, old["clk"])  # the trunk lies outside the box of at_pin
 k = 24  # clock leaf of r97 at the west edge, next to the reset wire, with free flop sites around it
 cx, cy = leaf[k]
 V("reset_n", "W", "S", old["reset_n"][1]+3000); corner("reset_n", "W", "S"); at_pin("reset_n", None, old["reset_n"]); H_("reset_n", "S", "W", 150000)

@@ -1,12 +1,12 @@
 """G9 E43: power-grid geometry for the EM screen: minimum special-wire width per (net, layer) and cut count of every
 power via (block vias from PDN generation, tech vias). openroad -python pdn_geometry.py <odb> > pdn_geometry.txt"""
-import odb, sys, collections
+import odb, os, sys, collections
 db = odb.dbDatabase.create(); odb.read_db(db, sys.argv[1]); b = db.getChip().getBlock(); u = b.getDbUnitsPerMicron()
 tech = db.getTech()
 for l in tech.getLayers():
     print('LAYER', l.getName(), l.getType())
 minw = collections.defaultdict(lambda: 1e9); vias = collections.Counter()
-for net in ('VPWR', 'VGND'):
+for net in os.environ.get('EM_NETS', 'VPWR VGND').split():
     n = b.findNet(net)
     for sw in n.getSWires():
         for s in sw.getWires():

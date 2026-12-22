@@ -1,0 +1,52 @@
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.13e-02   1.43e-05   9.70e-08   1.13e-02  23.1%
+Combinational          5.18e-05   8.53e-05   3.31e-07   1.37e-04   0.3%
+Clock                  5.36e-03   6.96e-03   6.12e-07   1.23e-02  25.2%
+Macro                  2.49e-02   0.00e+00   3.19e-04   2.52e-02  51.4%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  4.16e-02   7.06e-03   3.19e-04   4.90e-02 100.0%
+                          84.9%      14.4%       0.7%
++ analyze_power_grid -net VPWR -enable_em
+[INFO PSM-0040] All shapes on net VPWR are connected.
+########## IR report #################
+Net              : VPWR
+Corner           : default
+Total power      : 4.90e-02 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 1.38e-05 V
+Worstcase IR drop: 4.57e-04 V
+Percentage drop  : 0.03 %
+######################################
+########## EM analysis ###############
+Net                : VPWR
+Corner             : default
+Maximum current    : 3.32e-04 A
+Average current    : 1.08e-06 A
+Number of resistors: 237919
+######################################
++ analyze_power_grid -net VGND -enable_em
+[INFO PSM-0040] All shapes on net VGND are connected.
+########## IR report #################
+Net              : VGND
+Corner           : default
+Total power      : 4.90e-02 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 4.61e-04 V
+Average voltage  : 1.38e-05 V
+Average IR drop  : 1.38e-05 V
+Worstcase IR drop: 4.61e-04 V
+Percentage drop  : 0.03 %
+######################################
+########## EM analysis ###############
+Net                : VGND
+Corner             : default
+Maximum current    : 3.32e-04 A
+Average current    : 1.08e-06 A
+Number of resistors: 237070
+######################################
+EM_TCL_DONE

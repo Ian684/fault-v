@@ -1,0 +1,3 @@
+#!/bin/sh
+# Run a program of the host (mounted at /host) that the LibreLane image lacks. Called through links named awk, gawk, gzip...
+exec /host/lib64/ld-linux-x86-64.so.2 --library-path /host/lib/x86_64-linux-gnu "/host/bin/$(basename "$0")" "$@"

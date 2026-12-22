@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # G9 H2 signoff chain after the post run (H1 run_signoff_b.sh steps 2-3):
-#   sdc   gen_signoff_sdc.py on the filled netlist (reviewed SDC + timing_extra, endpoints found structurally)
+#   sdc   gen_signoff_sdc.py on the filled netlist (reviewed SDC + timing_extra, endpoints found structurally); env SDC_GEN: another one
 #   sta   3-RC STA (nom/min/max SPEF) with OpenSTA 3.1 (h1ref/sta310_cli.py), H1 config
 #   lvs   core / SRAM pin-interface LVS (Magic extraction + Netgen) and the shifted-pin negative control (must fail)
 #   ir    OpenROAD.IRDropReport (nom SPEF)
@@ -29,7 +29,7 @@ D=signoff/$tag
 if [ "$post" = 0 ]; then
   nl=("$D/runs/$tag/"*-openroad-fillinsertion/$TOP.nl.v)
   if [ "${#nl[@]}" -eq 1 ] && [ -f "${nl[0]}" ]; then
-    (mkdir -p "$D/sdc" && python3 "$S/gen_signoff_sdc.py" "${nl[0]}" "$D/sdc") \
+    (mkdir -p "$D/sdc" && python3 "${SDC_GEN:-$S/gen_signoff_sdc.py}" "${nl[0]}" "$D/sdc") \
       > "signoff/logs/${tag}_sdc.log" 2>&1; sdc=$?
   fi
   say "sdc rc=$sdc"

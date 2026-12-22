@@ -1,9 +1,10 @@
 """Turn STA violators into eco_c4j.py edits. Run in the implementation directory.
 
-eco_plan.py <sta dir> <netlist> <ops.json> elec=<report>[,...] size=<tt|ss> [above=<ns>] [log=<eco.log.json of earlier rounds>] hold=<report>[,...] need=<ns>
+eco_plan.py <sta dir> <netlist> <ops.json> elec=<report>[,...] size=<tt|ss> [above=<ns>] [log=<eco.log.json of earlier rounds>] hold=<report>[,...] need=<ns> [ports=<ns>]
 Slew and capacitance: a weak driver gets a buffer sized by its RC-max load for the slower of the two size tables, or its _4 variant.
 A net that already has a strong driver (buf_6 up) or a resistive wire (over 2.5 kohm) gets a repeater in the middle instead.
-Hold: endpoints and Wishbone inputs below `need` get dlygate4sd3_1 cells (about 0.50 ns TT, 0.33 ns FF, 0.85 ns SS each).
+Hold: endpoints below `need` and Wishbone inputs below `ports` (default: need) get dlygate4sd3_1 cells (about 0.50 ns TT, 0.33 ns FF,
+0.85 ns SS each). Those of an input may go anywhere on its unbranched way into the logic, the first place with room.
 SRAM address and mask pins (0.04 ns slew limit of the TT-only macro model) are left out and counted.
 """
 import collections
@@ -15,6 +16,7 @@ import sys
 sta, nl, out = sys.argv[1:4]
 opt = dict(a.split("=", 1) for a in sys.argv[4:])
 need, above = float(opt.get("need", 0.05)), float(opt.get("above", 0))
+ports = float(opt.get("ports", need))
 OUT = {"X", "Y", "Q", "Q_N", "HI", "LO", "COUT", "SUM", "COUT_N"}
 HD = "sky130_fd_sc_hd__"
 DELAY = {"tt": .50, "ff": .33, "ss": .85, "ma": .50, "ho": .50, "po": .50}  # by report name prefix
@@ -105,20 +107,27 @@ for f in filter(None, opt.get("hold", "").split(",")):
     d = DELAY[f[:2]]
     for line in open(f"{sta}/{f}"):
         p = line.split()
-        if len(p) < 4 or not re.fullmatch(r"-?\d+\.\d+", p[-1]) or float(p[-1]) >= need:
+        if len(p) < 4 or not re.fullmatch(r"-?\d+\.\d+", p[-1]) or float(p[-1]) >= (ports if p[1] == "(input)" else need):
             continue
-        cells = math.ceil((need-float(p[-1]))/d)
+        cells = math.ceil(((ports if p[1] == "(input)" else need)-float(p[-1]))/d)
         if p[1] == "(input)":
             worst[p[0]] = max(cells, worst.get(p[0], 0))
         else:
             ends[p[2]] = max(cells, ends.get(p[2], 0))
 hold = []
 for q, count in worst.items():
-    use = [x for x in loads[q] if "diode" not in x[2]]
-    assert len(use) == 1, (q, use)
-    hold.append(["repeat", use[0][0], "", HD+"dlygate4sd3_1", "only", count])
+    places, net = [], q
+    while len(use := [x for x in loads[net] if "diode" not in x[2]]) == 1:
+        i, k, r = use[0]
+        if k != "A" or (i, "X") not in pin or len(places) > 7:  # the first gate or flop behind the input's buffers
+            places.append(["delay", i, k, HD+"dlygate4sd3_1", count])
+            break
+        places.append(["repeat", i, "", HD+"dlygate4sd3_1", "only", count])
+        net = pin[i, "X"]
+    assert places, (q, loads[q])
+    hold.append(["any", places[0][1], places, count])
 for e, count in ends.items():
     hold.append(["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", count])
 print("hold", len(hold), "inputs", len(worst), "endpoints", len(ends), "cells", sum(x[-1] for x in hold))
-late = {x[1] for x in hold}  # a cell that gets delay cells keeps its name in this round
+late = {y[1] for x in hold for y in (x[2] if x[0] == "any" else [x])}  # a cell that gets delay cells keeps its name in this round
 json.dump([o for o in ops if o[1] not in late]+hold, open(out, "w"))

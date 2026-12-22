@@ -176,3 +176,35 @@ detached_c4j.sh r38 r37 final 64 diode. eco/r38.log. Native diode_only at ratio 
 | check.drc (13 li1 markers, open until Magic/KLayout) | 1dad077beeccb5d26ad4b0c63e7501d6b3224cd0ae852718e48f909d1859b356 |
 
 Netlist changes against r1/42: 7,735 (r38) + 450 diodes. No buffer, resize, removal, waiver or rule change.
+
+## Round 5, 2026-12-22, Claude: timing repair on the clean layout (r70 to r106)
+
+so1 (r60) had DRC and antenna 0 but 24,420 slew, 2,200 cap and 311 hold violations (worst hold -1.37 ns, setup +7.05 ns, TT), because
+repair_design had never run on the routed wires. The
+native router cannot reopen the hand-repaired layout, so every change is local: `eco_plan.py` reads the nine-corner reports and writes
+operations, `eco_c4j.py` places the cells in filler sites and routes the few new wires itself, `eco_import.tcl` writes them into the ODB and
+runs check_drc and check_antennas. No existing wire moves except at the cut or contact an operation needs. Each run is `runs/h2c_rNN`
+(ops.json, eco.log.json, edits.tsv, check.drc, antenna.rpt, sta/).
+
+| runs | operations (failed) | result |
+|---|---|---|
+| r70 to r72 | 2,368 buffers and stronger cells (166 to 181) | first working engine; 44 then 32 then 0 new markers; slew 23,775 (early count of r60) to 1,442 |
+| r73 | 186 (117) | rejected: 249 nets open that `design_is_routed` did not see. Since then an own audit: every net must be one piece |
+| r80 to r88 | 2,350 again with the audit, then 433 | slew 309, 26 cap, hold TNS -3.4, then clean at TT |
+| r90 to r94 | 3,204 for the slow corner, then 58 | SS slew 29,472 to 0 beside the SRAM pins, SS setup +0.31 to +1.64; nine corners met with the resistances used then (nominal, see below) |
+| r95 to r97 | antenna stubs, 14 dead cells removed | signed off as so2: **FAIL**, 65 slews at TT / RC max |
+| r98 to r103 | 709 (63 retried later) with the real corner resistances | slew and cap 0, antenna 11, 2, 4, 2, 1, 0 |
+| r104 to r106 | 145 hold cells and buffers | hold margin for a 5 % OCV derate; **r106 is the so3 input** |
+
+* Cause of the so2 failure: the early extraction used the nominal wire and via resistance in all three RC corners (RC max is about 1.9 times
+  that, RC min 0.6). `signoff/early/rcx.tcl` now loads the corner's tech LEF; its SPEFs equal the sign-off SPEFs net by net.
+* r98 to r106: 0 new DRC markers in every run, the 13 li1 markers of r42 unchanged (KLayout DRC in so2 and so3: 0). r106: 99,190 nets, 0 split.
+* Equivalence of r106 with the synthesis netlist: `p1_eqy_route_20261222T122311Z_e7b5f99` (12,565 of 12,565 cones proved), control
+  `p1_eqy_route_bad_20261222T122313Z_5e07810` detected.
+
+| file | SHA256 |
+|---|---|
+| runs/h2c_r97/edit.odb (so2) | 6dc8faf63f4299dec16dd6703bb14f98adae1d52cbb7629fedf34989b6a8fbe0 |
+| runs/h2c_r106/edit.odb = inputs/h2c_c4j_so3_frozen.odb | e0461e711867ce48ced29839b7e8a79cdaf89f355370f5a38b84acdd8f47aac0 |
+| runs/h2c_r106/edit.nl.v | e85ede82ad29a788e09be30cd29be593c9c42c89765567feaba2316d39517807 |
+| runs/h2c_r106/check.drc | 1dad077beeccb5d26ad4b0c63e7501d6b3224cd0ae852718e48f909d1859b356 |

@@ -1,0 +1,119 @@
+{
+ "method": "conservative: narrowest special wire per layer, single-cut vias, tech LEF DCCURRENTDENSITY AVERAGE",
+ "limits": {
+  "mcon": 0.36,
+  "met1": 2.8,
+  "via": 0.29,
+  "met2": 2.8,
+  "via2": 0.48,
+  "met3": 6.8,
+  "via3": 0.48,
+  "met4": 6.8,
+  "via4": 2.49,
+  "met5": 10.17
+ },
+ "min_width_um": {
+  "VGND/met1": 0.48,
+  "VGND/met2": 0.37,
+  "VGND/met3": 0.33,
+  "VGND/met4": 3.0,
+  "VGND/met5": 3.0,
+  "VPWR/met1": 0.48,
+  "VPWR/met2": 0.37,
+  "VPWR/met3": 0.33,
+  "VPWR/met4": 3.0,
+  "VPWR/met5": 3.0
+ },
+ "nets": {
+  "VPWR": {
+   "met1": {
+    "current_mA": 0.03366,
+    "allowed_mA": 1.3439999999999999,
+    "ratio": 0.025044642857142863,
+    "resistor": "met1,1748.6900,2271.2000,met1,1753.0600,2271.2000,3.366e-05"
+   },
+   "met1->met2 (via)": {
+    "current_mA": 0.04408,
+    "allowed_mA": 0.29,
+    "ratio": 0.15200000000000002,
+    "resistor": "met1,1758.8100,2271.2000,met2,1760.0400,2271.2000,4.408e-05"
+   },
+   "met2->met3 (via2)": {
+    "current_mA": 0.04408,
+    "allowed_mA": 0.48,
+    "ratio": 0.09183333333333334,
+    "resistor": "met2,1760.0400,2271.2000,met3,1760.0400,2271.2000,4.408e-05"
+   },
+   "met3->met4 (via3)": {
+    "current_mA": 0.04408,
+    "allowed_mA": 0.48,
+    "ratio": 0.09183333333333334,
+    "resistor": "met3,1760.0400,2271.2000,met4,1760.0400,2271.2000,4.408e-05"
+   },
+   "met4": {
+    "current_mA": 0.2979,
+    "allowed_mA": 20.4,
+    "ratio": 0.01460294117647059,
+    "resistor": "met4,125.6300,2038.2700,met4,125.6300,2066.6000,2.979e-04"
+   },
+   "met4->met5 (via4)": {
+    "current_mA": 0.3316,
+    "allowed_mA": 2.49,
+    "ratio": 0.1331726907630522,
+    "resistor": "met4,125.6300,1466.6000,met5,125.6300,1466.6000,3.316e-04"
+   },
+   "met5": {
+    "current_mA": 1.639e-09,
+    "allowed_mA": 30.509999999999998,
+    "ratio": 5.372009177318912e-11,
+    "resistor": "met5,1780.0400,1466.6000,met5,1787.4700,1466.6000,1.639e-12"
+   }
+  },
+  "VGND": {
+   "met1": {
+    "current_mA": 0.032369999999999996,
+    "allowed_mA": 1.3439999999999999,
+    "ratio": 0.024084821428571428,
+    "resistor": "met1,1766.0400,1773.4400,met1,1768.7000,1773.4400,3.237e-05"
+   },
+   "met1->met2 (via)": {
+    "current_mA": 0.03388,
+    "allowed_mA": 0.29,
+    "ratio": 0.11682758620689657,
+    "resistor": "met1,566.0400,2377.2800,met2,566.0400,2377.2800,3.388e-05"
+   },
+   "met2->met3 (via2)": {
+    "current_mA": 0.03388,
+    "allowed_mA": 0.48,
+    "ratio": 0.07058333333333333,
+    "resistor": "met2,566.0400,2377.2800,met3,566.0400,2377.2800,3.388e-05"
+   },
+   "met3->met4 (via3)": {
+    "current_mA": 0.03388,
+    "allowed_mA": 0.48,
+    "ratio": 0.07058333333333333,
+    "resistor": "met3,566.0400,2377.2800,met4,566.0400,2377.2800,3.388e-05"
+   },
+   "met4": {
+    "current_mA": 0.3037,
+    "allowed_mA": 20.4,
+    "ratio": 0.014887254901960786,
+    "resistor": "met4,122.2300,872.6000,met4,122.2300,898.2700,3.037e-04"
+   },
+   "met4->met5 (via4)": {
+    "current_mA": 0.3316,
+    "allowed_mA": 2.49,
+    "ratio": 0.1331726907630522,
+    "resistor": "met4,122.2300,1468.2700,met5,120.0400,1472.6000,3.316e-04"
+   },
+   "met5": {
+    "current_mA": 2.168e-16,
+    "allowed_mA": 30.509999999999998,
+    "ratio": 7.10586692887578e-18,
+    "resistor": "met5,110.0400,2522.6000,met5,120.0400,2522.6000,2.168e-19"
+   }
+  }
+ },
+ "worst_ratio": 0.15200000000000002,
+ "pass": true
+}

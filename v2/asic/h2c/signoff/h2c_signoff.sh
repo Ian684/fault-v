@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # h2c_signoff.sh <flow run> <new tag>: the H2 so2 chain on a repaired H2C layout, runs/h2c_<run> (post, DRC, antenna, RCX, STA, IR, LVS, fill,
-# verdict). Same steps, limits, deck and fill settings as h2_so2 (g9_k5r_so2.sh); only the design, input and tag differ.
+# verdict). Same steps and limits as h2_so2 (g9_k5r_so2.sh). Differences: design, input, tag, and in the fill step the exact li.1 selection
+# (fill/mk_beol_deck.sh) and one density correction (fill/repair_density.py).
 set -euo pipefail
-export FV2_PPA=h2c FV2_TOP=fault_v_h2c_top
-export FV2_ASIC_ROOT=${FV2_ASIC_ROOT:-$HOME/fv2_asic}
+. "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/h2c_env.sh"
 S=$(cd "$(dirname "$0")/../../h2/signoff" && pwd)
 impl=h2c_c4j; run=$1; tag=$2
 [[ $run =~ ^r[1-9][0-9]*$ && $tag =~ ^so[0-9]+[a-z]*$ ]] || { echo "usage: $0 <flow run, e.g. r97> <so tag>"; exit 2; }
@@ -14,4 +14,4 @@ python3 "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/route_state.py" "$I" "$run
 cp "runs/h2c_$run/edit.odb" "$frozen"; cmp "runs/h2c_$run/edit.odb" "$frozen"; sha256sum "$frozen"
 python3 "$S/prepare_post.py" "$impl" "$I/runs/h2c_$run/state_out.json" "$WD/$frozen" "$tag"
 nice -n 5 bash "$S/run_flow.sh" "$impl" "$tag" "signoff/$tag/config_post.json" "signoff/$tag/state_post.json" /so/plain_cli.py 9000m 6
-FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m bash "$S/run_signoff.sh" "$impl" "$tag"
+bash "$S/run_signoff.sh" "$impl" "$tag"

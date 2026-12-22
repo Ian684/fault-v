@@ -12,6 +12,7 @@ ops:
   ["trunk", net, [[layer index, lowest, highest], ...], from, to]  ["join", net, [x0, y0, x1, y1]]   long wires
   ["remove", inst]                      a cell whose output reaches no load, with its output net
   ["delay", inst, pin, master, count]   old net -> count delay cells -> load pin
+  ["any", inst, [edit, edit, ...]]      the first of these that finds room (inst: a cell near them)
 An edit that finds no legal site and stubs is undone completely and reported. Wires are only removed from the edited pin back
 to the next junction, at most PRUNE nm. Same spacing model as hook_c4j.py; the real check is check_drc after import.
 """
@@ -1021,6 +1022,20 @@ def do(op, tag):
             touched.update(t0)
             return "no site" if "clkbuf" in inst else repeat(b, op[2], "near", tag)
         return ""
+    if kind == "any":
+        for j, o in enumerate(op[2]):
+            mark, e0, t0 = len(journal), len(edits), set(touched)
+            try:
+                why = do(o, f"{tag}_{j}") or loose(mark)
+            except KeyError as x:
+                why = f"missing {x}"
+            if not why:
+                return ""
+            undo(mark)
+            del edits[e0:]
+            touched.clear()
+            touched.update(t0)
+        return why
     if kind == "net":
         edits.append(("NET", inst))
         return ""
@@ -1166,6 +1181,15 @@ def tidy(net):
                 break
 
 
+def loose(mark):
+    """Trim the nets changed since mark. Names one that is left in two pieces."""
+    for n in {j[1] for j in journal[mark:] if j[0] in (put_elem, drop_elem)}:
+        tidy(n)
+        if len(pieces(n)) > 1:
+            return f"open net {n}"
+    return ""
+
+
 def attempt(k, op):
     """Run one edit. Returns (reason, record); the record holds the element and cell changes for replay in the parent."""
     e0, t1 = len(edits), set(touched)
@@ -1272,4 +1296,6 @@ with open(run / "patch.def", "w") as f:
             if e[0] != "port":
                 print("     ", raw_of(e), file=f)
 bad = [r for r in report if r[-1]]
-print("done", len(ops), "failed", len(bad), round(time.time()-t0), "s", bad[:40])
+# "join" is content with one part in its box: a net that is still in two pieces shows up only here
+broken = sorted(n for n in touched if n in elems and len(pieces(n)) > 1)
+print("done", len(ops), "failed", len(bad), "open nets", len(broken), broken[:20], round(time.time()-t0), "s", bad[:40])

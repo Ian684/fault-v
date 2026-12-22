@@ -17,6 +17,12 @@ fourth rising edge after release. Management pad mux settings still apply.
 | 18–37 | spare | ignored input | 1 |
 
 ChipFoundry verilog/rtl/user_defines.v fixes 0–4 for SPI/debug at power-on.
+The other pads start in the modes of [user_defines.v](wrapper/user_defines.v):
+outputs (9, 12–17) in user output mode, inputs in management input modes
+with their pull (8 up, 10–11 and spares down, 5–7 none). A pull does not
+work in user mode: there the pad output enable is the wrapper's OEB, which
+is 1 for an input and leaves the pull off. The wrapper reads io_in in both
+modes, so UART boot needs no management firmware to set up pad 8.
 Leave JTAG, flash and housekeeping access alone. All H2 signals fit below
 the template's 19-pad split. No clock, reset or mode strap consumes a pad.
 Use wb_clk_i continuously and active-high wb_rst_i inverted to reset_n.

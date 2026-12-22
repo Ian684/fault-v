@@ -57,6 +57,7 @@ if args.stage in (None, 'sta-ir'):
     sta = dict(h1sta)
     if os.environ.get("FV2_TOP"):
         sta["DESIGN_NAME"] = TOP
+        sta["CLOCK_PORT"] = post["CLOCK_PORT"]
     sta['MACROS'] = {MACRO: dict(h1sta['MACROS'][MACRO], instances=post['MACROS'][MACRO]['instances'])}
     sta.update(PNR_SDC_FILE=f'{WD}/signoff/{tag}/sdc/constraints_reviewed.sdc',
                SIGNOFF_SDC_FILE=f'{WD}/signoff/{tag}/sdc/constraints_reviewed.sdc',

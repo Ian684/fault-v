@@ -1,0 +1,143 @@
+{
+  "name": "h2c_so2",
+  "evidence_class": "ROUTED (ASIC sign-off, sky130A, LibreLane/OpenROAD/KLayout/Magic/Netgen; no silicon)",
+  "commit": "2c86d31d5dfe17c1eeddb2ce66768918303c843c",
+  "dirty": [
+    " M v2/asic/h2/signoff/check_sliding_density_h2.py",
+    " M v2/asic/h2/signoff/fill/run_fill.sh",
+    " M v2/asic/h2c/flow/HOTSPOT_R4.md",
+    " M v2/asic/h2c/flow/HOTSPOT_STATUS.md",
+    " M v2/asic/h2c/signoff/early/corner.tcl",
+    " M v2/asic/h2c/signoff/h2c_signoff.sh",
+    "?? v2/asic/h1flow_ref/",
+    "?? v2/asic/h1repro/",
+    "?? v2/asic/h2/flow/pin_order.cfg",
+    "?? v2/asic/h2/flow/scripts/",
+    "?? v2/asic/h2/run_synth.sh",
+    "?? v2/asic/h2/scripts/",
+    "?? v2/asic/h2/signoff/fill/mk_beol_deck.sh",
+    "?? v2/asic/h2/sources.txt",
+    "?? v2/asic/h2c/signoff/collect_so.py",
+    "?? v2/asic/h2c/signoff/h2c_env.sh",
+    "?? v2/asic/h2c/signoff/h2c_refill.sh",
+    "?? v2/asic/h2c/signoff/ocv_so.sh",
+    "?? v2/asic/scripts/",
+    "?? v2/docs/competition/gsa27/",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.bit",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.hwh",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.bit",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.hwh",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62_main/methodology.rpt",
+    "?? v2/fpga/h2t_board/out/H2T5_K4_62_main/util_hier.rpt",
+    "?? v2/fpga/h2t_board/out/H2T_K4_75/",
+    "?? v2/fpga/h2t_board/proj/",
+    "?? v2/fpga/h2t_board/vivado_H2T5_K4_62_main.log",
+    "?? v2/fpga/h2t_board/vivado_H2T_K4_75.log",
+    "?? v2/fpga/h2t_board/wd/"
+  ],
+  "command": "h2c_signoff.sh r97 so2",
+  "impl": "h2c_c4j",
+  "flow_run": "runs/h2c_r97",
+  "input_odb": "inputs/h2c_c4j_so2_frozen.odb",
+  "input_odb_sha256": "6dc8faf63f4299dec16dd6703bb14f98adae1d52cbb7629fedf34989b6a8fbe0",
+  "wsl_root": "~/fv2_asic/ppa/h2c/h2c_c4j/signoff/so2",
+  "verdict": "FAIL",
+  "failed_checks": {
+    "sta:design__max_slew_violation__count": {
+      "value": 65,
+      "rule": "== 0",
+      "pass": false
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 65,
+      "rule": "== 0",
+      "pass": false
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": false,
+      "rule": "is true",
+      "pass": false
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "[Errno 2] No such file or directory: '/home/anton/fv2_asic/ppa/h2c/h2c_c4j/signoff/so2/fill/reports/fom_geometry.json'",
+      "rule": "file is readable and valid",
+      "pass": false
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": null,
+      "rule": "is true",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "[Errno 2] No such file or directory: '/home/anton/fv2_asic/ppa/h2c/h2c_c4j/signoff/so2/fill/reports/fill_beol.rdb'",
+      "rule": "file is readable and valid",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": null,
+      "rule": "== 0",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": null,
+      "rule": "> 50",
+      "pass": false
+    },
+    "chain:fill": {
+      "value": "1",
+      "rule": "exit status == 0",
+      "pass": false
+    }
+  },
+  "results": {
+    "clock_ns": 40,
+    "setup_ws_ns": {
+      "nom": 10.582635511883328,
+      "min": 10.891259757889218,
+      "max": 10.297956556749773
+    },
+    "hold_ws_ns": {
+      "nom": 0.1633064840690208,
+      "min": 0.132641457127793,
+      "max": 0.16079471542707116
+    },
+    "max_slew_violations": 65,
+    "max_cap_violations": 0,
+    "klayout_drc": 0,
+    "antenna_nets": 0,
+    "lvs_errors": 0,
+    "lvs_control_errors": 71,
+    "ir_drop_worst_v": 0.000457
+  },
+  "files": {
+    "chain.log": "ba1e8e2b7a91b221cc869e7dbba263e04fffd6ce09b345b20ef5e1ce2c2dbdba",
+    "fill/chain.log": "4dbd9cfe1ec301f34a26d6de8dcf053e8802381b916d204a192e2a0f7a0b0fe3",
+    "fill/dummy_grid.json": "6acf0ce52c354965a52901c264013dfd3c0b6288260c432a970c682bdb9d3537",
+    "fill/fill_beol.rdb.gz": "03420b78eb60c01165648e7eaa5acc8746725259c8642900df5c9b0ece51220c",
+    "fill/fom_geometry.json": "d0a18e783a10e2935519d1b0f8d4485d1c246dd523308837b241332833ba0a7c",
+    "fill/fom_repair.json": "098deeafa43bb2e6f3b0015e2e1f25ff8405a3fbf3854b9cccad5c0ea59e4ae3",
+    "fill/li_repair.json": "8de28dee5e651c34a3f383be6ced0e857ca26eb54ed6b0f6c96bbb50dd522dfa",
+    "fill/sliding_density.json": "27f88c7c27cb0c418d6888b431fd9d1bbfd028f8259ba30c5d55f84f6ffa20b8",
+    "ir/irdrop.rpt": "2ae5b57e53d330f99ef83a8981b9ab9fdb12fe52c7f33f8939c3aa128fe4e2f6",
+    "large_artifacts.sha256": "5d074e6d33d86ceeddec2c631845d697a9141848656b1139ce411b72fe45a1a6",
+    "metrics/so2.json": "ba19dacc8b265ff136d88d3a6cebd25bb7006d81c82a33a110405b6fcb589264",
+    "metrics/so2_ir.json": "2f1fedbfbcb6e568c819fd1f56f67fa97c223a2265b1afa04238a235f3e24276",
+    "metrics/so2_lvs.json": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+    "metrics/so2_lvs_bad.json": "4dc1b9698d50c4c202a9c0d6cb3f2b5a75153d56bc8ee0cbb8f3cac2beb983fa",
+    "metrics/so2_sta.json": "986e06eb431ec30530b31c50d8c16fab0ee9a4158d9578ece88f374a3ec22b17",
+    "sdc/constraints_reviewed.sdc": "9959e2752dd79dc873d776a267ec4d77af7162fd2bd837e1e156b657ce4e7c66",
+    "sdc/endpoints.json": "4b4d109e20626ccd21490803a26e057d53abca9a229166c7da5f48116a87c78e",
+    "sdc/timing_extra.tcl": "e120560e5a29c7c5721d0f47cbf3cffa71d60d7d11725ee11ead4426122c747c",
+    "sta/max_checks.rpt": "62262e1168a7b1d8f535cdd3ff684c6aea7483c5f3ba0b0d0221ab147ef6db08",
+    "sta/max_hold.rpt.gz": "d877c9edc20ea2a17714c4495c8439f50ff62ec578dd2d0e51a8b54ecc405b16",
+    "sta/max_setup.rpt.gz": "938ca51adc9c81f8b20c7dc1d799304f6b3835c637ed33f6df3d68d47874fe75",
+    "sta/min_checks.rpt": "e0b25ca0cf5272dd93c7618af3d1a362e2eb446fada3be03b8cdaaf75f2ee80d",
+    "sta/min_hold.rpt.gz": "73ec76f555001c4189418b3863419538e68be5d1b99ca6e3de850174c00680e9",
+    "sta/min_setup.rpt.gz": "ccf4654eda9bb6071928420476b03ec908686102958fd27d5618f8b7caeba600",
+    "sta/nom_checks.rpt": "3b0372850da66045ac9109763fdd301c75adeb0c7db9c90dd45d83f5701ab66e",
+    "sta/nom_hold.rpt.gz": "bbb3a61915102816d9f179dec3813ffed2ddafcfba6f04723a31b4d5da79a7dd",
+    "sta/nom_setup.rpt.gz": "11dbe3a08ce39c1b3235f58fb7ea67dc7fc3142ff48578f6fd1a8fb9cabce64d",
+    "sta/summary.rpt": "d70c48e175d089d8b71f1204e7df95fdb94e41491e46cd07f15f00a5a4722a94",
+    "verdict.json": "da99562b08969bf0ca898ec6f251bb8ae37efc23e217fdabea7c50e84787a4d4"
+  }
+}

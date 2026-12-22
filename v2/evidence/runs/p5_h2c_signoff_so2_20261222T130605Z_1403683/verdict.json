@@ -1,0 +1,314 @@
+{
+  "impl": "h2c_c4j",
+  "tag": "so2",
+  "verdict": "FAIL",
+  "checks": {
+    "runs/so2/final/metrics.json": {
+      "value": "ba19dacc8b265ff136d88d3a6cebd25bb7006d81c82a33a110405b6fcb589264",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "post:klayout__drc_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna_metric_keys": {
+      "value": [
+        "route__antenna_violation__count",
+        "antenna__violating__nets"
+      ],
+      "rule": "at least one antenna count is present",
+      "pass": true
+    },
+    "post:route__antenna_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna__violating__nets": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so2_sta/final/metrics.json": {
+      "value": "986e06eb431ec30530b31c50d8c16fab0ee9a4158d9578ece88f374a3ec22b17",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count": {
+      "value": 65,
+      "rule": "== 0",
+      "pass": false
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 65,
+      "rule": "== 0",
+      "pass": false
+    },
+    "sta:design__max_slew_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws": {
+      "value": 10.297956556749773,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:max_tt_025C_1v80": {
+      "value": 10.297956556749773,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:min_tt_025C_1v80": {
+      "value": 10.891259757889218,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:nom_tt_025C_1v80": {
+      "value": 10.582635511883328,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws": {
+      "value": 0.132641457127793,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:max_tt_025C_1v80": {
+      "value": 0.16079471542707116,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:min_tt_025C_1v80": {
+      "value": 0.132641457127793,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:nom_tt_025C_1v80": {
+      "value": 0.1633064840690208,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "runs/so2_lvs/final/metrics.json": {
+      "value": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:design__lvs_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so2_lvs_bad/final/metrics.json": {
+      "value": "4dc1b9698d50c4c202a9c0d6cb3f2b5a75153d56bc8ee0cbb8f3cac2beb983fa",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:design__lvs_error__count": {
+      "value": 71,
+      "rule": "> 0",
+      "pass": true
+    },
+    "runs/so2_ir/final/metrics.json": {
+      "value": "2f1fedbfbcb6e568c819fd1f56f67fa97c223a2265b1afa04238a235f3e24276",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "ir:ir__drop__worst": {
+      "value": 0.000457,
+      "rule": "is a reported finite number",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json": {
+      "value": "8e474344c41337000b8852c84a4f4b2fcab3c9b464db9287fd0b3ca4f20eeeaf",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": false,
+      "rule": "is true",
+      "pass": false
+    },
+    "fill/reports/dummy_grid.json": {
+      "value": "ea80f237fd30904b80fa6a43be509c52ec82bc01cc178a1d52372b76e93ec1a8",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "[Errno 2] No such file or directory: '/home/anton/fv2_asic/ppa/h2c/h2c_c4j/signoff/so2/fill/reports/fom_geometry.json'",
+      "rule": "file is readable and valid",
+      "pass": false
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": null,
+      "rule": "is true",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "[Errno 2] No such file or directory: '/home/anton/fv2_asic/ppa/h2c/h2c_c4j/signoff/so2/fill/reports/fill_beol.rdb'",
+      "rule": "file is readable and valid",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": null,
+      "rule": "== 0",
+      "pass": false
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": null,
+      "rule": "> 50",
+      "pass": false
+    },
+    "chain:post": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sdc": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:ir": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:view": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_bad": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:fill": {
+      "value": "1",
+      "rule": "exit status == 0",
+      "pass": false
+    }
+  },
+  "file_sha256": {
+    "runs/so2/final/metrics.json": "ba19dacc8b265ff136d88d3a6cebd25bb7006d81c82a33a110405b6fcb589264",
+    "runs/so2_sta/final/metrics.json": "986e06eb431ec30530b31c50d8c16fab0ee9a4158d9578ece88f374a3ec22b17",
+    "runs/so2_lvs/final/metrics.json": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+    "runs/so2_lvs_bad/final/metrics.json": "4dc1b9698d50c4c202a9c0d6cb3f2b5a75153d56bc8ee0cbb8f3cac2beb983fa",
+    "runs/so2_ir/final/metrics.json": "2f1fedbfbcb6e568c819fd1f56f67fa97c223a2265b1afa04238a235f3e24276",
+    "fill/reports/sliding_density.json": "8e474344c41337000b8852c84a4f4b2fcab3c9b464db9287fd0b3ca4f20eeeaf",
+    "fill/reports/dummy_grid.json": "ea80f237fd30904b80fa6a43be509c52ec82bc01cc178a1d52372b76e93ec1a8"
+  }
+}

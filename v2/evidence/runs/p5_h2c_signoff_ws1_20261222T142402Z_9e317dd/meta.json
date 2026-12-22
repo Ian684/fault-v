@@ -1,0 +1,37 @@
+{
+ "run": "p5_h2c_signoff_ws1_20261222T142402Z_9e317dd",
+ "evidence_class": "ROUTED (ASIC sign-off of the Caravel wrapper, sky130A; no silicon)",
+ "utc": "2026-12-22T14:24:04Z",
+ "commit": "72eee00e5f2a575588557f34be62dacf4b2285e1",
+ "dirty": " M v2/asic/h2/signoff/check_sliding_density_h2.py\n M v2/asic/h2/signoff/em/em_h2.tcl\n M v2/asic/h2/signoff/em/pdn_geometry.py\n M v2/asic/h2/signoff/em/run_em_h2.sh\n M v2/asic/h2/signoff/fill/repair_density.py\n M v2/asic/h2/signoff/fill/run_fill.sh\n M v2/asic/h2/signoff/prepare_lvs_sta.py\n M v2/asic/h2/signoff/run_signoff.sh\n M v2/asic/h2c/README.md\n M v2/asic/h2c/floorplan.md\n M v2/asic/h2c/flow/HOTSPOT_R4.md\n M v2/asic/h2c/flow/HOTSPOT_STATUS.md\n M v2/asic/h2c/flow/eco_c4j.py\n M v2/asic/h2c/flow/eco_plan.py\n M v2/asic/h2c/pinmap.md\n M v2/asic/h2c/signoff/early/corner.tcl\n M v2/asic/h2c/signoff/eqy/README.md\n M v2/asic/h2c/signoff/h2c_signoff.sh\n M v2/asic/h2c/wrapper/build.sh\n M v2/asic/h2c/wrapper/plan.py\n M v2/docs/acceptance/ACCEPTANCE.csv\n M v2/docs/reviews/R06_AUDIT.md\n M v2/evidence/INDEX.md\n M v2/evidence/runs/p6_h2c_gls_rtl_20261222T085652Z_0a2919/meta.json\n?? v2/FINAL_REPORT.md\n?? v2/asic/h1flow_ref/\n?? v2/asic/h1repro/\n?? v2/asic/h2/flow/pin_order.cfg\n?? v2/asic/h2/flow/scripts/\n?? v2/asic/h2/run_synth.sh\n?? v2/asic/h2/scripts/\n?? v2/asic/h2/signoff/fill/clip_fill.py\n?? v2/asic/h2/signoff/fill/mk_beol_deck.sh\n?? v2/asic/h2/sources.txt\n?? v2/asic/h2c/signoff/collect_so.py\n?? v2/asic/h2c/signoff/h2c_env.sh\n?? v2/asic/h2c/signoff/h2c_refill.sh\n?? v2/asic/h2c/signoff/ocv_so.sh\n?? v2/asic/h2c/wrapper/equiv.py\n?? v2/asic/h2c/wrapper/pin_vias.tcl\n?? v2/asic/h2c/wrapper/precheck.sh\n?? v2/asic/h2c/wrapper/precheck/\n?? v2/asic/h2c/wrapper/prepare_signoff.py\n?? v2/asic/h2c/wrapper/signoff.sh\n?? v2/asic/h2c/wrapper/user_defines.v\n?? v2/asic/h2c/wrapper/wrapper_sdc.py\n?? v2/asic/scripts/\n?? v2/docs/competition/gsa27/\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62/H2T5_K4_62.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.bit\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/H2T5_K4_62_main.hwh\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/methodology.rpt\n?? v2/fpga/h2t_board/out/H2T5_K4_62_main/util_hier.rpt\n?? v2/fpga/h2t_board/out/H2T_K4_75/\n?? v2/fpga/h2t_board/proj/\n?? v2/fpga/h2t_board/vivado_H2T5_K4_62_main.log\n?? v2/fpga/h2t_board/vivado_H2T_K4_75.log\n?? v2/fpga/h2t_board/wd/\n?? v2/scripts/tree_check.py\n",
+ "impl": "h2c_wrap",
+ "tag": "ws1",
+ "flow_run": "wrap/w15",
+ "input_odb_sha256": "272c83ecef36438fd34a121b4558bdc99a30c719c931524d925bc98c62ec8f46",
+ "verdict": "FAIL",
+ "klayout_drc": {
+  "total": 321,
+  "nonzero_rules": {
+   "m3.x": 46,
+   "m2.x": 275
+  },
+  "rules_checked": 249
+ },
+ "reason": "KLayout DRC: 321 markers, every one a fixed pin of the wrapper frame on met2 or met3 that H2C does not use and that has no via (rules m2.x and m3.x, floating metal).",
+ "not_done": "The chain was cut off by a crash of the WSL virtual machine at 22:02 local time, after antenna check and extraction, in static timing. No timing, IR, LVS or fill result exists for ws1 and none was needed: the DRC result alone fails it.",
+ "repaired_in": "wrap/w16 (one via on each of the 321 pins, wrapper/pin_vias.tcl; netlist identical to w15), signed as ws2",
+ "wsl_root": "/home/anton/fv2_asic/ppa/h2c/h2c_wrap/signoff/ws1",
+ "files": {
+  "chain.log": "265a510610d23b71db15c79f2207f9c49881ebb8116c3cd351e4962ebf7fe6c5",
+  "drc.klayout.json": "fb623d57fb077b45cc2dc9972a81f3172765d59139b19fc74ac5180a56fb8a07",
+  "drc.klayout.lyrdb.gz": "5569f0d904e248fd906250fc66c447e30f757c6fde897a1774e9e1442b5f3f4c",
+  "flow.log": "93f60b71332322444ce268ab12539b89604ec5ddf4f1a2519568e4346378043e",
+  "large_artifacts.sha256": "4949e4b2b617aa6d91aee25673b31464d54a6bc904156c44b3fe3be113e032be",
+  "precheck/gpio_defines.txt": "de58b73be8a7d1a47d6827e7913d14c1e77faf5a8530feb470f4f0ee52c45119",
+  "precheck/inputs.txt": "b9ed0e79ad7553c884e348a775ff0bb80a0b981140da973efa0735f4203e8b7e",
+  "precheck/precheck.json": "0e229b41757084a2e4a88067e7356677ed3c24f0f9306a52c078b103413aba00",
+  "route_state.json": "8afde93e4e79c074a0d4d58f6d308f36bba959cea37a32da5fa51468b3d117d1",
+  "verdict.json": "13d57a6ff3959bed9f75815d86161459bfe9fd2b0265320a0c5b6a3a98767302",
+  "warning.log": "d14271d0e416f5604f9594e3bd5a89297fdd97a464a709b3a972ea49f1ef405f"
+ }
+}

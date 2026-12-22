@@ -3,10 +3,11 @@ H1 copy of week25_closure/scripts/check_sliding_density.py: identical method and
 the core GDS prBoundary (235/4) and cross-checked against the DEF DIEAREA instead of the hard-coded H0 die 2500x3300um
 (H1 die is 2470x3217um; the H0 extent counted empty off-die area into the top/right windows).
 H2 copy (G9) changes: (1) a layer with no fill datatype in the fill GDS is measured on its base shapes alone
-(LibreLane streams no FOM/LI/POLY fill); (2) a failed numeric density check exits 1 after writing the report.
+(LibreLane streams no FOM/LI/POLY fill); (2) a failed numeric density check exits 1 after writing the report;
+(3) JOBS=n measures the layers in n processes, same numbers.
 Thresholds, windows and die handling are unchanged."""
 from pathlib import Path
-import hashlib,json,math,re,sys,pya
+import hashlib,json,math,multiprocessing,re,sys,pya
 
 import os
 PPA = os.environ.get('FV2_PPA') or 'h2'
@@ -52,7 +53,8 @@ cells=[[max(0,min(width,(x+1)*pitch)-x*pitch)*max(0,min(height,(y+1)*pitch)-y*pi
 ap=prefix(cells);assert area(ap,0,0,nx,ny)==width*height
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 record={'base_sha256':sha(basefile),'fill_sha256':sha(fillfile),'def_sha256':sha(deffile),'die_um':[width*u,height*u],'die_source':'GDS prBoundary 235/4 == DEF DIEAREA','window_um':700,'step_um':70,'small_tiles':[nx,ny],'windows_per_layer':(nx-9)*(ny-9),'layers':{},'fill_layers_absent':[],'scope':'Exact area-weighted density screen using public PDK check_density thresholds, including clipped die-edge windows, over the actual die. POLY has no numeric limit in that checker. This is not an approved foundry density signoff deck.'}
-for name,(base_spec,fill_spec,low,high) in layers.items():
+def measure(name):
+    base_spec,fill_spec,low,high=layers[name]
     bi=indices(base,base_spec+fill_spec);fi=indices(fill,fill_spec);assert bi,name
     before=[];after=[];overlap=0
     for y in range(ny):
@@ -70,8 +72,10 @@ for name,(base_spec,fill_spec,low,high) in layers.items():
             windows.append({'x_um':x*70,'y_um':y*70,'density':density,'pass':None if low is None else low<=density<=high})
     assert len(windows)==record['windows_per_layer']
     vals=[w['density'] for w in windows];global_density=area(fp,0,0,nx,ny)/(width*height)
-    record['fill_layers_absent']+=[] if fi else [name]
-    result={'global_before':area(bp,0,0,nx,ny)/(width*height),'global_after':global_density,'window_min':min(vals),'window_max':max(vals),'limits':[low,high],'global_pass':None if low is None else low<=global_density<=high,'failed_windows':sum(w['pass'] is False for w in windows),'base_fill_overlap_um2':overlap*u*u,'windows':windows}
+    return name,bool(fi),{'global_before':area(bp,0,0,nx,ny)/(width*height),'global_after':global_density,'window_min':min(vals),'window_max':max(vals),'limits':[low,high],'global_pass':None if low is None else low<=global_density<=high,'failed_windows':sum(w['pass'] is False for w in windows),'base_fill_overlap_um2':overlap*u*u,'windows':windows}
+jobs=int(os.environ.get('JOBS') or 1);base.update();fill.update();top.bbox();ftop.bbox()
+for name,filled,result in (map(measure,layers) if jobs==1 else multiprocessing.get_context('fork').Pool(jobs).imap(measure,layers)):
+    record['fill_layers_absent']+=[] if filled else [name]
     record['layers'][name]=result;reportfile.write_text(json.dumps(record,indent=2)+'\n')
     print('DENSITY_LAYER',name,{k:v for k,v in result.items() if k!='windows'},flush=True)
 record['all_numeric_density_checks_pass']=all(v['global_pass'] is not False and v['failed_windows']==0 for v in record['layers'].values())

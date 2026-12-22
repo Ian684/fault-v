@@ -1,0 +1,17 @@
+../v2/rtl/h2t/fv2_soc.sv:116:29: warning: invalid UTF-8 sequence in source text [-Winvalid-source-encoding]
+    // H2T-3 PLIC (h2t_arch <A1><B1>6.2): word registers only; any other address in the window is not a PLIC hit and gets
+                            ^
+../v2/rtl/h2t/fv2_soc.sv:350:31: warning: invalid UTF-8 sequence in source text [-Winvalid-source-encoding]
+    // PLIC sources (h2t_arch <A1><B1>6.2; 3 and 4 as fixed in the H2T-3 ADR): 1 sequencer done_pending, 2 sequencer sticky
+                              ^
+../v2/rtl/h2t/fv2_soc.sv:352:15: warning: invalid UTF-8 sequence in source text [-Winvalid-source-encoding]
+    // abi_v1 <A1><B1>4), 5 UART TX idle, 6 UART RX valid, 7 GPIO change flags non-zero, 8 sequencer bus_err.
+              ^
+Top level design units:
+    fault_v_h2c_top
+
+
+Build succeeded: 0 errors, 3 warnings
+stripped physical cells 0
+control: inverted the D pin of _165339_ net _007563_
+FAIL strash 11333 CONTROL_DETECTED

@@ -1,0 +1,88 @@
+{
+ "topcell_check": {
+  "status": "PASS",
+  "seconds": 1.5
+ },
+ "illegal_cellname_check": {
+  "status": "PASS",
+  "seconds": 6.0
+ },
+ "openram_sram_check": {
+  "status": "FAIL",
+  "seconds": 1.0,
+  "detail": "OpenRAM SRAM macros are no longer accepted for tapeout. Found 161 OpenRAM cell(s) in user_project_wrapper.gds: sky130..."
+ },
+ "rom_image_check": {
+  "status": "PASS",
+  "seconds": 1.0
+ },
+ "spike_check": {
+  "status": "PASS",
+  "seconds": 33.4
+ },
+ "xor": {
+  "status": "PASS",
+  "seconds": 50.7
+ },
+ "klayout_feol": {
+  "status": "PASS",
+  "seconds": 371.5
+ },
+ "klayout_beol": {
+  "status": "NOT_RUN"
+ },
+ "klayout_offgrid": {
+  "status": "PASS",
+  "seconds": 186.6
+ },
+ "klayout_met_min_ca_density": {
+  "status": "PASS",
+  "seconds": 117.0
+ },
+ "klayout_pin_label_purposes_overlapping_drawing": {
+  "status": "PASS",
+  "seconds": 76.2
+ },
+ "klayout_zeroarea": {
+  "status": "PASS",
+  "seconds": 15.8
+ },
+ "lvs": {
+  "status": "NOT_RUN"
+ },
+ "oeb": {
+  "status": "NOT_RUN",
+  "reason": "needs cvc_rv"
+ },
+ "gpio_defines": {
+  "status": "PASS",
+  "note": "same rules, iverilog preprocessor instead of pyverilog"
+ },
+ "counts": {
+  "klayout_zeroarea": "0",
+  "klayout_met_min_ca_density": "0",
+  "klayout_pin_label_purposes_overlapping_drawing": "0",
+  "klayout_offgrid": "0",
+  "klayout_feol": "0",
+  "xor": "0"
+ },
+ "passed": [
+  "gpio_defines",
+  "illegal_cellname_check",
+  "klayout_feol",
+  "klayout_met_min_ca_density",
+  "klayout_offgrid",
+  "klayout_pin_label_purposes_overlapping_drawing",
+  "klayout_zeroarea",
+  "rom_image_check",
+  "spike_check",
+  "topcell_check",
+  "xor"
+ ],
+ "not_passed": [
+  "klayout_beol",
+  "lvs",
+  "oeb",
+  "openram_sram_check"
+ ]
+}

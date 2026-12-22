@@ -1,4 +1,6 @@
-# DRAFT wrapper floorplan and staging (untested)
+# Wrapper floorplan and staging (first draft, 2026-12-18)
+
+Superseded by the built layout: core floorplan `h2c_c4j`, frame and wrapper by `wrapper/build.sh`. Kept for the reasoning.
 
 H2 at 2644 × 3607 µm exceeds the available height by 87 µm. Rebuild
 from RTL with the ChipFoundry fixed DEF boundary and pins at 2920 × 3520

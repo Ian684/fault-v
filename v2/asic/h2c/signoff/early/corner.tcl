@@ -10,11 +10,13 @@ foreach rc {min nom max} {
     set o $::env(OUT)/$::env(PVT)_$rc
     report_check_types -max_slew -max_capacitance -violators -digits 4 > $o.electrical.rpt
     report_checks -path_delay min -slack_max 0.1 -group_path_count 5000 -format summary > $o.hold_sum.rpt
-    foreach p [all_inputs -no_clocks] {
-        if {[string match wbs_* [get_full_name $p]]} {report_checks -path_delay min -from $p -format summary >> $o.hold_sum.rpt}
-    }
-    foreach p [all_inputs -no_clocks] {
-        if {[string match wbs_* [get_full_name $p]]} {report_checks -path_delay max -from $p -format summary >> $o.setup_wb.rpt}
+    # the worst path of every Wishbone input, read from the pin (one search instead of one per input and side)
+    foreach {side file} {slack_min hold_sum slack_max setup_wb} {
+        set f [open $o.$file.rpt a]
+        foreach p [all_inputs -no_clocks] {
+            if {[string match wbs_* [get_full_name $p]]} {puts $f "[get_full_name $p] (input) any (path) [format %.4f [get_property $p $side]]"}
+        }
+        close $f
     }
     report_checks -path_delay max -to [get_ports wbs_*_o*] -group_path_count 40 -format summary >> $o.setup_wb.rpt
     report_checks -path_delay max -slack_max 0 -group_path_count 5000 -format summary > $o.setup_sum.rpt

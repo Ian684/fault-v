@@ -1,0 +1,39 @@
+{
+ "utc": "2026-12-22T14:18:46Z",
+ "acceptance": "E56",
+ "evidence_class": "manifest",
+ "git_head": "72eee00e5f2a575588557f34be62dacf4b2285e1",
+ "git_dirty": true,
+ "command": "python -B v2/scripts/tree_check.py E:/Codex/Fault_V_W24_Transfer E:/Codex/Fault_V2_Diamond/data/manifests/w24_transfer_tree_20261205.jsonl.gz <result.json> 2000",
+ "files": {
+  "v2/scripts/tree_check.py": "15e265103d78d140fb4aeb1fe242f2bcc4804c06e5b05ab2b44698a3f08319f2",
+  "tree_check.json": "5ab0f2de7cc9273f6a9488ee69bb9f35983f17e069f5ff1e1b1a48318db5c458"
+ },
+ "result": {
+  "entries": 90995,
+  "present": 90995,
+  "missing": 0,
+  "new": 11,
+  "size_changed": [
+   "PROJECT_PLAN.md",
+   "work/fault-v-asic/routing/WORK_STATE.json",
+   "work/fault-v-asic/w26/WORK_STATE.json"
+  ],
+  "rehashed": 2003,
+  "hash_changed": [
+   "PROJECT_PLAN.md",
+   "work/fault-v-asic/routing/WORK_STATE.json",
+   "work/fault-v-asic/w26/WORK_STATE.json"
+  ],
+  "modified_after_manifest": 14
+ },
+ "reading": [
+  "All 90,995 entries of 2026-12-05 are present and none is unreadable. Every size and modification time was compared; the content was hashed for 2,000 files drawn below 4 MB and for the 3 changed ones.",
+  "14 files differ, all dated 2026-12-07 17:12 to 17:14 local time: PROJECT_PLAN.md and two WORK_STATE.json were updated and 11 files of work/fault-v-asic/w26/showcase were added. They belong to the closing work of 1.0 (W26 delivery recheck and local showcase); PROJECT_PLAN.md and w26/WORK_STATE.json name it.",
+  "The research branch of 2.0 has no commit between 16:30 and 18:30 of that day.",
+  "The script was changed after the run in one place: it now writes the result with LF line ends. The hash below is the script as it ran; tree_check.json was converted to LF."
+ ],
+ "limits": [
+  "Files of 4 MB and more were compared by size and modification time, not hashed."
+ ]
+}

@@ -1,6 +1,7 @@
 #!/bin/bash
 # build.sh <core run> <wrapper run>. Frame, wiring plan, edits, import, DRC and antennas of user_project_wrapper. Run in WSL.
 # build.sh -e <wrapper run> <base wrapper run> <ops.json>      one more round of edits on a wrapper run
+# build.sh -v <wrapper run> <base wrapper run>                 last step: a via on every unused pin (pin_vias.tcl)
 set -eu
 cd ~/fv2_asic
 H=$(cd "$(dirname "$0")/.." && pwd); I=ppa/h2c/wrap
@@ -9,6 +10,13 @@ pdk=$(ls -d pdk/ciel/sky130/versions/*/sky130A | head -1); L=$PWD/$pdk/libs.ref/
 T=~/fv2_tools/src/caravel_user_project_chipfoundry/openlane/user_project_wrapper/fixed_dont_change/user_project_wrapper.def
 or() { docker run --rm --network none --pull never --name "fv2h2c-wrap-$1" --memory=11g --cpus=8 --user "$(id -u):$(id -g)" -v "$PWD:/work" -v "$H:/h:ro" -w /work "${@:3}" \
   -e PDK="/work/$pdk" "$img" openroad -exit -no_splash -no_init "$2"; }
+if [ "$1" = -v ]; then
+  N=$I/$2; B=$I/$3; mkdir "$N"
+  or "$2" /h/wrapper/pin_vias.tcl -e BASE_ODB="$B/edit.odb" -e OUT="$N" > "$N/import.log" 2>&1 || { tail -n 4 "$N/import.log"; exit 1; }
+  grep -E "^PIN_VIAS|^ANT|Found" "$N/import.log"; cmp "$B/after" "$N/after"; cmp "$B/edit.nl.v" "$N/edit.nl.v"
+  python3 "$H/flow/compare_c4j.py" "$B/check.drc" "$N/check.drc" | head -n 3 || true
+  exit
+fi
 if [ "$1" = -e ]; then
   N=$I/$2; B=$I/$3; old=$B/check.drc; mkdir "$N"; cp "$4" "$N/ops.json"
 else
