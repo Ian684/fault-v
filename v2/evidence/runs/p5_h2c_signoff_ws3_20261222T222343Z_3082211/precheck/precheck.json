@@ -1,0 +1,126 @@
+{
+ "topcell_check": {
+  "status": "PASS",
+  "seconds": 0.8
+ },
+ "illegal_cellname_check": {
+  "status": "PASS",
+  "seconds": 2.9
+ },
+ "openram_sram_check": {
+  "status": "FAIL",
+  "seconds": 0.8,
+  "detail": "OpenRAM SRAM macros are no longer accepted for tapeout. Found 161 OpenRAM cell(s) in user_project_wrapper.gds: sky130..."
+ },
+ "rom_image_check": {
+  "status": "PASS",
+  "seconds": 0.7
+ },
+ "spike_check": {
+  "status": "PASS",
+  "seconds": 17.6
+ },
+ "xor": {
+  "status": "PASS",
+  "seconds": 41.7
+ },
+ "klayout_feol": {
+  "status": "PASS",
+  "seconds": 360.9
+ },
+ "klayout_beol": {
+  "status": "FAIL",
+  "seconds": 982.2,
+  "detail": "264 DRC violations. See /out/beol/outputs/reports/klayout_beol_check.xml",
+  "markers": 264,
+  "by_rule_and_cell": [
+   [
+    "MR_mcon.CON.10",
+    "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column",
+    128
+   ],
+   [
+    "MR_mcon.CON.10",
+    "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column_0",
+    128
+   ],
+   [
+    "MR_mcon.CON.10",
+    "sky130_fd_bd_sram__openram_dp_cell",
+    3
+   ],
+   [
+    "MR_mcon.CON.10",
+    "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array",
+    2
+   ],
+   [
+    "MR_mcon.CON.10",
+    "sky130_fd_bd_sram__openram_dp_cell_replica",
+    2
+   ],
+   [
+    "MR_mcon.CON.10",
+    "sky130_fd_bd_sram__openram_dp_cell_dummy",
+    1
+   ]
+  ],
+  "all_inside_sram_macro": true
+ },
+ "klayout_offgrid": {
+  "status": "PASS",
+  "seconds": 188.5
+ },
+ "klayout_met_min_ca_density": {
+  "status": "PASS",
+  "seconds": 73.7
+ },
+ "klayout_pin_label_purposes_overlapping_drawing": {
+  "status": "PASS",
+  "seconds": 43.1
+ },
+ "klayout_zeroarea": {
+  "status": "PASS",
+  "seconds": 9.1
+ },
+ "lvs": {
+  "status": "PASS",
+  "seconds": 609.9
+ },
+ "oeb": {
+  "status": "NOT_RUN",
+  "reason": "needs cvc_rv"
+ },
+ "gpio_defines": {
+  "status": "PASS",
+  "note": "same rules, iverilog preprocessor instead of pyverilog"
+ },
+ "counts": {
+  "klayout_zeroarea": "0",
+  "klayout_met_min_ca_density": "0",
+  "klayout_pin_label_purposes_overlapping_drawing": "0",
+  "klayout_offgrid": "0",
+  "klayout_feol": "0",
+  "xor": "0",
+  "klayout_beol": "264"
+ },
+ "passed": [
+  "gpio_defines",
+  "illegal_cellname_check",
+  "klayout_feol",
+  "klayout_met_min_ca_density",
+  "klayout_offgrid",
+  "klayout_pin_label_purposes_overlapping_drawing",
+  "klayout_zeroarea",
+  "lvs",
+  "rom_image_check",
+  "spike_check",
+  "topcell_check",
+  "xor"
+ ],
+ "not_passed": [
+  "klayout_beol",
+  "oeb",
+  "openram_sram_check"
+ ]
+}

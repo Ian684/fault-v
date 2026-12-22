@@ -1,0 +1,12 @@
+2026-12-22 17:33:10 [INFO] Extracting compressed files in: /project
+2026-12-22 17:33:10 [INFO] make uncompress produced 1 gds/*.gds file(s): user_project_wrapper.gds (make exit 127)
+2026-12-22 17:33:10 [INFO] Project type: digital
+2026-12-22 17:33:10 [INFO] GDS hash (user_project_wrapper): 2852046605c62dbc23438c6147d6a7780d5b260c
+2026-12-22 17:33:10 [INFO] Tools: KLayout v0.30.7 | Magic v8.3.623
+2026-12-22 17:33:10 [INFO] PDK: SKY130A unknown
+2026-12-22 17:33:10 [INFO] Running 5 checks: [topcell_check, spike_check, illegal_cellname_check, openram_sram_check, rom_image_check]
+2026-12-22 17:33:11 [INFO] Single top cell 'user_project_wrapper' found
+2026-12-22 17:33:11 [INFO] Running: bash /pc/cf_precheck/drc_scripts/gdsArea0 -V -m /out/quick/outputs/reports/spike_check.xml /project/gds/user_project_wrapper.gds
+2026-12-22 17:33:28 [INFO] No spikes found
+2026-12-22 17:33:32 [ERROR] OpenRAM SRAM macros are no longer accepted for tapeout. Found 161 OpenRAM cell(s) in user_project_wrapper.gds: sky130_sram_2kbyte_1rw1r_32x512_8. Remove the OpenRAM SRAM from the design.
+2026-12-22 17:33:33 [INFO] Every programmable ROM instance has its image

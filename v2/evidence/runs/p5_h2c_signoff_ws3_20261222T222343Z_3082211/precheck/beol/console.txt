@@ -1,0 +1,20 @@
+
+╭────────────────────────────────── Precheck ──────────────────────────────────╮
+│ CF Precheck v1.4.0                                                           │
+│ Project: project (digital, sky130A)                                          │
+│ Checks:  1                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  [1/1] Klayout BEOL ...................................... FAIL  (982.2s)
+         264 DRC violations. See 
+/out/beol/outputs/reports/klayout_beol_check.xml
+
+                Precheck Summary                
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Check                ┃  Status  ┃   Duration ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ Klayout BEOL         │   FAIL   │     982.2s │
+│ Magic DRC            │   SKIP   │          - │
+└──────────────────────┴──────────┴────────────┘
+Results saved to /project/.cf/project.json
+Full log at /project/precheck_results

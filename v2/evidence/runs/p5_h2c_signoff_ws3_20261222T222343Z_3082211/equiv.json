@@ -1,0 +1,42 @@
+{
+ "core": {
+  "path": "/work/ppa/h2c/h2c_c4j/runs/h2c_r106/edit.nl.v",
+  "sha256": "e85ede82ad29a788e09be30cd29be593c9c42c89765567feaba2316d39517807"
+ },
+ "wrapper": {
+  "path": "/work/ppa/h2c/h2c_wrap/signoff/ws3/runs/ws3/1-openroad-fillinsertion/user_project_wrapper.nl.v",
+  "sha256": "3a6f133a9f990b8bfb1da988b4c3032a42eeccca2951113a457ae71a6d5e45df"
+ },
+ "rtl_sha256": "016f910cb761511d6c8a7bc7cb541ee6856929b8ce88f04fd2398a76a6a39364",
+ "structure": {
+  "cells": 80505,
+  "nets": 81232,
+  "constants_left_out": 52,
+  "differences": 0,
+  "first": []
+ },
+ "shell": {
+  "cells": 200,
+  "returncode": 0,
+  "proven": 350,
+  "unproven": 0
+ },
+ "controls": {
+  "core_pins_swapped": {
+   "cell": "_079185_",
+   "differences": 18
+  },
+  "bad_la": {
+   "returncode": 1,
+   "proven": 348,
+   "unproven": 2
+  },
+  "bad_oeb": {
+   "returncode": 1,
+   "proven": 263,
+   "unproven": 87
+  }
+ },
+ "controls_detected": true,
+ "verdict": "PROVED"
+}

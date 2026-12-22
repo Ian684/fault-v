@@ -1,0 +1,363 @@
+{
+  "impl": "h2c_wrap",
+  "tag": "ws3",
+  "verdict": "PASS",
+  "checks": {
+    "runs/ws3/final/metrics.json": {
+      "value": "b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "post:klayout__drc_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna_metric_keys": {
+      "value": [
+        "route__antenna_violation__count",
+        "antenna__violating__nets"
+      ],
+      "rule": "at least one antenna count is present",
+      "pass": true
+    },
+    "post:route__antenna_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna__violating__nets": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/ws3_sta/final/metrics.json": {
+      "value": "0787d0134c9d866333b55f7e2122a4a03c7e5c95f6ea3b058d8a7ad7ec2d67a0",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws": {
+      "value": 10.483422426883207,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:max_tt_025C_1v80": {
+      "value": 10.483422426883207,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:min_tt_025C_1v80": {
+      "value": 10.94715105106482,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:nom_tt_025C_1v80": {
+      "value": 10.691156706985158,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws": {
+      "value": 0.19674484820419755,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:max_tt_025C_1v80": {
+      "value": 0.19931523662350525,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:min_tt_025C_1v80": {
+      "value": 0.19674484820419755,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:nom_tt_025C_1v80": {
+      "value": 0.19790569743157668,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "runs/ws3_lvs/final/metrics.json": {
+      "value": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:design__lvs_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/ws3_lvs_bad/final/metrics.json": {
+      "value": "c9358ca43612700bc1ab9511cc48e24bf4f21e3bd74c2627e78c4bf1a484ad41",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:design__lvs_error__count": {
+      "value": 185,
+      "rule": "> 0",
+      "pass": true
+    },
+    "runs/ws3_lvs/2-netgen-lvs/reports/lvs.netgen.rpt": {
+      "value": "edf7c2373f8f5d4f18ccd56a208a125a05bd32a891d5a8334041e6ece38086d8",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:netgen_final_result": {
+      "value": "Circuits match uniquely.",
+      "rule": "is \"Circuits match uniquely.\"",
+      "pass": true
+    },
+    "runs/ws3_lvs_bad/2-netgen-lvs/reports/lvs.netgen.rpt": {
+      "value": "157faa1166492d21e875741df2a9d78b6ab95eb10b577e9fcf29e6fdc6279f60",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:netgen_final_result": {
+      "value": "Top level cell failed pin matching.",
+      "rule": "is another final result",
+      "pass": true
+    },
+    "runs/ws3_ir/final/metrics.json": {
+      "value": "d5f0e6997e4b4e8aab3ecb729e7ac5b77ba5e1c46f790125354f278148cc9845",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "ir:ir__drop__worst": {
+      "value": 0.00339,
+      "rule": "is a reported finite number",
+      "pass": true
+    },
+    "runs/ws3_ir/1-openroad-irdropreport/irdrop.rpt": {
+      "value": "4073eb1a958ecfcf2b6fb02abc41266b792806fc0da5e4efd47e041532d982a3",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "ir:worst_drop_by_net": {
+      "value": {
+        "vccd1": 0.00339,
+        "vssd1": 0.00335
+      },
+      "rule": "power and ground net, both finite",
+      "pass": true
+    },
+    "ir:total_power": {
+      "value": {
+        "ir": [
+          0.049,
+          0.049
+        ],
+        "sta": 0.04952070116996765
+      },
+      "rule": "IR power within 5 % of the STA power",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json": {
+      "value": "0a47a29a09b2f0bd1856badd47567ca2f3305d61b3c8d94266e523fd5b8b201e",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json": {
+      "value": "2439411e0c6dc661cd5abfd1b957064cecdefdbe689e6e0bd7f1bd1003c0906f",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "935103521a32a961cda56fa637a02784427a7a005a7e61f4b908c680a6f19abc",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "fb7b5ca16646ec5a1822c909b0c53d7895faa5294b22633757a70215ace086ca",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": 155,
+      "rule": "> 50",
+      "pass": true
+    },
+    "chain:post": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sdc": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:ir": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:view": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_bad": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:fill": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    }
+  },
+  "file_sha256": {
+    "runs/ws3/final/metrics.json": "b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24",
+    "runs/ws3_sta/final/metrics.json": "0787d0134c9d866333b55f7e2122a4a03c7e5c95f6ea3b058d8a7ad7ec2d67a0",
+    "runs/ws3_lvs/final/metrics.json": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+    "runs/ws3_lvs_bad/final/metrics.json": "c9358ca43612700bc1ab9511cc48e24bf4f21e3bd74c2627e78c4bf1a484ad41",
+    "runs/ws3_lvs/2-netgen-lvs/reports/lvs.netgen.rpt": "edf7c2373f8f5d4f18ccd56a208a125a05bd32a891d5a8334041e6ece38086d8",
+    "runs/ws3_lvs_bad/2-netgen-lvs/reports/lvs.netgen.rpt": "157faa1166492d21e875741df2a9d78b6ab95eb10b577e9fcf29e6fdc6279f60",
+    "runs/ws3_ir/final/metrics.json": "d5f0e6997e4b4e8aab3ecb729e7ac5b77ba5e1c46f790125354f278148cc9845",
+    "runs/ws3_ir/1-openroad-irdropreport/irdrop.rpt": "4073eb1a958ecfcf2b6fb02abc41266b792806fc0da5e4efd47e041532d982a3",
+    "fill/reports/sliding_density.json": "0a47a29a09b2f0bd1856badd47567ca2f3305d61b3c8d94266e523fd5b8b201e",
+    "fill/reports/dummy_grid.json": "2439411e0c6dc661cd5abfd1b957064cecdefdbe689e6e0bd7f1bd1003c0906f",
+    "fill/reports/fom_geometry.json": "935103521a32a961cda56fa637a02784427a7a005a7e61f4b908c680a6f19abc",
+    "fill/reports/fill_beol.rdb": "fb7b5ca16646ec5a1822c909b0c53d7895faa5294b22633757a70215ace086ca"
+  }
+}

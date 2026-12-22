@@ -1,0 +1,28 @@
+
+╭────────────────────────────────── Precheck ──────────────────────────────────╮
+│ CF Precheck v1.4.0                                                           │
+│ Project: project (digital, sky130A)                                          │
+│ Checks:  5                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  [1/5] Top Cell .......................................... PASS  (0.8s)
+  [2/5] Spike Check ....................................... PASS  (17.6s)
+  [3/5] Illegal Cellname .................................. PASS  (2.9s)
+  [4/5] OpenRAM SRAM ...................................... FAIL  (0.8s)
+         OpenRAM SRAM macros are no longer accepted for tapeout. Found 161 
+OpenRAM cell(s) in user_project_wrapper.gds: sky130...
+  [5/5] ROM Image ......................................... PASS  (0.7s)
+
+                Precheck Summary                
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Check                ┃  Status  ┃   Duration ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ Top Cell             │   PASS   │       0.8s │
+│ Spike Check          │   PASS   │      17.6s │
+│ Illegal Cellname     │   PASS   │       2.9s │
+│ OpenRAM SRAM         │   FAIL   │       0.8s │
+│ ROM Image            │   PASS   │       0.7s │
+│ Magic DRC            │   SKIP   │          - │
+└──────────────────────┴──────────┴────────────┘
+Results saved to /project/.cf/project.json
+Full log at /project/precheck_results

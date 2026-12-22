@@ -1,0 +1,24 @@
+
+╭────────────────────────────────── Precheck ──────────────────────────────────╮
+│ CF Precheck v1.4.0                                                           │
+│ Project: project (digital, sky130A)                                          │
+│ Checks:  4                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  [1/4] Klayout Offgrid ................................... PASS  (188.5s)
+  [2/4] Klayout Metal Density ............................. PASS  (73.7s)
+  [3/4] Klayout Pin Label ................................. PASS  (43.1s)
+  [4/4] Klayout ZeroArea .................................. PASS  (9.1s)
+
+                Precheck Summary                 
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Check                 ┃  Status  ┃   Duration ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ Klayout Offgrid       │   PASS   │     188.5s │
+│ Klayout Metal Density │   PASS   │      73.7s │
+│ Klayout Pin Label     │   PASS   │      43.1s │
+│ Klayout ZeroArea      │   PASS   │       9.1s │
+│ Magic DRC             │   SKIP   │          - │
+└───────────────────────┴──────────┴────────────┘
+Results saved to /project/.cf/project.json
+Full log at /project/precheck_results
