@@ -11,7 +11,7 @@ d() { docker run --rm --network none --pull never --user "$(id -u):$(id -g)" -v 
 python3 "$H2/gen_signoff_sdc.py" "$F/$FV2_TOP.nl.v" early/sdc > early/sdc.log 2>&1
 for c in nom min max; do
   [ -s early/$c.spef ] || d --name fv2h2c-rcx-$c --memory=5g --cpus=2 -e ODB="/work/$I/$F/$FV2_TOP.odb" -e RULES="/work/$P/libs.tech/openlane/rules.openrcx.sky130A.$c.calibre" \
-    -e SPEF=$c.spef "$image" openroad -exit -no_splash /e/rcx.tcl > early/rcx_$c.log 2>&1 &
+    -e TLEF="/work/$P/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__$c.tlef" -e SPEF=$c.spef "$image" openroad -exit -no_splash /e/rcx.tcl > early/rcx_$c.log 2>&1 &
 done; wait
 ls -la early/*.spef
 sta() { d --name "fv2h2c-$1" --memory=8g --cpus=4 -e OUT="/work/$I/early" -e PV_ODB="/work/$I/$F/$FV2_TOP.odb" -e PV_SDC="/work/$I/early/sdc/constraints_reviewed.sdc" \

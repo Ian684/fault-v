@@ -65,7 +65,9 @@ if args.stage in (None, 'sta-ir'):
     assert sta['STA_CORNERS'] == ['nom_tt_025C_1v80', 'min_tt_025C_1v80', 'max_tt_025C_1v80']
     outs.update({
         'config_sta3.json': sta, 'state_sta.json': {'nl': nl, 'spef': spef, 'metrics': {}},
-        'config_ir.json': dict(post, meta={'version': 2, 'flow': ['OpenROAD.IRDropReport']}),
+        # The reviewed SDC, as for STA: the routing SDC names the core's ports, and without a clock the power is only leakage (wrapper ws3).
+        'config_ir.json': dict(post, meta={'version': 2, 'flow': ['OpenROAD.IRDropReport']},
+                               PNR_SDC_FILE=sta['PNR_SDC_FILE'], SIGNOFF_SDC_FILE=sta['SIGNOFF_SDC_FILE']),
         'state_ir.json': dict(rcx, metrics={}),
     })
 

@@ -12,8 +12,10 @@ to 0 has `n0 > n1`, so the rolling frame sum is not updated. That hop and all la
 
 **Not affected.** Builds without `-DFAST_GAP` and the flat speech build (both run across the wrap, every hop right). Every board and benchmark run so far is far shorter.
 
-**Also possible, not run.** With a total stride that is not a power of two the count given to the sequencer jumps at the wrap and it stops with BADCMD. The compiler
-allows such strides; no model in this repository has one.
+**Also possible, by reading the code, not run.** (a) With a total stride that is not a power of two the count given to the sequencer jumps at the wrap and it stops with
+BADCMD. (b) With a window whose number of frames T is not a power of two, the GAP head computes ring slots as `index % T`, and that jumps too: wrong classes, in builds
+with and without `-DFAST_GAP`. The compiler allows both; every model in this repository has strides of 32, 128 or 256 and T of 32 or 64. The one-line fix below does
+not cover (a) and (b).
 
 **Workaround.** Restart the core before 2^32 samples (this firmware sends EPOCH only at start; firmware that can send one mid-stream needs only that). The stream then starts
 again, so the first `window / hop` results are those of a stream start.

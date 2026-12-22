@@ -113,6 +113,16 @@ class Verdict:
                        final is not None and (final == 'Circuits match uniquely.') == match)
         ir = metrics('_ir').get('ir__drop__worst')
         self.check('ir:ir__drop__worst', ir, 'is a reported finite number', numeric(ir))
+        # The metric covers the power net only, and a wrong SDC (no clock) still gives a number: read both nets and compare the power with STA.
+        reports = sorted(self.directory.glob(f'runs/{tag}_ir/*-openroad-irdropreport/irdrop.rpt'))
+        name = reports[0].relative_to(self.directory).as_posix() if len(reports) == 1 else f'runs/{tag}_ir/<one>-openroad-irdropreport/irdrop.rpt'
+        text = self.read(name, json_object=False) or ''
+        nets = re.findall(r'^Net +: (\S+)$.*?^Total power +: (\S+) W$.*?^Worstcase IR drop: (\S+) V$', text, re.M | re.S)
+        drops = {net: float(drop) for net, _, drop in nets}
+        self.check('ir:worst_drop_by_net', drops, 'power and ground net, both finite', len(drops) == 2 and all(map(math.isfinite, drops.values())))
+        power, total = [float(p) for _, p, _ in nets], sta.get('power__total')
+        self.check('ir:total_power', {'ir': power, 'sta': total}, 'IR power within 5 % of the STA power',
+                   len(power) == 2 and numeric(total) and all(abs(p - total) <= 0.05 * total for p in power))
 
 
 def main():

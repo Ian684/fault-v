@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage (WSL): bash run_sdf_h2.sh <impl> <tag> -> <impl>/signoff/<tag>/sdf/so2_<pvt>_<rc>.sdf
+# Usage (WSL): bash run_sdf_h2.sh <impl> <tag> -> <impl>/signoff/<tag>/sdf/<tag>_<pvt>_<rc>.sdf
 set -euo pipefail
 PPA=${FV2_PPA:-h2}; TOP=${FV2_TOP:-fault_v_asic_top}
 impl=$1; tag=$2; R=${FV2_ASIC_ROOT:-$HOME/fv2_asic}; H=$(cd "$(dirname "$0")" && pwd)
@@ -7,7 +7,7 @@ S=$R/ppa/$PPA/$impl/signoff/$tag; WD=/work/ppa/$PPA/$impl/signoff/$tag
 odb=$(cd "$S" && ls runs/$tag/*-openroad-fillinsertion/$TOP.odb); rcx=$(cd "$S" && ls -d runs/$tag/*-openroad-rcx)
 L=$(cd "$R" && ls -d pdk/ciel/sky130/versions/*/sky130A/libs.ref/sky130_fd_sc_hd/lib)
 mkdir -p "$S/sdf"; log=$S/sdf/sdf.log
-docker run --rm --name "fv2h2-sdf-$tag" --user "$(id -u):$(id -g)" --memory=8000m --cpus=4 -v "$R:/work" -v "$H:/sd:ro" -w "$WD/sdf" -e SD_OUT="$WD/sdf" \
+docker run --rm --name "fv2h2-sdf-$tag" --user "$(id -u):$(id -g)" --memory=8000m --cpus=4 -v "$R:/work" -v "$H:/sd:ro" -w "$WD/sdf" -e SD_OUT="$WD/sdf" -e SD_TAG="$tag" \
   -e PV_ODB="$WD/$odb" -e PV_SDC="$WD/sdc/constraints_reviewed.sdc" -e PV_SRAM=/work/macros/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib \
   -e PV_LIB_tt="/work/$L/sky130_fd_sc_hd__tt_025C_1v80.lib" -e PV_LIB_ss="/work/$L/sky130_fd_sc_hd__ss_100C_1v60.lib" \
   -e PV_LIB_ff="/work/$L/sky130_fd_sc_hd__ff_n40C_1v95.lib" \

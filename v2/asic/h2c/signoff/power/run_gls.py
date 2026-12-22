@@ -3,6 +3,8 @@
 ../venv/Scripts/python.exe -B v2/asic/h2c/signoff/power/run_gls.py rtl|gate <work dir of run_g10.py B10> [netlist] [renamed prefix]
 rtl  : the same bench on the H2C RTL (reference for the outputs over this interface)
 gate : functional gate-level simulation, SAIF of two windows, expanded to instance pins for OpenSTA
+sdf  : gate level with the delays and timing checks of the routed layout: ... sdf <work dir> <netlist> <x.sdf of ../../h2/signoff/sdf/run_sdf_h2.sh>
+       <tt_nom|ff_min|ss_max>. PASS needs all outputs right and no timing violation. The SRAM model has no specify block: its own constants, not annotated.
 Outputs are compared word by word with the oracle-checked H2 RTL run of the same firmware (logits and class of every hop).
 Receipt v2/evidence/runs/p6_h2c_gls_<mode>_<utc>_<id>/. Evidence class SIM.
 """
@@ -24,10 +26,11 @@ ROOT = V2.parent
 LIB = ROOT.parent / "gls_inputs_so2"
 VIV = Path("D:/Xilinx/Vivado/2022.2/bin")
 mode, ref = sys.argv[1], Path(sys.argv[2]).resolve()
-net = Path(sys.argv[3]).resolve() if mode == "gate" else None
-assert mode in ("rtl", "gate")
+net = Path(sys.argv[3]).resolve() if mode in ("gate", "sdf") else None
+sdf, corner = (Path(sys.argv[4]), sys.argv[5]) if mode == "sdf" else (None, None)
+assert mode in ("rtl", "gate", "sdf") and corner in (None, "tt_nom", "ff_min", "ss_max")
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-out = V2 / "evidence/runs" / f"p6_h2c_gls_{mode}_{stamp}_{uuid4().hex[:6]}"
+out = V2 / "evidence/runs" / (f"p1_h2c_sdf_{corner}" if sdf else f"p6_h2c_gls_{mode}")+f"_{stamp}_{uuid4().hex[:6]}"
 out.mkdir(parents=True)
 print(out, flush=True)
 
@@ -42,7 +45,7 @@ def git(*a):
 
 models = [LIB / "primitives.v", LIB / "sky130_fd_sc_hd.v", LIB / "sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v"]
 inputs = [HERE / "tb_gls.sv", Path(__file__), ref / "imem.hex", ref / "dmem.hex", ref / "compiled/scratch.hex",
-          ref / "stream.hex", ref / "soc.log", *([net, *models] if net else [])]
+          ref / "stream.hex", ref / "soc.log", *([net, *models] if net else []), *([sdf] if sdf else [])]
 meta = dict(commit=git("rev-parse", "HEAD"), dirty=git("status", "--porcelain", "--untracked-files=no"),
             command=subprocess.list2cmdline([sys.executable, "-B", *sys.argv]), evidence="SIM", mode=mode, period_ns=40,
             hashes={str(p): sha(p) for p in inputs}, status="incomplete")
@@ -89,6 +92,17 @@ def check(log):
         save()
         raise SystemExit("output check failed")
     return res
+
+
+def annotated(text):
+    """The four adjustments of h2/signoff/sdf/run_sdf_gls.py, with its reasons: typ in the header, no SRAM blocks, values x 1000 (xsim 2022.2)."""
+    head, n1 = re.subn(r"(\d+\.\d+)::(\d+\.\d+)", r"\1:\1:\2", text[:2000])
+    blocks = (head+text[2000:]).split("\n (CELL\n")
+    keep = [blocks[0]]+[b for b in blocks[1:] if 'CELLTYPE "sky130_sram_2kbyte_1rw1r_32x512_8"' not in b]
+    triple = re.compile(r"\((-?\d+(?:\.\d*)?):(-?\d+(?:\.\d*)?):(-?\d+(?:\.\d*)?)\)")
+    text, n2 = triple.subn(lambda m: "("+":".join(f"{float(v)*1000:.4f}" for v in m.groups())+")", "\n (CELL\n".join(keep))
+    assert n1 == 3 and len(blocks)-len(keep) == 18 and n2 > 500_000, (n1, len(blocks)-len(keep), n2)
+    return text, dict(header_typ_filled=n1, sram_cell_blocks_dropped=18, cell_blocks_kept=len(keep)-1, triples_scaled=n2, xsim_value_scale=1000)
 
 
 def expand(raw, dest, netlist, cycles):
@@ -139,18 +153,35 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
     if net:
         for m in models[:2]:
             (work / m.name).write_text(m.read_text().replace("`default_nettype none", "`default_nettype wire"))
-        tool(work, "xvlog", "-d", "FUNCTIONAL", "-d", "UNIT_DELAY", models[0].name, models[1].name, models[2], net, log="cells")
+        if sdf:   # the timing branch of the lpflow cells does not compile in xsim; the netlist has none
+            assert "sky130_fd_sc_hd__lpflow" not in net.read_text()
+            cells = (work / models[1].name).read_text()
+            (work / models[1].name).write_text(re.sub(r"^module sky130_fd_sc_hd__lpflow\w*.*?^endmodule", "", cells, flags=re.M | re.S))
+            text, meta["sdf"] = annotated(sdf.read_text())
+            (work / "h2c.sdf").write_text(text)
+            (work / "elab.f").write_text(f"{'-sdfmin' if corner == 'ff_min' else '-sdfmax'} /tb_gls/dut=h2c.sdf\n")   # the .bat files split at "="
+        tool(work, "xvlog", *([] if sdf else ["-d", "FUNCTIONAL", "-d", "UNIT_DELAY"]), models[0].name, models[1].name, models[2], net, log="cells")
     else:
         sys.path[:0] = [str(V2 / "verify/h2t")]
         from run import sources
         tool(work, "xvlog", "--sv", *sources("h2t")[:-1], HERE.parents[1] / "rtl/fault_v_h2c_top.sv", *( [models[2]] ), log="cells")
     tool(work, "xvlog", "--sv", "-i", work, "tb_gls.sv", log="tb")
-    tool(work, "xelab", "tb_gls", "-s", "gls", "--debug", "typical" if net else "off", "--timescale", "1ns/1ps", log="xelab")
+    tool(work, "xelab", "tb_gls", "-s", "gls", "--debug", "typical" if mode == "gate" else "off", "--timescale", "1ns/1ps",
+         *(["-f", "elab.f"] if sdf else []), log="xelab")
     tool(work, "xsim", "gls", "-runall", log="check")
     res = check("check")
     meta.update(status="matched", result=res)
     save()
-    if net:
+    if sdf:
+        text = (out / "check.log").read_text(errors="replace")
+        bad = [l for l in text.splitlines() if "Timing violation" in l]
+        elab = (out / "xelab.log").read_text(errors="replace")
+        meta["annotation"] = [l for l in elab.splitlines() if "sdf" in l.lower()][:10]
+        meta.update(corner=corner, timing_violations=len(bad), first_violations=bad[:20], status="matched, timing violations" if bad else "PASS")
+        save()
+        if bad or not meta["annotation"]:
+            raise SystemExit(f"{len(bad)} timing violations, annotation {meta['annotation'][:2]}")
+    if mode == "gate":
         # active: from the class of hop 1 to the class of the last hop, samples always available, results read as they come.
         # wait: core released and blocked on the next sample, bus quiet. Both in clock periods; the clock rises at 20 ns.
         a0, a1 = res["class_cycles"][1], res["class_cycles"][-1]
