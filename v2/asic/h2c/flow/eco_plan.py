@@ -84,4 +84,5 @@ for q, s in worst.items():
     hold.append(["delay", use[0][0], use[0][1], HD+"dlygate4sd3_1", math.ceil((margin-s)/.5)])
 hold += [["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", 1] for e in ends]
 print("hold", len(hold), "cells", sum(x[-1] for x in hold))
-json.dump(ops+hold, open(out, "w"))
+late = {x[1] for x in hold}  # an input buffer that gets delay cells keeps its name in this round
+json.dump([o for o in ops if o[1] not in late]+hold, open(out, "w"))

@@ -5,6 +5,7 @@ eco_c4j.py <run dir: edit.def, after, ops.json> <standard-cell LEF> <eco_path.so
 ops:
   ["swap", inst, new master]            replace a buffer; its input and output nets keep their names
   ["insert", inst, pin, buffer master]  driver pin -> new net -> buffer -> the old net
+  ["resize", inst, new master]          replace any cell by another drive strength (also the fallback of a failed insert)
   ["delay", inst, pin, master, count]   old net -> count delay cells -> load pin
 An edit that finds no legal site and stubs is undone completely and reported. Wires are only removed from the edited pin back
 to the next junction, at most PRUNE nm. Same spacing model as hook_c4j.py; the real check is check_drc after import.
@@ -54,7 +55,7 @@ for line in open(sys.argv[2]):
         continue
     if p[0] == "MACRO":
         name, pin, layer = p[1], None, None
-        macros[name] = dict(size=None, met=[], pins=defaultdict(list))
+        macros[name] = dict(size=None, met=[], pins=defaultdict(list), mpins=defaultdict(list))
     elif name is None:
         continue
     elif p[0] == "SIZE":
@@ -71,6 +72,8 @@ for line in open(sys.argv[2]):
             macros[name]["met"].append((int(layer[3])-1, *r))
         if pin and layer == "li1":
             macros[name]["pins"][pin].append(r)
+        if pin and layer == "met1":
+            macros[name]["mpins"][pin].append(r)
 
 
 def place_rect(inst, r):
@@ -177,6 +180,23 @@ def del_inst(inst):
         busy[y].append((x, x+w))
         insts[inst] = (master, x, y, o)
     journal.append((back,))
+    for p in list(conn[inst]):
+        link(inst, p, None)
+
+
+netpins = defaultdict(set)     # net -> {(inst, pin)}
+
+
+def link(inst, pin, net, log=True):
+    """Connect a cell pin (net None: disconnect)."""
+    old = conn[inst].pop(pin, None)
+    if old is not None:
+        netpins[old].discard((inst, pin))
+    if net is not None:
+        conn[inst][pin] = net
+        netpins[net].add((inst, pin))
+    if log:
+        journal.append((link, inst, pin, old))
 
 
 def undo(mark):
@@ -253,6 +273,9 @@ for line in open(run / "edit.def"):
         add_elem(net, ("rect", int(p[1][3])-1, x, y, tuple(map(int, rest[2:6])), raw), False)
     else:
         add_elem(net, ("via", rest[0], x, y, raw), False)
+for a, c in conn.items():
+    for b, n in c.items():
+        netpins[n].add((a, b))
 journal.clear()
 print("loaded", len(insts), "cells", len(elems), "nets", round(time.time()-t0), "s", flush=True)
 
@@ -425,7 +448,7 @@ PATH, TARGET = arr([0]*12000), ctypes.c_int()
 LIB = ctypes.CDLL(sys.argv[3])
 
 
-def route(net, start, goal_rects=None, radius=6000):
+def route(net, start, goal_rects=None, radius=6000, only=None):
     """Stub from a pin (li1 rectangles) to the net's existing metal, or to another pin. None if there is no clean one."""
     cx, cy = centre(start)
     x0, x1, y0, y1 = cx-radius, cx+radius, cy-radius, cy+radius
@@ -439,6 +462,8 @@ def route(net, start, goal_rects=None, radius=6000):
     mine, spots = [], []
     if not goal_rects:
         for k, e in elems[net].items():
+            if only is not None and k not in only:
+                continue
             if e[0] == "seg" and e[1] < 4 and e[2] <= x1 and e[4] >= x0 and e[3] <= y1 and e[5] >= y0:
                 mine.append((k, e))
             elif e[0] == "via" and x0 <= e[2] <= x1 and y0 <= e[3] <= y1:
@@ -451,7 +476,7 @@ def route(net, start, goal_rects=None, radius=6000):
     S, G = fit(start), fit(goal_rects or [])
     ax = {v for r in S+G for v in (r[0], r[2], (r[0]+r[2])//10*5)}
     ay = {v for r in S+G for v in (r[1], r[3], (r[1]+r[3])//10*5)}
-    xs = sorted({*range(x0//STEP*STEP, x1, STEP), *ax, *(v for _, e in mine for v in (e[2], e[4]) if x0 <= v <= x1), *(e[2] for e in spots)})
+    xs = sorted({*range(x0//STEP*STEP, x1, STEP), *range(x0//460*460+230, x1, 460), *ax, *(v for _, e in mine for v in (e[2], e[4]) if x0 <= v <= x1), *(e[2] for e in spots)})
     ys = sorted({*range(y0//STEP*STEP, y1, STEP), *ay, *(v for _, e in mine for v in (e[3], e[5]) if y0 <= v <= y1), *(e[3] for e in spots)})
     old_cuts = [(KIND[e[1][:4]], e[2], e[3]) for e in elems[net].values()
                 if e[0] == "via" and e[1][:4] in KIND and x0-500 <= e[2] <= x1+500 and y0-500 <= e[3] <= y1+500]
@@ -539,16 +564,99 @@ def spread(options, tries):
     return kept
 
 
-def put(inst, master, x, y, links, tries=25, reach=16000):
+def pieces(net):
+    """Electrically separate parts of a net: lists of element keys. A cell pin joins every contact on it."""
+    root = {}
+
+    def find(a):
+        while root[a] != a:
+            root[a] = root[root[a]]
+            a = root[a]
+        return a
+    grid, items = defaultdict(list), []
+    for k, e in elems[net].items():
+        items.append((k, metal(e), [(e[2], e[3])] if e[0] == "via" and e[1][:4] == "L1M1" else []))
+    for inst, pin in netpins[net]:
+        if inst in insts:
+            m = macros[insts[inst][0]]
+            items.append(((inst, pin), [(0, *place_rect(inst, r)) for r in m["mpins"].get(pin, [])],
+                          [place_rect(inst, r) for r in m["pins"].get(pin, [])]))
+    for k, shapes, li in items:
+        root[k] = k
+        for l, x, y, X, Y in shapes + [(-1, *(r if len(r) == 4 else r*2)) for r in li]:
+            seen = set()
+            for i in range(x//TILE, X//TILE+1):
+                for j in range(y//TILE, Y//TILE+1):
+                    for q, a, b, A, B in grid[l, i, j]:
+                        if q not in seen and a <= X and A >= x and b <= Y and B >= y:
+                            seen.add(q)
+                            root[find(q)] = find(k)
+                    grid[l, i, j].append((k, x, y, X, Y))
+    out = defaultdict(list)
+    for k, *_ in items:
+        out[find(k)].append(k)
+    return [v for v in out.values()]
+
+
+def connect(net, inst, pin, radius):
+    """Stub from the pin to every separate part of the net (a driver pin may have joined two branches inside the cell)."""
+    for _ in range(4):
+        apart = [p for p in pieces(net) if (inst, pin) not in p]
+        if not apart:
+            return True
+        if route(net, pin_rects(inst, pin), None, radius, set(apart[0])) is None:
+            return False
+    return False
+
+
+def open_pin(rects):
+    """True if some contact with a legal met1 pad fits on the pin (own metal is not there yet)."""
+    for a, b, c, d in rects:
+        for x in {*range(a+85, c-84, STEP), (a+c)//10*5}:
+            for y in {*range(b+85, d-84, STEP), (b+d)//10*5}:
+                if x-85 < a or x+85 > c or y-85 < b or y+85 > d:
+                    continue
+                for v in HALF:
+                    hx, hy = pad(v, 0)
+                    if not any(s[1] == 0 and s[2] < x+hx+140 and s[4] > x-hx-140 and s[3] < y+hy+140 and s[5] > y-hy-140
+                               for i in range((x-400)//TILE, (x+400)//TILE+1) for j in range((y-400)//TILE, (y+400)//TILE+1)
+                               for s in bins.get((i, j), ())):
+                        return True
+    return False
+
+
+def clash(master, x, y, o):
+    w, h = macros[master]["size"]
+    for l, a, b, c, d in macros[master]["met"]:
+        if b < 300 or d > h-300:  # supply rails
+            continue
+        if o in ("MY", "R180"):
+            a, c = w-c, w-a
+        if o in ("MX", "R180"):
+            b, d = h-d, h-b
+        X0, Y0, X1, Y1 = x+a-140, y+b-140, x+c+140, y+d+140
+        if any(s[1] == l and s[0] not in ("PG", "CELL") and s[2] < X1 and s[4] > X0 and s[3] < Y1 and s[5] > Y0
+               for i in range(X0//TILE, X1//TILE+1) for j in range(Y0//TILE, Y1//TILE+1) for s in bins.get((i, j), ())):
+            return True
+    return False
+
+
+def put(inst, master, x, y, links, tries=25, reach=16000, later=None):
     """Place one cell near (x, y); links = [(pin, net, goal rectangles or None)]. All stubs or nothing."""
     WHY.clear()
     options = [(sx, sy, o) for _, sx, sy, ro in spread(sites(x, y, master, reach), 400) for o in ORI[ro]]
     for radius in (6000, 13000):
         used = 0
         for sx, sy, o in options:
+            if clash(master, sx, sy, o):  # met1 inside the cell against wires above it
+                continue
             mark, blocked = len(journal), sum(v for k, v in WHY.items() if k[0] == "pin blocked")
             add_inst(inst, master, sx, sy, o)
-            if all(route(net, pin_rects(inst, pin), goal, radius) is not None for pin, net, goal in links):
+            for pin, net, _ in links:
+                link(inst, pin, net)
+            if all(route(net, pin_rects(inst, pin), goal, radius) is not None if goal else connect(net, inst, pin, radius)
+                   for pin, net, goal in links) and (
+                    later is None or open_pin(pin_rects(inst, later))):
                 edits.append(("INST", inst, master, sx, sy, o))
                 edits.extend(("CONN", inst, pin, net) for pin, net, _ in links)
                 touched.update(net for _, net, _ in links)
@@ -565,6 +673,24 @@ def put(inst, master, x, y, links, tries=25, reach=16000):
     return False
 
 
+def resize(inst, master, tag):
+    """Replace a cell by a stronger variant next to it; every pin gets a new stub."""
+    pins = dict(conn[inst])
+    rects = {p: pin_rects(inst, p) for p in pins if macros[insts[inst][0]]["pins"].get(p)}
+    if set(rects) != {p for p in pins if p[0] != "V"} or not all(macros[master]["pins"].get(p) for p in rects):
+        return "resize: pin without li1"
+    pins = {p: pins[p] for p in rects}
+    for p, n in pins.items():
+        detach(n, rects[p])
+    x, y = centre([r for R in rects.values() for r in R])
+    del_inst(inst)
+    edits.append(("DEL", inst))
+    touched.update(pins.values())
+    if not put(tag, master, x, y, [(p, n, None) for p, n in pins.items()]):
+        return f"resize: no site {dict(WHY)}"
+    return ""
+
+
 def do(op, tag):
     kind, inst = op[:2]
     if kind == "swap":
@@ -578,39 +704,48 @@ def do(op, tag):
         touched.update((a, b))
         if not put(tag, op[2], x, y, [("A", a, None), ("X", b, None)]):
             return f"no site {dict(WHY)}"
-        conn[tag] = {"A": a, "X": b}
         return ""
+    if kind == "resize":
+        return resize(inst, op[2], tag)
     if kind == "insert":
         pin, master = op[2:]
         n, r = conn[inst][pin], pin_rects(inst, pin)
         if not detach(n, r):
             return "pin contact not found"
+        big = re.sub(r"_[12]$", "_4", insts[inst][0])
+        mark, e0, t0 = len(journal), len(edits), set(touched)
         new = tag+"_n"
         edits.extend([("NET", new), ("CONN", inst, pin, new)])
+        link(inst, pin, new)
         touched.add(n)
         if not put(tag, master, *centre(r), [("A", new, r), ("X", n, None)]):
-            return f"no site {dict(WHY)}"
-        conn[inst][pin] = new
-        conn[tag] = {"A": new, "X": n}
+            why = f"no site {dict(WHY)}"
+            undo(mark)
+            del edits[e0:]
+            touched.clear()
+            touched.update(t0)
+            return resize(inst, big, tag) if big in macros and big != insts[inst][0] else why
         return ""
     if kind == "delay":
         pin, master, count = op[2:]
         n, r = conn[inst][pin], pin_rects(inst, pin)
         if not detach(n, r):
             return "pin contact not found"
+        link(inst, pin, None)
         touched.add(n)
         src, goal = n, None
         for k in range(count):
             cell, out = f"{tag}_{k}", f"{tag}_n{k}"
             edits.append(("NET", out))
+            if k == count-1:
+                link(inst, pin, out)
             links = [("A", src, goal)] + ([("X", out, r)] if k == count-1 else [])
-            if not put(cell, master, *centre(goal or r), links, reach=60000):
+            if not put(cell, master, *centre(goal or r), links, reach=60000, later=None if k == count-1 else "X"):
                 return f"no site for delay {k} {dict(WHY)}"
             edits.append(("CONN", cell, "X", out))
-            conn[cell] = {"A": src, "X": out}
+            link(cell, "X", out)
             src, goal = out, pin_rects(cell, "X")
         edits.append(("CONN", inst, pin, src))
-        conn[inst][pin] = src
         return ""
     return "skipped"
 
@@ -648,7 +783,7 @@ def tidy(net):
 
 def attempt(k, op):
     """Run one edit. Returns (reason, record); the record holds the element and cell changes for replay in the parent."""
-    e0, t1, c1 = len(edits), set(touched), {i: dict(conn[i]) for i in (op[1],) if i in conn}
+    e0, t1 = len(edits), set(touched)
     journal.clear()
     try:
         why = do(op, f"{run.name[4:]}_{op[0][0]}{k}")
@@ -657,12 +792,13 @@ def attempt(k, op):
     if not why:
         for n in {j[1] for j in journal if j[0] in (put_elem, drop_elem)}:
             tidy(n)
+            if len(pieces(n)) > 1:
+                why = f"open net {n}"
     if why:
         undo(0)
         del edits[e0:]
         touched.clear()
         touched.update(t1)
-        conn.update(c1)
         return why, None
     gone = [(j[1], j[2]) for j in journal if j[0] is put_elem]
     made = [(j[1], j[2]) for j in journal if j[0] is drop_elem]
@@ -689,7 +825,7 @@ def replay(rec, keys):
         elif e[0] == "INST":
             add_inst(*e[1:])
         elif e[0] == "CONN":
-            conn[e[1]][e[2]] = e[3]
+            link(*e[1:])
     edits.extend(rec["edits"])
     return True
 
@@ -698,6 +834,10 @@ nets_of = {}
 
 
 ops = json.load(open(run / "ops.json"))
+if not ops:  # audit: every routed net of the layout must be one piece
+    split = [n for n in elems if len(pieces(n)) > 1]
+    print("AUDIT nets", len(elems), "split", len(split), split[:20], round(time.time()-t0), "s")
+    sys.exit(bool(split))
 report = [op+["not run"] for op in ops]
 WORKERS, EDGE = 6, 60000
 where = {k: insts[op[1]][1] for k, op in enumerate(ops) if op[1] in insts}
