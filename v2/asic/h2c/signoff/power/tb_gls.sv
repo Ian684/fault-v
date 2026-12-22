@@ -14,16 +14,24 @@ module tb_gls;
     logic [31:0] imem [0:4095], dmem [0:4095], samples [0:4095];
     integer ni, nd, ns, hop, no, fd, cycle = 0, fed = 0, got = 0;
     logic [31:0] r;
-    always #20 clk = ~clk;
+    `include "half.svh"
+    initial begin #(`START); forever #(`HALF) clk = ~clk; end   // with delays: the first edge waits until the wave from time 0 has settled
     always @(posedge clk) cycle <= cycle + 1;
 
+`ifdef IND
+    wire #(`IND) req_d = req; wire #(`IND) we_d = we; wire [31:0] #(`IND) adr_d = adr; wire [31:0] #(`IND) data_d = data;
+    `define P(x) x``_d
+`else
+    `define P(x) x
+`endif
     fault_v_h2c_top dut(
         .clk(clk), .reset_n(reset_n), .uart_rx(1'b1), .uart_tx(tx), .gpio_in(2'b00), .gpio_out(gpio_out),
         .running(running), .boot_error(boot_error), .trap_seen(trap_seen), .debug_status(debug_status),
         .fault_pc(fault_pc), .fault_addr(fault_addr), .trap_cause(trap_cause),
-        .wbs_cyc_i(req), .wbs_stb_i(req), .wbs_we_i(we), .wbs_sel_i({4{req}}),
-        .wbs_adr_i(adr), .wbs_dat_i(data), .wbs_ack_o(ack), .wbs_dat_o(dout));
+        .wbs_cyc_i(`P(req)), .wbs_stb_i(`P(req)), .wbs_we_i(`P(we)), .wbs_sel_i({4{`P(req)}}),
+        .wbs_adr_i(`P(adr)), .wbs_dat_i(`P(data)), .wbs_ack_o(ack), .wbs_dat_o(dout));
     `include "scratch.svh"
+    `include "probe.svh"
 
     task bus(input logic wr, input logic [31:0] a, input logic [31:0] d, output logic [31:0] q);
         integer edges;

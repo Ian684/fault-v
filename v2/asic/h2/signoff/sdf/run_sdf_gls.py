@@ -13,6 +13,8 @@ PPA = os.environ.get('FV2_PPA') or 'h2'
 TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from wire_delays import fold, probe, probe_result  # noqa: E402
 V2 = HERE.parents[3]
 ROOT = V2.parent
 SRC = ROOT.parent / "gls_inputs_so2"
@@ -55,7 +57,7 @@ def run(tool, *args, log=None):
 
 
 def prepare():
-    files = [SRC / "SHA256SUMS", HERE / "tb_sdf.sv", Path(__file__), SDF]
+    files = [SRC / "SHA256SUMS", HERE / "tb_sdf.sv", HERE / "wire_delays.py", Path(__file__), SDF]
     for line in files[0].read_text().splitlines():
         digest, name = line.split()
         assert sha(SRC / name) == digest
@@ -145,6 +147,11 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     dropped = len(blocks) - len(keep)
     assert dropped == 18, dropped
     text = "\n (CELL\n".join(keep)
+    # xsim ignores INTERCONNECT without a message (found 2026-12-23 on H2C): the runs of 2026-12-17 had cell delays only.
+    text, counts = fold(text, CORNER == "ff_min")
+    meta["sdf"].update(counts)
+    code, meta["delay_probe_expected_ps"] = probe((SRC / NET).read_text(), SDF.read_text(), CORNER == "ff_min")
+    (work / "probe.svh").write_text(code)
     # Measured (2026-12-17, one-buffer tests in xsim 2022.2): with (TIMESCALE 1ns) or (TIMESCALE 1ps), xsim applies every SDF
     # value 1000x too small (IOPATH 3.3 ns -> 3.3 ps; 3300 at 1ps -> 3.3 ps) while still reporting the annotation as
     # successful. Values multiplied by 1000 under (TIMESCALE 1ns) land exactly (3.3 ns, 0.727 ns). Runs before this fix
@@ -163,9 +170,9 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     run("xvlog", "primitives.v", "sky130_fd_sc_hd.v", next(SRC.glob("*sim_model.v")), SRC / NET, log="cells")
     # xvlog.bat splits "-d NAME=value" at "=", so the half period goes in a define file compiled first.
     # SDF_PROBE=1 (environment) adds the IMEM bank 0 pin trace of tb_sdf.sv (diagnosis only; recorded in meta).
-    probe = os.environ.get("SDF_PROBE") == "1"
-    meta["probe"] = probe
-    (work / "defs.sv").write_text(f"`define HALF {PERIOD/2}\n" + ("`define PROBE\n" if probe else ""))
+    trace = os.environ.get("SDF_PROBE") == "1"
+    meta["probe"] = trace
+    (work / "defs.sv").write_text(f"`define HALF {PERIOD/2}\n" + ("`define PROBE\n" if trace else ""))
     defines = []
     if os.environ.get("FV2_TOP"):
         (work / "top.sv").write_text(f"`define FV2_TOP {TOP}\n")
@@ -198,5 +205,8 @@ with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
     meta["xsim_rc"] = rc
     ok = actual == expected and re.search(r"^WAIT \d+ 128 24$", txt, re.M) and not meta["fatal"]
     meta["status"] = "PASS" if ok and meta["timing_violations"]["total"] == 0 else ("words_match" if ok else "FAIL")
+    meta["delay_probe_simulated_ps"], acting = probe_result(txt, meta["delay_probe_expected_ps"])
+    if not acting:
+        meta["status"] = "delays not in the simulation"
     save()
-    print(json.dumps({k: meta[k] for k in ("corner", "period_ns", "status", "words", "timing_violations", "x_on_outputs", "sdf_elab")}, indent=1)[:3000])
+    print(json.dumps({k: meta[k] for k in ("corner", "period_ns", "status", "words", "timing_violations", "x_on_outputs", "delay_probe_expected_ps", "delay_probe_simulated_ps")}, indent=1)[:3000])

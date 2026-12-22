@@ -4,7 +4,8 @@
 rtl  : the same bench on the H2C RTL (reference for the outputs over this interface)
 gate : functional gate-level simulation, SAIF of two windows, expanded to instance pins for OpenSTA
 sdf  : gate level with the delays and timing checks of the routed layout: ... sdf <work dir> <netlist> <x.sdf of ../../h2/signoff/sdf/run_sdf_h2.sh>
-       <tt_nom|ff_min|ss_max>. PASS needs all outputs right and no timing violation. The SRAM model has no specify block: its own constants, not annotated.
+       <tt_nom|ff_min|ss_max> [period_ns]. PASS needs all outputs right and no timing violation. The SRAM model has no specify block: its own constants, not annotated.
+       A period other than 40 ns is a control: it runs the boot and the first steps of the core only and must report violations.
 Outputs are compared word by word with the oracle-checked H2 RTL run of the same firmware (logits and class of every hop).
 Receipt v2/evidence/runs/p6_h2c_gls_<mode>_<utc>_<id>/. Evidence class SIM.
 """
@@ -22,6 +23,8 @@ from uuid import uuid4
 
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parents[3]
+sys.path.insert(0, str(V2 / "asic/h2/signoff/sdf"))
+from wire_delays import BLOCK, TRIPLE, fold, probe, probe_result  # noqa: E402
 ROOT = V2.parent
 LIB = ROOT.parent / "gls_inputs_so2"
 VIV = Path("D:/Xilinx/Vivado/2022.2/bin")
@@ -29,8 +32,9 @@ mode, ref = sys.argv[1], Path(sys.argv[2]).resolve()
 net = Path(sys.argv[3]).resolve() if mode in ("gate", "sdf") else None
 sdf, corner = (Path(sys.argv[4]), sys.argv[5]) if mode == "sdf" else (None, None)
 assert mode in ("rtl", "gate", "sdf") and corner in (None, "tt_nom", "ff_min", "ss_max")
+period = float(sys.argv[6]) if sdf and len(sys.argv) > 6 else 40.0
 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-out = V2 / "evidence/runs" / (f"p1_h2c_sdf_{corner}" if sdf else f"p6_h2c_gls_{mode}")+f"_{stamp}_{uuid4().hex[:6]}"
+out = V2 / "evidence/runs" / ((f"p1_h2c_sdf_{corner}" + ("" if period == 40 else "_control") if sdf else f"p6_h2c_gls_{mode}") + f"_{stamp}_{uuid4().hex[:6]}")
 out.mkdir(parents=True)
 print(out, flush=True)
 
@@ -44,10 +48,10 @@ def git(*a):
 
 
 models = [LIB / "primitives.v", LIB / "sky130_fd_sc_hd.v", LIB / "sky130_sram_2kbyte_1rw1r_32x512_8_sim_model.v"]
-inputs = [HERE / "tb_gls.sv", Path(__file__), ref / "imem.hex", ref / "dmem.hex", ref / "compiled/scratch.hex",
+inputs = [HERE / "tb_gls.sv", Path(__file__), V2 / "asic/h2/signoff/sdf/wire_delays.py", ref / "imem.hex", ref / "dmem.hex", ref / "compiled/scratch.hex",
           ref / "stream.hex", ref / "soc.log", *([net, *models] if net else []), *([sdf] if sdf else [])]
 meta = dict(commit=git("rev-parse", "HEAD"), dirty=git("status", "--porcelain", "--untracked-files=no"),
-            command=subprocess.list2cmdline([sys.executable, "-B", *sys.argv]), evidence="SIM", mode=mode, period_ns=40,
+            command=subprocess.list2cmdline([sys.executable, "-B", *sys.argv]), evidence="SIM", mode=mode, period_ns=period,
             hashes={str(p): sha(p) for p in inputs}, status="incomplete")
 
 
@@ -95,14 +99,16 @@ def check(log):
 
 
 def annotated(text):
-    """The four adjustments of h2/signoff/sdf/run_sdf_gls.py, with its reasons: typ in the header, no SRAM blocks, values x 1000 (xsim 2022.2)."""
+    """The adjustments of h2/signoff/sdf/run_sdf_gls.py, with its reasons: typ in the header, no SRAM blocks, wire delays moved into the receiving
+    cells, values x 1000 (xsim 2022.2)."""
     head, n1 = re.subn(r"(\d+\.\d+)::(\d+\.\d+)", r"\1:\1:\2", text[:2000])
-    blocks = (head+text[2000:]).split("\n (CELL\n")
+    blocks = (head+text[2000:]).split(BLOCK)
     keep = [blocks[0]]+[b for b in blocks[1:] if 'CELLTYPE "sky130_sram_2kbyte_1rw1r_32x512_8"' not in b]
-    triple = re.compile(r"\((-?\d+(?:\.\d*)?):(-?\d+(?:\.\d*)?):(-?\d+(?:\.\d*)?)\)")
-    text, n2 = triple.subn(lambda m: "("+":".join(f"{float(v)*1000:.4f}" for v in m.groups())+")", "\n (CELL\n".join(keep))
+    text, counts = fold(BLOCK.join(keep), corner == "ff_min")
+    assert counts["wire_delays"] > 200_000 and counts["checks_with_wire_delay"] > 40_000, counts
+    text, n2 = TRIPLE.subn(lambda m: "("+":".join(f"{float(v)*1000:.4f}" for v in m.groups())+")", text)
     assert n1 == 3 and len(blocks)-len(keep) == 18 and n2 > 500_000, (n1, len(blocks)-len(keep), n2)
-    return text, dict(header_typ_filled=n1, sram_cell_blocks_dropped=18, cell_blocks_kept=len(keep)-1, triples_scaled=n2, xsim_value_scale=1000)
+    return text, dict(header_typ_filled=n1, sram_cell_blocks_dropped=18, cell_blocks_kept=len(keep)-1, triples_scaled=n2, xsim_value_scale=1000, **counts)
 
 
 def expand(raw, dest, netlist, cycles):
@@ -140,6 +146,7 @@ def expand(raw, dest, netlist, cycles):
 with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
     work = Path(tmp)
     shutil.copy(HERE / "tb_gls.sv", work)
+    (work / "half.svh").write_text(f"`define HALF {period/2}\n" + ("`define IND 3\n`define START 100\n" if sdf else "`define START 0\n"))   # inputs 3 ns after the clock edge: inside the SDC window of every input (1.86 to 3.17 ns)
     for name in ("imem.hex", "dmem.hex", "stream.hex"):
         shutil.copy(ref / name, work)
     (work / "params.txt").write_text(f"{len(imem)} {len(dmem)} {len(stream)} {HOP} {len(expect)}\n")
@@ -150,6 +157,7 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
         path = f"dut.\\u_soc.u_scratch.banks[{i}].u_sram .mem" if net else f"dut.u_soc.u_scratch.banks[{i}].u_sram.mem"
         lines.append(f'  $readmemh("scratch{i}.hex", {path});')
     (work / "scratch.svh").write_text("\n".join(lines + ["end"]) + "\n")
+    (work / "probe.svh").write_text("\n")
     if net:
         for m in models[:2]:
             (work / m.name).write_text(m.read_text().replace("`default_nettype none", "`default_nettype wire"))
@@ -159,6 +167,8 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
             (work / models[1].name).write_text(re.sub(r"^module sky130_fd_sc_hd__lpflow\w*.*?^endmodule", "", cells, flags=re.M | re.S))
             text, meta["sdf"] = annotated(sdf.read_text())
             (work / "h2c.sdf").write_text(text)
+            code, meta["delay_probe_expected_ps"] = probe(net.read_text(), sdf.read_text(), corner == "ff_min")
+            (work / "probe.svh").write_text(code)
             (work / "elab.f").write_text(f"{'-sdfmin' if corner == 'ff_min' else '-sdfmax'} /tb_gls/dut=h2c.sdf\n")   # the .bat files split at "="
         tool(work, "xvlog", *([] if sdf else ["-d", "FUNCTIONAL", "-d", "UNIT_DELAY"]), models[0].name, models[1].name, models[2], net, log="cells")
     else:
@@ -168,19 +178,31 @@ with tempfile.TemporaryDirectory(dir=ROOT, ignore_cleanup_errors=True) as tmp:
     tool(work, "xvlog", "--sv", "-i", work, "tb_gls.sv", log="tb")
     tool(work, "xelab", "tb_gls", "-s", "gls", "--debug", "typical" if mode == "gate" else "off", "--timescale", "1ns/1ps",
          *(["-f", "elab.f"] if sdf else []), log="xelab")
-    tool(work, "xsim", "gls", "-runall", log="check")
-    res = check("check")
-    meta.update(status="matched", result=res)
+    if period == 40:
+        tool(work, "xsim", "gls", "-runall", log="check")
+        res = check("check")
+        meta.update(status="matched", result=res)
+    else:
+        (work / "boot.tcl").write_text(f"run {12000*period} ns\nquit\n")
+        tool(work, "xsim", "gls", "-tclbatch", "boot.tcl", log="check")
     save()
     if sdf:
         text = (out / "check.log").read_text(errors="replace")
         bad = [l for l in text.splitlines() if "Timing violation" in l]
         elab = (out / "xelab.log").read_text(errors="replace")
+        want = meta["delay_probe_expected_ps"]
+        got, delays_act = probe_result(text, want)
+        meta["delay_probe_simulated_ps"] = got
         meta["annotation"] = [l for l in elab.splitlines() if "sdf" in l.lower()][:10]
         meta.update(corner=corner, timing_violations=len(bad), first_violations=bad[:20], status="matched, timing violations" if bad else "PASS")
+        if period != 40:
+            meta["status"] = "control: violations reported" if bad else "control FAILED: no violation"
         save()
-        if bad or not meta["annotation"]:
-            raise SystemExit(f"{len(bad)} timing violations, annotation {meta['annotation'][:2]}")
+        if not delays_act:
+            meta["status"] = "delays not in the simulation"
+            save()
+        if bool(bad) == (period == 40) or not meta["annotation"] or not delays_act:
+            raise SystemExit(f"{len(bad)} timing violations, delays {got} expected {want}, annotation {meta['annotation'][:2]}")
     if mode == "gate":
         # active: from the class of hop 1 to the class of the last hop, samples always available, results read as they come.
         # wait: core released and blocked on the next sample, bus quiet. Both in clock periods; the clock rises at 20 ns.

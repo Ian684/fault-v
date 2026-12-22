@@ -5,7 +5,7 @@ module tb_gls;
     `ifndef HALF
     `define HALF 20
     `endif
-    always #(`HALF) clk = ~clk;
+    initial begin #100; forever #(`HALF) clk = ~clk; end   // the first edge waits until the wave from time 0 has settled
     wire running, boot_error;
     wire [31:0] status;
 `ifndef FV2_TOP
@@ -78,4 +78,5 @@ module tb_gls;
         $display("PINS t=%0.4f clk0=%b csb0=%b addr0=%h", $realtime, `B0 .clk0, `B0 .csb0, `B0 .addr0);
     always @(clk) if (cycle >= 19 && cycle <= 22) $display("PINS t=%0.4f tb_clk=%b", $realtime, clk);
 `endif
+    `include "probe.svh"
 endmodule
