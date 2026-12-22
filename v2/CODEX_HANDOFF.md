@@ -1,8 +1,20 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23 01:55, by Claude (wrapper ws3 running; core so3 PASS). Update it at every milestone.
+Last updated: 2026-12-23, by Claude (H2C core and wrapper signed off, closing documents done). Update it at every milestone.
 
-## Update 2026-12-23 01:55 (latest, read this first)
+## Update 2026-12-23 closing (latest, read this first)
+- **Core so3 PASS** (`p5_h2c_signoff_so3_20261222T142706Z_782b713`) and **Caravel wrapper ws3 PASS** (66 checks, `p5_h2c_signoff_ws3_20261222T222343Z_3082211`), 25 MHz TT. Nine corners also with a 5 % derate.
+- **Precheck:** only `openram_sram_check` and `klayout_beol` fail, both inside the OpenRAM macros. `oeb` needs cvc_rv (not installed). This layout cannot be submitted.
+- **Simulation with delays** (SDF, xsim): TT, FF, SS pass on so3; controls at SS fail as they must: 30 ns gives 6 violations (first hop wrong or missing), 20 ns gives no output. xsim 2022.2 drops INTERCONNECT entries without a message:
+  `asic/h2/signoff/sdf/wire_delays.py` folds the wire delays into the receiving cells and a probe checks the delays in every run. H2's runs of 2026-12-17 lacked them and were repeated.
+- **Original 1.0 CNN on 2.0:** 852 instead of 11,304 cycles (`benchmarks/cnn10/`). Spec section 11 asked for it and it was missing.
+- **Documents:** datasheet, LIMITS, claim map, changelog, STATUS, ACCEPTANCE, `FINAL_REPORT.md` (four statuses as in spec Phase 12). rc2 receipt: EV-G12-RC2.
+- The spec file is in the owner's Codex attachments (sha256 8ddd45f4); do not add it to the repo without asking.
+- **Open, all for the owner:** (1) firmware counter fix (ADR-0038, verified, not applied; E54 waits for it); (2) OpenRAM: keep as a study or rebuild with an accepted SRAM;
+  (3) LAB04 registration draft of the ecosystem; (4) cvc v1.1.7 plus apt packages for the OEB check; (5) pin map and pad modes.
+- Not done: timing and simulation with the real Caravel harness, Magic DRC, ERC, latch-up, OEB, fill-aware extraction.
+
+## Update 2026-12-23 01:55
 - **H2C core so3 PASS** (r106, 59 checks). **Wrapper ws2 FAILED and is kept:** the supply rings of the frame never touched the core straps (a regex in
   `wrapper/assemble.py` did not match). Repaired by `wrapper/straps.tcl` (w16 to w17, `build.sh -s`), `assemble.py` fixed, every build now runs `check_power_grid`.
   The verdict of `signoff_verdict.py` also requires netgen's own final sentence. so3 and H2's so2 still pass the stricter verdict.

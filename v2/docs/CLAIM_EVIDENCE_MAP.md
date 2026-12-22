@@ -1,4 +1,4 @@
-# Claim–evidence map (E52, 2026-12-12)
+# Claim–evidence map (E52, 2026-12-12; ASIC and G10b rows updated 2026-12-23)
 
 Every claim that a report, poster or talk may make, with its evidence, class and limits. When a sentence is not in this table, it is not a claim. Status values are taken from `docs/acceptance/ACCEPTANCE.csv`.
 
@@ -17,6 +17,10 @@ Evidence classes are never mixed in one sentence: SIM, THEORETICAL, SYNTH, ROUTE
 | C7 | Real-time margin | B10 234 µs per 32 ms hop (8 kHz stream, hop 256) at 76.9 MHz (0.73%; corrected 2026-12-12 from 16 ms / 1.5%) | SIM + ROUTED clock | G10_REPORT §5.2 | supplementary | Not board-timed in G10. |
 | C8 | Model accuracy (a property of the model, not of the hardware) | kws10 flat INT8 65.7% (CI 62.3–68.8%), F1 0.656 | SIM (PC evaluation) | G10_REPORT §4, evidence/g1/test_once | E48 PASS | The INT8 drop is 3.5 pp, above the 2 pp target (E07 WAIVED). Paderborn 54.5%, with weak cross-bearing generalization. |
 | C9 | A certificate checker and an early-exit head exist: the cert theorem proves soundness under its assumptions (THEORETICAL); the checker passed its campaign (SIM) | 430/430 genuine accepted, 5,043/5,043 defined attacks rejected; 99.9% of applicable frozen B8/B9 hops certified (this rate includes certificates issued after FC1 completed) | SIM | E28, E29; G10 | PASS | They make the SoC slower (C11). |
+| C18 | The H2 layout and the H2C layout with its Caravel wrapper pass the project's sign-off at 25 MHz, TT, 25 °C, 1.80 V | H2 so2 setup +8.40 / hold +0.137 ns; H2C core so3 +10.66 / +0.196 ns; wrapper ws3 +10.48 / +0.197 ns; DRC, antenna, LVS 0 | ROUTED | G09_REPORT, EV-G9-SO2, EV-P5-H2C-SO3, EV-P5-WRAP-WS3 | E41–E45 PASS (H2) | No silicon. SRAM models exist for TT only. The shuttle precheck refuses the OpenRAM macros. Open-source tools, no foundry review |
+| C19 | H2C's RTL, synthesized netlist, routed core and wrapper are logically equal | 12,565 of 12,565 cones twice, 350 of 350 wrapper points, all controls found | formal | EV-P1-EQY-H2C-RTL, EV-P1-EQY-H2C-ROUTE, EV-P5-WRAP-WS3 | supplementary | SRAMs are black boxes; no timing |
+| C20 | The reuse gain holds in a third domain (PTB-XL ECG), and every window is exact on the FPGA board | 18.69×; 274,750 distinct windows, 0 mismatches | SIM; BOARD_MEASURED | G10B_REPORT | G10b-R, G10b-X SUPPORTED | G10b-J is NOT_SUPPORTED (0.84×) |
+| C22 | The original 1.0 CNN needs 92.4 to 92.5 % fewer cycles on 2.0 than in its best 1.0 mode, with identical outputs | 11,304 to 852 cycles (demo case 0; 858 in cases 1 to 3); 1,004 of 1,004 windows equal to the 1.0 arithmetic | SIM | EV-S11-CNN10, `benchmarks/cnn10/README.md` | supplementary (spec section 11) | The model was rewritten into the 2.0 layer shape; the engine set-up after reset is not counted (68.8 % fewer with it); no board run |
 
 ## 2. Negative results that must be reported, and claims that must NOT be made
 
@@ -26,12 +30,13 @@ Evidence classes are never mixed in one sentence: SIM, THEORETICAL, SYNTH, ROUTE
 | C11 | "Certified early exit makes inference faster" | B9 is 0.98× of B10 (R02 NOT_SUPPORTED); B8/B9 boot about 400k cycles slower | G10_REPORT §3, §5.3 |
 | C12 | "Better PPA than the 1.0 accelerator at equal resources" | No equal-resource Pareto gain (R04 NOT_SUPPORTED) | G10_REPORT §5.1 |
 | C13 | "Novel: hardware streaming state reuse" | Prior art exists (SOMA, TCN-CUTIE silicon). What remains is checkable state validity (epoch/invalidation) plus per-hop bit-exact evidence. | RELATED_WORK.md, E04 |
-| C14 | Any ASIC area, power, frequency or "tape-out ready" statement | G9 signoff is not done; H2 routing is still in antenna repair | STATUS.md, G9_ROUTING_HANDOVER.md |
-| C15 | Energy numbers | No credible energy measurement (R08 NOT_RUN) | — |
+| C14 | "Tape-out ready", a silicon result, or a maximum ASIC frequency | No tape-out. The sign-off covers one clock and one corner (C18); clock sweeps are not a rating; a shuttle would refuse the OpenRAM macros | datasheet/LIMITS.md |
+| C15 | Measured energy | Only tool estimates (ASIC_ESTIMATED), no instrument | R08_STRETCH_TRACKING.md |
 | C16 | Comparisons with numbers from papers on other process nodes | Only the qualitative literature layer (G10_REPORT §5.4) | — |
-| C17 | G10 board-measured speedups | The G10 board run is NOT_RUN | ADR-0030 |
+| C17 | Board-measured speedups beyond the primary speech cell and the ECG cells | The board sessions cover B10, B7 and B6 on those cells only | EV-G10-BOARD, G10B_REPORT |
+| C21 | Unlimited uptime of the shipped firmware | Built with `-DFAST_GAP`, classes are wrong without an error after 2^32 samples of one run; a fix is verified, not applied | ADR-0038, EV-FW2-WRAP32 |
 
 ## 3. Open items behind this map
 
-- E50 (independent audit of ≥ 20% of the matrix and all main claims) has not run. It needs a reviewer who is not the author.
+- E50: audited by an AI tool and approved by the owner (2026-12-12). No third party has reviewed it.
 - E52 also asks for an anonymous competition draft. The owner prepares the competition submissions (育秀盃, 金矽獎, 全國創意) with the agent when each is submitted. Every number in a draft must come from §1, with the condition in its last column.

@@ -1,5 +1,31 @@
 # Changelog
 
+## 2.0.0-rc2 (2026-12-23, local release candidate, not published)
+
+### Added
+- H2T core (machine and user mode, PMP, CLINT, PLIC, divide) with its own board target fv2-pynq-h2t-k4_62.
+- H2C: the H2T core as a Caravel user project. Routed, timing repaired and signed off at 25 MHz TT: core so3, wrapper ws3 (ROUTED).
+  Formal equality from RTL to the wrapper netlist. Gate-level speech run with power, IR and electromigration on the routed core,
+  and the same run with cell and wire delays at three corners.
+  ChipFoundry precheck on the wrapper: 12 checks pass, two fail because of the OpenRAM macros (no longer accepted; one contact rule inside them).
+- Stuck-at test pattern generator with an independent check in Icarus Verilog; H2D 99.35 %, H2C 99.33 % fault coverage.
+- The original 1.0 CNN on the 2.0 SoC: 11,304 to 852 cycles, identical outputs (SIM).
+- G10b: third domain (PTB-XL ECG), 18.69x, exact on the board over 274,750 windows.
+- `FINAL_REPORT.md`.
+
+### Fixed in the sign-off flow
+- Dummy fill: LI selection of the interlayer DRC deck, density correction with a spacing guarantee, fill outside the die removed.
+- Early timing uses the wire resistance of its own RC corner.
+- Gate-level runs with delays: xsim 2022.2 ignores wire delays without a message. They now move into the receiving cells and every run
+  measures three clock buffers. The H2 runs of 2026-12-17 were repeated; the results are the same.
+
+### Known bug, not fixed
+- Firmware built with `-DFAST_GAP` gives wrong classes without an error after 2^32 samples of one run (99.4 h at 12 kHz). ADR-0038 has the
+  reproduction, a verified one-line fix and the workaround (restart the core before that point). The files are pinned; the owner decides.
+
+### Negative results kept
+- H2C core sign-off so2 and the wrapper sign-offs ws1 (unused pins without a via) and ws2 (supply rings not connected) failed and stay in `evidence/runs/`. G10b-J NOT_SUPPORTED (0.84x).
+
 ## 2.0.0-rc1 (2026-12-17, local release candidate, not published)
 
 Fault-V 2.0 "Diamond" relative to the 1.0 baseline (`78ac5da`). Every result keeps its evidence class (SIM,
@@ -22,5 +48,4 @@ review of G11. Status of every row: `docs/acceptance/ACCEPTANCE.csv`; summary: `
   25 MHz (P3, to be repaired on H2T).
 
 ### Open
-- E45 workload activity power, E54 final audit, E56 final report, R06, R08, G11 independent review; silicon is out of
-  reach (no tape-out, no measurement).
+- Closed in rc2, except E54 (the open firmware bug ADR-0038 waits for the owner) and silicon: no tape-out, no measurement.

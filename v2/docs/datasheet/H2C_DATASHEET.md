@@ -1,10 +1,10 @@
 # Fault-V H2C · preliminary datasheet
 
-**Pre-silicon tape-out candidate. No silicon has been fabricated.** H2C pairs the H2T core with the Caravel `user_project_wrapper`. The interface is **DRAFT**. The only global-route pass below predates the Wishbone bridge. See [H2C limitations](LIMITS.md#h2c) before planning bring-up.
+**Pre-silicon tape-out candidate. No silicon has been fabricated.** H2C pairs the H2T core with the Caravel `user_project_wrapper`. The core (`so3`) and the wrapper (`ws3`) passed the project's sign-off chain at 25 MHz, TT, 25 °C, 1.80 V. A shuttle would **not accept this layout as it is**: the precheck refuses OpenRAM macros, and all 18 memories are OpenRAM. The pin map is **DRAFT**. See [H2C limitations](LIMITS.md#h2c) before planning bring-up.
 
 ### Reading the evidence
 
-Each class and source covers its paragraph and following table unless a row supplies its own. Paths start at the repository root. Run IDs expand to `v2/evidence/runs/<id>/`. Names, revisions, section numbers and run IDs identify records. **THEORETICAL** describes the design, **SIM** simulation, **SYNTH** the synthesized netlist and **ROUTED** here only global routing. Formal results identify their proof method separately.
+Each class and source covers its paragraph and following table unless a row supplies its own. Paths start at the repository root. Run IDs expand to `v2/evidence/runs/<id>/`. Names, revisions, section numbers and run IDs identify records. **THEORETICAL** describes the design, **SIM** simulation, **SYNTH** the synthesized netlist and **ROUTED** the routed and extracted layout. Formal results identify their proof method separately.
 
 | Key | Source |
 |---|---|
@@ -94,6 +94,8 @@ Each class and source covers its paragraph and following table unless a row supp
 | 17 | Out | Boot error, low under WB ownership |
 | 18–37 | Ignored | Spare |
 
+**THEORETICAL** · `v2/asic/h2c/wrapper/user_defines.v`, Pins. Power-on modes: 9 and 12–17 user output, 8 management input with pull-up, 10–11 and 18–37 management input with pull-down, 5–7 management input without pull. A pull works only in a management mode. The wrapper reads `io_in` in both modes, so UART boot needs no management firmware for pad 8.
+
 **THEORETICAL** · Pins, Top and WB. Keep `wb_clk_i` continuous and fixed. Management, bridge, loader, SoC and SRAM share it. `user_clock2` is unused. Active-high `wb_rst_i` asserts asynchronously. Allow 3 rising edges for internal release and 4 for pad drivers and LA. UART and independent GPIO inputs use 2-stage synchronization. GPIO samples can skew. Keep management LA drivers disabled and enable input sampling only after isolation is verified. LA is clamped to zero during reset. Read repeatedly with the core stopped because words can tear.
 
 | `la_data_out` | Source |
@@ -145,15 +147,120 @@ Each class and source covers its paragraph and following table unless a row supp
 | `h2c_s3` with Wishbone | 940,011.54 | 11,291 | +13.1354 / +0.0972 | `p5_h2c_synth_20261218T113622Z_164d5f` |
 | `h2c_s4` current RTL (H2T-4, H2T-5) | 942,194.88 | 11,334 | +12.6376 / +0.0972 | `p5_h2c_synth_20261218T190616Z_28805d` |
 
-**ROUTED · global route only** · `p5_h2c_grt_20261218T114523Z_a65598/meta.json`. Both trials used **pre-bridge `h2c_s2`**. The `h2c_k5` trial failed congestion with overflow 7,813. The `h2c_c1` floorplan, 2,903 × 3,506 µm within the 2,920 × 3,520 µm Caravel user area, passed with overflow 0 and wirelength 11,565,207 µm. The note naming `h2c_c3` supplies no bridge route result.
+### Sign-off
+
+**ROUTED** · KLayout DRC, antennas, OpenRCX at three RC corners, OpenSTA, static IR, Netgen LVS with a shifted-pin control that must fail, dummy fill with its density, grid, FOM and interlayer DRC screens. Clock 40 ns. Slack lists minimum / nominal / maximum RC.
+
+| | Core `fault_v_h2c_top` | Wrapper `user_project_wrapper` |
+|---|---|---|
+| Receipt | `p5_h2c_signoff_so3_20261222T142706Z_782b713` | `p5_h2c_signoff_ws3_20261222T222343Z_3082211` |
+| Verdict | PASS | PASS |
+| Setup slack (ns) | +11.105 / +10.863 / +10.663 | +10.947 / +10.691 / +10.483 |
+| Hold slack (ns) | +0.196 / +0.198 / +0.199 | +0.197 / +0.198 / +0.199 |
+| Slew / capacitance violations | 0 / 0 | 0 / 0 |
+| DRC / antenna / LVS errors (control) | 0 / 0 / 0 (71) | 0 / 0 / 0 (185) |
+| Worst static IR drop, both supply nets (mV) | 0.461 | 3.390 |
+| GDS SHA-256 before dummy fill | `ccb32193cf0e3a8afd9c4570cdc01d22558cd92a194e6d37be0848a9ee80fe6d` | `6231972817146b851570c2bcf6140969eccf4f6981f054e59de79acd358a14fa` |
+
+The wrapper in detail, written by `fill_impl.py`:
 
 <!-- IMPL:BEGIN -->
-**Detailed route, signoff, DRC/LVS, precheck: not done yet.** No H2C operating frequency or power rating is established.
+
+| Implementation | Value | Evidence | Source file | SHA-256 |
+|---|---:|---|---|---|
+| Metric screen | PASS | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Die area (mm²) | 10.278 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Core area (mm²) | 9.171 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Standard-cell area (mm²) | 1.160 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Macro area (mm²) | 5.122 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Instance utilisation (fraction) | 0.684931 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Instances | 409,654 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Standard cells | 162,947 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Macros | 18 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Fillers | 246,689 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Antenna diodes | 17,392 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Sequential cells | 11,338 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3.json` | `b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24` |
+| Flops | not available | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Setup WS (ns) · aggregate | +10.483 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Hold WS (ns) · aggregate | +0.197 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max slew violations · aggregate | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max cap violations · aggregate | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max fanout violations · aggregate | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Setup WS (ns) · max_tt_025C_1v80 | +10.483 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Hold WS (ns) · max_tt_025C_1v80 | +0.199 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max slew violations · max_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max cap violations · max_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max fanout violations · max_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Setup WS (ns) · min_tt_025C_1v80 | +10.947 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Hold WS (ns) · min_tt_025C_1v80 | +0.197 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max slew violations · min_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max cap violations · min_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max fanout violations · min_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Setup WS (ns) · nom_tt_025C_1v80 | +10.691 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Hold WS (ns) · nom_tt_025C_1v80 | +0.198 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max slew violations · nom_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max cap violations · nom_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Max fanout violations · nom_tt_025C_1v80 | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| KLayout DRC errors | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| LVS errors | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| LVS negative-control errors | 185 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Antenna violations | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Antenna violating nets | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Worst static IR drop (mV) | 3.390 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Total power estimate (mW) | 49.5 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/metrics/ws3_sta.json` | `0787d0134c9d866333b55f7e2122a4a03c7e5c95f6ea3b058d8a7ad7ec2d67a0` |
+| Sliding density | PASS | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| Dummy grid | PASS | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| FOM geometry | PASS | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| BEOL fill DRC items | 0 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+| BEOL fill DRC categories | 155 | ROUTED | `v2/evidence/runs/p5_h2c_signoff_ws3_20261222T222343Z_3082211/verdict.json` | `927f349ae7c73325af3a93bbc36bf00b5b94f9d8383d79c9720f9b7066abea07` |
+
 <!-- IMPL:END -->
+
+### Other corners
+
+**ROUTED** · `pvt/pvt.log` and `pvt/ocv5.txt` of both receipts, stricter than the verdict. Standard cells at SS 100 °C 1.60 V and FF −40 °C 1.95 V. The SRAM model stays TT, the only one there is. Worst setup / hold slack in ns at 40 ns. The derate is 5 % early and late on cells and wires. SS shows 324 slew markers on SRAM address and mask pins against the 0.04 ns range of the TT model, in all four columns. No capacitance violation.
+
+| Cells · RC | Core | Core, derated | Wrapper | Wrapper, derated |
+|---|---:|---:|---:|---:|
+| TT · min | +11.105 / +0.197 | +10.415 / +0.150 | +10.947 / +0.197 | +10.237 / +0.153 |
+| TT · nom | +10.863 / +0.198 | +10.143 / +0.158 | +10.691 / +0.198 | +9.951 / +0.168 |
+| TT · max | +10.663 / +0.199 | +9.917 / +0.024 | +10.483 / +0.199 | +9.717 / +0.094 |
+| SS · min | +2.576 / +0.615 | +1.280 / +0.421 | +2.491 / +0.631 | +1.167 / +0.454 |
+| SS · nom | +2.165 / +0.628 | +0.822 / +0.266 | +2.069 / +0.632 | +0.695 / +0.494 |
+| SS · max | +1.864 / +0.518 | +0.481 / +0.029 | +1.761 / +0.635 | +0.347 / +0.538 |
+| FF · min | +14.160 / +0.030 | +13.702 / +0.016 | +13.957 / +0.039 | +13.486 / +0.025 |
+| FF · nom | +13.984 / +0.032 | +13.504 / +0.016 | +13.771 / +0.040 | +13.278 / +0.025 |
+| FF · max | +13.821 / +0.033 | +13.321 / +0.016 | +13.602 / +0.041 | +13.088 / +0.015 |
+
+### Power
+
+**ROUTED with SIM activity** · core `so3`, TT, 25 MHz, `p6_h2c_gls_gate_20261222T123247Z_85e947`. A zero-delay run of the speech model on the routed netlist gave the 64 reference words. Milliwatts at nominal RC, range over RC in brackets.
+
+| State | Total | SRAM | Clock | Sequential | Combinational |
+|---|---:|---:|---:|---:|---:|
+| Speech inference | 50.64 (50.15–51.11) | 25.17 | 12.32 | 11.34 | 1.81 |
+| Waiting for input | 48.78 (48.39–49.15) | | | | |
+
+Without a workload the tool gives 48.92 mW, and 56.6–127.0 mW for a global activity of 0.05–0.5. Average electromigration on the narrowest wires reaches 14.7 % of the limit, 15.2 % with the speech activity. In the wrapper `ws3` it reaches 59.7 %, at a via stack with nine cuts that the screen counts as one. At maximum RC, TT, setup still meets a 25 ns clock (+3.16 ns) and a 20 ns clock (+0.66 ns). These sweeps are not a rating. SRAM energy is the vendor's clock-driven number. Glitches, pads and the harness are not included.
+
+### Equivalence and precheck
+
+**Formal** · RTL equals the synthesized netlist `h2c_s4`, 12,565 of 12,565 cones, `p1_eqy_rtl_20261222T065322Z_b23ff1d`. That netlist equals the routed core netlist of `so3`, 12,565 of 12,565, `p1_eqy_route_20261222T122311Z_e7b5f99`, with an inverted gate found in `p1_eqy_route_bad_20261222T122313Z_5e07810`. In the wrapper all 80,505 core cells and 81,232 nets are the same and the shell matches its RTL at 350 of 350 points, with three controls found (`equiv.json` of the wrapper receipt). SRAMs are black boxes.
+
+**ROUTED** · ChipFoundry's `cf_precheck`, unchanged source, run on the wrapper GDS without its Docker image (`precheck/precheck.json`). Passed: `gpio_defines`, `illegal_cellname_check`, `klayout_feol`, `klayout_met_min_ca_density`, `klayout_offgrid`, `klayout_pin_label_purposes_overlapping_drawing`, `klayout_zeroarea`, `lvs`, `rom_image_check`, `spike_check`, `topcell_check`, `xor`. **Failed: `openram_sram_check`**, 161 OpenRAM cells, **and `klayout_beol`**, 264 markers of one contact rule (`MR_mcon.CON.10`), all of them inside the OpenRAM macro. The electrical rule check inside its LVS group needs cvc_rv and did not run. Not run: `oeb` (needs cvc_rv).
 
 ## Design for test
 
-**H2C scan (not in the routed netlist).** SYNTH: 8 chains on `h2c_s4`, 7 × 1,417 + 1 × 1,415 = 11,334 scan cells (every flop). SIM: chain flush PASS, `p4_h2c_scan_flush_20261218T191346Z_892e29` (earlier h2c_s3: 11,291 cells, `p4_h2c_scan_flush_20261218T121034Z_c02647`). See `v2/asic/h2c/dft/RESULTS.md`. Scan-off equivalence and ATPG on H2C: not done.
+**H2C scan (not in the routed netlist).** SYNTH: 8 chains on `h2c_s4`, 7 × 1,417 + 1 × 1,415 = 11,334 scan cells (every flop). SIM: chain flush PASS, `p4_h2c_scan_flush_20261218T191346Z_892e29` (earlier h2c_s3: 11,291 cells, `p4_h2c_scan_flush_20261218T121034Z_c02647`). See `v2/asic/h2c/dft/RESULTS.md`. Formal: with scan off the scan netlist is the synthesized netlist (79,340 logic cells, 11,334 flops, 18 SRAMs, 169 outputs, three controls found), `p4_h2c_scan_off_equiv_20261222T135940Z_522c1a6`.
+
+**SIM** · Stuck-at test patterns from the project's own generator (`v2/asic/h2d/atpg/`), checked in Icarus Verilog with injected faults, `p4_atpg_20261222T135713Z_c192521`. Clock, set and scan pins of flops and the SRAM pins are outside the fault list.
+
+| Netlist and SRAM outputs | Faults | Detected | Fault coverage | Patterns |
+|---|---:|---:|---:|---:|
+| H2C, controllable | 624,238 | 620,075 | 99.33 % | 8,598 |
+| H2C, unknown | 624,238 | 588,851 | 94.33 % | 8,697 |
+| H2D, controllable | 465,836 | 462,792 | 99.35 % | 5,272 |
+| H2D, unknown | 465,836 | 431,704 | 92.67 % | 5,414 |
 
 H2D method evidence (separate netlist):
 
@@ -205,7 +312,7 @@ H2D method evidence (separate netlist):
 
 ### H2C core-top tests
 
-**SIM** · Standalone core top: RTL, plus zero-delay gate level on the synthesized netlist where marked (no timing, no routed netlist yet). See `meta.json` and `verdict.txt` in each run and `results.txt` for the WB and image suites. Management firmware, pad mux and powered Caravel remain open.
+**SIM** · Standalone core top: RTL, plus zero-delay gate level where marked (no timing). See `meta.json` and `verdict.txt` in each run and `results.txt` for the WB and image suites. Management firmware, pad mux and powered Caravel remain open.
 
 | Suite | Result | Run ID |
 |---|---|---|
@@ -214,5 +321,7 @@ H2D method evidence (separate netlist):
 | Gate level (zero delay, synthesized `h2c_s3`) | Wishbone boot, GPIO, divide, DOT4, EPOCH, stream 9/9 (first run 8/9 kept: bench wait too short at 217 clk/bit) | `p5_h2c_wb_gls_20261218T153741Z_20de06` |
 | RTL rerun after H2T-4/H2T-5 | echo PASS, images 10/10, WB 10/10 | `p5_h2c_echo_20261218T190637Z_df980d`, `p5_h2c_images_20261218T190654Z_2e722b`, `p5_h2c_wb_20261218T190748Z_d2fdb7` |
 | Gate level, synthesized `h2c_s4` (current RTL) | echo PASS, Wishbone 9/9 | `p5_h2c_echo_gls_20261218T190840Z_8c90ce`, `p5_h2c_wb_gls_20261218T191107Z_be29f4` |
+| Gate level, routed `so3` | Speech model, 4 hops, 64 of 64 words, classes 5, 2, 5, 3 as in RTL | `p6_h2c_gls_gate_20261222T123247Z_85e947` |
+| Gate level with wire and cell delays (SDF), routed `so3`, 25 MHz | The same 4 hops at TT, FF and SS: all outputs right, no timing violation. Controls at SS: with a 30 ns clock 6 timing violations are reported (first hop wrong or missing), with a 20 ns clock the first hop never comes. xsim ignores the wire entries of an SDF file, so they are added to the receiving cells; three clock buffers measured in every run match the file. The SRAM model keeps its own fixed delay | `p1_h2c_sdf_tt_nom_20261222T185543Z_eb4179`, `p1_h2c_sdf_ff_min_20261222T185423Z_840fe5`, `p1_h2c_sdf_ss_max_20261222T185304Z_a0b090` |
 | UART echo | PASS | `p5_h2c_echo_20261218T111800Z_87606b` |
 | UART images | Includes bad CRC, echo, GPIO, divide, DOT4 and EPOCH, 10/10 | `p5_h2c_images_20261218T111814Z_9edfc0` |
