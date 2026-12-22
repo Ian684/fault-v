@@ -159,3 +159,20 @@ detached_c4j.sh r38 r37 final 64 diode. eco/r38.log. Native diode_only at ratio 
   hops on met2, and the tracks swap from there on. Standalone 14 to 13, 0 added, inventory unchanged.
   edit.odb SHA256 e60530c8cd36dd490005b737e66b1ffd35adf58e13f8ad0a92e1066681496102.
 * r43 diode round 2 from r42: 206 antenna nets, 498 diodes. Running, driven by ant_loop_c4j.sh.
+* r43 stopped. repair_antennas unrouted the 206 nets as a whole; 15,587 markers at iteration 0, stuck at 860 at 8.
+* hook_c4j.sh / hook_c4j.py / hook_prep.tcl (own stub router): the diodes go into the clean r42 database, every existing wire stays, and
+  each diode gets a short met1..met4 stub to its own net. Only a target wire is split at the junction.
+  r50 to r52: 24 to 34 antenna nets left, 47, 28 and 7 added markers (same-net gaps, doubled vias); the checks were tightened each time.
+  r53: 414 of 498 diodes connected, 0 added markers, antenna nets 206 to 36.
+  r54 to r57: own diode sites, 36 to 6, 5, 4, 4. Two stubs joined through a layer above the violating one, two gate pins are on met1.
+  r60 (from r53): stubs limited to the violating layer and below, a met2 hop in _075779_ and net892. 36 diodes, 0 added markers, **antenna 0**.
+* Audit r42 to r60: 167,426 to 167,876 instances, 450 new diode_2, none missing, moved or resized; 0 connection differences besides
+  the diode pins.
+* ECO round 4 (run_eco_h2.sh, empty clear list, 64) on inputs/h2c_r60_frozen.odb: native DRC 0 at iteration 0, antenna 0.
+
+| runs/h2c_r60 | SHA256 |
+|---|---|
+| edit.odb = inputs/h2c_r60_frozen.odb | f3ce86fcbfffc324e67d0a6e836f41855a1c8a538bb93d955db2189e75ce8359 |
+| check.drc (13 li1 markers, open until Magic/KLayout) | 1dad077beeccb5d26ad4b0c63e7501d6b3224cd0ae852718e48f909d1859b356 |
+
+Netlist changes against r1/42: 7,735 (r38) + 450 diodes. No buffer, resize, removal, waiver or rule change.
