@@ -1,3 +1,3 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-22 02:16 UTC. r38 after 7735 new diodes. Iteration 15 at 1035 native (DMEM 394, secondary 9), down from 76360. Monitoring 16. If stalled, rerun regional global and detailed routing from inserted.odb. r37/28 native 0, standalone 12 li1, antenna 1959 nets. No other netlist changes.
+2026-12-22 03:54 UTC. r38 7735 new diodes. New low 12 native at iterations 32-33 (7 DMEM, 0 secondary), down from 51 at 29-31. Watching for plateau then repair remaining shorts locally. r37 native 0 before diodes, 1959 antenna nets. Antenna recheck pending.
