@@ -10,5 +10,6 @@ for f in "$I/signoff/$tag" "$I/signoff/logs/$tag.exit"; do [[ ! -e $f ]] || { ec
 python3 "$W/prepare_signoff.py" "$P/h2c_c4j" "$P/wrap" "$run" "$frame" "$I" "$tag"
 cd "$I"
 python3 "$S/prepare_post.py" "$impl" "$I/inputs/${tag}_state.json" "/work/ppa/$FV2_PPA/$impl/inputs/${tag}_frozen.odb" "$tag"
-nice -n 5 bash "$S/run_flow.sh" "$impl" "$tag" "signoff/$tag/config_post.json" "signoff/$tag/state_post.json" /so/plain_cli.py 9000m 6
+post() { nice -n 5 bash "$S/run_flow.sh" "$impl" "$tag" "signoff/$tag/config_post.json" "signoff/$tag/state_post.json" /so/plain_cli.py 9000m 6; }
+if [ "${PARALLEL:-}" = 1 ]; then post & else post; fi  # PARALLEL=1: see run_signoff.sh
 bash "$S/run_signoff.sh" "$impl" "$tag"

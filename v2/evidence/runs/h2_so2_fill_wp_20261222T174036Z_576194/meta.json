@@ -1,0 +1,29 @@
+{
+  "name": "h2_so2_fill_wp",
+  "evidence_class": "ROUTED (DRC of the signed H2 layout with fill, sky130A; no silicon)",
+  "utc": "2026-12-22T17:40:36+00:00",
+  "commit": "7fbd07dc29ac96f503fffd7ac0887537374d7634",
+  "dirty": [
+    " M v2/asic/h2/signoff/run_signoff.sh",
+    " M v2/asic/h2/signoff/signoff_verdict.py",
+    " M v2/asic/h2c/wrapper/assemble.py",
+    " M v2/asic/h2c/wrapper/build.sh",
+    " M v2/asic/h2c/wrapper/pin_vias.tcl",
+    " M v2/asic/h2c/wrapper/precheck.sh",
+    " M v2/asic/h2c/wrapper/precheck/bin/host",
+    " M v2/asic/h2c/wrapper/precheck/summary.py",
+    " M v2/asic/h2c/wrapper/signoff.sh"
+  ],
+  "command": "klayout -b -r sky130_fill_interaction_wp.drc -rd input=filled.gds.gz -rd top_cell=fault_v_asic_top -rd thr=8 -rd report=fill_beol.rdb (LibreLane image 02d50f25)",
+  "result": "0 markers, 155 categories, rc 0",
+  "notes": [],
+  "input_sha256": {
+    "filled.gds.gz (so2)": "a0f40f998da7a8d53e6f87967cd2e5c7137beb33818ce06973a13eb7422cb6c6",
+    "sky130_fill_interaction_wp.drc": "2afff2abd430857f18c5f0da4ae3c30d83fc3ea42b44e4f7d0bb869646cfb3af"
+  },
+  "file_sha256": {
+    "README.md": "126e9259cb87601056763e648b02136a3e78cc607a285c14a9700d931f749fac",
+    "fill_beol.rdb": "dbb0aa1fe3320b36c0e95a6f8a899d3b70eeee7ec1158d123b555a3c96866000",
+    "run.txt": "c89e0f22eb6893782364ed4c73cf40f129ee74792be3829f6968e5fd1f73a604"
+  }
+}

@@ -140,18 +140,20 @@ for line in src:
             put(shift(line).replace(f"- {old} ( PIN {old} )", f"- {cur} ( PIN {cur} )"))
             straps = []
             continue
-        m = re.search(r"met5 3000 \+ SHAPE STRIPE \( (\d+) (\d+) \) \( (\d+) \* \)", line)
-        if m and int(m[1]) == 55040:
+        m = re.search(r"met5 3000 \+ SHAPE STRIPE \( (\d+) (\d+) \) \( (\d+) (\*|\d+) \)", line)
+        if m and int(m[1]) == 55040 and int(m[3]) == 2848480:
+            assert m[4] in ("*", m[2]), line
             straps.append((int(m[2])+DY, int(m[1])+DX, int(m[3])+DX))
         text = shift(line).rstrip()
         if text.endswith(";"):  # last line of the net: add the ring and the strap extensions
+            assert len(straps) >= 10, (cur, len(straps))  # without them the ring, the supply pin, is connected to nothing
             put(text[:-1].rstrip())
             put(*["      NEW "+t for t in ring_wires(cur)])
             r = ring(cur)
             for y, a, b in straps:
                 xl, xr = r["left"]+WID//2, r["right"]+WID//2
                 put(f"      NEW met5 3000 + SHAPE STRIPE ( {xl-WID//2} {y} ) ( {a+1500} * )", f"      NEW met5 3000 + SHAPE STRIPE ( {b-1500} {y} ) ( {xr+WID//2} * )")
-                put(*[f"      NEW met4 0 + SHAPE STRIPE ( {x} {y} ) via5_6_3000_3000_1_1_1600_1600" for x in (xl, xr)])
+                put(*[f"      NEW met4 0 + SHAPE STRIPE ( {x} {y} ) ring_corner_3100" for x in (xl, xr)])
             report.setdefault("straps", {})[cur] = len(straps)
             put("      ;")
         else:

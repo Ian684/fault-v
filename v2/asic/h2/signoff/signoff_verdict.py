@@ -5,6 +5,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 
 PPA = os.environ.get('FV2_PPA') or 'h2'
 TOP = os.environ.get('FV2_TOP') or 'fault_v_asic_top'
@@ -102,6 +103,14 @@ class Verdict:
         self.check(f'lvs:{key}', lvs, '== 0', numeric(lvs) and lvs == 0)
         bad = metrics('_lvs_bad').get(key)
         self.check(f'lvs_bad:{key}', bad, '> 0', numeric(bad) and bad > 0)
+        # The count stays 0 when only the top-level pins fail to match (an open supply does that), so netgen's own last word counts too.
+        for step, match in (('_lvs', True), ('_lvs_bad', False)):
+            reports = sorted(self.directory.glob(f'runs/{tag}{step}/*-netgen-lvs/reports/lvs.netgen.rpt'))
+            name = reports[0].relative_to(self.directory).as_posix() if len(reports) == 1 else f'runs/{tag}{step}/<one>-netgen-lvs/reports/lvs.netgen.rpt'
+            found = re.findall(r'^Final result: (.*?)\s*$', self.read(name, json_object=False) or '', re.M)
+            final = found[-1] if found else None
+            self.check(f'{step[1:]}:netgen_final_result', final, 'is "Circuits match uniquely."' if match else 'is another final result',
+                       final is not None and (final == 'Circuits match uniquely.') == match)
         ir = metrics('_ir').get('ir__drop__worst')
         self.check('ir:ir__drop__worst', ir, 'is a reported finite number', numeric(ir))
 

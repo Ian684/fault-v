@@ -1,0 +1,49 @@
+{
+  "name": "fw2_wrap32",
+  "evidence_class": "SIM (RTL of the whole SoC, behavioural SRAM models, xsim)",
+  "utc": "2026-12-22T17:37:54+00:00",
+  "commit": "7fbd07dc29ac96f503fffd7ac0887537374d7634",
+  "dirty": [
+    " M v2/asic/h2/signoff/run_signoff.sh",
+    " M v2/asic/h2/signoff/signoff_verdict.py",
+    " M v2/asic/h2c/wrapper/assemble.py",
+    " M v2/asic/h2c/wrapper/build.sh",
+    " M v2/asic/h2c/wrapper/pin_vias.tcl",
+    " M v2/asic/h2c/wrapper/signoff.sh"
+  ],
+  "command": "cd v2/verify/soc; python wrap32.py fast_from0 | fast | fast_fixed | fast_fixed_from0 | plain | flat",
+  "result": {
+    "fast_from0": "PASS",
+    "fast": "FAIL",
+    "fast_fixed": "PASS",
+    "fast_fixed_from0": "PASS",
+    "plain": "PASS",
+    "flat": "PASS"
+  },
+  "notes": [
+    "fast = FAIL is the reproduced defect",
+    "the fix is proposed, not applied",
+    "README.md wording corrected before the first commit (restart instead of EPOCH)"
+  ],
+  "input_sha256": {
+    "v2/runtime/fw2/fv2_main.c": "124680d1d7f755e314637937aaf45e8426b3d8a92b67536655a77379b67f6a53",
+    "v2/verify/soc/wrap32.py": "c8e8b0b3cf955046bacecf4cd4350979e066f1b0734dea0647ddc050148fb386",
+    "v2/verify/soc/run_soc.py": "ab154d9c54fdb14bc11f9ec5411df7f8d2fa2f0907a634cfcb85cb3486affa24",
+    "fw.elf fast_from0": "4c9c015765c70ca574d92e5a63801ce3bc1f7e06cefae3a8909dd9d25a2abd99",
+    "fw.elf fast": "cf7536ccadab41c9fb335d01d7aad851cac26ca8533560496e7b2de6621ffd25",
+    "fw.elf fast_fixed": "cf465372be302a7d24eaecf2e8426e70ac89e7952f0da4dfafc0bd774a9dbebf",
+    "fw.elf fast_fixed_from0": "423451f15d904672e0f3e16ae836fd9ae1961b4d10b5926777dfc8ac9c3d3dd3",
+    "fw.elf plain": "a4c800c31a0777195fd19a438529d32afe3a2d156685f630bbcc5494a91324ac",
+    "fw.elf flat": "afba6902626afbaf7bbc826bef208e7619cbdad31e7ad2369f8fb6269f045f6a"
+  },
+  "file_sha256": {
+    "README.md": "0126dbf2772e98155a21634a71dc0ae80cce1c0641ad0703c50216dd2d386519",
+    "fix.patch": "2cdfa8124828cf4907cf68d7c93da6e9414d05b9d1cbf11567db04925a211408",
+    "fast_from0.json": "54521e5990d2c6e06ac778a057c612c2cd11892788dd6049a544c9d5e3062c81",
+    "fast.json": "2bf4eb4deefb67b711ab6d7872a9232f80b6cfb5aea40b791896e26a2585e03e",
+    "fast_fixed.json": "8d9c46ab83330e12cd698aff2a05567e7a8930613c7ff79167f94958a62e4c11",
+    "fast_fixed_from0.json": "376ac2daf4bd0e744cfe00980b905f210bc888d1e76e6598c00b372a21b33326",
+    "plain.json": "f2f4da692c015ad07b709aa62de862a0f9c0d9109b8f3800d68b290c723ac731",
+    "flat.json": "7c869da575055621be3170c1c956e21ee8f15fb5f98e39d3c00cf32d3fc1baa4"
+  }
+}

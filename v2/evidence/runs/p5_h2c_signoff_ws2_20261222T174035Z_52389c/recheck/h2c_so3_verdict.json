@@ -1,0 +1,288 @@
+{
+  "impl": "h2c_c4j",
+  "tag": "so3",
+  "verdict": "PASS",
+  "checks": {
+    "runs/so3/final/metrics.json": {
+      "value": "4ed738ee8a4012a25ab5aafd01e1848a39b871a15ae16a59e386c8bb8253ed0c",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "post:klayout__drc_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna_metric_keys": {
+      "value": [
+        "route__antenna_violation__count",
+        "antenna__violating__nets"
+      ],
+      "rule": "at least one antenna count is present",
+      "pass": true
+    },
+    "post:route__antenna_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna__violating__nets": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so3_sta/final/metrics.json": {
+      "value": "ac1cfac3cd61ebebfbd6a21ef2493d0dc3eed165a7390caff7045528ad38e81d",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws": {
+      "value": 10.663225271252472,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:max_tt_025C_1v80": {
+      "value": 10.663225271252472,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:min_tt_025C_1v80": {
+      "value": 11.104799172306507,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:nom_tt_025C_1v80": {
+      "value": 10.863189766319142,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws": {
+      "value": 0.1964601870126329,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:max_tt_025C_1v80": {
+      "value": 0.19915403223577052,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:min_tt_025C_1v80": {
+      "value": 0.1964601870126329,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:nom_tt_025C_1v80": {
+      "value": 0.19783220066526785,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "runs/so3_lvs/final/metrics.json": {
+      "value": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:design__lvs_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/so3_lvs_bad/final/metrics.json": {
+      "value": "4dc1b9698d50c4c202a9c0d6cb3f2b5a75153d56bc8ee0cbb8f3cac2beb983fa",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:design__lvs_error__count": {
+      "value": 71,
+      "rule": "> 0",
+      "pass": true
+    },
+    "runs/so3_lvs/2-netgen-lvs/reports/lvs.netgen.rpt": {
+      "value": "521a8e18b80eef064af527be3c7ea95774a6d31c96410ed348a79ee29fbe1405",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:netgen_final_result": {
+      "value": "Circuits match uniquely.",
+      "rule": "is \"Circuits match uniquely.\"",
+      "pass": true
+    },
+    "runs/so3_lvs_bad/2-netgen-lvs/reports/lvs.netgen.rpt": {
+      "value": "4b669873e8b8448a5c59cad0cc94fdda3bc9805246a5c72a8546f0d8e14ef5f6",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:netgen_final_result": {
+      "value": "Top level cell failed pin matching.",
+      "rule": "is another final result",
+      "pass": true
+    },
+    "runs/so3_ir/final/metrics.json": {
+      "value": "525b34087c997784ca28df6b8a5dece9485e9acd19d18dc4f5dd2bb893d60b62",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "ir:ir__drop__worst": {
+      "value": 0.000457,
+      "rule": "is a reported finite number",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json": {
+      "value": "1597708527f00d9c7307b44bc5d588c32e9cb3d7719c48d6535e3a763c52453f",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json": {
+      "value": "193aebd056aac45a8663aa8b5f7b5fbe95e1872167206fb534fa01adf0a9445e",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "530019ed53c617d421fb24c1b5fb79369e1c7a3cbe9fe9f316c2d864f8f49ec3",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "328de021ca6b3185853d5017e54389332ecb1b93c676dd047a29e90886f2038c",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": 155,
+      "rule": "> 50",
+      "pass": true
+    }
+  },
+  "file_sha256": {
+    "runs/so3/final/metrics.json": "4ed738ee8a4012a25ab5aafd01e1848a39b871a15ae16a59e386c8bb8253ed0c",
+    "runs/so3_sta/final/metrics.json": "ac1cfac3cd61ebebfbd6a21ef2493d0dc3eed165a7390caff7045528ad38e81d",
+    "runs/so3_lvs/final/metrics.json": "b7a875caa9a7afeff2709f1aaeb73fd4e333c77eb4a72c0b9a967a59f9e8bde4",
+    "runs/so3_lvs_bad/final/metrics.json": "4dc1b9698d50c4c202a9c0d6cb3f2b5a75153d56bc8ee0cbb8f3cac2beb983fa",
+    "runs/so3_lvs/2-netgen-lvs/reports/lvs.netgen.rpt": "521a8e18b80eef064af527be3c7ea95774a6d31c96410ed348a79ee29fbe1405",
+    "runs/so3_lvs_bad/2-netgen-lvs/reports/lvs.netgen.rpt": "4b669873e8b8448a5c59cad0cc94fdda3bc9805246a5c72a8546f0d8e14ef5f6",
+    "runs/so3_ir/final/metrics.json": "525b34087c997784ca28df6b8a5dece9485e9acd19d18dc4f5dd2bb893d60b62",
+    "fill/reports/sliding_density.json": "1597708527f00d9c7307b44bc5d588c32e9cb3d7719c48d6535e3a763c52453f",
+    "fill/reports/dummy_grid.json": "193aebd056aac45a8663aa8b5f7b5fbe95e1872167206fb534fa01adf0a9445e",
+    "fill/reports/fom_geometry.json": "530019ed53c617d421fb24c1b5fb79369e1c7a3cbe9fe9f316c2d864f8f49ec3",
+    "fill/reports/fill_beol.rdb": "328de021ca6b3185853d5017e54389332ecb1b93c676dd047a29e90886f2038c"
+  }
+}

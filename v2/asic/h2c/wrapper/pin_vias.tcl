@@ -23,6 +23,7 @@ foreach pin [$b getBTerms] {
   incr count($name)
 }
 puts "PIN_VIAS met2 $count(met2) met3 $count(met3)"
+foreach net {vccd1 vssd1} {check_power_grid -net $net; puts "SUPPLY $net connected"}
 set f [open $out/after w]
 foreach i [$b getInsts] {puts $f [list [$i getName] [[$i getMaster] getName] [$i getLocation] [$i getOrient]]}
 close $f

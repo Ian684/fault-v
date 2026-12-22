@@ -1,8 +1,10 @@
 """summary.py <precheck dir>: one table from the groups' logs. Checks that did not run stay visible as NOT_RUN."""
+import collections
 import json
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 out = Path(sys.argv[1])
 names = {"Top Cell": "topcell_check", "Illegal Cellname": "illegal_cellname_check", "OpenRAM SRAM": "openram_sram_check", "ROM Image": "rom_image_check",
@@ -26,6 +28,11 @@ for f in sorted(out.glob("*/console.txt")):
                 detail.append(x.strip())
             if m[2] == "FAIL" and detail:
                 r["detail"] = " ".join(detail)[:300]
+for f in out.glob("*/outputs/reports/klayout_*_check.xml"):  # which rule, in which cell: markers of the SRAM macro are not markers of the routing
+    items = collections.Counter((i.findtext("category").strip("'"), i.findtext("cell")) for i in ET.parse(f).getroot().iter("item"))
+    if items:
+        result[f.stem.removesuffix("_check")].update(markers=sum(items.values()), by_rule_and_cell=[[*k, n] for k, n in items.most_common()],
+                                                     all_inside_sram_macro=all(re.match(r"sky130_(sram_2kbyte_1rw1r_32x512_8|fd_bd_sram__)", k[1]) for k in items))
 for f in out.glob("*/logs/*_check.total"):
     result.setdefault("counts", {})[f.stem.removesuffix("_check")] = f.read_text().strip()
 result["passed"] = sorted(k for k, v in result.items() if isinstance(v, dict) and v.get("status") == "PASS")

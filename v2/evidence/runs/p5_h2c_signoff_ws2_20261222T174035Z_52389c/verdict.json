@@ -1,0 +1,315 @@
+{
+  "impl": "h2c_wrap",
+  "tag": "ws2",
+  "verdict": "FAIL",
+  "checks": {
+    "runs/ws2/final/metrics.json": {
+      "value": "b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "post:klayout__drc_error__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna_metric_keys": {
+      "value": [
+        "route__antenna_violation__count",
+        "antenna__violating__nets"
+      ],
+      "rule": "at least one antenna count is present",
+      "pass": true
+    },
+    "post:route__antenna_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "post:antenna__violating__nets": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "runs/ws2_sta/final/metrics.json": {
+      "value": "1ddf34aacba05306f0db53f351cba578eecd1d1515289b3623d9e8601cf2373c",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__hold_vio__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_slew_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_cap_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:max_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:min_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:design__max_fanout_violation__count__corner:nom_tt_025C_1v80": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws": {
+      "value": 10.483465059448559,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:max_tt_025C_1v80": {
+      "value": 10.483465059448559,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:min_tt_025C_1v80": {
+      "value": 10.94715815649238,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__setup__ws__corner:nom_tt_025C_1v80": {
+      "value": 10.691178023267833,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws": {
+      "value": 0.19674484820419755,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:max_tt_025C_1v80": {
+      "value": 0.19931523662350525,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:min_tt_025C_1v80": {
+      "value": 0.19674484820419755,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "sta:timing__hold__ws__corner:nom_tt_025C_1v80": {
+      "value": 0.19790569743157668,
+      "rule": ">= 0",
+      "pass": true
+    },
+    "runs/ws2_lvs/final/metrics.json": {
+      "value": "5f81c01483c51e29aaa6fc092f5552a030b5f4e90239ba834423b4c64dc76135",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs:design__lvs_error__count": {
+      "value": 2,
+      "rule": "== 0",
+      "pass": false
+    },
+    "runs/ws2_lvs_bad/final/metrics.json": {
+      "value": "c6142b054b4a12198a70404e44b6339193cc7e970a2ba8560cfb11febfae77cb",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "lvs_bad:design__lvs_error__count": {
+      "value": 187,
+      "rule": "> 0",
+      "pass": true
+    },
+    "runs/ws2_ir/final/metrics.json": {
+      "value": "[Errno 2] No such file or directory: '/home/anton/fv2_asic/ppa/h2c/h2c_wrap/signoff/ws2/runs/ws2_ir/final/metrics.json'",
+      "rule": "file is readable and valid",
+      "pass": false
+    },
+    "ir:ir__drop__worst": {
+      "value": null,
+      "rule": "is a reported finite number",
+      "pass": false
+    },
+    "fill/reports/sliding_density.json": {
+      "value": "beb892744f429cffa21053524db2e9ef586b279d8bbfdf3e5829977288d7d57a",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/sliding_density.json:all_numeric_density_checks_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json": {
+      "value": "219e10e9fa9fbc757eed3e7bc6ab876f2a0e9d8180d3dc7cf8940ac16444c74a",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/dummy_grid.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json": {
+      "value": "34b8d8cd4ae7987376264455b000e3eed1698a78f51b400adccca026dd1b5cdd",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fom_geometry.json:screen_pass": {
+      "value": true,
+      "rule": "is true",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb": {
+      "value": "fb7b5ca16646ec5a1822c909b0c53d7895faa5294b22633757a70215ace086ca",
+      "rule": "file is readable and valid",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:items": {
+      "value": 0,
+      "rule": "== 0",
+      "pass": true
+    },
+    "fill/reports/fill_beol.rdb:categories": {
+      "value": 155,
+      "rule": "> 50",
+      "pass": true
+    },
+    "chain:post": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sdc": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:sta": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:ir": {
+      "value": "2",
+      "rule": "exit status == 0",
+      "pass": false
+    },
+    "chain:view": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_prep": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:lvs_bad": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    },
+    "chain:fill": {
+      "value": "0",
+      "rule": "exit status == 0",
+      "pass": true
+    }
+  },
+  "file_sha256": {
+    "runs/ws2/final/metrics.json": "b59937529372ee4397fcc0dc4a31d40306c3de81439e543af5c49e5cd996ce24",
+    "runs/ws2_sta/final/metrics.json": "1ddf34aacba05306f0db53f351cba578eecd1d1515289b3623d9e8601cf2373c",
+    "runs/ws2_lvs/final/metrics.json": "5f81c01483c51e29aaa6fc092f5552a030b5f4e90239ba834423b4c64dc76135",
+    "runs/ws2_lvs_bad/final/metrics.json": "c6142b054b4a12198a70404e44b6339193cc7e970a2ba8560cfb11febfae77cb",
+    "fill/reports/sliding_density.json": "beb892744f429cffa21053524db2e9ef586b279d8bbfdf3e5829977288d7d57a",
+    "fill/reports/dummy_grid.json": "219e10e9fa9fbc757eed3e7bc6ab876f2a0e9d8180d3dc7cf8940ac16444c74a",
+    "fill/reports/fom_geometry.json": "34b8d8cd4ae7987376264455b000e3eed1698a78f51b400adccca026dd1b5cdd",
+    "fill/reports/fill_beol.rdb": "fb7b5ca16646ec5a1822c909b0c53d7895faa5294b22633757a70215ace086ca"
+  }
+}

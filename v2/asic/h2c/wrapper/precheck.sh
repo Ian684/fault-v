@@ -5,7 +5,8 @@
 #   xor           the reference frame is the wrapper GDS of their caravel_user_project template (user_project_wrapper_empty.gds is not here);
 #                 the check erases everything inside the die on both sides first
 #   gpio_defines  same rules through iverilog's preprocessor (precheck/gpio_defines.py), pyverilog is not here
-# oeb needs cvc_rv, which is not here: it is left out and listed as NOT_RUN.
+# oeb needs cvc_rv, which is not here: it is left out and listed as NOT_RUN. The lvs group also starts cvc_rv (its electrical rule check); without it
+# the netlist comparison still decides the group, by ChipFoundry's own rule, and the rule check counts as NOT_RUN.
 set -uo pipefail
 W=$(cd "$(dirname "$0")" && pwd); R=~/fv2_asic; I=$R/$1; tag=$2; shift 2; O=$I/signoff/$tag/precheck; T=~/fv2_tools/src
 IMG=$(sed -n "s/^image='\(.*\)'/\1/p" "$W/../../h2/signoff/run_signoff.sh")
@@ -21,12 +22,14 @@ P=$O/project; mkdir -p "$P"/{gds,verilog/gl,verilog/rtl,lvs/$top} "$O/caravel/gd
 ln -f "$gds" "$P/gds/$top.gds"; ln -f "$pnl" "$P/verilog/gl/$top.v"
 cp "$W/user_defines.v" "$P/verilog/rtl/"; cp "$W/precheck/lvs_config.json" "$P/lvs/$top/"
 cp "$W/precheck/bin/"* "$O/bin/"; chmod +x "$O/bin/"*; for t in awk gawk sed cmp diff; do ln -sf host "$O/bin/$t"; done
+# The LVS scripts start with #!/bin/bash; the image only has /bin/sh.
+mkdir -p "$O/rootbin"; for t in bash sh; do ln -sfn /root/.nix-profile/bin/bash "$O/rootbin/$t"; done
 { sha256sum "$gds" "$pnl" "$T/caravel_user_project_chipfoundry/gds/$top.gds" "$P/verilog/rtl/user_defines.v" "$P/lvs/$top/lvs_config.json"
   git -C "$T/mpw_precheck_chipfoundry" rev-parse HEAD; git -C "$T/mpw_precheck_chipfoundry" status --porcelain; } > "$O/inputs.txt"
 box() { # <name> <memory> <cpus> <command...>
   local n=$1 m=$2 c=$3; shift 3
   docker run --rm --name "fv2h2c-pc-$tag-$n" --network none --pull never --user "$(id -u):$(id -g)" --memory="$m" --cpus="$c" \
-    -v "$R/$PDK:/pdkroot/sky130A:ro" -v "$P:/project" -v "$O:/out" -v "$O/bin:/pcbin:ro" -v "$T/mpw_precheck_chipfoundry/src:/pc:ro" -v "$W:/w:ro" \
+    -v "$R/$PDK:/pdkroot/sky130A:ro" -v "$P:/project" -v "$O:/out" -v "$O/bin:/pcbin:ro" -v "$T/mpw_precheck_chipfoundry/src:/pc:ro" -v "$W:/w:ro" -v "$O/rootbin:/bin:ro" \
     -v "$T/caravel_user_project_chipfoundry/gds/$top.gds:/golden/gds/${top}_empty.gds:ro" -v /usr:/host:ro \
     -e PYTHONPATH=/pc:/w/precheck/stub -e PYTHONDONTWRITEBYTECODE=1 -e PYTHON_CPU_COUNT="$c" -e HOME=/tmp -w /out "$IMG" "$@"; }
 one() { # <group>
