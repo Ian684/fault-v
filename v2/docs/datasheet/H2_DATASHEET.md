@@ -96,14 +96,14 @@ A valid CRC starts execution after zero-filling through word index 4095. A full 
 
 ### Back-annotated gate simulation
 
-**SIM** · `v2/asic/h2/signoff/sdf/RESULTS.md`, corrected xsim flow. The assisted speech test checks internal words. SRAM uses model delays. See [simulation limits](LIMITS.md#simulation-and-verification).
+**SIM** · `v2/asic/h2/signoff/sdf/RESULTS.md`, repeated 2026-12-23 with wire delays, which xsim had ignored before. The assisted speech test checks internal words. SRAM uses model delays. See [simulation limits](LIMITS.md#simulation-and-verification).
 
 | Corner and period | Result | Run ID |
 |---|---|---|
-| TT nominal 40 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_tt_nom_40ns_20261217T125547Z_9a7321` |
-| FF min 40 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_ff_min_40ns_20261217T131231Z_f0eafb` |
-| SS max 45 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_ss_max_45ns_20261217T123718Z_fd813b` |
-| SS max 40 ns | Expected failure, 4 setuphold violations, timeout without output | `p1_sdf_gls_ss_max_40ns_20261217T132838Z_477280` |
+| TT nominal 40 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_tt_nom_40ns_20261222T190223Z_a6afb5` |
+| FF min 40 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_ff_min_40ns_20261222T190132Z_bb43d8` |
+| SS max 45 ns | 24/24 words, 0 timing violations | `p1_sdf_gls_ss_max_45ns_20261222T185823Z_8c430a` |
+| SS max 40 ns | Expected failure (setup slack −2.00 ns): no output word, no violation reported | `p1_sdf_gls_ss_max_40ns_20261222T185943Z_1d7e2c` |
 | SS max 48 ns | **not characterised** | Slow sweep covers STA only |
 
 ## Power and supply integrity

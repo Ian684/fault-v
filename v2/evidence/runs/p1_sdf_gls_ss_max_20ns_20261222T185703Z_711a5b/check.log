@@ -1,0 +1,18 @@
+
+****** xsim v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source xsim.dir/gls/xsim_script.tcl
+# xsim {gls} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+PROBE clkbuf_leaf_7_clk 1613.0 ps
+PROBE clkbuf_leaf_9_clk 1766.0 ps
+PROBE clkbuf_leaf_8_clk 1820.0 ps
+Fatal: Boot/halt          22 0 00000000
+Time: 530 ns  Iteration: 0  Process: /tb_gls/Always54_94  Scope: tb_gls  File: E:/Codex/Fault_V2_Diamond/fault-v/v2/asic/h2/signoff/sdf/tb_sdf.sv Line: 57
+$finish called at time : 530 ns
+exit
+INFO: [Common 17-206] Exiting xsim at Wed Dec 23 02:59:11 2026...
