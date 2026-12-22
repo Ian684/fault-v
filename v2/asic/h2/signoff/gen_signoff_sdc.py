@@ -41,6 +41,8 @@ def checked_loads(net):
         raise AssertionError(f'Unsupported alias on synchronizer net {net}: assign {statement}')
     return loads.get(net, [])
 
+# single-input non-inverting cells PnR adds (wire buffers, hold delays; h2c_c4j has clkdlybuf4s25_1 input3 on reset_n)
+HOP = re.compile(r'__((clk)?buf_\d+|clkdlybuf\w+|dlygate\w+|dlymetal\w+)$')
 # Post-PnR netlists put input buffers after the port (e.g. input3: buf_2 A=reset_n X=net3): follow single-fanout buffers.
 rnet = 'reset_n'
 reset_nets = set()
@@ -52,7 +54,7 @@ while True:
     if all('__df' in ref and pin == 'SET_B' for ref, _, pin in ls):
         break
     # buf_* and clkbuf_* are both single-input non-inverting buffers (k5r's repair put clkbuf_4 wire9202 on the reset net)
-    if not (len(ls) == 1 and re.search(r'__(clk)?buf_\d', ls[0][0]) and ls[0][2] == 'A'):
+    if not (len(ls) == 1 and HOP.search(ls[0][0]) and ls[0][2] == 'A'):
         raise AssertionError(f'Reset assertion net {rnet} has unexpected loads: {ls}')
     rnet = drv_out[ls[0][1]]['X']
 reset = [(name, pins) for ref, name, pins in cells if pins.get('SET_B') == rnet and '__df' in ref]
@@ -61,7 +63,6 @@ assert len(reset) == 3, reset
 qs = {pins['Q']: name for name, pins in reset}
 if len(qs) != len(reset):
     raise AssertionError(f'Reset synchronizer flops share Q nets: {reset}')
-HOP = re.compile(r'__((clk)?buf_\d|dlygate\w+|dlymetal\w+)$')   # single-input non-inverting cells PnR adds (wire/hold)
 reset_names = {name for name, _ in reset}
 def next_stage(name):
     """From a reset flop's Q, follow single-load buffer/hold-delay hops to the next reset flop's D (None at the end)."""
