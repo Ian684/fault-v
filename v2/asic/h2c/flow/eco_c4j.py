@@ -6,6 +6,7 @@ ops:
   ["swap", inst, new master]            replace a buffer; its input and output nets keep their names
   ["insert", inst, pin, buffer master]  driver pin -> new net -> buffer -> the old net
   ["resize", inst, new master]          replace any cell by another drive strength (also the fallback of a failed insert)
+  ["repeat", driver, net, buffer master, "near" | "half"]   cut a wire of the net and put a buffer there
   ["delay", inst, pin, master, count]   old net -> count delay cells -> load pin
 An edit that finds no legal site and stubs is undone completely and reported. Wires are only removed from the edited pin back
 to the next junction, at most PRUNE nm. Same spacing model as hook_c4j.py; the real check is check_drc after import.
@@ -441,8 +442,9 @@ def arr(v):
 
 KIND = {"L1M1": 0, "M1M2": 1, "M2M3": 2, "M3M4": 3}
 CUTS = arr([CUT[k] for k in KIND])
-HALF = {c: arr([v for l in range(4) for v in BOX["wire"][l]] + [*pad(c, 0)]
-               + [v for k, n in enumerate(VIAS) for l in (k, k+1) for v in BOX[n[:4]][l]]) for c in ("L1M1_PR_MR", "L1M1_PR_M")}
+HALF = {(c, d): arr([v for l in range(4) for v in BOX["wire"][l]] + [*pad(c, 0)]
+               + [v for k, n in enumerate(VIAS) for l in (k, k+1) for v in BOX[n[:4]][l]] + [*pad(d, 0)])
+        for c, d in (("L1M1_PR_MR",)*2, ("L1M1_PR_M",)*2, ("L1M1_PR_MR", "L1M1_PR_M"), ("L1M1_PR_M", "L1M1_PR_MR"))}
 WHY = collections.Counter()
 PATH, TARGET = arr([0]*12000), ctypes.c_int()
 LIB = ctypes.CDLL(sys.argv[3])
@@ -481,22 +483,24 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
     old_cuts = [(KIND[e[1][:4]], e[2], e[3]) for e in elems[net].values()
                 if e[0] == "via" and e[1][:4] in KIND and x0-500 <= e[2] <= x1+500 and y0-500 <= e[3] <= y1+500]
     points = [(l, e[2], e[3]) for e in spots for l in layers_of(e) if l < 4]
-    contact = "L1M1_PR_MR"
+    contact = next(iter(HALF))
     fixed = [len(xs), arr(xs), len(ys), arr(ys), len(near), arr([v for r in near for v in r[1:]]), HALF[contact], len(old_cuts), arr(sum(old_cuts, ())),
              CUTS, len(S), arr(sum(S, ())), len(G), arr(sum(G, ())), len(mine), arr([v for _, e in mine for v in e[1:6]]),
              len(points), arr(sum(points, ()))]
     pens = []
     for attempt in range(12):
         n = LIB.find_path(*fixed, len(pens)//5, arr(pens), 4000, PATH, ctypes.byref(TARGET))
-        if n < 0 and contact == "L1M1_PR_MR" and not pens:  # try the contact with the tall met1 pad
-            contact = "L1M1_PR_M"
-            fixed[6] = HALF[contact]
-            n = LIB.find_path(*fixed, 0, arr(pens), 4000, PATH, ctypes.byref(TARGET))
+        if n < 0 and not pens:  # the other contact shapes (wide or tall met1 pad) at either end
+            for contact in list(HALF)[1:4 if goal_rects else 2]:
+                fixed[6] = HALF[contact]
+                n = LIB.find_path(*fixed, 0, arr(pens), 4000, PATH, ctypes.byref(TARGET))
+                if n >= 0:
+                    break
         if n <= 0:
             WHY[{0: "no path", -1: "pin blocked", -2: "target blocked"}[n], bool(goal_rects)] += 1
             return None
         pts = [(PATH[3*i], xs[PATH[3*i+1]], ys[PATH[3*i+2]]) for i in range(n)]
-        out = [via_at(contact, pts[0][1], pts[0][2])]
+        out = [via_at(contact[0], pts[0][1], pts[0][2])]
         k = 0
         while k < len(pts)-1:
             a, m = pts[k], k+1
@@ -510,7 +514,7 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
             out.append(wire(a[0], a[1], a[2], pts[m][1], pts[m][2]))
             k = m
         if TARGET.value == -2:
-            out.append(via_at(contact, pts[-1][1], pts[-1][2]))
+            out.append(via_at(contact[1], pts[-1][1], pts[-1][2]))
         wrong = conflicts(out, own)
         if not wrong:
             break
@@ -616,7 +620,7 @@ def open_pin(rects):
             for y in {*range(b+85, d-84, STEP), (b+d)//10*5}:
                 if x-85 < a or x+85 > c or y-85 < b or y+85 > d:
                     continue
-                for v in HALF:
+                for v in ("L1M1_PR_MR", "L1M1_PR_M"):
                     hx, hy = pad(v, 0)
                     if not any(s[1] == 0 and s[2] < x+hx+140 and s[4] > x-hx-140 and s[3] < y+hy+140 and s[5] > y-hy-140
                                for i in range((x-400)//TILE, (x+400)//TILE+1) for j in range((y-400)//TILE, (y+400)//TILE+1)
@@ -691,9 +695,80 @@ def resize(inst, master, tag):
     return ""
 
 
+OUTPUTS = {"X", "Y", "Q", "Q_N", "HI", "LO", "COUT", "SUM", "COUT_N"}
+
+
+def repeat(net, master, where, tag):
+    """Cut a wire of the net and put a buffer there. The driver side becomes a new net.
+
+    where: "near" cuts close to the driver (weak driver), "half" in the middle of the wire length (long wire).
+    """
+    driver = [q for q in netpins[net] if q[1] in OUTPUTS]
+    if len(driver) != 1 or any(q[0] == "PIN" for q in netpins[net]) and where == "half":
+        return "repeat: driver"
+    dx, dy = centre(pin_rects(*driver[0]) or [insts[driver[0][0]][1:3]*2])
+    total = sum(e[4]-e[2]+e[5]-e[3] for e in elems[net].values() if e[0] == "seg")
+    cuts = []
+    for k, e in elems[net].items():
+        size = e[4]-e[2]+e[5]-e[3] if e[0] == "seg" else 0
+        if size < 3400 or e[1] > 3:
+            continue
+        for f in {1500, size//2, size-1500} if size < 20000 else range(1500, size-1400, max(4000, size//12)):
+            x, y = (e[2]+f//5*5, e[3]) if e[4] > e[2] else (e[2], e[3]+f//5*5)
+            cuts.append((abs(x-dx)+abs(y-dy), k, x, y))
+    cuts.sort()
+    if where == "half":
+        middle = max((c[0] for c in cuts), default=0)/2
+        cuts.sort(key=lambda c: abs(c[0]-middle))
+    new, tries = tag+"_n", 0
+    for _, key, x, y in cuts[:60]:
+        mark, e0, t0 = len(journal), len(edits), set(touched)
+        e = elems[net][key]
+        l, gx, gy = e[1], (HW[e[1]]*2+SP[e[1]]+40 if e[4] > e[2] else 0), (HW[e[1]]*2+SP[e[1]]+40 if e[5] > e[3] else 0)
+        gx, gy = -(-gx//10)*5, -(-gy//10)*5
+        inside = [g for q, g in elems[net].items() if q != key and l in layers_of(g) and any(
+            x-gx-300 <= a <= x+gx+300 and y-gy-300 <= b <= y+gy+300 for a, b in ((g[2], g[3]), (g[4], g[5]) if g[0] == "seg" else (g[2], g[3])))]
+        if inside:
+            continue
+        del_elem(net, key)
+        add_elem(net, wire(l, e[2], e[3], x-gx, y-gy, e[7], ""))
+        add_elem(net, wire(l, x+gx, y+gy, e[4], e[5], "", e[8]))
+        parts = pieces(net)
+        side = next((p for p in parts if driver[0] in p), None)
+        if len(parts) != 2 or not side:
+            undo(mark)
+            continue
+        length = sum(elems[net][q][4]-elems[net][q][2]+elems[net][q][5]-elems[net][q][3]
+                     for q in side if q in elems[net] and elems[net][q][0] == "seg")
+        if length > total*(.35 if where == "near" else .75) or where == "half" and length < total*.25:
+            undo(mark)
+            continue
+        edits.append(("NET", new))
+        for q in side:
+            if q in elems[net]:
+                g = elems[net][q]
+                del_elem(net, q)
+                add_elem(new, g)
+            else:
+                link(*q, new)
+                edits.append(("CONN", *q, new))
+        touched.update((net, new))
+        if put(tag, master, x, y, [("A", new, None), ("X", net, None)], tries=12):
+            return ""
+        undo(mark)
+        del edits[e0:]
+        touched.clear()
+        touched.update(t0)
+        tries += 1
+        if tries > 10:
+            break
+    return f"repeat: no site after {tries} cuts {dict(WHY)}"
+
+
 def do(op, tag):
     kind, inst = op[:2]
     if kind == "swap":
+        mark, e0, t0 = len(journal), len(edits), set(touched)
         a, b = conn[inst]["A"], conn[inst]["X"]
         ra, rb = pin_rects(inst, "A"), pin_rects(inst, "X")
         if not detach(a, ra) or not detach(b, rb):
@@ -703,12 +778,19 @@ def do(op, tag):
         edits.append(("DEL", inst))
         touched.update((a, b))
         if not put(tag, op[2], x, y, [("A", a, None), ("X", b, None)]):
-            return f"no site {dict(WHY)}"
+            undo(mark)
+            del edits[e0:]
+            touched.clear()
+            touched.update(t0)
+            return "no site" if "clkbuf" in inst else repeat(b, op[2], "near", tag)
         return ""
+    if kind == "repeat":
+        return repeat(next(n for p, n in conn[inst].items() if p in OUTPUTS), op[3], op[4], tag)
     if kind == "resize":
         return resize(inst, op[2], tag)
     if kind == "insert":
         pin, master = op[2:]
+        mark0 = len(journal)
         n, r = conn[inst][pin], pin_rects(inst, pin)
         if not detach(n, r):
             return "pin contact not found"
@@ -724,7 +806,14 @@ def do(op, tag):
             del edits[e0:]
             touched.clear()
             touched.update(t0)
-            return resize(inst, big, tag) if big in macros and big != insts[inst][0] else why
+            why = resize(inst, big, tag) if big in macros and big != insts[inst][0] else why
+            if why:
+                undo(mark0)
+                del edits[e0:]
+                touched.clear()
+                touched.update(t0)
+                why = repeat(n, master, "near", tag)
+            return why
         return ""
     if kind == "delay":
         pin, master, count = op[2:]

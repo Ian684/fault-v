@@ -9,7 +9,7 @@ using namespace std;
 static const int SP[4] = {140, 140, 300, 300};
 
 // rects: layer x0 y0 x1 y1 of foreign metal. cuts: kind(0 L1M1,1..3) x y of the net's own vias. half: hx hy for wire l0..l3 (0-3),
-// L1M1 on met1 (4), via k lower and upper pad (5+2k, 6+2k). starts/lands: centre ranges of L1M1 contacts.
+// start contact on met1 (4), via k lower and upper pad (5+2k, 6+2k), landing contact (11). starts/lands: centre ranges of L1M1 contacts.
 // segs: layer x0 y0 x1 y1 (target wires), points: layer x y (target vias), pens: layer x0 y0 x1 y1 (+400 each).
 // Returns the path length written to path (layer, i, j), 0 no path, -1 start pin blocked, -2 goal blocked. target: index into segs, -1 via or vertex, -2 pin contact.
 extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, const int* rects, const int* half, int nc,
@@ -19,7 +19,7 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
   const int N = nx * ny;
   auto lo = [](const int* v, int n, int a) { return int(lower_bound(v, v + n, a) - v); };
   auto hi = [](const int* v, int n, int a) { return int(upper_bound(v, v + n, a) - v); };
-  vector<uint8_t> wire(4 * N), via(3 * N), con(N);
+  vector<uint8_t> wire(4 * N), via(3 * N), con(N), dst(N);  // con: start contact, dst: landing contact
   auto fill = [&](uint8_t* m, const int* r, int hx, int hy, int sp) {  // centres closer than spacing
     int i0 = hi(xs, nx, r[1] - hx - sp), i1 = lo(xs, nx, r[3] + hx + sp), j0 = hi(ys, ny, r[2] - hy - sp), j1 = lo(ys, ny, r[4] + hy + sp);
     if (j1 > j0) for (int i = i0; i < i1; i++) memset(m + i * ny + j0, 1, j1 - j0);
@@ -27,13 +27,14 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
   for (int k = 0; k < nr; k++) {
     const int* r = rects + 5 * k; int l = r[0];
     fill(&wire[l * N], r, half[2 * l], half[2 * l + 1], SP[l]);
-    if (l == 0) fill(&con[0], r, half[8], half[9], SP[0]);
+    if (l == 0) fill(&con[0], r, half[8], half[9], SP[0]), fill(&dst[0], r, half[22], half[23], SP[0]);
     if (l < 3) fill(&via[l * N], r, half[10 + 4 * l], half[11 + 4 * l], SP[l]);
     if (l > 0) fill(&via[(l - 1) * N], r, half[12 + 4 * (l - 1)], half[13 + 4 * (l - 1)], SP[l]);
   }
   for (int k = 0; k < nc; k++) {
     int kind = cuts[3 * k], d = cutdist[kind], r[5] = {0, cuts[3 * k + 1], cuts[3 * k + 2], cuts[3 * k + 1], cuts[3 * k + 2]};
     fill(kind ? &via[(kind - 1) * N] : &con[0], r, 0, 0, d);
+    if (!kind) fill(&dst[0], r, 0, 0, d);
   }
   vector<int> pen(4 * N), goal(4 * N, -9), cost(4 * N, INT32_MAX), prev(4 * N, -1);
   for (int k = 0; k < npen; k++) {
@@ -41,7 +42,7 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
     for (int i = lo(xs, nx, r[1]), e = hi(xs, nx, r[3]); i < e; i++)
       for (int j = lo(ys, ny, r[2]), f = hi(ys, ny, r[4]); j < f; j++) pen[r[0] * N + i * ny + j] += 400;
   }
-  auto contacts = [&](int n, const int* R, auto f) {
+  auto contacts = [&](int n, const int* R, const vector<uint8_t>& con, auto f) {
     for (int k = 0; k < n; k++)
       for (int i = lo(xs, nx, R[4 * k]), e = hi(xs, nx, R[4 * k + 2]); i < e; i++)
         for (int j = lo(ys, ny, R[4 * k + 1]), g = hi(ys, ny, R[4 * k + 3]); j < g; j++) if (!con[i * ny + j]) f(i * ny + j);
@@ -58,11 +59,11 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
     if (vert ? (i0 >= nx || xs[i0] != s[1]) : (j0 >= ny || ys[j0] != s[2])) continue;
     for (int i = i0; i < i1; i++) for (int j = j0; j < j1; j++) { int& g = goal[s[0] * N + i * ny + j]; if (g == -9) g = k; any = true; }
   }
-  contacts(nl, lands, [&](int u) { goal[u] = -2; any = true; });
+  contacts(nl, lands, dst, [&](int u) { goal[u] = -2; any = true; });
   if (!any) return -2;
   typedef pair<int, int> P;
   priority_queue<P, vector<P>, greater<P>> q;
-  contacts(ns, starts, [&](int u) { if (pen[u] < cost[u]) { cost[u] = pen[u]; q.push({pen[u], u}); } });
+  contacts(ns, starts, con, [&](int u) { if (pen[u] < cost[u]) { cost[u] = pen[u]; q.push({pen[u], u}); } });
   if (q.empty()) return -1;
   int end = -1;
   while (!q.empty()) {

@@ -1,6 +1,6 @@
 """Turn an early STA look (signoff/early) into eco_c4j.py edits. Run in the implementation directory.
 
-eco_plan.py <early dir> <netlist> <ops.json> [hold margin ns]
+eco_plan.py <early dir> <netlist> <ops.json> [hold margin ns] [behind]
 Slew: the driver of every violating net gets a buffer sized by the RC-max load. Hold: Wishbone inputs and failing register pairs
 get dlygate4sd3_1 cells (0.50 ns at TT).
 """
@@ -53,14 +53,17 @@ for n, v in sorted(bad.items(), key=lambda x: -x[1]):
     i, k, r = drv[n]
     c = cap.get(n, 0)+.002*len(loads[n])
     if "clknet" in n or i.startswith("clkbuf") or n in ("clk", "clk_regs"):
-        left.append((n, i, r, "clock", round(c, 3), round(v, 2)))
+        if r == "clkbuf_8":
+            ops.append(["swap", i, HD+"clkbuf_16"])
+        else:
+            left.append((n, i, r, "clock", round(c, 3), round(v, 2)))
         continue
     want = next(b for lim, b in SIZE if c <= lim)
     if r in RANK:
         if RANK[r] >= RANK[want]:
             want = UP.get(RANK[r])
         if not want:
-            left.append((n, i, r, "long wire", round(c, 3), round(v, 2)))
+            ops.append(["repeat", i, n, HD+"buf_12", "half"])
             continue
         ops.append(["swap", i, HD+want])
     else:
@@ -81,7 +84,9 @@ hold = []
 for q, s in worst.items():
     use = [x for x in loads[q] if "diode" not in x[2]]
     assert len(use) == 1, (q, use)
-    hold.append(["delay", use[0][0], use[0][1], HD+"dlygate4sd3_1", math.ceil((margin-s)/.5)])
+    if len(sys.argv) > 5:  # the pad side is full: delay the pins behind the input buffer instead
+        use = [x for x in loads[pin[use[0][0], "X"]] if "diode" not in x[2]]
+    hold += [["delay", *u[:2], HD+"dlygate4sd3_1", math.ceil((margin-s)/.5)] for u in use]
 hold += [["delay", *e.rsplit("/", 1), HD+"dlygate4sd3_1", 1] for e in ends]
 print("hold", len(hold), "cells", sum(x[-1] for x in hold))
 late = {x[1] for x in hold}  # an input buffer that gets delay cells keeps its name in this round
