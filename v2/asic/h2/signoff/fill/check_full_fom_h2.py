@@ -1,6 +1,7 @@
 """Check complete FOM dummy islands against public local geometric requirements.
 H2 copy (G9) of W24 closure_c/scripts/check_full_fom.py: the only change is that the 700 um tiles span the die read from
-the core GDS prBoundary (235/4) instead of the hard-coded H0 extent 2500 x 3300 um (H2 dies are larger)."""
+the core GDS prBoundary (235/4) instead of the hard-coded H0 extent 2500 x 3300 um (H2 dies are larger). A last strip under
+100 um joins its neighbour (H2C's 104 x 7 um corner holds no island); every tile must still hold fill."""
 from pathlib import Path
 import hashlib,json,sys,pya
 import os
@@ -23,10 +24,14 @@ checks['over_maximum_dimension']=sum(max(p.bbox().width(),p.bbox().height())*u>2
 assert pya.Region(pya.Box(0,0,100,100)).width_check(500).size()>0
 pr=pya.Region(bt.begin_shapes_rec(base.find_layer(235,4)));pr.merge();assert pr.count()==1 and pr.is_box()
 die=pr.bbox();assert die.left==0 and die.bottom==0;W,H=die.right*u,die.top*u
+def cuts(size):
+    v=[*range(0,int(-(-size//700))*700,700)]
+    if len(v)>1 and size-v[-1]<100:v.pop()
+    return list(zip(v,v[1:]+[size]))
 tiles=[]
-for y in range(0,int(-(-H//700))*700,700):
-    for x in range(0,int(-(-W//700))*700,700):
-        roi=pya.Box(round(x/u),round(y/u),round(min(x+700,W)/u),round(min(y+700,H)/u))
+for y,Y in cuts(H):
+    for x,X in cuts(W):
+        roi=pya.Box(round(x/u),round(y/u),round(X/u),round(Y/u))
         local=fom.interacting(pya.Region(roi));assert not local.is_empty()
         box=local.bbox().enlarged(round(1/u))
         get=lambda spec:region(base,bt,spec,box)

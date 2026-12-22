@@ -8,6 +8,8 @@ ops:
   ["resize", inst, new master]          replace any cell by another drive strength (also the fallback of a failed insert)
   ["repeat", driver, net, buffer master, "near" | "half"]   cut a wire of the net and put a buffer there
   ["move", inst]                        same cell, another site with a gap on both sides
+  ["net", name]  ["cell", name, master, x, y, reach, [[pin, net, "near"|"far"|"bare"|[cell, pin, layer]], ...]]  new net, new cell
+  ["trunk", net, [[layer index, lowest, highest], ...], from, to]  ["join", net, [x0, y0, x1, y1]]   long wires
   ["remove", inst]                      a cell whose output reaches no load, with its output net
   ["delay", inst, pin, master, count]   old net -> count delay cells -> load pin
 An edit that finds no legal site and stubs is undone completely and reported. Wires are only removed from the edited pin back
@@ -212,12 +214,14 @@ def undo(mark):
 
 # ---- load
 t0 = time.time()
+srams = []
 for line in open(run / "after"):
     m = re.match(r"(.*) (\S+) \{(-?\d+) (-?\d+)\} (R0|MX|MY|R180|R90|R270|MXR90|MYR90)$", line)
     if not m:
         break  # cells come first; the net lines after them are huge
     inst, master, x, y, o = m[1].strip("{}"), m[2], int(m[3]), int(m[4]), m[5]
     if master.startswith("sky130_sram"):
+        srams.append((x, y, x+683100, y+416540))
         for l in range(4):
             add_shape(("SRAM", l, x, y, x+683100, y+416540), False)
     else:
@@ -225,6 +229,10 @@ for line in open(run / "after"):
 rows, section, net, header = [], None, None, False
 DIE = (0, 0, 1 << 30, 1 << 30)
 for line in open(run / "edit.def"):
+    if line.startswith("TRACKS X") and line.split()[8] == "met2":
+        TRACK_X = int(line.split()[2])
+    if line.startswith("TRACKS Y") and line.split()[8] == "met1":
+        TRACK_Y = int(line.split()[2])
     if line.startswith("DIEAREA"):
         DIE = tuple(int(v) for v in re.findall(r"-?\d+", line))
     if line.startswith("ROW "):
@@ -481,7 +489,8 @@ HALF = {(c, d): arr([v for l in range(4) for v in BOX["wire"][l]] + [*pad(c, 0)]
                + [v for k, n in enumerate(VIAS) for l in (k, k+1) for v in BOX[n[:4]][l]] + [*pad(d, 0)])
         for c, d in (("L1M1_PR_MR",)*2, ("L1M1_PR_M",)*2, ("L1M1_PR_MR", "L1M1_PR_M"), ("L1M1_PR_M", "L1M1_PR_MR"))}
 WHY = collections.Counter()
-PATH, TARGET = arr([0]*12000), ctypes.c_int()
+MAXPATH = 60000
+PATH, TARGET, SOURCE = arr([0]*(3*MAXPATH)), ctypes.c_int(), ctypes.c_int()
 LIB = ctypes.CDLL(sys.argv[3])
 
 
@@ -495,17 +504,42 @@ def line_of(e):
     return ("seg", l, cx, y+w, cx, Y-w) if l % 2 else ("seg", l, x+w, cy, X-w, cy)
 
 
-def route(net, start, goal_rects=None, radius=6000, only=None):
-    """Stub from a pin (li1 rectangles) to the net's existing metal, or to another pin. None if there is no clean one."""
-    cx, cy = centre(start)
-    x0, x1, y0, y1 = cx-radius, cx+radius, cy-radius, cy+radius
-    if goal_rects:
+def route(net, start, goal_rects=None, radius=6000, only=None, window=None, coarse=False, source=None, skin=()):
+    """Stub from a pin (li1 rectangles) to the net's existing metal, or to another pin. None if there is no clean one.
+
+    window: search box instead of a square around the pin. coarse: routing tracks as grid, for long wires, True: prefer the
+    layer directions, 1: any direction.
+    source: element keys of one part of the net; the wire may start anywhere on it, and must end on `only`.
+    skin: met1 rectangles of a cell pin that has no li1 (reset pins); the wire starts on them.
+    """
+    if window:
+        x0, y0, x1, y1 = window
+    else:
+        cx, cy = centre(start)
+        x0, x1, y0, y1 = cx-radius, cx+radius, cy-radius, cy+radius
+    if goal_rects and not window:
         gx, gy = centre(goal_rects)
         m = min(radius, 6000)
         x0, x1, y0, y1 = min(cx, gx)-m, max(cx, gx)+m, min(cy, gy)-m, max(cy, gy)+m
     box = {r for i in range((x0-3000)//TILE, (x1+3000)//TILE+1) for j in range((y0-3000)//TILE, (y1+3000)//TILE+1)
            for r in bins.get((i, j), ()) if r[2] < x1+500 and r[4] > x0-500 and r[3] < y1+500 and r[5] > y0-500}
-    near, own = [r for r in box if r[0] != net and r[1] < 4], [r for r in box if r[0] == net]
+    wires, wire_keys = [], []
+    for k in source or ():
+        e = elems[net].get(k) if type(k) is int else None
+        if e and e[0] in ("seg", "port") and e[1] < 4:
+            wires.append(line_of(e)[1:6])
+            wire_keys.append(k)
+        elif e and e[0] == "via":
+            for l in layers_of(e):
+                if l < 4:
+                    wires.append((l, e[2], e[3], e[2], e[3]))
+                    wire_keys.append(None)
+    near, own = [r for r in box if r[0] != net and r[1] < 4 and r[2:] not in skin], [r for r in box if r[0] == net]+[(net, 0, *r) for r in skin]
+    for a, b, c, d in skin:
+        x, y = (a+c)//10*5, (b+d)//10*5
+        if min(c-a, d-b) >= 140:
+            wires.append((0, a+70, y, c-70, y) if c-a > d-b else (0, x, b+70, x, d-70))
+            wire_keys.append(None)
     mine, spots = [], []
     if not goal_rects:
         for k, e in elems[net].items():
@@ -523,8 +557,17 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
     S, G = fit(start), fit(goal_rects or [])
     ax = {v for r in S+G for v in (r[0], r[2], (r[0]+r[2])//10*5)}
     ay = {v for r in S+G for v in (r[1], r[3], (r[1]+r[3])//10*5)}
-    xs = sorted({*range(x0//STEP*STEP, x1, STEP), *range(x0//460*460+230, x1, 460), *ax, *(v for _, e in mine for v in (e[2], e[4]) if x0 <= v <= x1), *(e[2] for e in spots)})
-    ys = sorted({*range(y0//STEP*STEP, y1, STEP), *ay, *(v for _, e in mine for v in (e[3], e[5]) if y0 <= v <= y1), *(e[3] for e in spots)})
+    if coarse:
+        base = {*range((x0-TRACK_X)//460*460+460+TRACK_X, x1, 460)}, {*range((y0-TRACK_Y)//340*340+340+TRACK_Y, y1, 340)}
+        for r in [*S, *G, *skin]:
+            base[0].update(v for v in range((r[0]-1500)//STEP*STEP, r[2]+1500, STEP) if x0 <= v <= x1)
+            base[1].update(v for v in range((r[1]-1500)//STEP*STEP, r[3]+1500, STEP) if y0 <= v <= y1)
+    else:
+        base = {*range(x0//STEP*STEP, x1, STEP), *range(x0//460*460+230, x1, 460)}, {*range(y0//STEP*STEP, y1, STEP)}
+    ax |= {v for w in wires for v in (w[1], w[3]) if x0 <= v <= x1}
+    ay |= {v for w in wires for v in (w[2], w[4]) if y0 <= v <= y1}
+    xs = sorted({*base[0], *ax, *(v for _, e in mine for v in (e[2], e[4]) if x0 <= v <= x1), *(e[2] for e in spots)})
+    ys = sorted({*base[1], *ay, *(v for _, e in mine for v in (e[3], e[5]) if y0 <= v <= y1), *(e[3] for e in spots)})
     old_cuts = [(KIND[e[1][:4]], e[2], e[3]) for e in elems[net].values()
                 if e[0] == "via" and e[1][:4] in KIND and x0-500 <= e[2] <= x1+500 and y0-500 <= e[3] <= y1+500]
     points = [(l, e[2], e[3]) for e in spots for l in layers_of(e) if l < 4]
@@ -534,18 +577,20 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
              len(points), arr(sum(points, ()))]
     pens = []
     for attempt in range(12):
-        n = LIB.find_path(*fixed, len(pens)//5, arr(pens), 4000, PATH, ctypes.byref(TARGET), 0, None, None)
+        extra = (MAXPATH, PATH, ctypes.byref(TARGET), len(wires), arr(sum(map(tuple, wires), ())), ctypes.byref(SOURCE), 4 if coarse is True else 1)
+        SOURCE.value = -1
+        n = LIB.find_path(*fixed, len(pens)//5, arr(pens), *extra)
         if n < 0 and not pens:  # the other contact shapes (wide or tall met1 pad) at either end
             for contact in list(HALF)[1:4 if goal_rects else 2]:
                 fixed[6] = HALF[contact]
-                n = LIB.find_path(*fixed, 0, arr(pens), 4000, PATH, ctypes.byref(TARGET), 0, None, None)
+                n = LIB.find_path(*fixed, 0, arr(pens), *extra)
                 if n >= 0:
                     break
         if n <= 0:
             WHY[{0: "no path", -1: "pin blocked", -2: "target blocked"}[n], bool(goal_rects)] += 1
             return None
         pts = [(PATH[3*i], xs[PATH[3*i+1]], ys[PATH[3*i+2]]) for i in range(n)]
-        out = [via_at(contact[0], pts[0][1], pts[0][2])]
+        out = [via_at(contact[0], pts[0][1], pts[0][2])] if SOURCE.value < 0 else []
         k = 0
         while k < len(pts)-1:
             a, m = pts[k], k+1
@@ -568,10 +613,12 @@ def route(net, start, goal_rects=None, radius=6000, only=None):
     else:
         WHY["own spacing", bool(goal_rects)] += 1
         return None
-    l, x, y = pts[-1]
-    if TARGET.value >= 0:
-        k, e = mine[TARGET.value]
-        if elems[net][k][0] == "seg" and (x, y) not in ((e[2], e[3]), (e[4], e[5])):  # the junction becomes a wire vertex
+    joints = [(pts[-1], mine[TARGET.value][0])] if TARGET.value >= 0 else []
+    if SOURCE.value >= 0 and wire_keys[SOURCE.value] is not None:
+        joints.append((pts[0], wire_keys[SOURCE.value]))
+    for (l, x, y), k in joints:  # the junction becomes a wire vertex
+        e = elems[net].get(k)
+        if e and e[0] == "seg" and (x, y) not in ((e[2], e[3]), (e[4], e[5])):
             del_elem(net, k)
             add_elem(net, wire(l, e[2], e[3], x, y, e[7], ""))
             add_elem(net, wire(l, x, y, e[4], e[5], "", e[8]))
@@ -663,6 +710,61 @@ def connect(net, inst, pin, radius):
     return False
 
 
+def far(net, inst, pin, room=8000):
+    """Wire from a cell pin to the net's nearest other metal, in the box between them (block pins 90 um away)."""
+    r = pin_rects(inst, pin)
+    skin = () if r else tuple(place_rect(inst, q) for q in macros[insts[inst][0]]["mpins"][pin])
+    cx, cy = centre(r or skin)
+    ends = [line_of(e)[1:6] for e in elems[net].values() if e[0] in ("seg", "port") and e[1] < 4]
+    if not ends:
+        return False
+    _, x, y, X, Y = min(ends, key=lambda e: max(e[1]-cx, cx-e[3], 0)+max(e[2]-cy, cy-e[4], 0))
+    tx, ty = min(max(cx, x), X), min(max(cy, y), Y)
+    box = min(cx, tx)-room, min(cy, ty)-room, max(cx, tx)+room, max(cy, ty)+room
+    return route(net, r, window=box, coarse=True, skin=skin) is not None
+
+
+def under(net, inst, pin, top):
+    """The wires a cell pin collects charge from while layer `top` is etched: joined to it by metal up to `top`."""
+    rects = pin_rects(inst, pin)
+    low = {k: [m for m in metal(e) if m[0] <= top] for k, e in elems[net].items()}
+    found = [k for k, e in elems[net].items() if e[0] == "via" and e[1][:4] == "L1M1" and any(r[0] <= e[2] <= r[2] and r[1] <= e[3] <= r[3] for r in rects)]
+    for k in found:  # grows while it runs
+        found += [q for q, shapes in low.items() if q not in found and any(
+            a[0] == b[0] and a[1] <= b[3] and a[3] >= b[1] and a[2] <= b[4] and a[4] >= b[2] for a in low[k] for b in shapes)]
+    return set(found)
+
+
+def join(net, box, coarse=True):
+    """Connect the parts of a net that reach into the box, on the routing tracks."""
+    for _ in range(6):
+        parts = []
+        for p in pieces(net):
+            inside = []
+            for k in p:
+                if type(k) is int:
+                    inside += [m[1] <= box[2] and m[3] >= box[0] and m[2] <= box[3] and m[4] >= box[1] for m in metal(elems[net][k])]
+                elif k[0] in insts:
+                    inside += [r[0] <= box[2] and r[2] >= box[0] and r[1] <= box[3] and r[3] >= box[1] for r in pin_rects(*k)]
+            if any(inside):
+                parts.append(p)
+        if len(parts) < 2:
+            return ""
+        parts.sort(key=len)
+        a, rest = parts[0], [k for p in parts[1:] for k in p]
+        bare = [k for k in rest if type(k) is not int]
+        if not any(type(k) is int for k in rest):  # both ends are cell pins without a wire yet
+            goal = [r for k in bare for r in pin_rects(*k)]
+            ok = route(net, [r for k in a if type(k) is not int for r in pin_rects(*k)], goal, window=box, coarse=coarse)
+        else:
+            pins = [r for k in a if type(k) is not int and k[0] in insts for r in pin_rects(*k)] if not any(type(k) is int for k in a) else []
+            ok = route(net, pins, window=box, coarse=coarse, only={k for k in rest if type(k) is int}, source=set(a) if not pins else None)
+        if ok is None:
+            return f"join: no path {dict(WHY)}"
+        touched.add(net)
+    return "join: still open"
+
+
 def open_pin(rects):
     """True if some contact with a legal met1 pad fits on the pin (own metal is not there yet)."""
     for a, b, c, d in rects:
@@ -708,7 +810,9 @@ def put(inst, master, x, y, links, tries=25, reach=16000, later=None, gap=0, avo
             add_inst(inst, master, sx, sy, o)
             for pin, net, _ in links:
                 link(inst, pin, net)
-            if all(route(net, pin_rects(inst, pin), goal, radius) is not None if goal else connect(net, inst, pin, radius)
+            if all(True if goal == "bare" else far(net, inst, pin, 8000 if radius == 6000 else 20000) if goal == "far" else
+                   route(net, pin_rects(inst, pin), None, radius, under(net, *goal)) is not None if goal and type(goal[0]) is str else
+                   route(net, pin_rects(inst, pin), goal, radius) is not None if goal else connect(net, inst, pin, radius)
                    for pin, net, goal in links) and (
                     later is None or open_pin(pin_rects(inst, later))):
                 edits.append(("INST", inst, master, sx, sy, o))
@@ -722,7 +826,7 @@ def put(inst, master, x, y, links, tries=25, reach=16000, later=None, gap=0, avo
             used += sum(v for k, v in WHY.items() if k[0] == "pin blocked") == blocked
             if used >= tries:
                 break
-        if not links[0][2] is None and radius == 6000 and all(g for _, _, g in links):
+        if links and radius == 6000 and all(g and type(g[0]) is not str for _, _, g in links):
             break  # pin-to-pin windows do not grow with the radius
     return False
 
@@ -749,6 +853,74 @@ def resize(inst, master, tag, gap=0):
 OUTPUTS = {"X", "Y", "Q", "Q_N", "HI", "LO", "COUT", "SUM", "COUT_N"}
 
 
+def at_sram(net, part):
+    """Does this part of a net end on an SRAM pin? (Wires never cross an SRAM below met5.)"""
+    return any(l < 4 and x <= C and X >= a and y <= D and Y >= b for k in part if k in elems[net]
+               for l, x, y, X, Y in metal(elems[net][k]) for a, b, C, D in srams)
+
+
+def places(net, least):
+    """Where the wires of a net can be cut: (element, x, y)."""
+    out = []
+    for k, e in elems[net].items():
+        size = e[4]-e[2]+e[5]-e[3] if e[0] == "seg" else 0
+        if size < least or e[1] > 3:
+            continue
+        for f in {size//2} if size < 3400 else {1500, size//2, size-1500} if size < 20000 else range(1500, size-1400, max(4000, size//12)):
+            out.append((k, *((e[2]+f//5*5, e[3]) if e[4] > e[2] else (e[2], e[3]+f//5*5))))
+    return out
+
+
+def halve(net, key, x, y):
+    """Take a gap out of a wire at (x, y), unless a via or another wire of the net sits there."""
+    e = elems[net][key]
+    l, gx, gy = e[1], (HW[e[1]]*2+SP[e[1]]+40 if e[4] > e[2] else 0), (HW[e[1]]*2+SP[e[1]]+40 if e[5] > e[3] else 0)
+    gx, gy = -(-gx//10)*5, -(-gy//10)*5
+    if any(q != key and l in layers_of(g) and any(
+            x-gx-300 <= a <= x+gx+300 and y-gy-300 <= b <= y+gy+300 for a, b in ((g[2], g[3]), (g[4], g[5]) if g[0] == "seg" else (g[2], g[3])))
+            for q, g in elems[net].items()):
+        return False
+    del_elem(net, key)
+    add_elem(net, wire(l, e[2], e[3], x-gx, y-gy, e[7], ""))
+    add_elem(net, wire(l, x+gx, y+gy, e[4], e[5], "", e[8]))
+    return True
+
+
+def branch(inst, pin, master, tag):
+    """Cut the wire that serves one load alone and put a cell there; the pin keeps its contact and gets a new net."""
+    net, new = conn[inst][pin], tag+"_n"
+    px, py = centre(pin_rects(inst, pin))
+    tries = 0
+    for key, x, y in sorted(places(net, 1500), key=lambda c: abs(c[1]-px)+abs(c[2]-py))[:80]:
+        mark, e0, t0 = len(journal), len(edits), set(touched)
+        if not halve(net, key, x, y):
+            continue
+        parts = pieces(net)
+        side = next((p for p in parts if (inst, pin) in p), [])
+        others = [q for q in side if type(q) is not int and q != (inst, pin) and (q[0] not in insts or "diode" not in insts[q[0]][0])]
+        if len(parts) != 2 or others or at_sram(net, side) or any(elems[net][q][0] == "port" for q in side if type(q) is int):
+            undo(mark)
+            continue
+        edits.append(("NET", new))
+        for q in side:
+            if type(q) is int:
+                g = elems[net][q]
+                del_elem(net, q)
+                add_elem(new, g)
+            else:
+                link(*q, new)
+                edits.append(("CONN", *q, new))
+        touched.update((net, new))
+        if put(tag, master, x, y, [("A", net, None), ("X", new, None)], tries=12):
+            return ""
+        undo(mark)
+        del edits[e0:]
+        touched.clear()
+        touched.update(t0)
+        tries += 1
+    return f"branch: no site after {tries} cuts {dict(WHY)}"
+
+
 def repeat(net, master, where, tag):
     """Cut a wire of the net and put a buffer there. The driver side becomes a new net.
 
@@ -760,36 +932,20 @@ def repeat(net, master, where, tag):
         return "repeat: driver"
     dx, dy = centre(pin_rects(*driver[0]) or [insts[driver[0][0]][1:3]*2])
     total = sum(e[4]-e[2]+e[5]-e[3] for e in elems[net].values() if e[0] == "seg")
-    cuts = []
-    for k, e in elems[net].items():
-        size = e[4]-e[2]+e[5]-e[3] if e[0] == "seg" else 0
-        if size < (1500 if where == "only" else 3400) or e[1] > 3:
-            continue
-        for f in {size//2} if size < 3400 else {1500, size//2, size-1500} if size < 20000 else range(1500, size-1400, max(4000, size//12)):
-            x, y = (e[2]+f//5*5, e[3]) if e[4] > e[2] else (e[2], e[3]+f//5*5)
-            cuts.append((abs(x-dx)+abs(y-dy), k, x, y))
-    cuts.sort()
+    cuts = sorted((abs(x-dx)+abs(y-dy), k, x, y) for k, x, y in places(net, 1500 if where == "only" else 3400))
     if where == "half":
         middle = max((c[0] for c in cuts), default=0)/2
         cuts.sort(key=lambda c: abs(c[0]-middle))
     new, tries = tag+"_n", 0
     for _, key, x, y in cuts[:200 if where == "half" else 60]:
         mark, e0, t0 = len(journal), len(edits), set(touched)
-        e = elems[net][key]
-        l, gx, gy = e[1], (HW[e[1]]*2+SP[e[1]]+40 if e[4] > e[2] else 0), (HW[e[1]]*2+SP[e[1]]+40 if e[5] > e[3] else 0)
-        gx, gy = -(-gx//10)*5, -(-gy//10)*5
-        inside = [g for q, g in elems[net].items() if q != key and l in layers_of(g) and any(
-            x-gx-300 <= a <= x+gx+300 and y-gy-300 <= b <= y+gy+300 for a, b in ((g[2], g[3]), (g[4], g[5]) if g[0] == "seg" else (g[2], g[3])))]
-        if inside:
+        if not halve(net, key, x, y):
             continue
-        del_elem(net, key)
-        add_elem(net, wire(l, e[2], e[3], x-gx, y-gy, e[7], ""))
-        add_elem(net, wire(l, x+gx, y+gy, e[4], e[5], "", e[8]))
         parts = pieces(net)
         side = next((p for p in parts if driver[0] in p), None)
-        if len(parts) != 2 or not side or not any(  # a cut that leaves no load behind it drives nothing
-                q in netpins[net] and q[1] not in OUTPUTS and q[0] in insts and "diode" not in insts[q[0]][0]
-                for part in parts if part is not side for q in part):
+        if len(parts) != 2 or not side or at_sram(net, side) or not any(  # a cut that leaves no load behind it drives nothing
+                at_sram(net, part) or any(q in netpins[net] and q[1] not in OUTPUTS and q[0] in insts and "diode" not in insts[q[0]][0]
+                                          for q in part) for part in parts if part is not side):
             undo(mark)
             continue
         length = sum(elems[net][q][4]-elems[net][q][2]+elems[net][q][5]-elems[net][q][3]
@@ -846,6 +1002,8 @@ def chain(inst, pin, master, count, tag):
 
 def do(op, tag):
     kind, inst = op[:2]
+    if kind == "swap" and {p for p in conn[inst] if p[0] != "V"} != {"A", "X"}:
+        return resize(inst, op[2], tag)  # only a buffer may be replaced by its A and X pins alone
     if kind == "swap":
         mark, e0, t0 = len(journal), len(edits), set(touched)
         a, b = conn[inst]["A"], conn[inst]["X"]
@@ -863,6 +1021,32 @@ def do(op, tag):
             touched.update(t0)
             return "no site" if "clkbuf" in inst else repeat(b, op[2], "near", tag)
         return ""
+    if kind == "net":
+        edits.append(("NET", inst))
+        return ""
+    if kind == "cell":  # new cell with its connections
+        if not put(inst, op[2], op[3], op[4], [(p, n, None if how == "near" else how) for p, n, how in op[6]], reach=op[5]):
+            return f"no site {dict(WHY)}"
+        return ""
+    if kind == "trunk":  # long straight wire at the first free position; room for a via pad next to it
+        net, choices, a, b = inst, *op[2:]
+        for l, lo, hi in choices:
+            w, d = HW[l]+SP[l]+30, l % 2
+            box = (lo-w, a-w, hi+w, b+w) if d else (a-w, lo-w, b+w, hi+w)
+            taken = {(s[3-d]-w, s[5-d]+w) for i in range(box[0]//TILE, box[2]//TILE+1) for j in range(box[1]//TILE, box[3]//TILE+1)
+                     for s in bins.get((i, j), ()) if s[1] == l and s[0] != net and s[2] < box[2] and s[4] > box[0] and s[3] < box[3] and s[5] > box[1]}
+            for t in sorted({lo, *((v+4)//5*5 for _, v in taken if lo <= v <= hi)}):
+                if not any(u < t < v for u, v in taken):
+                    add_elem(net, wire(l, *((t, a, t, b) if d else (a, t, b, t))))
+                    touched.add(net)
+                    return ""
+        return "trunk: no free track"
+    if kind == "join":
+        why = join(inst, op[2])
+        if why:  # once more with room to go around
+            a, b, c, d = op[2]
+            why = join(inst, (max(a-10000, DIE[0]), max(b-10000, DIE[1]), min(c+10000, DIE[2]), min(d+10000, DIE[3])), 1)
+        return why
     if kind == "repeat":
         src, count = inst, op[5] if len(op) > 5 else 1
         for k in range(count):  # a chain is cut into the wire one cell after the other; keep what fits
@@ -945,11 +1129,12 @@ def do(op, tag):
             touched.update(t0)
         n = conn[inst][op[2]]  # the pin is walled in: cut the wire instead, if nothing else hangs on it
         if len([q for q in netpins[n] if q[1] not in OUTPUTS and q[0] in insts and "diode" not in insts[q[0]][0]]) == 1:
-            return repeat(n, op[3], "only", tag)
-        return why
+            why = repeat(n, op[3], "only", tag)
+        return branch(inst, op[2], op[3], tag) if why else ""
     return "skipped"
 
 
+ROW0 = min(row_at)
 row_cells = defaultdict(list)
 for inst, (master, x, y, o) in insts.items():
     row_cells[y].append((x, inst))
@@ -965,7 +1150,7 @@ def tidy(net):
         if k not in elems[net] or len(touching(net, 0, x, y)) > 1 or any(
                 s[0] == "CELL" and s[1] == 0 and s[2] <= x <= s[4] and s[3] <= y <= s[5] for s in bins[x//TILE, y//TILE]):
             continue
-        for ry in range((y-2720-81600)//2720*2720+81600, y+1, 2720):
+        for ry in range((y-2720-ROW0)//2720*2720+ROW0, y+1, 2720):
             row = row_cells.get(ry, [])
             i = bisect.bisect(row, (x, "~"))-1
             inst = row[i][1] if i >= 0 else None
@@ -992,7 +1177,7 @@ def attempt(k, op):
     if not why:
         for n in {j[1] for j in journal if j[0] in (put_elem, drop_elem)}:
             tidy(n)
-            if len(pieces(n)) > 1:
+            if op[0] not in ("cell", "trunk", "join") and len(pieces(n)) > 1:
                 why = f"open net {n}"
     if why:
         undo(0)
@@ -1039,12 +1224,16 @@ if not ops:  # audit: every routed net of the layout must be one piece
     print("AUDIT nets", len(elems), "split", len(split), split[:20], round(time.time()-t0), "s")
     sys.exit(bool(split))
 report = [op+["not run"] for op in ops]
-WORKERS, EDGE = 6, 60000
-where = {k: insts[op[1]][1] for k, op in enumerate(ops) if op[1] in insts}
+WORKERS, EDGE = 6, 60000  # EDGE/2: how far stubs and via pads reach beyond the wire they connect to
+where = {k: insts[op[1]][1] for k, op in enumerate(ops) if op[1] in insts and op[0] not in ("cell", "net", "trunk", "join")}
 order = sorted(where, key=where.get)
 cutsx = [where[order[len(order)*w//WORKERS]] for w in range(1, WORKERS)] if len(order) > 40 else []
-zone = {k: bisect.bisect(cutsx, x) for k, x in where.items() if all(abs(x-c) > EDGE for c in cutsx)} if cutsx else {}
-if zone:  # vertical strips cannot meet: an edit reaches less than EDGE/2 from its cell
+zone = {}
+for k in where if cutsx else ():  # an edit may put its cell anywhere along the output nets, so these decide the strip
+    xs = [where[k]] + [x for p, n in conn[ops[k][1]].items() if p in OUTPUTS for e in elems.get(n, {}).values() for x in (e[2], e[4] if e[0] == "seg" else e[2])]
+    if bisect.bisect(cutsx, min(xs)-EDGE//2) == bisect.bisect(cutsx, max(xs)+EDGE//2):
+        zone[k] = bisect.bisect(cutsx, xs[0])
+if zone:
     gc.freeze()
     pids = []
     for w in range(WORKERS):
@@ -1077,7 +1266,7 @@ with open(run / "edits.tsv", "w") as f:
     for e in edits:
         print(*e, sep="\t", file=f)
 with open(run / "patch.def", "w") as f:
-    for n in sorted(touched | {e[1] for e in edits if e[0] == "NET"}):
+    for n in sorted((touched | {e[1] for e in edits if e[0] == "NET"}) - {e[1] for e in edits if e[0] == "DELNET"}):
         print("    -", n, file=f)
         for e in elems[n].values():
             if e[0] != "port":

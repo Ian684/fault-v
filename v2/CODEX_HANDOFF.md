@@ -1,6 +1,48 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-19, by Claude (H2T board run PASS, target APPROVED). Update it at every milestone.
+Last updated: 2026-12-22 evening, by Claude (H2C r106 ready, so3 running). Update it at every milestone.
+
+## Update 2026-12-22 evening (latest; H2C physical sign-off, read this first)
+Owner's order: finish the whole Fault-V list (P5-3, P5-4, P3, P6, P4-ATPG, P8, E54/E56), collect the decisions that need the owner, ask once.
+Implementation dir in WSL Ubuntu-D: `~/fv2_asic/ppa/h2c/h2c_c4j`. Helper scripts: `E:/Codex/Fault_V2_Diamond/h2c_helpers_20261222/` (they use the old
+scratch path for logs; adjust `S=`). Export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top`. WSL needs a keepalive (`wsl -d Ubuntu-D -- sleep infinity`).
+
+**Done today**
+- so2 (run r97) FAILED and is kept: 65 slew violations at TT/RC max, and the fill check stopped on an empty 104 x 7 um corner tile.
+  DRC, antenna, STA setup/hold, IR, LVS and the LVS control were clean.
+- Cause of the slews: the early extraction used nominal wire/via resistance in all RC corners. `signoff/early/rcx.tcl` now loads the corner's
+  tech LEF values; its SPEFs equal the sign-off SPEFs net by net. Every early RC-max/min number before 18:20 today is optimistic.
+- r98 to r106 repaired it (repeaters, stronger cells, hold cells, diodes). **r106**: nine corners met, also with 5 % OCV derate (worst setup
+  SS/max +0.48, worst hold FF +0.016); slews 0 except 324 SRAM address/mask pins (0.04 ns limit of the TT-only macro model); antenna 0;
+  no new DRC marker against r97; connectivity audit 99,190 nets, 0 split. Early checks, not the formal sign-off.
+- `check_full_fom_h2.py`: a last strip under 100 um joins its neighbour; every tile must still hold fill. Passes on so2's fill (25 tiles).
+
+**Running when written (19:2x)**
+- so3 = full chain on r106 (`h2c_signoff.sh r106 so3`, log `h2c_helpers` name `so3.txt` in the old scratch folder, and `signoff/logs/`). so2 took 53 min.
+  It WILL fail on fill density: so2's fill has 57 LI windows above 0.60 (max 0.634) and 15 MET2 windows below 0.35 (min 0.346).
+- `rd.sh`: first trial of the new `v2/asic/h2/signoff/fill/repair_density.py` on so2's fill, output `~/fv2_asic/tmp_rd/` (`density_repair.json`,
+  `sliding2.json`). **Untested so far.** `fill2.sh`: BEOL interaction DRC on so2's unrepaired fill.
+
+**Next, in order**
+1. Check `~/fv2_asic/tmp_rd/sliding2.json` (`all_numeric_density_checks_pass`). If it passes, call repair_density.py in `fill/run_fill.sh` after a failed
+   density check, re-check density, and let the later screens use the new fill. Do not edit run_fill.sh while it runs. Then rerun
+   `run_fill.sh h2c_c4j so3` (it reuses the generated fill; FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m) and the verdict step of
+   `run_signoff.sh`.
+2. Equivalence of r106 (the P1-eqy2 route proof is for r97): copy `runs/h2c_r106/edit.nl.v` to a new folder with `renamed.json` (old entries from
+   `eqy/renamed.json`; `_168793_` was replaced in r98 under its own name) and run `eqy/run.py` cases route and route_bad.
+3. Gate-level activity again on r106's netlist (`signoff/power/run_gls.py gate ...`), because the cells changed. Then P6: `run_power_h2.sh`,
+   `run_power_saif_h2.sh`, `run_em_h2.sh`; P3: `pvt/run_pvt_h2.sh h2c_c4j so3`.
+4. P5-4 wrapper: rebuild from r106 (`bw.sh r106 <w>`, `bd.sh`, then `wr.sh`; delete the old `wrap/w5..w9`, built from r97 with the wrong RC). w9 met
+   nine corners without derate, but only with the old resistances. Still to do: audit, KLayout DRC, LVS, fill, CEC, cf-precheck.
+5. P4-ATPG (`v2/asic/h2d/run_quaigh_h2d.sh`, `--memory` about 16000m, alone), P8 datasheet and LIMITS from so3, E54/E56 last.
+6. HOTSPOT_R4.md needs a round-5 entry for r70 to r106. Run the engine regression (`reg.sh`, 50 of 51 expected): it has NOT been rerun since the
+   trunk/join/branch/strip changes.
+
+**Questions for the owner (ask once, at the end)**
+- cf-precheck has `openram_sram_check`: OpenRAM SRAM macros are no longer accepted for tapeout. Our 18 macros are OpenRAM. Needs a decision.
+- Download of the golden `user_project_wrapper_empty.gds` for the precheck XOR (state file, source, size first).
+- LAB04 registration (ecosystem `docs/coordination/LAB04_REGISTRATION_INPUT.md`): who runs and audits, how B0/B1/B2 are explained, simulation only.
+- The ecosystem session waits for the H2C freeze data (commit, folder, tag, archive path, hashes, per-corner numbers); show the owner the draft first.
 
 ## Standing rules (read first)
 - Repo: `E:\Codex\Fault_V2_Diamond\fault-v`, branch `research/fault-v2-diamond`. Local only: **never push**.

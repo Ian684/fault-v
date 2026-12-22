@@ -16,7 +16,7 @@ static const int SP[4] = {140, 140, 300, 300};
 extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, const int* rects, const int* half, int nc,
                          const int* cuts, const int* cutdist, int ns, const int* starts, int nl, const int* lands, int ng,
                          const int* segs, int np, const int* points, int npen, const int* pens, int maxpath, int* path,
-                         int* target, int nw, const int* wires, int* source) {
+                         int* target, int nw, const int* wires, int* source, int wrong) {
   const int N = nx * ny;
   auto lo = [](const int* v, int n, int a) { return int(lower_bound(v, v + n, a) - v); };
   auto hi = [](const int* v, int n, int a) { return int(upper_bound(v, v + n, a) - v); };
@@ -83,10 +83,12 @@ extern "C" int find_path(int nx, const int* xs, int ny, const int* ys, int nr, c
     if (goal[u] != -9) { end = u; break; }
     int l = u / N, i = u % N / ny, j = u % N % ny, c = i * ny + j;
     auto go = [&](int v, int d) { d += g + pen[v]; if (d < cost[v]) { cost[v] = d; prev[v] = u; q.push({d, v}); } };
-    if (i && !wire[u - ny]) go(u - ny, xs[i] - xs[i - 1]);
-    if (i + 1 < nx && !wire[u + ny]) go(u + ny, xs[i + 1] - xs[i]);
-    if (j && !wire[u - 1]) go(u - 1, ys[j] - ys[j - 1]);
-    if (j + 1 < ny && !wire[u + 1]) go(u + 1, ys[j + 1] - ys[j]);
+    // met1/met3 run in x, met2/met4 in y; wrong > 1 keeps long wires on their layer's direction and off met1
+    int wx = (l % 2 ? wrong : 1) * (wrong > 1 && l == 0 ? 2 : 1), wy = (l % 2 ? 1 : wrong) * (wrong > 1 && l == 0 ? 2 : 1);
+    if (i && !wire[u - ny]) go(u - ny, wx * (xs[i] - xs[i - 1]));
+    if (i + 1 < nx && !wire[u + ny]) go(u + ny, wx * (xs[i + 1] - xs[i]));
+    if (j && !wire[u - 1]) go(u - 1, wy * (ys[j] - ys[j - 1]));
+    if (j + 1 < ny && !wire[u + 1]) go(u + 1, wy * (ys[j + 1] - ys[j]));
     if (l < 3 && !via[l * N + c]) go(u + N, 700);
     if (l && !via[(l - 1) * N + c]) go(u - N, 700);
   }

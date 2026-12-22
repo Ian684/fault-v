@@ -6,6 +6,9 @@ read_def $::env(IN)
 set_thread_count 8
 set out $::env(OUT)
 set b [ord::get_db_block]
+add_global_connection -net vccd1 -pin_pattern {^(VPWR|VPB|vccd1)$} -power
+add_global_connection -net vssd1 -pin_pattern {^(VGND|VNB|vssd1)$} -ground
+global_connect
 puts "INSTS [llength [$b getInsts]] NETS [llength [$b getNets]] PORTS [llength [$b getBTerms]]"
 set f [open $out/after w]
 foreach i [$b getInsts] {puts $f [list [$i getName] [[$i getMaster] getName] [$i getLocation] [$i getOrient]]}

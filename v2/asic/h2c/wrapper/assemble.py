@@ -11,11 +11,10 @@ import json
 import re
 import sys
 
-DX, DY = 8000, 6500
+DX, DY = 8280, 6800  # whole routing pitches on every layer (0.46, 0.92 / 0.34, 0.68, 3.4 um), so the core stays on the track grid
 W, H = 2920000, 3520000
 core, template, out, names = sys.argv[1:5]
-PORT = {"clk": "wb_clk_i", "uart_rx": "io_in[8]", "gpio_in[0]": "io_in[10]", "gpio_in[1]": "io_in[11]", "uart_tx": "io_out[9]",
-        "running": "io_out[16]", "boot_error": "io_out[17]", **{f"gpio_out[{i}]": f"io_out[{12+i}]" for i in range(4)}}
+PORT = {"clk": "wb_clk_i"}  # core ports wired straight to a wrapper pin of another name; the Wishbone inputs keep their names
 LA = {**{f"debug_status[{i}]": i for i in range(32)}, **{f"fault_pc[{i}]": 32+i for i in range(32)},
       **{f"fault_addr[{i}]": 64+i for i in range(32)}, **{f"trap_cause[{i}]": 96+i for i in range(32)}}
 SUPPLY = {"VPWR": "vccd1", "VGND": "vssd1"}
@@ -30,7 +29,7 @@ def ring(net):
 
 
 def esc(n):
-    return n.replace("[", "\\[").replace("]", "\\]")
+    return n  # block pins and their nets are written with plain bus brackets, unlike flattened internal names
 
 
 def shift(text):
@@ -49,7 +48,7 @@ pins = pins[pins.index("\nPINS"):pins.index("END PINS")].split("\n    - ")[1:]
 signal = [p for p in pins if "+ SPECIAL" not in p]
 port_names = [p.split()[0] for p in signal]
 src, dst = open(core), open(out, "w")
-section, net_of, report, header = None, {}, dict(offset=[DX, DY], ports={}, la={}, removed=[]), []
+section, net_of, report, header = None, {}, dict(offset=[DX, DY], ports={}, la={}, inner={}), []
 
 
 def put(*lines):
@@ -167,7 +166,7 @@ for line in src:
                     cur = []
                 cur.append(x)
             nets.append(cur)
-            back = {n: p for p, n in net_of.items()}
+            nets = [b for b in nets if b[0].split()[1] not in SUPPLY]  # the supplies are special nets; this is only their pin list
             have = set()
             for block in nets:
                 name = block[0].split()[1]
@@ -184,10 +183,15 @@ for line in src:
                         if name == p:
                             text = text.replace(f"- {name} ", f"- {esc(new)} ", 1)
                             name = esc(new)
+                    elif q in port_names and re.match("wbs_(dat_o|ack_o)", q):  # driven through a buffer: the port net is another one
+                        inner = "core_"+q.replace("[", "_").replace("]", "")
+                        assert name == p
+                        text = text.replace(f"- {name} ", f"- {inner} ", 1)
+                        name = inner
                     elif q in port_names:
                         text = text.replace(f"- {name} ", f"- {name} ( PIN {p} ) ", 1)
                     else:
-                        report["removed"].append(q)
+                        report["inner"][q] = name  # reached through repeaters, or not connected (trap_seen)
                 have.update(re.findall(r"\( PIN (\S+) \)", text))
                 block[:] = [text]
             extra = [n for n in port_names if esc(n) not in have]

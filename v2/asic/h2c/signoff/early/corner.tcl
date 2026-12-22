@@ -1,6 +1,6 @@
 # One standard-cell corner over the three RC corners. SRAM stays TT (the macro has no other liberty). Env: ODB OUT PVT LIB SRAM SDC
 read_db $::env(ODB)
-foreach rc {max nom min} {
+foreach rc {min nom max} {
     sta::read_liberty $::env(LIB)
     sta::read_liberty $::env(SRAM)
     read_sdc $::env(SDC)
@@ -13,6 +13,13 @@ foreach rc {max nom min} {
     foreach p [all_inputs -no_clocks] {
         if {[string match wbs_* [get_full_name $p]]} {report_checks -path_delay min -from $p -format summary >> $o.hold_sum.rpt}
     }
+    foreach p [all_inputs -no_clocks] {
+        if {[string match wbs_* [get_full_name $p]]} {report_checks -path_delay max -from $p -format summary >> $o.setup_wb.rpt}
+    }
+    report_checks -path_delay max -to [get_ports wbs_*_o*] -group_path_count 40 -format summary >> $o.setup_wb.rpt
     report_checks -path_delay max -slack_max 0 -group_path_count 5000 -format summary > $o.setup_sum.rpt
     report_checks -path_delay max -group_path_count 2 -format full_clock_expanded -fields {slew cap net} > $o.worst_setup.rpt
 }
+# Planning list at RC max: every pin (SRAM clock and data pins too) against a limit inside the 1.5 ns. Last, because it stays set.
+set_max_transition 1.42 [current_design]
+report_check_types -max_slew -violators -digits 4 > $o.near.rpt
