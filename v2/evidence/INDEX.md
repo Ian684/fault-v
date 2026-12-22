@@ -296,3 +296,4 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-FW2-BUILDS | record of the same runs | `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/meta.json` | `0503c03d02cdf4ce6ab2594acf6ca04ab075198b70c43e0d9a172b562ff4e765` |
 | EV-H2T-BOARD | target manifest v3, status APPROVED (firmware fix of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-h2t-k4_62.target.json` | `8f54a5cb6a34a40770c5e09cad230d21ff850335ed8d8fd1a07c6f9419518636` |
 | EV-V2-TARGET | target manifest at 161d78a, status APPROVED (firmware fix of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-k4_75.target.json` | `ebbcca3d1df7c465de8b2db6907776016809ca619b3aab54acb457707ebccbd5` |
+| EV-P5-H2C-FREEZE | record of files (H2C final, ADR-0039: hashes of 29 archived layout files, 38 source files and the approved pin map) | `evidence/runs/h2c_freeze_20261222T235526Z_437d42/meta.json` | `bb5d10368242eac2ad61e0c7160f6c359e874866b02994a3ad0def7343906b71` |
