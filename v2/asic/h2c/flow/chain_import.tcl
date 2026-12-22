@@ -70,5 +70,6 @@ close $a
 close $z
 write_db $out/edit.odb
 write_def $out/edit.def
+write_verilog $out/edit.nl.v
 set_thread_count 8
 drt::check_drc -output_file $out/check.drc

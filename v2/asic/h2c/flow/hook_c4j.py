@@ -364,9 +364,12 @@ def hop(net, island_segs, gate):
     failed.append((net, "no hop"))
 
 
+wanted += [w for w in wanted if w[2] == "met5"]*2  # a met5 ratio is far over its limit: three diodes at once
 for k, (net, pin, layer) in enumerate(wanted):
-    only = island(net, pin, layer)
-    top = LAYERS.index(layer)  # a stub through a higher layer does not protect the gate while this layer is made
+    if layer == "met5":  # everything is connected by then: any place on the net will do
+        only, top = (set(segs[net]), set(cuts[net])), 3
+    else:
+        only, top = island(net, pin, layer), LAYERS.index(layer)  # a stub through a higher layer does not protect the gate while this layer is made
     x, y, X, Y = where[pin.rsplit("/", 1)[0]]
     if layer == "met1" and not any(c[0] == "L1M1" and x <= c[1] <= X and y <= c[2] <= Y for c in only[1]):
         # the checker does not credit diodes to a gate pin that is itself on met1: cut the met1 run with a met2 hop
