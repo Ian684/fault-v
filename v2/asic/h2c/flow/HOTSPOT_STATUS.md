@@ -1,3 +1,3 @@
 # H2C c4j P5-1 / P5-2
 
-2026-12-21 23:59 UTC. r37 active iteration 9, latest completed 8 at 4983 native, DMEM 1704/4983 and secondary 0/4983. Still falling. Monitoring for plateau and checking both corners. Best prior native 15 r27/50, standalone 15 r36 (four changed li1 markers). r32 clean fallback 17. No netlist changes. Antenna pending.
+2026-12-22 00:34 UTC. r37 native new best 14, 13, 7 at iterations 22-24. Both boxes 0/7. Monitoring 25 and preparing full check on best snapshot. r36 standalone 15 on previous branch. No netlist changes. Antenna pending.
