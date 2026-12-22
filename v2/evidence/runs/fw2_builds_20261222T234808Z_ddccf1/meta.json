@@ -1,0 +1,66 @@
+{
+ "name": "fw2_builds",
+ "evidence_class": "SIM (general_fix_trial) and a byte comparison of the compiled firmware (riscv64-unknown-elf-gcc 13.2.0)",
+ "utc": "2026-12-22T23:48:25.184093+00:00",
+ "commit": "161d78adc187dc7b74b570845f299902aed967b1",
+ "dirty": [
+  " M v2/contracts/fv2-pynq-h2t-k4_62.target.json",
+  " M v2/contracts/fv2-pynq-k4_75.target.json"
+ ],
+ "command": "python fwcmp.py 387f477 <dir>; fwcmp.sh <dir> (WSL); general_fix_trial: python wrapgen.py <case>",
+ "old": {
+  "commit": "387f477",
+  "fv2_main_sha256": "124680d1d7f755e314637937aaf45e8426b3d8a92b67536655a77379b67f6a53"
+ },
+ "new": {
+  "commit": "161d78a",
+  "fv2_main_sha256": "38431f3e69d50f39180ebac2dfb8993b62871075b7352cdeea10321047b61390"
+ },
+ "builds": {
+  "total": 222,
+  "DIFF": 42,
+  "OLD_FAIL/NEW_FAIL": 1,
+  "SAME": 179
+ },
+ "notes": [
+  "every DIFF row has -DFAST_GAP and no SAME row has it",
+  "the one row that fails with both sources is B7 at hop 2048: the firmware region overflows, known since ADR-0025",
+  "general_fix_trial: three lines more in a copy of fv2_main.c keep t below 2^32 for strides or frame counts that are not powers of two; not applied, not approved"
+ ],
+ "general_fix_trial": {
+  "s48_fast": {
+   "ended": "right",
+   "hops_checked": 40,
+   "hops_ok": 40,
+   "wrap_in_hop": 7
+  },
+  "s48_plain": {
+   "ended": "right",
+   "hops_checked": 40,
+   "hops_ok": 40,
+   "wrap_in_hop": 7
+  },
+  "t24_fast": {
+   "ended": "right",
+   "hops_checked": 40,
+   "hops_ok": 40,
+   "wrap_in_hop": 5
+  },
+  "t24_plain": {
+   "ended": "right",
+   "hops_checked": 40,
+   "hops_ok": 40,
+   "wrap_in_hop": 5
+  }
+ },
+ "file_sha256": {
+  "builds.tsv": "825086efd8afc23abce6e68d3b3942620429e11a170e287abdd380d0f2ff6151",
+  "fwcmp.py": "8f7238a233c8d98b49ca48bcf01305eee0eb2bfc8c54c57fdb0bb9764d640a92",
+  "fwcmp.sh": "5fb516060340d2404a718b33094b568171f35740c0eba874a392f85f71e5635d",
+  "general_fix_trial/s48_fast.json": "f4b082e8f8558d47814ed96e4a03f22bc75240e53ab3c6610ee05e3fc1113d96",
+  "general_fix_trial/s48_plain.json": "4689086e7c842dd4af7f5c1d68ebc68876bce9b96c2aa8bb570b70dc7848800f",
+  "general_fix_trial/t24_fast.json": "f25e388f82457f90fd39e933f4a140cb7ba50c81cb587b826239d4fe3768adcf",
+  "general_fix_trial/t24_plain.json": "6e3b66bc93d3d4c6196516ed309d7e7b52ccb3af6d1fb31ea771bda2bca1ede5",
+  "general_fix_trial/wrapgen.py": "1a5d2f6f8f4e265a6392fe3685beebe9865c1c93cf4ae1c819bfd46ee82661b3"
+ }
+}

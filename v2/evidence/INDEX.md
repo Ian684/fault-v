@@ -175,7 +175,7 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 
 ## EV-V2-TARGET — 2.0 board target manifest (ADR-0029, APPROVED 2026-12-10)
 
-- `v2/contracts/fv2-pynq-k4_75.target.json` (status APPROVED), hardware commit f7272017, K4_75 bit / hwh (sha256 in the contract file, fields `sha256`; files not in git).
+- `v2/contracts/fv2-pynq-k4_75.target.json` (status APPROVED), hardware commit f7272017 (first issue; issued again on 2026-12-23 at 161d78a with the firmware fix of ADR-0038, see the EV-V2-TARGET row), K4_75 bit / hwh (sha256 in the contract file, fields `sha256`; files not in git).
 - `python v2/scripts/make_target_manifest.py verify` → OK (52 files, bit/HWH, recovery image). Four tamper cases
   (bit hash, a bound spec, the recovery HWH, a dropped source) each FAIL.
 
@@ -241,7 +241,7 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-H2T-BOARD | BOARD_MEASURED (H2T 30-min stress, 1,398,000 windows, oracle PASS; receipts outside git, see EXTERNAL.txt) | `evidence/h2t_board/board/H2T62_speech_test/summary_stress_20260930T104617Z.json` | `9eb81e227272f124f1e1bad3d88e21de34e6d4b2060eee0fbae136755715b175` |
 | EV-H2T-BOARD | BOARD_MEASURED (H2T C08, CRC 380d3327 = SIM) | `evidence/h2t_board/board/H2T62_c08/summary_c08_20260930T111741Z.json` | `5536a91466b5033371e5c77127bc13ea43142c57184deb2fa549e40cc898ca56` |
 | EV-H2T-BOARD | BOARD_MEASURED (H2T IRQ self-test 0x600D0007, halt 9 = SIM) | `evidence/h2t_board/board/irq/irq_receipt_20260930T111749Z.json` | `07029a0a29d7ee93e66625bf59e68153154282f93cf7fc605516d0dc171532a2` |
-| EV-H2T-BOARD | target manifest v2, status APPROVED | `contracts/fv2-pynq-h2t-k4_62.target.json` | `52f4c7619e138ddf4db4415f26af2db184a07efafc9199c162ff02e278236276` |
+| EV-H2T-BOARD | target manifest v2, status APPROVED | `contracts/fv2-pynq-h2t-k4_62.target.json@387f477` | `52f4c7619e138ddf4db4415f26af2db184a07efafc9199c162ff02e278236276` |
 | EV-P4-ATPG | SIM + SAT (stuck-at ATPG on the H2D and H2C scan netlists, SRAM boundary open / unknown; not routed) | `evidence/runs/p4_atpg_20261222T135713Z_c192521/results.json` | `16fb840b79e71d5517af16417296d9a96f119bd101a4d9c974b0f6f4909c0217` |
 | EV-P4-H2C-SCANOFF | formal, structural identity (H2C scan netlist with scan_enable 0 = synthesized h2c_s4; SYNTH netlists) | `evidence/runs/p4_h2c_scan_off_equiv_20261222T135940Z_522c1a6/equiv.json` | `522e684d17c3edf7426d9976ad254b54639eb08d9d91c6b8d03cef5b7b6161a9` |
 | EV-R06-AUDIT | review (independent recomputation of the R06 ablation and controls) | `docs/reviews/R06_AUDIT.md` | `2445b0b75050e1bbc6b601185a7057c6c3d563c485bb31a4e589787bdf4f3705` |
@@ -289,3 +289,10 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-P1-SDF-H2C | SIM (control, ss_max, 30 ns clock, fails as it must: 6 violations, first hop wrong or missing; clock buffer delays equal to the SDF file) | `evidence/runs/p1_h2c_sdf_ss_max_control_20261222T222434Z_6f92b8/meta.json` | `a50d96ac98e3eb98d3b29755764f91d0cd3f044f614f69b0a273c00a9ead2a7c` |
 | EV-P1-SDF-H2C | SIM (gate level with SDF delays, tt_nom, 40 ns, 4 speech hops right, 0 timing violations) | `evidence/runs/p1_h2c_sdf_tt_nom_20261222T185543Z_eb4179/meta.json` | `732c3a660053fde166d287aa57435ed13e02c03c75f305eda1440694c408a2dc` |
 | EV-G12-RC2 | local release candidate 2.0.0-rc2: checks, archive, verification in a fresh directory (not published) | `evidence/runs/release_2.0.0-rc2_20261222T224142Z/meta.json` | `0cb188cbe8c45e7f509d78b94969759adf72740694b98654c4573456a6c57688` |
+| EV-FW2-REGRESS | SIM (firmware fix of ADR-0038: 42 tests on the clean commit 161d78a, all as expected; two known limits named) | `evidence/runs/fw2_regress_20261222T234222Z_d64ca6/README.md` | `d4c75840fd96b3909c8b4fe63f643213e1ed2bb0ff7c5dd2770982142dfb11e2` |
+| EV-FW2-REGRESS | SIM (every result and input hash of the same run) | `evidence/runs/fw2_regress_20261222T234222Z_d64ca6/meta.json` | `bb52b8a1024eba0b9aa541d93e763daf28d022ae554f7997a52053a3a77ea30e` |
+| EV-FW2-BUILDS | build comparison (222 firmware builds before and after the fix: 179 identical, 42 changed, all FAST_GAP) and SIM trial of a more general fix, not applied | `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/README.md` | `dc5dfc8045910be37cf8dc7a2bde2b7284143bd8423361f0b1b76de0b2a0edc1` |
+| EV-FW2-BUILDS | build comparison (one line per build) | `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/builds.tsv` | `825086efd8afc23abce6e68d3b3942620429e11a170e287abdd380d0f2ff6151` |
+| EV-FW2-BUILDS | record of the same runs | `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/meta.json` | `0503c03d02cdf4ce6ab2594acf6ca04ab075198b70c43e0d9a172b562ff4e765` |
+| EV-H2T-BOARD | target manifest v3, status APPROVED (firmware fix of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-h2t-k4_62.target.json` | `8f54a5cb6a34a40770c5e09cad230d21ff850335ed8d8fd1a07c6f9419518636` |
+| EV-V2-TARGET | target manifest at 161d78a, status APPROVED (firmware fix of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-k4_75.target.json` | `ebbcca3d1df7c465de8b2db6907776016809ca619b3aab54acb457707ebccbd5` |
