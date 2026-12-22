@@ -21,11 +21,12 @@ scratch path for logs; adjust `S=`). Export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top
 - so3 = full chain on r106 (`h2c_signoff.sh r106 so3`, log `h2c_helpers` name `so3.txt` in the old scratch folder, and `signoff/logs/`). so2 took 53 min.
   It WILL fail on fill density: so2's fill has 57 LI windows above 0.60 (max 0.634) and 15 MET2 windows below 0.35 (min 0.346).
 - `rd.sh`: first trial of the new `v2/asic/h2/signoff/fill/repair_density.py` on so2's fill, output `~/fv2_asic/tmp_rd/` (`density_repair.json`,
-  `sliding2.json`). **Untested so far.** `fill2.sh`: BEOL interaction DRC on so2's unrepaired fill.
+  `sliding2.json`). Finished: **all density limits pass on so2's repaired fill** (LI max 0.596, MET2 min 0.353). The grid check and the BEOL
+  interaction DRC have NOT been run on the repaired fill. `fill2.sh`: BEOL interaction DRC on so2's unrepaired fill.
 
 **Next, in order**
-1. Check `~/fv2_asic/tmp_rd/sliding2.json` (`all_numeric_density_checks_pass`). If it passes, call repair_density.py in `fill/run_fill.sh` after a failed
-   density check, re-check density, and let the later screens use the new fill. Do not edit run_fill.sh while it runs. Then rerun
+1. Call repair_density.py in `fill/run_fill.sh` after a failed density check, re-check density, and let the later screens (grid, FOM, BEOL)
+   use the new fill. Do not edit run_fill.sh while it runs. Then rerun
    `run_fill.sh h2c_c4j so3` (it reuses the generated fill; FILL_TECH=sky130A-GDS-dense-FOM-c.tech BEOL_MEM=12000m) and the verdict step of
    `run_signoff.sh`.
 2. Equivalence of r106 (the P1-eqy2 route proof is for r97): copy `runs/h2c_r106/edit.nl.v` to a new folder with `renamed.json` (old entries from
