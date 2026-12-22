@@ -133,3 +133,17 @@ DMEM box peaked at 3690 on 3, dropped to 94 on 14, 5 on 19, 2 on 20-27 and zero 
 * r36 from r32 with notches_c4j.py plus r36li contact30.py mode 5. eco/r36.import and eco/r36.summary.
   r36 17 to 15, removed six but four replacement li1 NS Metal markers. Retain as candidate only, prefer the notch alone on the r32 branch.
 * r37 detached_c4j.sh r37 r34 grt 64 uses the r34 global route. eco/r37.log and runs/h2c_r37/continue.drc-N.rpt. One detached Docker job with an explicit cap and manual plateau monitoring.
+
+### r37 native zero
+
+DRT-0199 counts 0 through 28 are 135055 86625 83199 20346 10687 8156 6552 5616 4983 3668 1461 906 640 499 422 408 244 269 85 37 27 15 14 13 7 8 3 3 0. Earlier per-iteration report counts differ from native totals (e.g. 20042 and 19617 at 1 and 2). Both boxes stayed clear from 20. Natural exit 0. No new cells. verify_c4j.sh r37 r19 final passed inventory and design_is_routed. Independent check still found 12 li1 markers. Antenna 1959 nets and 2798 pins. See eco/r37.log, eco/r37.verify, eco/r37.summary.
+
+| runs/h2c_r37 | SHA256 |
+|---|---|
+| final.odb | 811740f058897a54282e28b2ca44b8e10ba9f6a3ca1e8510be2e6f71ee134c93 |
+| continue.drc | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| antenna.rpt | 1c1e09e9f4d79156e871350335f461a6c7fe1682c5698c3b411faf775c3cbb6c |
+
+### r38
+
+detached_c4j.sh r38 r37 final 64 diode. eco/r38.log. Native diode_only at ratio margin 0 then global_connect. Inserted 7735 sky130_fd_sc_hd__diode_2 instances ANTENNA_8869 through ANTENNA_16603. Each location and terminal net listed in runs/h2c_r38/diodes.tsv SHA256 14754c2307e4d21d93abe8ab1e2915b8dad64847a2e996f44edff7919f61eac9. No original instances missing or resized. No new buffers.

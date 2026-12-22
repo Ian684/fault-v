@@ -9,6 +9,8 @@ if docker ps --format '{{.Names}}' | grep -q '^fv2h2c-'; then
   echo "H2C container still running" >&2
   exit 1
 fi
+mode=${5:-continue}
+[[ $mode == continue || $mode == diode ]]
 out=runs/h2c_$1
 base=runs/h2c_$2/$3.odb
 test -s "$base"
@@ -16,8 +18,8 @@ test ! -e "eco/$1.log"
 mkdir "$out"
 docker run -d --pull=never --rm --name fv2h2c-"$1" --memory=18g --cpus=8 \
   --user "$(id -u):$(id -g)" -v "$PWD:/i" -v "$E:/e:ro" -w /i \
-  -e CAP="$4" -e EDIT_DIR="$out" -e BASE_ODB="$base" -e RUN="$1" \
-  "$img" bash -c 'openroad -exit -no_init /e/continue_c4j.tcl >eco/$RUN.log 2>&1
+  -e CAP="$4" -e EDIT_DIR="$out" -e BASE_ODB="$base" -e MODE="$mode" -e RUN="$1" \
+  "$img" bash -c 'openroad -exit -no_init /e/${MODE}_c4j.tcl >eco/$RUN.log 2>&1
   rc=$?
   echo "$rc" >eco/$RUN.exit
   exit "$rc"'
