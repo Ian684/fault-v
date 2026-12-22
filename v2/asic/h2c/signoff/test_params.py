@@ -21,7 +21,9 @@ GDS = {
     'build_core_lvs_view.py': 3, 'verify_core_lvs_view.py': 1,
     'check_sliding_density_h2.py': 1, 'fill/check_full_fom_h2.py': 1,
     'fill/compose_fill.py': 1, 'fill/repair_fom_fill.py': 1, 'fill/repair_li_fill.py': 1,
+    'fill/clip_fill.py': 1, 'fill/repair_density.py': 1,
 }
+TOP_ONLY = {'fill/clip_fill.py', 'fill/repair_density.py'}   # every path is an argument
 GLS = {'power/gls/run_gls.py', 'power/peak/peak_gls.py', 'sdf/run_sdf_gls.py'}
 SCRIPTS = set(GDS) | GLS | {
     'prepare_post.py', 'prepare_lvs_sta.py', 'signoff_verdict.py', 'identity_manifest.py',
@@ -59,7 +61,12 @@ class Parameters(unittest.TestCase):
             scope[name] = value(node.value)
             return scope[name]
 
-        self.assertEqual((read('PPA'), read('TOP')), (ppa, top))
+        if script in TOP_ONLY:
+            self.assertNotIn('/ppa/', path.read_text(encoding='utf8'))
+            scope['PPA'] = ppa
+        else:
+            self.assertEqual(read('PPA'), ppa)
+        self.assertEqual(read('TOP'), top)
         local = root / 'ppa' / ppa / 'sample'
         wd = f'/work/ppa/{ppa}/sample'
         if script in ('prepare_post.py', 'prepare_lvs_sta.py', 'identity_manifest.py'):
