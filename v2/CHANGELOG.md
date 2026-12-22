@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0-rc3 (2026-12-23, local release candidate, not published)
+
+### Fixed
+- Firmware `runtime/fw2`: `-DFAST_GAP` builds are right after 2^32 samples of one stream (ADR-0038, one line, commit 161d78a). 42 of 42 regression
+  tests as expected (SIM); not run on the board. These builds take 102 cycles per hop more (0.3 %). All other builds are byte-identical.
+
+### Changed
+- Both target manifests (fv2-pynq-k4_75, fv2-pynq-h2t-k4_62) issued again at 161d78a with the owner's approval. Hardware, bitstream, ISA and ABI are unchanged.
+- H2C is final (ADR-0039): core so3, wrapper ws3, pin map and power-on pad modes approved. `asic/h2c/check_pinmap.py` compares the pin map with the RTL and the pad modes.
+
+### Added
+- `verify/soc/fw2_regress.py`, the whole firmware regression in one command (about 5 minutes).
+
+### Known limits
+- Two model shapes that no trained model of the project has still need a restart of the core before 2^32 samples (ADR-0038).
+
 ## 2.0.0-rc2 (2026-12-23, local release candidate, not published)
 
 ### Added
@@ -19,7 +35,7 @@
 - Gate-level runs with delays: xsim 2022.2 ignores wire delays without a message. They now move into the receiving cells and every run
   measures three clock buffers. The H2 runs of 2026-12-17 were repeated; the results are the same.
 
-### Known bug, not fixed
+### Known bug, not fixed in rc2 (fixed in rc3)
 - Firmware built with `-DFAST_GAP` gives wrong classes without an error after 2^32 samples of one run (99.4 h at 12 kHz). ADR-0038 has the
   reproduction, a verified one-line fix and the workaround (restart the core before that point). The files are pinned; the owner decides.
 
@@ -48,4 +64,4 @@ review of G11. Status of every row: `docs/acceptance/ACCEPTANCE.csv`; summary: `
   25 MHz (P3, to be repaired on H2T).
 
 ### Open
-- Closed in rc2, except E54 (the open firmware bug ADR-0038 waits for the owner) and silicon: no tape-out, no measurement.
+- Closed in rc2 and rc3, except silicon: no tape-out, no measurement.

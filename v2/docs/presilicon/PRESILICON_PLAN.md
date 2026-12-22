@@ -53,6 +53,7 @@ Rules for this track:
 | 2026-12-23 | P1 post-route GLS with SDF of H2 so2, repeated with wire delays | TT 40, FF 40 and SS 45 ns **PASS** (24/24 words, 0 violations); SS 40 ns gives no output, as STA predicts (−2.00 ns) | `asic/h2/signoff/sdf/RESULTS.md` |
 | 2026-12-23 | P1 post-route simulation of H2C so3 with delays (SDF), speech model, 4 hops, 25 MHz | TT, FF and SS **PASS**: all outputs right, 0 timing violations; controls at SS fail as they must: 30 ns gives 6 violations (first hop wrong or missing), 20 ns gives no output; xsim ignores INTERCONNECT, so wire delays are folded into the receiving cells (`h2/signoff/sdf/wire_delays.py`) and checked by a probe; SRAM pins not annotated | `p1_h2c_sdf_tt_nom_20261222T185543Z_eb4179/`, `p1_h2c_sdf_ff_min_20261222T185423Z_840fe5/`, `p1_h2c_sdf_ss_max_20261222T185304Z_a0b090/` |
 | 2026-12-23 | P8 datasheet and limits of H2C from the sign-off receipts | written | `docs/datasheet/H2C_DATASHEET.md`, `docs/datasheet/LIMITS.md` |
+| 2026-12-23 | P5 design freeze of H2C | **FINAL**: core so3 and wrapper ws3 kept as a finished study with OpenRAM, pin map and pad modes approved by the owner; tag, archive of 29 files, rules for later changes | `docs/research/ADR/ADR-0039-h2c-final.md`, EV-P5-H2C-FREEZE |
 
 ## 2. Local tool and model inventory (2026-12-11)
 

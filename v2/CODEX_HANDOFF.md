@@ -1,8 +1,17 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23, by Claude (H2C core and wrapper signed off, closing documents done). Update it at every milestone.
+Last updated: 2026-12-23, by Claude (firmware fixed, H2C final, all acceptance rows closed). Update it at every milestone.
 
-## Update 2026-12-23 closing (latest, read this first)
+## Update 2026-12-23 final (latest, read this first)
+- The owner answered the open questions on 2026-12-23: firmware fix yes, H2C stays as it is and is final, install cvc and run the OEB check, pin map approved.
+- **Firmware** (ADR-0038): one line in `runtime/fw2/fv2_main.c`, commit 161d78a; both target manifests issued again (bbd7d2b). Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 42 tests).
+  Two model shapes that no trained model has stay a known limit. A more general fix is tried in `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/general_fix_trial/` and not applied: it needs the owner's approval.
+- **H2C is final** (ADR-0039): tag `h2c-so3-ws3-20261223` (local), archive `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`, rules for later changes in the ADR. Never change so3, ws3 or the archive.
+- **Acceptance:** E 53 PASS, 3 waived by the owner; R 4 PASS, 4 NOT_SUPPORTED. rc3 receipt: EV-G12-RC3.
+- **Open:** (1) cvc: source in WSL `~/fv2_asic/cvc_src/`, waits for apt packages that the owner installs (`bison flex automake autopoint libtool pkg-config libreadline-dev`); then the OEB check and the electrical
+  rule check on ws3, result kept whatever it is. (2) LAB04: the owner answers in the ecosystem session. (3) The ecosystem pins the new firmware commit itself. (4) A board run of the fixed firmware needs a session with the owner.
+
+## Update 2026-12-23 closing
 - **Core so3 PASS** (`p5_h2c_signoff_so3_20261222T142706Z_782b713`) and **Caravel wrapper ws3 PASS** (66 checks, `p5_h2c_signoff_ws3_20261222T222343Z_3082211`), 25 MHz TT. Nine corners also with a 5 % derate.
 - **Precheck:** only `openram_sram_check` and `klayout_beol` fail, both inside the OpenRAM macros. `oeb` needs cvc_rv (not installed). This layout cannot be submitted.
 - **Simulation with delays** (SDF, xsim): TT, FF, SS pass on so3; controls at SS fail as they must: 30 ns gives 6 violations (first hop wrong or missing), 20 ns gives no output. xsim 2022.2 drops INTERCONNECT entries without a message:
@@ -10,7 +19,7 @@ Last updated: 2026-12-23, by Claude (H2C core and wrapper signed off, closing do
 - **Original 1.0 CNN on 2.0:** 852 instead of 11,304 cycles (`benchmarks/cnn10/`). Spec section 11 asked for it and it was missing.
 - **Documents:** datasheet, LIMITS, claim map, changelog, STATUS, ACCEPTANCE, `FINAL_REPORT.md` (four statuses as in spec Phase 12). rc2 receipt: EV-G12-RC2.
 - The spec file is in the owner's Codex attachments (sha256 8ddd45f4); do not add it to the repo without asking.
-- **Open, all for the owner:** (1) firmware counter fix (ADR-0038, verified, not applied; E54 waits for it); (2) OpenRAM: keep as a study or rebuild with an accepted SRAM;
+- **Open at that time** (all answered later the same day, see above): (1) firmware counter fix (ADR-0038, verified, not applied; E54 waits for it); (2) OpenRAM: keep as a study or rebuild with an accepted SRAM;
   (3) LAB04 registration draft of the ecosystem; (4) cvc v1.1.7 plus apt packages for the OEB check; (5) pin map and pad modes.
 - Not done: timing and simulation with the real Caravel harness, Magic DRC, ERC, latch-up, OEB, fill-aware extraction.
 

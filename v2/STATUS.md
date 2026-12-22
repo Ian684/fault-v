@@ -1,7 +1,7 @@
 # Fault-V 2.0 STATUS
 
 - **Updated:** 2026-12-23
-- **Current gate:** G12, one row open: **E54 BLOCKED** by ADR-0038 (fw2 sample counter, High; the fix is verified, the owner decides). E55 and E56 PASS. Earlier gates: G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9 PASS WITH DOCUMENTED SHORTFALLS (ADR-0033, 2026-12-17; sign-off so2 2026-12-14, ADR-0031; E41-E45 PASS; E45 workload power 42.2 mW active / 40.6 mW idle at 25 MHz from gate-level SAIF). E55 PASS (local rc1, then rc2). H2C (PRESILICON P5-P8) signed off 2026-12-23. E52/E53 WAIVED by the owner 2026-12-20 (out of closure scope).
+- **Current gate:** G12, all rows closed: E54, E55 and E56 PASS; the last High bug is fixed (ADR-0038, simulation only). Earlier gates: G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9 PASS WITH DOCUMENTED SHORTFALLS (ADR-0033, 2026-12-17; sign-off so2 2026-12-14, ADR-0031; E41-E45 PASS; E45 workload power 42.2 mW active / 40.6 mW idle at 25 MHz from gate-level SAIF). E55 PASS (local rc1, rc2, rc3). H2C (PRESILICON P5-P8) signed off and final 2026-12-23 (ADR-0039). E52/E53 WAIVED by the owner 2026-12-20 (out of closure scope).
 - **Branch:** `research/fault-v2-diamond`, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Nothing is pushed.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
 - **Toolchain:** RISC-V GCC, iverilog, yosys 0.33 + z3 (WSL Ubuntu-D); LibreLane image (yosys 0.62, SymbiYosys, ABC) for formal; Vivado 2022.2 xsim/synth. Spike not built (permission denied; the independent Python ISS is used instead).
@@ -10,21 +10,23 @@
 
 | | PASS | PARTIAL | WAIVED | FAIL | BLOCKED | NOT_SUPPORTED | NOT_RUN |
 |---|---|---|---|---|---|---|---|
-| E (56) | 52 | 0 | 3 (E07, E52, E53, human) | 0 | 1 (E54) | 0 | 0 |
+| E (56) | 53 | 0 | 3 (E07, E52, E53, human) | 0 | 0 | 0 | 0 |
 | R (8) | 4 | 0 | 0 | 0 | 0 | 4 | 0 |
 
 All PASS rows are the project's own assessment. The owner approved the E50 audit, which an AI tool prepared; no third party has reviewed them.
 
 ## Latest (2026-12-23, H2C sign-off and closing)
 
-- **Final report:** `FINAL_REPORT.md`. Engineering PARTIAL (E54), research RESEARCH_NOT_SUPPORTED, stretch 6 of 13 met, eligibility UNKNOWN. Limits: `docs/datasheet/LIMITS.md`.
+- **Final report:** `FINAL_REPORT.md`. Engineering ENGINEERING_COMPLETE with three rows waived by the owner (not passes; E07 missed its target), research RESEARCH_NOT_SUPPORTED, stretch 6 of 13 met, eligibility UNKNOWN. Limits: `docs/datasheet/LIMITS.md`.
 - **Original 1.0 CNN on 2.0:** 11,304 to 852 cycles, same outputs (SIM, `benchmarks/cnn10/README.md`).
 - **H2C core so3 PASS** (25 MHz, TT, 59 checks, setup +10.66, hold +0.196 ns; `p5_h2c_signoff_so3_20261222T142706Z_782b713`). so2 failed and is kept.
 - **Caravel wrapper ws3 PASS** (setup +10.48, hold +0.197 ns; `p5_h2c_signoff_ws3_20261222T222343Z_3082211`). ws1 (pins without a via) and ws2 (supply rings not connected) failed and are kept.
 - **Precheck:** 12 pass; FAIL: klayout_beol, openram_sram_check, both because of the OpenRAM macros, which the shuttle no longer accepts; not run: oeb. This layout cannot be submitted as it is.
 - **Gate-level runs with delays:** H2C so3 passes at TT, FF and SS. The H2 runs of 2026-12-17 had no wire delays (xsim ignores them without a message); repeated, same result.
 - **Formal:** RTL = synthesis = routed core = wrapper. **Power, IR, EM** with a gate-level speech run. **ATPG** 99.33 % (scan is not in the layout).
-- **Open for the owner:** the firmware counter (ADR-0038), the OpenRAM macros, the pin map and pad modes, the LAB04 plan, cvc_rv for the OEB check.
+- **Firmware counter fixed** (ADR-0038, 161d78a): 42 of 42 regression tests as expected, SIM only. Both target manifests issued again. Two model shapes that no trained model has still need a restart before 2^32 samples.
+- **H2C is final** (ADR-0039): layout as a finished study, pin map and pad modes approved, local tag `h2c-so3-ws3-20261223`, archive in `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`.
+- **Still open:** OEB and electrical rule check (cvc_rv, approved, packages not installed yet); LAB04 registration (decided in the ecosystem session); a board run of the fixed firmware (needs a session with the owner).
 
 ## Earlier (2026-12-06, PARTIAL fixes + competitions)
 
