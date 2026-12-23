@@ -1,0 +1,85 @@
+{
+ "name": "fw2_board",
+ "evidence_class": "BOARD_MEASURED (PYNQ-Z2); the two rehearsal folders are SIM",
+ "verdict": "PASS",
+ "utc": "2026-12-23T08:23:39+00:00",
+ "commit": "75328e506660fa3bb35ea6be8a458f9dbe573767",
+ "dirty": [],
+ "command": [
+  "python prepare.py <k4|h2t> <sim|free|long|rehearsal> <folder>",
+  "python3 board_host.py <session> <receipts>   (on the board, as root)",
+  "python check.py <session> <receipts> <summary.json> <receipts of the rehearsal>"
+ ],
+ "firmware": {
+  "commit": "adf656b",
+  "fv2_main_sha256": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb"
+ },
+ "targets": {
+  "k4_sim": {
+   "target": "fv2-pynq-k4_75",
+   "fclk0_mhz": 76.923077,
+   "bit_sha256": "c7637854ee5887e1a43d6dafcbabd6dcff1b5d9d77621628370f24f5c45949bf"
+  },
+  "h2t_sim": {
+   "target": "fv2-pynq-h2t-k4_62",
+   "fclk0_mhz": 62.5,
+   "bit_sha256": "b261e2cc345f433e21514bdecbb09d6afe2451cbb36be7d43ab2135004cfeb2a"
+  }
+ },
+ "as_expected": {
+  "k4_sim": "23 of 23",
+  "k4_free": "9 of 9",
+  "k4_long": "1 of 1",
+  "h2t_sim": "23 of 23",
+  "h2t_free": "9 of 9",
+  "h2t_long": "1 of 1",
+  "k4_rehearsal": "33 of 33",
+  "h2t_rehearsal": "33 of 33"
+ },
+ "totals_board": {
+  "k4": {
+   "jobs": 33,
+   "right_jobs": 29,
+   "controls": 4,
+   "right_hops": 7664946,
+   "right_samples": 5016839936
+  },
+  "h2t": {
+   "jobs": 33,
+   "right_jobs": 29,
+   "controls": 4,
+   "right_hops": 7664946,
+   "right_samples": 5016839936
+  }
+ },
+ "approval": "Owner, 2026-12-23, in the hardware session (answer to the two open points: do both). The owner signed in to the board; the agent ran the sessions through the relay of the ecosystem's ADR 0044.",
+ "file_sha256": {
+  "h2t_free/receipts.tar.gz": "c32e33fc04e32a9fff2b263991dd470139d697cc9b663dcc7450c90319e1b063",
+  "h2t_free/session.json": "b90549ca98fc10d3cffdfe8904e34bb184132c7817170a355d6efa02a9495009",
+  "h2t_free/summary.json": "9b06c1cfc1bd6287d2ff4c15515f1ee95c49a4c53bea319a1c30e27a1d7b2aab",
+  "h2t_long/receipts.tar.gz": "eff0bda94648cad3964e3e18e6e76a5e1bc894065712639db332c66ec5c4e2ca",
+  "h2t_long/session.json": "d9fb49b060c73d54a3a7e08ecadcef4cba3d915ae89ac8ba60da6bc9f2fc4c30",
+  "h2t_long/summary.json": "87966d40dae5f8c17fba363fbd3d4de8c5021d708cdf6707c3caf0d3e7e0cee4",
+  "h2t_rehearsal/receipts.tar.gz": "97a9bb46c20f7c448f0081628282a7d88313c60ed6ed8792b66a91056fb6b171",
+  "h2t_rehearsal/session.json": "15ab64d09d9667bf30035146cda0455ad40cd37e87595850d7f3caf31f7bbfc5",
+  "h2t_rehearsal/summary.json": "221c78261030e26893a5b7222a09948de2386794f3d087f567ba931486148d61",
+  "h2t_sim/receipts.tar.gz": "dd8f145a147307fb2d67bf9ee3a80606aa22359899777652f31480d3cf78fe32",
+  "h2t_sim/session.json": "44315c78be2c41ed0cd944dbe22389a58b1ba453f7ee97fc44865018db03617d",
+  "h2t_sim/summary.json": "d9b7d3ea7dab8d6581b7931046a5696d4efc3106c97e62e629f8307af19a6106",
+  "k4_free/receipts.tar.gz": "0b64f80b69dd3743204ebb9d66b5f2de3d11ccfada0f3cce4ceab0ce53ddad94",
+  "k4_free/session.json": "b3e79db7c819e187a49ae53d791e126897781fa816adf47c042d2550ba6f808b",
+  "k4_free/summary.json": "f41b77971106d1064ca6e5527d53c625c19f67392253b9635b0f53ea11dd2eb8",
+  "k4_long/receipts.tar.gz": "d858695e5c54a432c6fe5f5bcae3a5a4d46066079f73e616d54eedb584f045e2",
+  "k4_long/session.json": "ae1f4517e1abf2579d2d6975e56e34c2222f15f9bc14c1e4388b055d3b0e2fc9",
+  "k4_long/summary.json": "ef28ea7dadd35fab4ba5ecbaadf0e539a4d33ff1d1178b9bf10908ab07109c54",
+  "k4_rehearsal/receipts.tar.gz": "a9317a38eebd7e1190ef176411952397a26c9882825c97bef34e4089110ef1eb",
+  "k4_rehearsal/session.json": "950c73106cf8e87a996680ddb5bfa9eb855dc7e6b89f63f8474bfd76db4e7031",
+  "k4_rehearsal/summary.json": "0c6e71a7dc1729a00450512c52a6a7c04ee9f268043bfbb51b349919da884288",
+  "k4_sim/receipts.tar.gz": "f6b75574975eb9962149691efe345371cd85f19f4baf38bd3b900c3f286978a5",
+  "k4_sim/session.json": "6b7eaf873a41d313ed3e276d4924b7f753fc4983f749fafa19540ce7163ff96c",
+  "k4_sim/summary.json": "9641603ac50faaf76eac66636221d76452b5475cb9446a094e87b7c142acd034",
+  "prepared_again.txt": "e39b9d929d3a55befacfe3cd9e8c6129e061d63fd496da73f0d7dc86858d4b9d",
+  "test_check_board.txt": "b8dd87548a4bda7f14f836e9e84373649e09ffd076750924be2df84a472f4c9e",
+  "README.md": "5d931f1f4e9d0a4b19411b38465a6c826ac90bb7f1c35d9c050bf9af004b6ff7"
+ }
+}

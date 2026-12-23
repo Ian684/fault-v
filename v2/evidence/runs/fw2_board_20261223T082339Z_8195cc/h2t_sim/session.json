@@ -1,0 +1,803 @@
+{
+ "name": "h2t_sim",
+ "target": "fv2-pynq-h2t-k4_62",
+ "commit": "75328e506660fa3bb35ea6be8a458f9dbe573767",
+ "fv2_main_sha256": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb",
+ "bit": "fv2.bit",
+ "fclk0_mhz": 62.5,
+ "registers": {
+  "ID": 4071620864,
+  "CAND_ID": 4,
+  "PARAMS": 2416455976
+ },
+ "sha256": {
+  "fv2.bit": "b261e2cc345f433e21514bdecbb09d6afe2451cbb36be7d43ab2135004cfeb2a",
+  "fv2.hwh": "8a826300e548ebe7374900283d20d867e82ae47601a665a8779ac60a02e49b5c",
+  "board_host.py": "5267aafed2516a7d686024f86659b7bfdb0bca921e24fff3df70153fac73e44a",
+  "stream_host.c": "9896fb1d30eb299019046a26ca48a8b82001c872eaffc9f98dc531a74d00eaab",
+  "fast_from0.imem.bin": "418c194634c2e69551d741f6335e93de5ba08486bf507b1dd5b8fb543ea6f946",
+  "fast_from0.dmem.bin": "47b0860fee6cf9880681cae44469eebba882da457c4acc170d6ab44c183c0aa1",
+  "fast_from0.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_from0.stream.bin": "5371af369d2c2759a121d6a0c6d51fa8f9e28824090953f6d006bf8de3df6e7e",
+  "fast.imem.bin": "bd7c095d42300b760f8f9fa4a6430f49069fe1b50908da824614b41d47f28110",
+  "fast.dmem.bin": "47b0860fee6cf9880681cae44469eebba882da457c4acc170d6ab44c183c0aa1",
+  "fast.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast.stream.bin": "5371af369d2c2759a121d6a0c6d51fa8f9e28824090953f6d006bf8de3df6e7e",
+  "fast_old.imem.bin": "54fd35e4094a4ce24723479df0273ddf0becca04d08671027d3004eba52a74a2",
+  "fast_old.dmem.bin": "47b0860fee6cf9880681cae44469eebba882da457c4acc170d6ab44c183c0aa1",
+  "fast_old.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_old.stream.bin": "5371af369d2c2759a121d6a0c6d51fa8f9e28824090953f6d006bf8de3df6e7e",
+  "fast_hop512.imem.bin": "b2c6a33294091b08624f14c1aa57df4ef309b49eb3a4e82b3963551cfa054438",
+  "fast_hop512.dmem.bin": "8db6356372860e4ad4b52e02d3129afba554666066f91609411ee3180ee073f8",
+  "fast_hop512.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_hop512.stream.bin": "5d60437a2347f60cd944c75e1ea5e40450be25ca0f86da8a0c7a6efbf9ce6e6e",
+  "fast_pu3.imem.bin": "357c177d23049d4cc27577cbe21466d6c69e58169e877ccfc17e763782f9a8d5",
+  "fast_pu3.dmem.bin": "f253323ce84e93400046eaaa84707bcac7208898283907cb0bad8eb6c68537cb",
+  "fast_pu3.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_pu3.stream.bin": "5371af369d2c2759a121d6a0c6d51fa8f9e28824090953f6d006bf8de3df6e7e",
+  "fast_ecg32.imem.bin": "df9eaeda954cb46ae4623e2db360868cec1dc825338973147101316607cbcd4f",
+  "fast_ecg32.dmem.bin": "4e2fb7ad17230157bf0d9bbe97a6e9ace64e985e18885acd2cce157f322c71d3",
+  "fast_ecg32.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_ecg32.stream.bin": "7b61a3176c7ce01d699a0345aee3fd3591deb3da53e124ce583489972f610f54",
+  "fast_ecg64.imem.bin": "9bc331a922de2de12c025105acb0a69c6ef7b4b229015ee3079a2a817c24c8a5",
+  "fast_ecg64.dmem.bin": "fc3ef689ab764eea3ca8c6228c69ab508003d6964cc7963e116f0032a615a4a6",
+  "fast_ecg64.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_ecg64.stream.bin": "415d9629bb4f5e402e0f819b47fa00b8cf42f9db88202715b8a4fa556ee9602c",
+  "fast_kwsq.imem.bin": "07abbbf281d23a6fede38028cba2f538768ea017d1d311cd5e540f46f6d802f5",
+  "fast_kwsq.dmem.bin": "9ba75c511a3f9b87d28850f0957e0331b2ea5fde6883dfc510ca46434aecef53",
+  "fast_kwsq.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_kwsq.stream.bin": "bd8af4c09445d2a1c0608c8678dfbb65c2e562307ccb9ece2adcbe5c244aa90b",
+  "fast_kws1.imem.bin": "3712ef379c503be9808157ffcb42b16a7656c8af830faf4f2ddb47d7225bd8e7",
+  "fast_kws1.dmem.bin": "4cd51bb0281a25e221d38deedc1acd740a806908be5ab1949f12f7e809f1f999",
+  "fast_kws1.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "fast_kws1.stream.bin": "bd8af4c09445d2a1c0608c8678dfbb65c2e562307ccb9ece2adcbe5c244aa90b",
+  "plain.imem.bin": "aa51bd85562ed5528e6c9331f354383b6c061923b3c4dbc2a6a0ddd133608212",
+  "plain.dmem.bin": "2365b38d2c18887fc6f6f01d6bfbe61e47054b277fcb212f65b9be0986ade543",
+  "plain.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "plain.stream.bin": "5371af369d2c2759a121d6a0c6d51fa8f9e28824090953f6d006bf8de3df6e7e",
+  "flat.imem.bin": "1bfb4b0aa80f0946a1d53ecb3d4916b216f2ddc90c0d0945e30d81e3865a77d7",
+  "flat.dmem.bin": "e5756b61a57717c1870df6be0f4e55522155081482884df6e790bf991cbabbc5",
+  "flat.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "flat.stream.bin": "63a9a8a75f8510e369467f8e68d56eb93bc10935b65abdcc1700a611c494506c",
+  "t24_fast_from0.imem.bin": "2f64cfae5452041014e06fada310e66230dfbf462c18661f25484c7c6d4fdbc2",
+  "t24_fast_from0.dmem.bin": "60f698c3ae7e8f20e66690a618ce6d8d4f0194d5d6ab55df487f17e60a6b3e04",
+  "t24_fast_from0.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_fast_from0.stream.bin": "408d964183dddfe6bc92bf5e01c7ff480a42296e9c56e1a6bbdbff022bd3fc03",
+  "t24_fast.imem.bin": "646e16d2570b7cec84a91609cb358c8f14e2902ffcc012dda9d0f3778619a882",
+  "t24_fast.dmem.bin": "60f698c3ae7e8f20e66690a618ce6d8d4f0194d5d6ab55df487f17e60a6b3e04",
+  "t24_fast.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_fast.stream.bin": "408d964183dddfe6bc92bf5e01c7ff480a42296e9c56e1a6bbdbff022bd3fc03",
+  "t24_fast_last.imem.bin": "9bc3fa16b0aa52436e95408b6f367fdbaccdf35b974ee2426b35d930860332a7",
+  "t24_fast_last.dmem.bin": "60f698c3ae7e8f20e66690a618ce6d8d4f0194d5d6ab55df487f17e60a6b3e04",
+  "t24_fast_last.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_fast_last.stream.bin": "408d964183dddfe6bc92bf5e01c7ff480a42296e9c56e1a6bbdbff022bd3fc03",
+  "t24_fast_old.imem.bin": "8b2d6c12c43c70819239fa29108281bcd8644c396a67707033c98e357e3b435e",
+  "t24_fast_old.dmem.bin": "60f698c3ae7e8f20e66690a618ce6d8d4f0194d5d6ab55df487f17e60a6b3e04",
+  "t24_fast_old.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_fast_old.stream.bin": "408d964183dddfe6bc92bf5e01c7ff480a42296e9c56e1a6bbdbff022bd3fc03",
+  "t24_plain.imem.bin": "ca5e25b2a03b1935df76b4a022a31d02c26698265ba7e1afb12fbec65e3975bd",
+  "t24_plain.dmem.bin": "bd80c13bef90363af155c4852f40a48da1e8f73db77fc627af05230d9c358376",
+  "t24_plain.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_plain.stream.bin": "408d964183dddfe6bc92bf5e01c7ff480a42296e9c56e1a6bbdbff022bd3fc03",
+  "s48_fast_from0.imem.bin": "5acc85f70612fe82e4719c9d170f79d975056cdc3d681caefb72821f396150a9",
+  "s48_fast_from0.dmem.bin": "3c321eb05771b4fcc5d9805bd1158960b221b08e0bc4f8ca0a4c3fc931df34e9",
+  "s48_fast_from0.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_fast_from0.stream.bin": "d71c318fb6e24ef743e065ab276bd8127e639949b443d53d800d678210cb4b39",
+  "s48_fast.imem.bin": "7c841c8fc1d7863e22dd9486afd843ba7d923f414efadeaab1f930eaf7c9f9b0",
+  "s48_fast.dmem.bin": "3c321eb05771b4fcc5d9805bd1158960b221b08e0bc4f8ca0a4c3fc931df34e9",
+  "s48_fast.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_fast.stream.bin": "d71c318fb6e24ef743e065ab276bd8127e639949b443d53d800d678210cb4b39",
+  "s48_plain.imem.bin": "3aee8d22f41c205e9b1e4bd30ba558aa0968bf34415b79b90ae671eaea8fcbe1",
+  "s48_plain.dmem.bin": "6f0c9ed5911d966f53369b965d1fa5eabc931498af7959d034cca6afb7fca31a",
+  "s48_plain.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_plain.stream.bin": "d71c318fb6e24ef743e065ab276bd8127e639949b443d53d800d678210cb4b39",
+  "s48_plain_old.imem.bin": "55f566447d94e24b357a067128ef6453ace4c7c181c972689674c46a9a66b306",
+  "s48_plain_old.dmem.bin": "6f0c9ed5911d966f53369b965d1fa5eabc931498af7959d034cca6afb7fca31a",
+  "s48_plain_old.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_plain_old.stream.bin": "d71c318fb6e24ef743e065ab276bd8127e639949b443d53d800d678210cb4b39",
+  "long_fast.imem.bin": "67a7af9e9fbf45a6edd1ea9195137fca730cb5831daf359970f459afd78255c3",
+  "long_fast.dmem.bin": "283a32ba8dbb1169d665b9c171240a9ac22aab52ef001ca3d152f213ac843af3",
+  "long_fast.scratch.bin": "4300619079c5905ca34091127ceb8d6e54c23e29e570aedcc61f5ac83e863180",
+  "long_fast.stream.bin": "b3f273090d584f68920cdb5841d737468cf7286a5b6711b0c06cfa55de117c2f",
+  "long_fast_last.imem.bin": "8a39d585a87c08a9467a2804c4c9f535f61f21eb481d3cf1d30aa024656ce1a7",
+  "long_fast_last.dmem.bin": "283a32ba8dbb1169d665b9c171240a9ac22aab52ef001ca3d152f213ac843af3",
+  "long_fast_last.scratch.bin": "4300619079c5905ca34091127ceb8d6e54c23e29e570aedcc61f5ac83e863180",
+  "long_fast_last.stream.bin": "ed699e5eae7cff57964b92c75693ddde4d96b7be9b1f4557a34501cdf8f2c0f8",
+  "flat96.imem.bin": "c799a81b17014a8fa804134e9cb026e0d7011b1de865d00cb836dcb18f4331a0",
+  "flat96.dmem.bin": "54afc60a39aff074941a45dda05ad3c699a88373f8ed2e467afbff6299e23d7e",
+  "flat96.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "flat96.stream.bin": "d71c318fb6e24ef743e065ab276bd8127e639949b443d53d800d678210cb4b39"
+ },
+ "jobs": [
+  {
+   "name": "fast_from0",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 24,
+   "block": 24,
+   "keep": [
+    [
+     0,
+     24
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 0",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    null
+   ],
+   "max_s": 20,
+   "imem": "fast_from0.imem.bin",
+   "dmem": "fast_from0.dmem.bin",
+   "scratch": "fast_from0.scratch.bin",
+   "stream": "fast_from0.stream.bin"
+  },
+  {
+   "name": "fast",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 24,
+   "block": 24,
+   "keep": [
+    [
+     0,
+     24
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "fast.imem.bin",
+   "dmem": "fast.dmem.bin",
+   "scratch": "fast.scratch.bin",
+   "stream": "fast.stream.bin"
+  },
+  {
+   "name": "fast_old",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 24,
+   "block": 24,
+   "keep": [
+    [
+     0,
+     24
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "wrong",
+   "first_wrong": 7,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "fast_old.imem.bin",
+   "dmem": "fast_old.dmem.bin",
+   "scratch": "fast_old.scratch.bin",
+   "stream": "fast_old.stream.bin"
+  },
+  {
+   "name": "fast_hop512",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 512,
+   "K": 9,
+   "hops": 8,
+   "block": 8,
+   "keep": [
+    [
+     0,
+     8
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    1
+   ],
+   "max_s": 20,
+   "imem": "fast_hop512.imem.bin",
+   "dmem": "fast_hop512.dmem.bin",
+   "scratch": "fast_hop512.scratch.bin",
+   "stream": "fast_hop512.stream.bin"
+  },
+  {
+   "name": "fast_pu3",
+   "kind": "sim",
+   "model": "models/paderborn/pu3_r1/model_gap_s3.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 256,
+   "K": 3,
+   "hops": 12,
+   "block": 12,
+   "keep": [
+    [
+     0,
+     12
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    3
+   ],
+   "max_s": 20,
+   "imem": "fast_pu3.imem.bin",
+   "dmem": "fast_pu3.dmem.bin",
+   "scratch": "fast_pu3.scratch.bin",
+   "stream": "fast_pu3.stream.bin"
+  },
+  {
+   "name": "fast_ecg32",
+   "kind": "sim",
+   "model": "models/ptbxl/ecg5/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 32,
+   "K": 5,
+   "hops": 68,
+   "block": 68,
+   "keep": [
+    [
+     0,
+     68
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    31
+   ],
+   "max_s": 20,
+   "imem": "fast_ecg32.imem.bin",
+   "dmem": "fast_ecg32.dmem.bin",
+   "scratch": "fast_ecg32.scratch.bin",
+   "stream": "fast_ecg32.stream.bin"
+  },
+  {
+   "name": "fast_ecg64",
+   "kind": "sim",
+   "model": "models/ptbxl/ecg5/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 64,
+   "K": 5,
+   "hops": 36,
+   "block": 36,
+   "keep": [
+    [
+     0,
+     36
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    15
+   ],
+   "max_s": 20,
+   "imem": "fast_ecg64.imem.bin",
+   "dmem": "fast_ecg64.dmem.bin",
+   "scratch": "fast_ecg64.scratch.bin",
+   "stream": "fast_ecg64.stream.bin"
+  },
+  {
+   "name": "fast_kwsq",
+   "kind": "sim",
+   "model": "models/speech_pilot/kws10_c_qat/model_gap_s2.json",
+   "window": 8192,
+   "frames": 32,
+   "total_stride": 256,
+   "hop": 256,
+   "K": 10,
+   "hops": 68,
+   "block": 68,
+   "keep": [
+    [
+     0,
+     68
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294959104",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    31
+   ],
+   "max_s": 20,
+   "imem": "fast_kwsq.imem.bin",
+   "dmem": "fast_kwsq.dmem.bin",
+   "scratch": "fast_kwsq.scratch.bin",
+   "stream": "fast_kwsq.stream.bin"
+  },
+  {
+   "name": "fast_kws1",
+   "kind": "sim",
+   "model": "models/speech_pilot/kws10_v1/model_gap_s1.json",
+   "window": 8192,
+   "frames": 64,
+   "total_stride": 128,
+   "hop": 256,
+   "K": 10,
+   "hops": 68,
+   "block": 68,
+   "keep": [
+    [
+     0,
+     68
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294959104",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    31
+   ],
+   "max_s": 20,
+   "imem": "fast_kws1.imem.bin",
+   "dmem": "fast_kws1.dmem.bin",
+   "scratch": "fast_kws1.scratch.bin",
+   "stream": "fast_kws1.stream.bin"
+  },
+  {
+   "name": "plain",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 24,
+   "block": 24,
+   "keep": [
+    [
+     0,
+     24
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "plain.imem.bin",
+   "dmem": "plain.dmem.bin",
+   "scratch": "plain.scratch.bin",
+   "stream": "plain.stream.bin"
+  },
+  {
+   "name": "flat",
+   "kind": "sim",
+   "model": "models/speech_pilot/kws10_v1/model_flat_s1.json",
+   "window": 8192,
+   "frames": 64,
+   "total_stride": 128,
+   "hop": 256,
+   "K": 10,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 4294959104",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    31
+   ],
+   "max_s": 20,
+   "imem": "flat.imem.bin",
+   "dmem": "flat.dmem.bin",
+   "scratch": "flat.scratch.bin",
+   "stream": "flat.stream.bin"
+  },
+  {
+   "name": "t24_fast_from0",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 0",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    null
+   ],
+   "max_s": 20,
+   "imem": "t24_fast_from0.imem.bin",
+   "dmem": "t24_fast_from0.dmem.bin",
+   "scratch": "t24_fast_from0.scratch.bin",
+   "stream": "t24_fast_from0.stream.bin"
+  },
+  {
+   "name": "t24_fast",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4193280",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "t24_fast.imem.bin",
+   "dmem": "t24_fast.dmem.bin",
+   "scratch": "t24_fast.scratch.bin",
+   "stream": "t24_fast.stream.bin"
+  },
+  {
+   "name": "t24_fast_last",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4193024",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    9
+   ],
+   "max_s": 20,
+   "imem": "t24_fast_last.imem.bin",
+   "dmem": "t24_fast_last.dmem.bin",
+   "scratch": "t24_fast_last.scratch.bin",
+   "stream": "t24_fast_last.stream.bin"
+  },
+  {
+   "name": "t24_fast_old",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 4294966272",
+   "expected": "wrong",
+   "first_wrong": 7,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "t24_fast_old.imem.bin",
+   "dmem": "t24_fast_old.dmem.bin",
+   "scratch": "t24_fast_old.scratch.bin",
+   "stream": "t24_fast_old.stream.bin"
+  },
+  {
+   "name": "t24_plain",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 4193280",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "t24_plain.imem.bin",
+   "dmem": "t24_plain.dmem.bin",
+   "scratch": "t24_plain.scratch.bin",
+   "stream": "t24_plain.stream.bin"
+  },
+  {
+   "name": "s48_fast_from0",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 0",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    null
+   ],
+   "max_s": 20,
+   "imem": "s48_fast_from0.imem.bin",
+   "dmem": "s48_fast_from0.dmem.bin",
+   "scratch": "s48_fast_from0.scratch.bin",
+   "stream": "s48_fast_from0.stream.bin"
+  },
+  {
+   "name": "s48_fast",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 6289920",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "s48_fast.imem.bin",
+   "dmem": "s48_fast.dmem.bin",
+   "scratch": "s48_fast.scratch.bin",
+   "stream": "s48_fast.stream.bin"
+  },
+  {
+   "name": "s48_plain",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 6289920",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    7
+   ],
+   "max_s": 20,
+   "imem": "s48_plain.imem.bin",
+   "dmem": "s48_plain.dmem.bin",
+   "scratch": "s48_plain.scratch.bin",
+   "stream": "s48_plain.stream.bin"
+  },
+  {
+   "name": "s48_plain_old",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 4294964736",
+   "expected": "stop",
+   "first_wrong": 13,
+   "goes_back_in": [
+    13
+   ],
+   "max_s": 20,
+   "imem": "s48_plain_old.imem.bin",
+   "dmem": "s48_plain_old.dmem.bin",
+   "scratch": "s48_plain_old.scratch.bin",
+   "stream": "s48_plain_old.stream.bin"
+  },
+  {
+   "name": "long_fast",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 33600,
+   "frames": 700,
+   "total_stride": 48,
+   "hop": 960,
+   "K": 9,
+   "hops": 50,
+   "block": 50,
+   "keep": [
+    [
+     0,
+     50
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 6249600",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    43
+   ],
+   "max_s": 20,
+   "imem": "long_fast.imem.bin",
+   "dmem": "long_fast.dmem.bin",
+   "scratch": "long_fast.scratch.bin",
+   "stream": "long_fast.stream.bin"
+  },
+  {
+   "name": "long_fast_last",
+   "kind": "sim",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 33600,
+   "frames": 700,
+   "total_stride": 48,
+   "hop": 960,
+   "K": 9,
+   "hops": 64,
+   "block": 64,
+   "keep": [
+    [
+     0,
+     64
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "wrap32.py: starts at 6236928",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    56
+   ],
+   "max_s": 20,
+   "imem": "long_fast_last.imem.bin",
+   "dmem": "long_fast_last.dmem.bin",
+   "scratch": "long_fast_last.scratch.bin",
+   "stream": "long_fast_last.stream.bin"
+  },
+  {
+   "name": "flat96",
+   "kind": "sim",
+   "model": "models/speech_pilot/kws10_v1/model_flat_s1.json",
+   "window": 6144,
+   "frames": 64,
+   "total_stride": 96,
+   "hop": 192,
+   "K": 10,
+   "hops": 40,
+   "block": 40,
+   "keep": [
+    [
+     0,
+     40
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "wrap32.py: starts at 12576768",
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    31
+   ],
+   "max_s": 20,
+   "imem": "flat96.imem.bin",
+   "dmem": "flat96.dmem.bin",
+   "scratch": "flat96.scratch.bin",
+   "stream": "flat96.stream.bin"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 - **Status:** FIXED by two changes, 161d78a and adf656b. The owner approved each of them, with a new issue of both target manifests, on 2026-12-23 (replies: 套用修正, 套用).
 - **Severity before the first change:** HIGH. Wrong classes without an error, in the default build of the fault model, in its intended use.
 - **Severity between the two changes:** MEDIUM, the project's own rating. Two model shapes that no trained model has.
-- **What is left:** no known limit of the running time. The fixed firmware has run in simulation only, not on the board.
+- **What is left:** no known limit of the running time. The fixed firmware has also run on the board, on both targets and past 2^32 samples (last section).
 
 **Finding.** Reported by the ecosystem session on 2026-12-22 and reproduced here on the RTL of the whole SoC (SIM, `verify/soc/wrap32.py`,
 `evidence/runs/fw2_wrap32_20261222T173754Z_a7ebe2/`). `runtime/fw2/fv2_main.c` counts samples in 32 bits. In a `-DFAST_GAP` build the hop in which the counter returns
@@ -21,7 +21,7 @@ to 0 had `n0 > n1`, so the rolling frame sum was not updated. That hop and all l
   back is wrong again; the FAST_GAP runs of G7 and G8 are right; 10 of 10 mutants are detected.
 - `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/`: 222 builds compared. The 42 builds with `-DFAST_GAP` change, 179 are byte-identical, one links neither before nor after.
 - Cost: 102 cycles per hop more in `-DFAST_GAP` builds (34,567 to 34,669 for the bearing model, 0.3 %). The results of G7, G8, G10 and G10b were measured with the firmware before the fix and stay as they are.
-- **Not run on the board.** The board receipts in both manifests are from the firmware before the fix.
+- Not run on the board at that time; done later the same day, see the last section. The board receipts in both manifests are from the firmware before the fix.
 
 **What the first change left open.** Two model shapes that the compiler accepts. Every trained model of this project has a total stride of 32, 128 or 256 and 32 or 64 frames, so neither applies to them.
 1. `-DFAST_GAP` and a number of frames in the window that is not a power of two: wrong classes without an error after 2^32 samples. The build without `-DFAST_GAP` was right.
@@ -43,8 +43,19 @@ lines with the same purpose were written; the report to the owner of the same da
   wrong, all with windows of 32,768 samples or more.
 - `verify/soc/wrap32.py`, part of the regression: the RTL of the whole SoC around those points. The two controls without the new lines fail as described above.
 - `evidence/runs/fw2_builds_20261223T033505Z_5c1e0a/`: 222 builds compared. 221 are byte-identical to those of the first change, one links neither before nor after. No firmware image of a trained model changes, so the second change costs them nothing.
-- **Not run on the board.**
+- Not run on the board at that time, see the last section.
 
 **Consequence.** No Critical or High correctness bug is open, so E54 can pass on this point, and no restart is needed for any accepted model. Both manifests now name commit adf656b. `fv2-pynq-k4_75` therefore also binds two files that changed
 since its first issue with earlier decisions of the owner: `spec/abi_v1.md` (one clarifying sentence, ADR-0034) and `tools/fv2c.py` (refuses models the sequencer cannot run; accepted models compile to
 the same bytes). The software side has to pin the new commit itself.
+
+**Board run (2026-12-23, BOARD_MEASURED).** `evidence/runs/fw2_board_20261223T082339Z_8195cc/`, program in `verify/fw2_board/`. The owner approved the session. Both targets with their approved bitstreams: fv2-pynq-k4_75 at 76.9 MHz and
+fv2-pynq-h2t-k4_62 at 62.5 MHz. On each of them 33 of 33 jobs ended as expected.
+- The 23 cases of `wrap32.py`, with the images and streams of the RTL simulation: every output word is equal to the RTL's, and so are the cycles of every hop. The three controls with old lines fail in the same way as there.
+- From a normal start, three shapes that are not powers of two ran through a whole period of their counters (54.7, 107.1 and 415.4 million samples), and one with a window of 33,600 samples ran for 115.2 million. All outputs are right.
+  The lines of the trial stop the sequencer at hop 113,595. `fw2_long.py` had predicted this hop.
+- A trained speech model with the unmodified firmware ran 4,296,007,680 samples in one stream, so past 2^32: all 4,195,320 hops are right. It took 53 minutes on K4 and 65 on H2T.
+- The first change costs 102 cycles per hop here too (35,645 to 35,747 for the bearing model).
+- Judged by `reference/oracle.py`: a CRC per block of 4,096 hops, the CRC-32 that the PL counts over all words, and the words themselves around every point where a counter goes back.
+- Limits: the inputs are random samples that repeat after 1,009 hops (211 for the long window), and the stream runs as fast as the core takes it, not at the rate of a sensor. The shapes that are not powers of two carry the weights of trained models but were
+  not trained in that shape. The manifests were not issued again, because hardware, bitstream and firmware did not change.

@@ -1,0 +1,53 @@
+{
+ "session": "k4_long",
+ "target": "fv2-pynq-k4_75",
+ "commit": "75328e506660fa3bb35ea6be8a458f9dbe573767",
+ "evidence_class": "BOARD_MEASURED",
+ "verdict": "PASS",
+ "identity": [],
+ "begin": {
+  "t": "begin",
+  "session": "k4_long",
+  "target": "fv2-pynq-k4_75",
+  "session_sha256": "ae1f4517e1abf2579d2d6975e56e34c2222f15f9bc14c1e4388b055d3b0e2fc9",
+  "host_sha256": "5267aafed2516a7d686024f86659b7bfdb0bca921e24fff3df70153fac73e44a",
+  "rehearsal": false,
+  "overlay_s": 0.658,
+  "fclk0_mhz": 76.923077,
+  "regs": {
+   "ID": 4071620864,
+   "CAND_ID": 4,
+   "PARAMS": 2416455976
+  },
+  "host": "pynq",
+  "system": "Linux pynq 4.19.0-xilinx-v2019.1 #1 SMP PREEMPT Thu Oct 3 17:13:49 UTC 2019 armv7l armv7l",
+  "python": "3.6.5",
+  "gcc": "gcc (Ubuntu/Linaro 7.3.0-16ubuntu3) 7.3.0",
+  "time": "2026-10-04T05:42:34+0000"
+ },
+ "end": {
+  "t": "end",
+  "ok": true,
+  "wall_s": 3180.2
+ },
+ "jobs": [
+  {
+   "name": "kws1_2p32",
+   "hops": 4195320,
+   "expected": "right",
+   "hops_compared_word_for_word": 400,
+   "hops_right": 400,
+   "blocks": 1024,
+   "blocks_right": 1024,
+   "distinct_outputs": 182,
+   "samples": 4296007680,
+   "seconds": 3180.111,
+   "hw_crc": "b7ff8d63",
+   "expected_crc": "b7ff8d63",
+   "ended": "right",
+   "cycles_per_hop": 58238.0,
+   "hops_with_the_cycles_of_the_rtl": "59 of 59",
+   "not_as_expected": []
+  }
+ ]
+}

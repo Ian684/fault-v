@@ -1,0 +1,1349 @@
+{
+ "name": "k4_free",
+ "target": "fv2-pynq-k4_75",
+ "commit": "75328e506660fa3bb35ea6be8a458f9dbe573767",
+ "fv2_main_sha256": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb",
+ "bit": "fv2.bit",
+ "fclk0_mhz": 76.923077,
+ "registers": {
+  "ID": 4071620864,
+  "CAND_ID": 4,
+  "PARAMS": 2416455976
+ },
+ "sha256": {
+  "fv2.bit": "c7637854ee5887e1a43d6dafcbabd6dcff1b5d9d77621628370f24f5c45949bf",
+  "fv2.hwh": "c3b4206e5c43b5faf366aae66001de7398297c6b532d413b645aa9bd959d3024",
+  "board_host.py": "5267aafed2516a7d686024f86659b7bfdb0bca921e24fff3df70153fac73e44a",
+  "stream_host.c": "9896fb1d30eb299019046a26ca48a8b82001c872eaffc9f98dc531a74d00eaab",
+  "f9_default.imem.bin": "418c194634c2e69551d741f6335e93de5ba08486bf507b1dd5b8fb543ea6f946",
+  "f9_default.dmem.bin": "47b0860fee6cf9880681cae44469eebba882da457c4acc170d6ab44c183c0aa1",
+  "f9_default.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "f9_default.stream.bin": "062e3f09bcc8a39f67e381288658dcee919440710db18fba185ba1c8676f900e",
+  "f9_before.imem.bin": "e6e6bc1fdee6496fb36422321bd49d7599445ef41c3e5ca159cd834ac932476e",
+  "f9_before.dmem.bin": "47b0860fee6cf9880681cae44469eebba882da457c4acc170d6ab44c183c0aa1",
+  "f9_before.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "f9_before.stream.bin": "062e3f09bcc8a39f67e381288658dcee919440710db18fba185ba1c8676f900e",
+  "t24_period.imem.bin": "2f64cfae5452041014e06fada310e66230dfbf462c18661f25484c7c6d4fdbc2",
+  "t24_period.dmem.bin": "60f698c3ae7e8f20e66690a618ce6d8d4f0194d5d6ab55df487f17e60a6b3e04",
+  "t24_period.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_period.stream.bin": "062e3f09bcc8a39f67e381288658dcee919440710db18fba185ba1c8676f900e",
+  "s48_period.imem.bin": "5acc85f70612fe82e4719c9d170f79d975056cdc3d681caefb72821f396150a9",
+  "s48_period.dmem.bin": "3c321eb05771b4fcc5d9805bd1158960b221b08e0bc4f8ca0a4c3fc931df34e9",
+  "s48_period.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_period.stream.bin": "2d5f5222a6e5dfe66e76244414772e1d2bc1d77566c1a60c6d04fd65d920cad9",
+  "flat96_period.imem.bin": "7b70a71550bf962eec3d3a0af6872a89fc1be74d74da4851bfa3275e56c501eb",
+  "flat96_period.dmem.bin": "54afc60a39aff074941a45dda05ad3c699a88373f8ed2e467afbff6299e23d7e",
+  "flat96_period.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "flat96_period.stream.bin": "2d5f5222a6e5dfe66e76244414772e1d2bc1d77566c1a60c6d04fd65d920cad9",
+  "t24_plain_run.imem.bin": "96bd6ffa8702fc21728f186a7e9c9451665cf13a13f729291d9a81f7d8feadb8",
+  "t24_plain_run.dmem.bin": "bd80c13bef90363af155c4852f40a48da1e8f73db77fc627af05230d9c358376",
+  "t24_plain_run.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "t24_plain_run.stream.bin": "062e3f09bcc8a39f67e381288658dcee919440710db18fba185ba1c8676f900e",
+  "s48_plain_run.imem.bin": "38dad6d10e13a5825176b972c55c50c39d9f2f5c1d5c5c6ba7b2033830180123",
+  "s48_plain_run.dmem.bin": "6f0c9ed5911d966f53369b965d1fa5eabc931498af7959d034cca6afb7fca31a",
+  "s48_plain_run.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "s48_plain_run.stream.bin": "2d5f5222a6e5dfe66e76244414772e1d2bc1d77566c1a60c6d04fd65d920cad9",
+  "long_shape.imem.bin": "2a6e20455c5ae178133294b13220c1ca45b263513360d8c76615424b86c03ba3",
+  "long_shape.dmem.bin": "283a32ba8dbb1169d665b9c171240a9ac22aab52ef001ca3d152f213ac843af3",
+  "long_shape.scratch.bin": "4300619079c5905ca34091127ceb8d6e54c23e29e570aedcc61f5ac83e863180",
+  "long_shape.stream.bin": "f5112447bde48f3fb8f29b9cd2eaf3f2eb164a51daf83bf238b5e69fbfcdf4c5",
+  "long_trial.imem.bin": "641e00db70590dc40713272200cad5c0da18826c0bd74debf65700c6f4217505",
+  "long_trial.dmem.bin": "283a32ba8dbb1169d665b9c171240a9ac22aab52ef001ca3d152f213ac843af3",
+  "long_trial.scratch.bin": "4300619079c5905ca34091127ceb8d6e54c23e29e570aedcc61f5ac83e863180",
+  "long_trial.stream.bin": "f5112447bde48f3fb8f29b9cd2eaf3f2eb164a51daf83bf238b5e69fbfcdf4c5"
+ },
+ "jobs": [
+  {
+   "name": "f9_default",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 60000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     59900,
+     60000
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "00814210bea9aea5",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [],
+   "max_s": 7200,
+   "imem": "f9_default.imem.bin",
+   "dmem": "f9_default.dmem.bin",
+   "scratch": "f9_default.scratch.bin",
+   "stream": "f9_default.stream.bin"
+  },
+  {
+   "name": "f9_before",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1024,
+   "frames": 32,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 60000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     59900,
+     60000
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "changed: line",
+   "image_sha256_16": "1aff489b3e435f95",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [],
+   "max_s": 7200,
+   "imem": "f9_before.imem.bin",
+   "dmem": "f9_before.dmem.bin",
+   "scratch": "f9_before.scratch.bin",
+   "stream": "f9_before.stream.bin"
+  },
+  {
+   "name": "t24_period",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 426996,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     49051,
+     49251
+    ],
+    [
+     65435,
+     65635
+    ],
+    [
+     81819,
+     82019
+    ],
+    [
+     98203,
+     98403
+    ],
+    [
+     114587,
+     114787
+    ],
+    [
+     130971,
+     131171
+    ],
+    [
+     147355,
+     147555
+    ],
+    [
+     163739,
+     163939
+    ],
+    [
+     180123,
+     180323
+    ],
+    [
+     196507,
+     196707
+    ],
+    [
+     212891,
+     213091
+    ],
+    [
+     229275,
+     229475
+    ],
+    [
+     245659,
+     245859
+    ],
+    [
+     262043,
+     262243
+    ],
+    [
+     278427,
+     278627
+    ],
+    [
+     294811,
+     295011
+    ],
+    [
+     311195,
+     311395
+    ],
+    [
+     327579,
+     327779
+    ],
+    [
+     343963,
+     344163
+    ],
+    [
+     360347,
+     360547
+    ],
+    [
+     376731,
+     376931
+    ],
+    [
+     393115,
+     393315
+    ],
+    [
+     409499,
+     409699
+    ],
+    [
+     425883,
+     426083
+    ],
+    [
+     426896,
+     426996
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "d72feef3958500da",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    32767,
+    49151,
+    65535,
+    81919,
+    98303,
+    114687,
+    131071,
+    147455,
+    163839,
+    180223,
+    196607,
+    212991,
+    229375,
+    245759,
+    262143,
+    278527,
+    294911,
+    311295,
+    327679,
+    344063,
+    360447,
+    376831,
+    393215,
+    409599,
+    425983
+   ],
+   "max_s": 7200,
+   "imem": "t24_period.imem.bin",
+   "dmem": "t24_period.dmem.bin",
+   "scratch": "t24_period.scratch.bin",
+   "stream": "t24_period.stream.bin"
+  },
+  {
+   "name": "s48_period",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 558072,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     49051,
+     49251
+    ],
+    [
+     65435,
+     65635
+    ],
+    [
+     81819,
+     82019
+    ],
+    [
+     98203,
+     98403
+    ],
+    [
+     114587,
+     114787
+    ],
+    [
+     130971,
+     131171
+    ],
+    [
+     147355,
+     147555
+    ],
+    [
+     163739,
+     163939
+    ],
+    [
+     180123,
+     180323
+    ],
+    [
+     196507,
+     196707
+    ],
+    [
+     212891,
+     213091
+    ],
+    [
+     229275,
+     229475
+    ],
+    [
+     245659,
+     245859
+    ],
+    [
+     262043,
+     262243
+    ],
+    [
+     278427,
+     278627
+    ],
+    [
+     294811,
+     295011
+    ],
+    [
+     311195,
+     311395
+    ],
+    [
+     327579,
+     327779
+    ],
+    [
+     343963,
+     344163
+    ],
+    [
+     360347,
+     360547
+    ],
+    [
+     376731,
+     376931
+    ],
+    [
+     393115,
+     393315
+    ],
+    [
+     409499,
+     409699
+    ],
+    [
+     425883,
+     426083
+    ],
+    [
+     442267,
+     442467
+    ],
+    [
+     458651,
+     458851
+    ],
+    [
+     475035,
+     475235
+    ],
+    [
+     491419,
+     491619
+    ],
+    [
+     507803,
+     508003
+    ],
+    [
+     524187,
+     524387
+    ],
+    [
+     540571,
+     540771
+    ],
+    [
+     556955,
+     557155
+    ],
+    [
+     557972,
+     558072
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "25ea5e122bf235be",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    32767,
+    49151,
+    65535,
+    81919,
+    98303,
+    114687,
+    131071,
+    147455,
+    163839,
+    180223,
+    196607,
+    212991,
+    229375,
+    245759,
+    262143,
+    278527,
+    294911,
+    311295,
+    327679,
+    344063,
+    360447,
+    376831,
+    393215,
+    409599,
+    425983,
+    442367,
+    458751,
+    475135,
+    491519,
+    507903,
+    524287,
+    540671,
+    557055
+   ],
+   "max_s": 7200,
+   "imem": "s48_period.imem.bin",
+   "dmem": "s48_period.dmem.bin",
+   "scratch": "s48_period.scratch.bin",
+   "stream": "s48_period.stream.bin"
+  },
+  {
+   "name": "flat96_period",
+   "kind": "free",
+   "model": "models/speech_pilot/kws10_v1/model_flat_s1.json",
+   "window": 6144,
+   "frames": 64,
+   "total_stride": 96,
+   "hop": 192,
+   "K": 10,
+   "hops": 2163752,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     65435,
+     65635
+    ],
+    [
+     98203,
+     98403
+    ],
+    [
+     130971,
+     131171
+    ],
+    [
+     163739,
+     163939
+    ],
+    [
+     196507,
+     196707
+    ],
+    [
+     229275,
+     229475
+    ],
+    [
+     262043,
+     262243
+    ],
+    [
+     294811,
+     295011
+    ],
+    [
+     327579,
+     327779
+    ],
+    [
+     360347,
+     360547
+    ],
+    [
+     393115,
+     393315
+    ],
+    [
+     425883,
+     426083
+    ],
+    [
+     458651,
+     458851
+    ],
+    [
+     491419,
+     491619
+    ],
+    [
+     524187,
+     524387
+    ],
+    [
+     556955,
+     557155
+    ],
+    [
+     589723,
+     589923
+    ],
+    [
+     622491,
+     622691
+    ],
+    [
+     655259,
+     655459
+    ],
+    [
+     688027,
+     688227
+    ],
+    [
+     720795,
+     720995
+    ],
+    [
+     753563,
+     753763
+    ],
+    [
+     786331,
+     786531
+    ],
+    [
+     819099,
+     819299
+    ],
+    [
+     851867,
+     852067
+    ],
+    [
+     884635,
+     884835
+    ],
+    [
+     917403,
+     917603
+    ],
+    [
+     950171,
+     950371
+    ],
+    [
+     982939,
+     983139
+    ],
+    [
+     1015707,
+     1015907
+    ],
+    [
+     1048475,
+     1048675
+    ],
+    [
+     1081243,
+     1081443
+    ],
+    [
+     1114011,
+     1114211
+    ],
+    [
+     1146779,
+     1146979
+    ],
+    [
+     1179547,
+     1179747
+    ],
+    [
+     1212315,
+     1212515
+    ],
+    [
+     1245083,
+     1245283
+    ],
+    [
+     1277851,
+     1278051
+    ],
+    [
+     1310619,
+     1310819
+    ],
+    [
+     1343387,
+     1343587
+    ],
+    [
+     1376155,
+     1376355
+    ],
+    [
+     1408923,
+     1409123
+    ],
+    [
+     1441691,
+     1441891
+    ],
+    [
+     1474459,
+     1474659
+    ],
+    [
+     1507227,
+     1507427
+    ],
+    [
+     1539995,
+     1540195
+    ],
+    [
+     1572763,
+     1572963
+    ],
+    [
+     1605531,
+     1605731
+    ],
+    [
+     1638299,
+     1638499
+    ],
+    [
+     1671067,
+     1671267
+    ],
+    [
+     1703835,
+     1704035
+    ],
+    [
+     1736603,
+     1736803
+    ],
+    [
+     1769371,
+     1769571
+    ],
+    [
+     1802139,
+     1802339
+    ],
+    [
+     1834907,
+     1835107
+    ],
+    [
+     1867675,
+     1867875
+    ],
+    [
+     1900443,
+     1900643
+    ],
+    [
+     1933211,
+     1933411
+    ],
+    [
+     1965979,
+     1966179
+    ],
+    [
+     1998747,
+     1998947
+    ],
+    [
+     2031515,
+     2031715
+    ],
+    [
+     2064283,
+     2064483
+    ],
+    [
+     2097051,
+     2097251
+    ],
+    [
+     2129819,
+     2130019
+    ],
+    [
+     2162587,
+     2162787
+    ],
+    [
+     2163652,
+     2163752
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "d84405f508c6b089",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    65535,
+    98303,
+    131071,
+    163839,
+    196607,
+    229375,
+    262143,
+    294911,
+    327679,
+    360447,
+    393215,
+    425983,
+    458751,
+    491519,
+    524287,
+    557055,
+    589823,
+    622591,
+    655359,
+    688127,
+    720895,
+    753663,
+    786431,
+    819199,
+    851967,
+    884735,
+    917503,
+    950271,
+    983039,
+    1015807,
+    1048575,
+    1081343,
+    1114111,
+    1146879,
+    1179647,
+    1212415,
+    1245183,
+    1277951,
+    1310719,
+    1343487,
+    1376255,
+    1409023,
+    1441791,
+    1474559,
+    1507327,
+    1540095,
+    1572863,
+    1605631,
+    1638399,
+    1671167,
+    1703935,
+    1736703,
+    1769471,
+    1802239,
+    1835007,
+    1867775,
+    1900543,
+    1933311,
+    1966079,
+    1998847,
+    2031615,
+    2064383,
+    2097151,
+    2129919,
+    2162687
+   ],
+   "max_s": 7200,
+   "imem": "flat96_period.imem.bin",
+   "dmem": "flat96_period.dmem.bin",
+   "scratch": "flat96_period.scratch.bin",
+   "stream": "flat96_period.stream.bin"
+  },
+  {
+   "name": "t24_plain_run",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 768,
+   "frames": 24,
+   "total_stride": 32,
+   "hop": 128,
+   "K": 9,
+   "hops": 40000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     39900,
+     40000
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "9d4325a1fdc0b1ca",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    32767
+   ],
+   "max_s": 7200,
+   "imem": "t24_plain_run.imem.bin",
+   "dmem": "t24_plain_run.dmem.bin",
+   "scratch": "t24_plain_run.scratch.bin",
+   "stream": "t24_plain_run.stream.bin"
+  },
+  {
+   "name": "s48_plain_run",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 1536,
+   "frames": 32,
+   "total_stride": 48,
+   "hop": 192,
+   "K": 9,
+   "hops": 40000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     39900,
+     40000
+    ]
+   ],
+   "fw_flags": "",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "67037e2f83673a8e",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    32767
+   ],
+   "max_s": 7200,
+   "imem": "s48_plain_run.imem.bin",
+   "dmem": "s48_plain_run.dmem.bin",
+   "scratch": "s48_plain_run.scratch.bin",
+   "stream": "s48_plain_run.stream.bin"
+  },
+  {
+   "name": "long_shape",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 33600,
+   "frames": 700,
+   "total_stride": 48,
+   "hop": 960,
+   "K": 9,
+   "hops": 120000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     6453,
+     6653
+    ],
+    [
+     9730,
+     9930
+    ],
+    [
+     13007,
+     13207
+    ],
+    [
+     16283,
+     16483
+    ],
+    [
+     19560,
+     19760
+    ],
+    [
+     22837,
+     23037
+    ],
+    [
+     26114,
+     26314
+    ],
+    [
+     29391,
+     29591
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     35944,
+     36144
+    ],
+    [
+     39221,
+     39421
+    ],
+    [
+     42498,
+     42698
+    ],
+    [
+     45775,
+     45975
+    ],
+    [
+     49051,
+     49251
+    ],
+    [
+     52328,
+     52528
+    ],
+    [
+     55605,
+     55805
+    ],
+    [
+     58882,
+     59082
+    ],
+    [
+     62159,
+     62359
+    ],
+    [
+     65435,
+     65635
+    ],
+    [
+     68712,
+     68912
+    ],
+    [
+     71989,
+     72189
+    ],
+    [
+     75266,
+     75466
+    ],
+    [
+     78543,
+     78743
+    ],
+    [
+     81819,
+     82019
+    ],
+    [
+     85096,
+     85296
+    ],
+    [
+     88373,
+     88573
+    ],
+    [
+     91650,
+     91850
+    ],
+    [
+     94927,
+     95127
+    ],
+    [
+     98203,
+     98403
+    ],
+    [
+     101480,
+     101680
+    ],
+    [
+     104757,
+     104957
+    ],
+    [
+     108034,
+     108234
+    ],
+    [
+     111311,
+     111511
+    ],
+    [
+     114587,
+     114787
+    ],
+    [
+     117864,
+     118064
+    ],
+    [
+     119900,
+     120000
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "c9e10affd18fa3cd",
+   "period_hops": 211,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    6553,
+    9830,
+    13107,
+    16383,
+    19660,
+    22937,
+    26214,
+    29491,
+    32767,
+    36044,
+    39321,
+    42598,
+    45875,
+    49151,
+    52428,
+    55705,
+    58982,
+    62259,
+    65535,
+    68812,
+    72089,
+    75366,
+    78643,
+    81919,
+    85196,
+    88473,
+    91750,
+    95027,
+    98303,
+    101580,
+    104857,
+    108134,
+    111411,
+    114687,
+    117964
+   ],
+   "max_s": 7200,
+   "imem": "long_shape.imem.bin",
+   "dmem": "long_shape.dmem.bin",
+   "scratch": "long_shape.scratch.bin",
+   "stream": "long_shape.stream.bin"
+  },
+  {
+   "name": "long_trial",
+   "kind": "free",
+   "model": "models/cwru_pilot/fault9_v1/model_gap_s2.json",
+   "window": 33600,
+   "frames": 700,
+   "total_stride": 48,
+   "hop": 960,
+   "K": 9,
+   "hops": 120000,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     6453,
+     6653
+    ],
+    [
+     9730,
+     9930
+    ],
+    [
+     13007,
+     13207
+    ],
+    [
+     16283,
+     16483
+    ],
+    [
+     19560,
+     19760
+    ],
+    [
+     22837,
+     23037
+    ],
+    [
+     26114,
+     26314
+    ],
+    [
+     29391,
+     29591
+    ],
+    [
+     32667,
+     32867
+    ],
+    [
+     35944,
+     36144
+    ],
+    [
+     39221,
+     39421
+    ],
+    [
+     42498,
+     42698
+    ],
+    [
+     45775,
+     45975
+    ],
+    [
+     49051,
+     49251
+    ],
+    [
+     52328,
+     52528
+    ],
+    [
+     55605,
+     55805
+    ],
+    [
+     58882,
+     59082
+    ],
+    [
+     62159,
+     62359
+    ],
+    [
+     65435,
+     65635
+    ],
+    [
+     68712,
+     68912
+    ],
+    [
+     71989,
+     72189
+    ],
+    [
+     75266,
+     75466
+    ],
+    [
+     78543,
+     78743
+    ],
+    [
+     81819,
+     82019
+    ],
+    [
+     85096,
+     85296
+    ],
+    [
+     88373,
+     88573
+    ],
+    [
+     91650,
+     91850
+    ],
+    [
+     94927,
+     95127
+    ],
+    [
+     98203,
+     98403
+    ],
+    [
+     101480,
+     101680
+    ],
+    [
+     104757,
+     104957
+    ],
+    [
+     108034,
+     108234
+    ],
+    [
+     111311,
+     111511
+    ],
+    [
+     113495,
+     113695
+    ],
+    [
+     114587,
+     114787
+    ],
+    [
+     117864,
+     118064
+    ],
+    [
+     119900,
+     120000
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "changed: trial",
+   "image_sha256_16": "50ac67b551ec9ecb",
+   "period_hops": 211,
+   "expected": "fails",
+   "first_wrong": 113595,
+   "goes_back_in": [
+    6553,
+    9830,
+    13107,
+    16383,
+    19660,
+    22937,
+    26214,
+    29491,
+    32767,
+    36044,
+    39321,
+    42598,
+    45875,
+    49151,
+    52428,
+    55705,
+    58982,
+    62259,
+    65535,
+    68812,
+    72089,
+    75366,
+    78643,
+    81919,
+    85196,
+    88473,
+    91750,
+    95027,
+    98303,
+    101580,
+    104857,
+    108134,
+    111411,
+    114687,
+    117964
+   ],
+   "max_s": 7200,
+   "imem": "long_trial.imem.bin",
+   "dmem": "long_trial.dmem.bin",
+   "scratch": "long_trial.scratch.bin",
+   "stream": "long_trial.stream.bin"
+  }
+ ]
+}

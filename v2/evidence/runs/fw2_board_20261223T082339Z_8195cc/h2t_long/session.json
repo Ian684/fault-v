@@ -1,0 +1,65 @@
+{
+ "name": "h2t_long",
+ "target": "fv2-pynq-h2t-k4_62",
+ "commit": "75328e506660fa3bb35ea6be8a458f9dbe573767",
+ "fv2_main_sha256": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb",
+ "bit": "fv2.bit",
+ "fclk0_mhz": 62.5,
+ "registers": {
+  "ID": 4071620864,
+  "CAND_ID": 4,
+  "PARAMS": 2416455976
+ },
+ "sha256": {
+  "fv2.bit": "b261e2cc345f433e21514bdecbb09d6afe2451cbb36be7d43ab2135004cfeb2a",
+  "fv2.hwh": "8a826300e548ebe7374900283d20d867e82ae47601a665a8779ac60a02e49b5c",
+  "board_host.py": "5267aafed2516a7d686024f86659b7bfdb0bca921e24fff3df70153fac73e44a",
+  "stream_host.c": "9896fb1d30eb299019046a26ca48a8b82001c872eaffc9f98dc531a74d00eaab",
+  "kws1_2p32.imem.bin": "52e78c286992d21b088f3d4a7b6690781f8f48a71b28744fa7f6d2799544f0a9",
+  "kws1_2p32.dmem.bin": "13f66d392f0d695a1ffcf0e34c814c6121f7c7c5da518709c3ed1f85776e504b",
+  "kws1_2p32.scratch.bin": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+  "kws1_2p32.stream.bin": "a7ef68ece1f106facbf8bad6510ccc7a1ffeb25a010e979a650ec8b40bd6912b"
+ },
+ "jobs": [
+  {
+   "name": "kws1_2p32",
+   "kind": "free",
+   "model": "models/speech_pilot/kws10_v1/model_gap_s1.json",
+   "window": 8192,
+   "frames": 64,
+   "total_stride": 128,
+   "hop": 1024,
+   "K": 10,
+   "hops": 4195320,
+   "block": 4096,
+   "keep": [
+    [
+     0,
+     100
+    ],
+    [
+     4194203,
+     4194403
+    ],
+    [
+     4195220,
+     4195320
+    ]
+   ],
+   "fw_flags": "-DFAST_GAP",
+   "firmware": "runtime/fw2 as it is",
+   "image_sha256_16": "ae5ee625181563cb",
+   "period_hops": 1009,
+   "expected": "right",
+   "first_wrong": null,
+   "goes_back_in": [
+    4194303
+   ],
+   "max_s": 7200,
+   "imem": "kws1_2p32.imem.bin",
+   "dmem": "kws1_2p32.dmem.bin",
+   "scratch": "kws1_2p32.scratch.bin",
+   "stream": "kws1_2p32.stream.bin"
+  }
+ ]
+}
