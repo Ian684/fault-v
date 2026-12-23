@@ -23,6 +23,7 @@ All PASS rows are the project's own assessment. The owner approved the E50 audit
 - **Caravel wrapper ws3 PASS** (setup +10.48, hold +0.197 ns; `p5_h2c_signoff_ws3_20261222T222343Z_3082211`). ws1 (pins without a via) and ws2 (supply rings not connected) failed and are kept.
 - **Precheck:** 13 pass, with `oeb` since 2026-12-23 (`p5_h2c_precheck_cvc_20261223T001512Z_99eea7`); FAIL: klayout_beol, openram_sram_check, both because of the OpenRAM macros, which the shuttle no longer accepts. This layout cannot be submitted as it is.
 - **Electrical rule check** (CVC): no finding once the outputs of the black-boxed SRAMs are declared as driven; controls found.
+- **Magic rule check** of ws3 (optional in the precheck): FAIL with 2 markers, both beside the PDK's abstract of an SRAM; 0 with the SRAM as drawn, 0 for the latch-up tap distances, controls found (`p5_h2c_magic_drc_20261223T003305Z_aeb65d`).
 - **Gate-level runs with delays:** H2C so3 passes at TT, FF and SS. The H2 runs of 2026-12-17 had no wire delays (xsim ignores them without a message); repeated, same result.
 - **Formal:** RTL = synthesis = routed core = wrapper. **Power, IR, EM** with a gate-level speech run. **ATPG** 99.33 % (scan is not in the layout).
 - **Firmware counter fixed** (ADR-0038, 161d78a): 42 of 42 regression tests as expected, SIM only. Both target manifests issued again. Two model shapes that no trained model has still need a restart before 2^32 samples.

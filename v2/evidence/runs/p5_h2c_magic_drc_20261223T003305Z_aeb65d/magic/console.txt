@@ -1,0 +1,19 @@
+
+╭────────────────────────────────── Precheck ──────────────────────────────────╮
+│ CF Precheck v1.4.0                                                           │
+│ Project: project (digital, sky130A)                                          │
+│ Checks:  1                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+  [1/1] Magic DRC ......................................... FAIL  (985.5s)
+         Violation: 'Metal4 > 3um spacing to unrelated m4 < 0.4um (met4.5b)' 
+found 2 times
+
+                Precheck Summary                
+┏━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Check                ┃  Status  ┃   Duration ┃
+┡━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ Magic DRC            │   FAIL   │     985.5s │
+└──────────────────────┴──────────┴────────────┘
+Results saved to /project/.cf/project.json
+Full log at /project/precheck_results

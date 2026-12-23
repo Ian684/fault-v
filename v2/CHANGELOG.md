@@ -13,6 +13,7 @@
 ### Added
 - `verify/soc/fw2_regress.py`, the whole firmware regression in one command (about 5 minutes).
 - OEB check and electrical rule check of the Caravel wrapper (`asic/h2c/wrapper/precheck/`, cvc_rv 1.1.7 built without root rights). The OEB check passes, so 13 precheck checks pass and the same two fail.
+- Magic rule check of the Caravel wrapper, ChipFoundry's optional check: 2 markers of metal 4 beside the PDK's abstract of an SRAM, none with the SRAM as drawn. The latch-up tap distances have no marker.
 
 ### Known limits
 - Two model shapes that no trained model of the project has still need a restart of the core before 2^32 samples (ADR-0038).

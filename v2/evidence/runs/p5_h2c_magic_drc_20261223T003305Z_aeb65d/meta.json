@@ -1,0 +1,62 @@
+{
+ "name": "p5_h2c_magic_drc",
+ "evidence_class": "ROUTED (design rule check of the signed GDS of wrapper ws3, sky130A; no silicon)",
+ "utc": "2026-12-23T00:33:05.028919+00:00",
+ "commit": "8d178c992ca0a50996aa4fb74f35681e50032ced",
+ "dirty": [],
+ "commands": [
+  "OUT=~/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/ws3 MEM=8g bash v2/asic/h2c/wrapper/precheck.sh ppa/h2c/h2c_wrap ws3 magic",
+  "bash v2/asic/h2c/wrapper/precheck/magic_controls.sh <that folder> <result folder>"
+ ],
+ "inputs": {
+  "gds_sha256": "6231972817146b851570c2bcf6140969eccf4f6981f054e59de79acd358a14fa",
+  "precheck_commit": "053b6d269a4dab940318fbb1c856d2f409d82340",
+  "image": "LibreLane image sha256:62371fe7, Magic 8.3.623",
+  "pdk": "sky130A 8afc8346a57fe1ab7934ba5a6056ea8b43078e71"
+ },
+ "scripts_sha256": {
+  "precheck.sh": "79cbb008328e45995f5b2ef0f01cd0bf4b2a8a3bde323830c5a40908dbf4e91d",
+  "precheck/magic_controls.sh": "8f0e2d689fdc085ccf098baae24e521ab1ed65180a728bfd9cc07238e7af5c71",
+  "precheck/magic_controls.tcl": "3b19a1fa56529898c9a64b5c4d7ce29deb8b9527b0e5f447736b1ed2ec0124cf",
+  "precheck/magic_real_sram.tcl": "c6da5095476effd41b412e7c3ef86cdfd6c6b3a6a4e3f613a6452196c88f3108",
+  "precheck/summary.py": "f78f9755d545a84ee799f8e7c2b98dba0d80c580ddc16db5669d52d65169a6ea"
+ },
+ "results": {
+  "status": "FAIL",
+  "markers": 2,
+  "rules": [
+   "Metal4 > 3um spacing to unrelated m4 < 0.4um (met4.5b)"
+  ],
+  "seconds": 985.5,
+  "markers_with_real_sram": 0,
+  "controls": {
+   "clean": 0,
+   "met5_2": 2,
+   "LU_2": 4901,
+   "LU_3": 4791,
+   "met4_5b_beside_real_sram": 5
+  }
+ },
+ "file_sha256": {
+  "README.md": "5658770a50dd75d61fd9adad4ac8d5ff475a0a69e858a49aa8846ed12ff63841",
+  "controls/magic_controls.log": "05033168520bf97b31b0e8c3f5d94879045598ce730d0dcfe790a65dfedfad1a",
+  "controls/magic_controls.tsv": "5d5533ea06c5534eb1ba45d8e74d413d88dd3ef539360b9596970559b11b592e",
+  "controls/magic_real_sram.log": "63565fdb0f0061d3847117b58db9bb21596ddf9a125f99be1a43727a1cbbc4dd",
+  "controls/magic_real_sram.tsv": "d5bfbd0f08aa10da002ebae795dfe6fb96f75caac479b8850c878281139ced5f",
+  "distance/distance.py": "ac7d162185f48311d5faf36af0778cc6ecee2818c7e66919e446e0c319db2d6d",
+  "distance/distance.txt": "e62a538ab40aee806a27da378bb91b8ff95d7b266e1e430159d3fff14ba1aad0",
+  "inputs.txt": "60723610286f892c3d13862b42a9110032601b4ba0dd736c7eeecc24743be198",
+  "magic/console.txt": "fece025219c725c9542d501da5d535444485f9b93e578afdfe15ed53c85c4c14",
+  "magic/logs/gds.info": "dc7304e70f2692c18db6ed27f1db6d236e052fb09a5eb9bc45bd0383b9035b8e",
+  "magic/logs/magic_drc_check.log": "89669a1a02763e02aa28e6b91d879cda65d5c94e06761ca379c7e59ca8cf4373",
+  "magic/logs/magic_drc_check.total": "004a9e0878ff83e6b91f50d50dad439d2065c6cbb0d20f1f328b2fd75e085d6a",
+  "magic/logs/pdks.info": "1ea055aca1a76ea2d0a8644eddeeb3ab389885f02050a977c6ea22782c117d7b",
+  "magic/logs/precheck.log": "d171cadeb0f5b1a880c91e7289fa61942f421d3bbb2d0170417a5e2ce6387cfa",
+  "magic/logs/tools.info": "90129532463cbda7efe5181af4cff8b0379026438601a4a5bd14d86475226433",
+  "magic/outputs/reports/magic_drc_check.drc.report": "da3921d53af5369d581d6a5992072466891c4906d3cbc04c618a33db55be5a6c",
+  "magic/outputs/reports/magic_drc_check.rdb": "b6aa8e05d97d6403103323c6193a1e58e559d39a8a7c1ddab5c1e88ef70df981",
+  "magic/outputs/reports/magic_drc_check.tcl": "3b6e0de45792558a848fa773a8cdcb8734bbae4eb650484ef403da416220fa49",
+  "magic/outputs/reports/magic_drc_check.tr": "4455ff58bba8bb392f22bfb10f91cc755f74f77070e376ad253d12214ed39e3e",
+  "magic/outputs/reports/magic_drc_check.xml": "46c6b9adf5931c755a54a01826389eb9cd3fb0283cadf0e083aff48a11812803"
+ }
+}

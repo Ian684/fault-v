@@ -251,6 +251,8 @@ Without a workload the tool gives 48.92 mW, and 56.6–127.0 mW for a global act
 
 **ROUTED** · Electrical rule check (CVC 1.1.7, inside the LVS group of the precheck; it does not decide that group). With the official supply file it reports 3,584 floating inputs and nothing else: the SRAMs are black boxes in the extracted netlist, and the floating nets are exactly the 896 used SRAM outputs and one inner net of each buffer behind them. With the SRAM outputs declared as driven it reports 0. A removed buffer and a cell with swapped supplies are found. The inside of the SRAMs is not checked.
 
+**ROUTED** · Magic rule check, an optional check of the same precheck (`magic_drc`, full rule set): **FAIL, 2 markers** in the whole wrapper, both met4.5b beside an SRAM. The script replaces the SRAM by the PDK's abstract, whose metal 4 blockage counts as one wide metal. The real metal 4 is 1.05 and 1.14 um away, where 0.30 um is required, and with the SRAM as drawn both places have 0 markers. All other rules have 0 markers, also the tap distances for latch-up (LU.2, LU.3). A drawn spacing error, tap cells without their diffusion and a plate too close to the real SRAM are found (`p5_h2c_magic_drc_20261223T003305Z_aeb65d`).
+
 ## Design for test
 
 **H2C scan (not in the routed netlist).** SYNTH: 8 chains on `h2c_s4`, 7 × 1,417 + 1 × 1,415 = 11,334 scan cells (every flop). SIM: chain flush PASS, `p4_h2c_scan_flush_20261218T191346Z_892e29` (earlier h2c_s3: 11,291 cells, `p4_h2c_scan_flush_20261218T121034Z_c02647`). See `v2/asic/h2c/dft/RESULTS.md`. Formal: with scan off the scan netlist is the synthesized netlist (79,340 logic cells, 11,334 flops, 18 SRAMs, 169 outputs, three controls found), `p4_h2c_scan_off_equiv_20261222T135940Z_522c1a6`.

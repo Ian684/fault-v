@@ -35,5 +35,7 @@
 
 - The OEB check of the precheck and the electrical rule check were not run when this was decided. The owner approved running them. **Done later the same day** (`evidence/runs/p5_h2c_precheck_cvc_20261223T001512Z_99eea7/`): OEB PASS without a warning;
   electrical rule check without a finding once the outputs of the black-boxed SRAMs are declared as driven. Nothing in so3 or ws3 changed.
-- No timing or simulation with the real Caravel harness, no Magic DRC, no latch-up check, SRAM models for TT only. The full list is in `docs/datasheet/LIMITS.md`.
+- No timing or simulation with the real Caravel harness, SRAM models for TT only. The full list is in `docs/datasheet/LIMITS.md`.
+- No Magic rule check when this was decided. **Done later the same day** (`evidence/runs/p5_h2c_magic_drc_20261223T003305Z_aeb65d/`): 2 markers in the whole wrapper, so ChipFoundry's optional check does not pass. Both are metal 4 beside the
+  abstract of an SRAM. With the SRAM as drawn there are none, so ws3 stays as it is. The tap distance rules for latch-up have 0 markers. A latch-up analysis beyond these rules was not done.
 - Fabrication, payment, package and board are not part of this decision. Each needs its own approval.

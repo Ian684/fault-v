@@ -9,6 +9,8 @@ Last updated: 2026-12-23, by Claude (firmware fixed, H2C final, all acceptance r
 - **H2C is final** (ADR-0039): tag `h2c-so3-ws3-20261223` (local), archive `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`, rules for later changes in the ADR. Never change so3, ws3 or the archive.
 - **Acceptance:** E 53 PASS, 3 waived by the owner; R 4 PASS, 4 NOT_SUPPORTED. rc3 receipt: EV-G12-RC3.
 - **OEB check and electrical rule check: done** (`p5_h2c_precheck_cvc_20261223T001512Z_99eea7`), both clean, five controls found. cvc_rv 1.1.7 is built without sudo by `asic/h2c/wrapper/precheck/build_cvc.sh`.
+- **Magic rule check of ws3: done** (`p5_h2c_magic_drc_20261223T003305Z_aeb65d`). ChipFoundry's optional check says FAIL, 2 markers of met4.5b in the whole wrapper. Both come from the PDK's abstract of the SRAM and are gone with the SRAM as drawn, so ws3 was not changed.
+  Latch-up tap distances: 0 markers. Scripts: `precheck.sh ... magic` (16 minutes, one thread), `precheck/magic_controls.sh`.
 - **Open:** (1) LAB04: the owner answers in the ecosystem session. (2) The ecosystem pins the new firmware commit itself. (3) A board run of the fixed firmware needs a session with the owner.
 
 ## Update 2026-12-23 closing
@@ -21,7 +23,7 @@ Last updated: 2026-12-23, by Claude (firmware fixed, H2C final, all acceptance r
 - The spec file is in the owner's Codex attachments (sha256 8ddd45f4); do not add it to the repo without asking.
 - **Open at that time** (all answered later the same day, see above): (1) firmware counter fix (ADR-0038, verified, not applied; E54 waits for it); (2) OpenRAM: keep as a study or rebuild with an accepted SRAM;
   (3) LAB04 registration draft of the ecosystem; (4) cvc v1.1.7 plus apt packages for the OEB check; (5) pin map and pad modes.
-- Not done: timing and simulation with the real Caravel harness, Magic DRC, latch-up, fill-aware extraction.
+- Not done: timing and simulation with the real Caravel harness, fill-aware extraction. (Magic rule check: done later the same day, see above.)
 
 ## Update 2026-12-23 01:55
 - **H2C core so3 PASS** (r106, 59 checks). **Wrapper ws2 FAILED and is kept:** the supply rings of the frame never touched the core straps (a regex in
