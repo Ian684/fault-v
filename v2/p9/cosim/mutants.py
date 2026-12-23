@@ -3,6 +3,7 @@
 The list is p9/<item>/mutants.txt: name ;; file ;; old text ;; new text   (text without surrounding blanks; the old text occurs once)
 A line that starts with "+" is a configuration: the tests must pass, with the entry "item:name" of VARIANTS."""
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -12,6 +13,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OPTIONS = {"smode": ["-GDMEM_BYTES=32'h8000"]}
+if sys.argv[1] == "pipeline":
+    os.environ["CXXDEFS"] = "-DPIPELINED"
 item, src, work, programs = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4]
 
 
@@ -25,7 +28,10 @@ def one(line):
     text = f.read_text()
     assert text.count(old) == 1, (name, text.count(old))
     f.write_text(text.replace(old, new))
-    b = subprocess.run(["bash", HERE / "build.sh", copy, out, f"+define+P9_{item.upper()}", *OPTIONS.get(item, [])], capture_output=True, text=True)
+    for _ in range(2):                                       # Verilator itself crashed once here (signal 6) on a copy that builds; a second failure counts
+        b = subprocess.run(["bash", HERE / "build.sh", copy, out, f"+define+P9_{item.upper()}", *OPTIONS.get(item, [])], capture_output=True, text=True)
+        if not b.returncode:
+            break
     if b.returncode:
         return name, {"error": b.stdout[-400:], "pass": False}
     p = subprocess.run([sys.executable, "-I", HERE / "lockstep.py", out, item + (":" + name if good else ""), "5001", programs, "3"], capture_output=True, text=True)

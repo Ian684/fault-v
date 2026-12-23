@@ -1,0 +1,37 @@
+# name ;; file ;; old text ;; new text        "+": another configuration that must pass
++depth8 ;; h2t_fetch.sv ;; int DEPTH = 4 ;; int DEPTH = 8
+old_x_value ;; fault_v_cpu.sv ;; assign rs1 = x1 ? x_result : m1 ;; assign rs1 = m1
+old_m_value ;; fault_v_cpu.sv ;; assign rs2 = x2 ? x_result : m2 ? m_data : rf_rs2 ;; assign rs2 = x2 ? x_result : rf_rs2
+m_before_x ;; fault_v_cpu.sv ;; assign rs1 = x1 ? x_result : m1 ? m_data : rf_rs1 ;; assign rs1 = m1 ? m_data : x1 ? x_result : rf_rs1
+load_use ;; fault_v_cpu.sv ;; wire x_late = x.kind==IC_LOAD || !x_done ;; wire x_late = !x_done
+load_not_awaited ;; fault_v_cpu.sv ;; m_late = m.kind==IC_LOAD && !m_commit ;; m_late = 0
+store_data_unused ;; fault_v_cpu.sv ;; use2 = ir[6:0] inside {7'h33, 7'h63, 7'h23, 7'h0b} ;; use2 = ir[6:0] inside {7'h33, 7'h63, 7'h0b}
+x0_forwarded ;; fault_v_cpu.sv ;; x.rd_write && x.rd!=0 ;; x.rd_write
+accumulator_old ;; fault_v_cpu.sv ;; if (d_valid && ready && read_acc) x_acc <= rs2; ;; if (d_valid && ready && read_acc) x_acc <= rf_rs2;
+accumulator_early ;; fault_v_cpu.sv ;; if (d_valid && !serial && ready && read_acc) have_acc <= 1; ;; if (d_valid && !serial && read_acc) have_acc <= 1;
+serial_not_alone ;; fault_v_cpu.sv ;; wire drained = !x_valid && !m_valid; ;; wire drained = !m_valid;
+serial_before_commit ;; fault_v_cpu.sv ;; wire drained = !x_valid && !m_valid; ;; wire drained = !x_valid;
+issue_with_interrupt ;; fault_v_cpu.sv ;; d_valid && !serial && !irq && ready ;; d_valid && !serial && ready
+interrupt_in_wfi ;; fault_v_cpu.sv ;; irq && drained && !sleeping && !halted; ;; irq && drained && !halted;
+wrong_path_issued ;; fault_v_cpu.sv ;; !m_trap && !x_jump && !halted; ;; !m_trap && !halted;
+issue_behind_trap ;; fault_v_cpu.sv ;; if (rst || m_trap) x_valid <= 0; ;; if (rst) x_valid <= 0;
+commit_behind_trap ;; fault_v_cpu.sv ;; if (rst || m_trap) m_valid <= 0; ;; if (rst) m_valid <= 0;
+branch_not_corrected ;; fault_v_cpu.sv ;; taken!=x_followed ;; taken && !x_followed
+branch_wrong_way_back ;; fault_v_cpu.sv ;; x.kind==IC_BRANCH && !taken ? x_pc4 : ;;
+misaligned_jump_runs ;; fault_v_cpu.sv ;; assign m_trap = !rst && m_valid && (m_fetch_fault || m_misaligned || ;; assign m_trap = !rst && m_valid && (m_fetch_fault ||
+misaligned_not_taken ;; fault_v_cpu.sv ;; (x_link || (x.kind==IC_BRANCH && taken)) ;; (x_link || x.kind==IC_BRANCH)
+pmp_fetch_in_x ;; fault_v_cpu.sv ;; x_fault <= !pmp_ok; ;; x_fault <= 0;
+pmp_fetch_in_d ;; fault_v_cpu.sv ;; wire fetch_fault = outside || !fetch_ok; ;; wire fetch_fault = outside;
+pmp_shared_in_issue ;; fault_v_cpu.sv ;; x_ready && !m_checking && !m_trap ;; x_ready && !m_trap
+divider_not_stopped ;; fault_v_cpu.sv ;; h2t_div u_div(.clk,.rst(rst || m_trap) ;; h2t_div u_div(.clk,.rst(rst)
+custom_not_stopped ;; fault_v_cpu.sv ;; custom_exec u_custom(.clk,.rst(rst || m_trap) ;; custom_exec u_custom(.clk,.rst(rst)
+result_not_held ;; fault_v_cpu.sv ;; if (x_mul1 || div_done) x_fin <= 1; ;; if (x_mul1) x_fin <= 1;
+multiplier_early ;; fault_v_cpu.sv ;; x_mul1 <= x_valid && x_first && x_mul; ;; x_mul1 <= issue && x_mul;
+bus_error_ignored ;; fault_v_cpu.sv ;; (m_valid && m_access && bus_error) ;; 1'b0
+range_not_checked ;; fault_v_cpu.sv ;; d_err || (!halt_mode && d_pc>=32'h4000) ;; d_err
+old_path_not_dropped ;; h2t_fetch.sv ;; count <= 0; head <= tail; drop <= left; ;; count <= 0; head <= tail;
+trap_path_not_dropped ;; h2t_fetch.sv ;; drop <= left + (B+2)'(fire); end ;; drop <= left; end
+queue_not_emptied ;; h2t_fetch.sv ;; pc <= target; count <= 0; head <= tail; ;; pc <= target;
+queue_overrun ;; h2t_fetch.sv ;; (flying - drop) + (B+2)'(count) < (B+2)'(DEPTH) ;; (B+2)'(count) < (B+2)'(DEPTH)
+jump_target_lost ;; h2t_fetch.sv ;; if (!fire) next <= target; ;;
+pc_not_moved ;; h2t_fetch.sv ;; if (take) pc <= pc + 32'd4; ;; if (take && count != 0) pc <= pc + 32'd4;

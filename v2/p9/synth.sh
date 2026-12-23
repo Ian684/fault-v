@@ -1,6 +1,7 @@
 #!/bin/bash
 # synth.sh <work> <period in ns> <name=source folder[:top module]> ...   sky130 cells of one module, by default the CPU core alone
 # (fault_v_cpu, no SRAM), before placement, TT
+# ABC_START: other first steps for ABC, for a core on which the default ones crash; then for both cores that are compared.
 # Same recipe for every core, so only differences count. Prints: name, cell area, flops, worst register-to-register path.
 set -eu
 W=$1 T=$2; shift 2; IMG=sha256:62371fe7; A=~/fv2_asic; L=$A/pdk/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
@@ -8,7 +9,7 @@ mkdir -p "$W"; cd "$W"; cp "$L" lib.lib
 DU=; for x in '*_0' '*_1' '*edf*' '*sdf*' '*lpflow*' '*probe*' '*dlclk*'; do DU="$DU -dont_use sky130_fd_sc_hd__${x#__}"; done
 printf 'set_driving_cell sky130_fd_sc_hd__inv_2\nset_load 33.442\n' > abc.sdc
 ps=$(python3 -c "print(int(float('$T')*1000))")
-echo "strash; ifraig; scorr; dch -f; map -B 0.9 -D $ps; topo; buffer -c -N 10; upsize -D $ps; dnsize -D $ps; stime -p" > abc_$T.scr
+echo "${ABC_START:-strash; ifraig; scorr; dch -f}; map -B 0.9 -D $ps; topo; buffer -c -N 10; upsize -D $ps; dnsize -D $ps; stime -p" > abc_$T.scr
 cat > sta.tcl <<'T'
 read_liberty lib.lib
 read_verilog $::env(NET)

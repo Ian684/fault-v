@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <deque>
 #include <vector>
 static uint64_t rs;
 static uint32_t rnd() { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs >> 16; }
@@ -29,6 +30,9 @@ int main(int argc, char** argv) {
     Vcosim_top* d = new Vcosim_top(&ctx);
     uint32_t lines = 0, shown = ~0u;
     int iw = -1, dw = -1;  // cycles until the response, -1: no request
+    std::deque<std::pair<uint32_t, long>> fetches;  // PIPELINED: address and cycle of the response, several at a time
+    const unsigned most = rnd() % 4 ? 8 : 1, latency = rnd() % 3;
+    (void)most, (void)latency;
     uint32_t ia = 0, da = 0, dd = 0;
     bool de = false, change = false;
     long d0 = -1, d1 = -1, w0 = -1;
@@ -44,6 +48,11 @@ int main(int argc, char** argv) {
         d->lines = lines, d->mtime = cyc;
         d->imem_req_ready = iw < 0 && (rnd() % 100 >= stall);
         d->imem_rsp_valid = iw == 0, d->imem_rsp_data = iw == 0 ? im[(ia >> 2) & 0xfffff] : rnd(), d->imem_rsp_err = 0;
+#ifdef PIPELINED
+        bool answer = !fetches.empty() && fetches.front().second <= cyc;
+        d->imem_req_ready = fetches.size() < most && (rnd() % 100 >= stall);
+        d->imem_rsp_valid = answer, d->imem_rsp_data = answer ? im[(fetches.front().first >> 2) & 0xfffff] : rnd();
+#endif
         d->dmem_req_ready = dw < 0 && (rnd() % 100 >= stall);
         d->dmem_rsp_valid = dw == 0, d->dmem_rsp_data = dw == 0 ? dd : rnd(), d->dmem_rsp_err = dw == 0 && de;
         d->eval();
@@ -51,6 +60,9 @@ int main(int argc, char** argv) {
         if (change) { fprintf(t, "C"); for (int i = 0; i < NCSR; i++) fprintf(t, " %x", d->csr[i]); fputc('\n', t); change = false; }
         if (d->halted) { fprintf(t, "H %ld %x\n", cyc, d->halt_cause); break; }
         if (d->deciding) { if (d0 >= 0 && d1 != cyc - 1) { fprintf(t, "Q %ld %ld\n", d0, d1); d0 = cyc; } if (d0 < 0) d0 = cyc; d1 = cyc; }
+#ifdef PIPELINED
+        if (d->retire || d->trap) d0 = d1 = d->issued;
+#endif
         if (d->decoding && w0 < 0) w0 = cyc;
         if (d->table_done) fprintf(t, "V %ld %x %x\n", cyc, ia, d->imem_rsp_data);
         if (d->retire) fprintf(t, "R %ld %ld %ld %ld %x %x %x %x %x %x %x %x %x\n", cyc, d0, d1, w0, d->pc, d->insn, d->rd, d->rd_data, d->maddr, d->rmask,
@@ -64,6 +76,11 @@ int main(int argc, char** argv) {
         bool dreq = d->dmem_req_valid && d->dmem_req_ready, drsp = d->dmem_rsp_valid && d->dmem_rsp_ready;
         if (iw > 0) iw--;
         if (dw > 0) dw--;
+#ifdef PIPELINED
+        if (d->imem_rsp_valid) fetches.pop_front();
+        if (ireq) { long due = cyc + 1 + latency + (rnd() % 100 < stall ? rnd() % 5 : 0); if (!fetches.empty() && due <= fetches.back().second) due = fetches.back().second + 1;
+            fetches.push_back({d->imem_req_addr, due}); }
+#endif
         if (irsp) iw = -1;
         if (drsp) dw = -1;
         if (ireq) ia = d->imem_req_addr, iw = rnd() % 100 < stall ? 1+rnd()%4 : 0;

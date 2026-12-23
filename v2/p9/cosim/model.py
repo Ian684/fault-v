@@ -116,6 +116,7 @@ class Hart:
             self.ram[4 * i:4 * i + 4] = w.to_bytes(4, "little")
         self.x, self.pc, self.priv = [0] * 32, 0, 3
         self.halt_mode, self.now, self.lines, self.changes = 1, 0, 0, []
+        self.history = [(0, 0)]         # (cycle, lines from then on); a pipelined core decides about interrupts before older instructions retire
         self.mie = self.mtvec = self.mcounteren = self.mscratch = self.mepc = self.mtval = 0
         self.MIE = self.MPIE = self.MPRV = self.TW = 0
         self.MPP = 3
@@ -145,6 +146,7 @@ class Hart:
         self.now += 1
         while self.changes and self.changes[0][0] <= self.now:
             self.lines = self.changes.pop(0)[1]
+            self.history.append((self.now, self.lines))
 
     def supervisor_off(self):
         self.SIE = self.SPIE = self.SPP = self.SUM = self.MXR = self.TVM = self.TSR = 0
@@ -565,7 +567,11 @@ def check(hart, trace):
             raise Mismatch(f"event {count}: {' '.join(map(str, what))} | {last} | model pc={hart.pc:x} priv={hart.priv}")
 
     def quiet(first, end):
-        for k in range(first, end):
+        for k in range(first, min(end, hart.now)):
+            present, hart.lines = hart.lines, next(v for c, v in reversed(hart.history) if c <= k)
+            need(hart.interrupt() is None, "interrupt not taken in cycle", k, hart.interrupt())
+            hart.lines = present
+        for k in range(max(first, hart.now), end):
             hart.advance(k)
             need(hart.interrupt() is None, "interrupt not taken in cycle", k, hart.interrupt())
     for line in trace:
@@ -576,6 +582,7 @@ def check(hart, trace):
             assert at >= hart.now, "line change in the past"
             if at == hart.now:
                 hart.lines = v
+                hart.history.append((at, v))
             else:
                 hart.changes.append((at, v))
             continue

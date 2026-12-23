@@ -1,0 +1,29 @@
+{
+ "mode": "fv2_fw_MODE_STREAM",
+ "model": "model_gap_s2.json",
+ "windows": 3,
+ "hop": 256,
+ "halt_cause": 9,
+ "status": 1,
+ "total_cycles": 15565189,
+ "retired": 8670813,
+ "per_window_cycles": [
+  10240414,
+  2607526,
+  2717183
+ ],
+ "steady_median_cycles": 2662354.5,
+ "class_agreement": 3,
+ "expected": [
+  0,
+  0,
+  0
+ ],
+ "got": [
+  0,
+  0,
+  0
+ ],
+ "verdict": "PASS",
+ "evidence_class": "SIM (H2T SoC RTL, Verilator)"
+}

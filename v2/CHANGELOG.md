@@ -10,6 +10,8 @@
 - P9, fourth item: CLIC interrupt controller for H2T with preemption, vector table and `mnxti` (`p9/clic/`, EV-P9-CLIC). An interrupt reaches its work after 66.5 cycles instead of 185.5 with software nesting; the core grows by 3.8 %. Off after reset, then equal to H2T in every cycle. Simulation and synthesis only.
 - P9, fifth item: debug support for H2T (`p9/debug/`, EV-P9-DEBUG): JTAG port, debug module, two triggers. Unmodified OpenOCD and GDB load a program, set breakpoints and watchpoints and step through it on the simulated chip. 59,834 halts at random times, all precise. Without a debugger equal to H2T in every cycle; 10.5 % of the core area. Simulation and synthesis only.
 - P9, sixth item: S-mode and Sv32 virtual memory for H2T (`p9/smode/`, EV-P9-SMODE): trap delegation, page tables read by hardware, TLB of 8 entries, page faults. 53 of 53 applicable riscv-arch-test tests equal Spike, 2,000 random programs equal the model. The core grows by 11.6 %. Off after reset, then equal to H2T in every cycle. Simulation and synthesis only.
+- P9, seventh item: a pipelined CPU core with the instruction set of H2T (`p9/pipeline/`, EV-P9-PIPE). The G10 firmware that runs on the CPU alone needs 3.0 to 3.7 times fewer cycles, with the same instructions executed; the engine configurations B6 to B10 need 9 to 23 % fewer. 81 of 81 riscv-formal checks pass (bounded). Core area +4.7 % before placement; the FPGA clock would be 7 % lower.
+- P9: all seven items are done, overview in `p9/README.md`. Out-of-context FPGA runs of H2T and four versions (EV-P9-FPGA): debug support fits at 62.5 MHz; S-mode (61.9 MHz), the pipelined core (59.0 MHz) and CLIC (44.9 MHz) do not. No bitstream, no board run.
 
 ## 2.0.0 (2026-12-23, first published version)
 

@@ -225,6 +225,7 @@ cocotb, riscv-arch-test, Caravel `user_project_wrapper` template + mpw_precheck,
 - LBIST (LFSR/MISR) and scan test compression, coverage compared with plain scan.
 - FreeRTOS port on H2T (timer interrupt + trap), run in simulation and on the FPGA.
 - Pipelined core as a separate study core, compared on the G10 workloads; never replaces H2/H2T in this release.
+- **State 2026-12-24:** all seven are done in simulation, synthesis or formal checks (ADR-0041, `p9/README.md`). Not done: FreeRTOS and a GDB session on the FPGA, which need a board session with the owner's approval.
 - Rule for all P9 items: none goes into the taped-out core (H2C) unless it passes the same verification as H2T and
   the owner approves; a P9 item that fails is kept as a documented negative result.
 

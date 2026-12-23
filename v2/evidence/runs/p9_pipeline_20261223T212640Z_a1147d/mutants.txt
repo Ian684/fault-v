@@ -1,0 +1,38 @@
+depth8 ok 0  []
+old_x_value NOT OK None  line.sv 19_fault_v_io.sv 20_fault_v_job_regs.sv 21_fault_v_loader.sv 22_fault_v_mem_arbiter.sv 23_fault_v_memory.sv 24_fault_v_uart_rx.sv 25_imm_gen.sv 26_load_extract.sv 27_pc_reg.sv 28_regfile.sv 29_store_align.sv 30_uart_tx.sv 31_fv2_dot_engine2.sv 32_fv2_ring_chk.sv 33_fv2_cert_unit.sv 34_fv2_seq.sv 35_fv2_mem.sv 36_fv2_mmio.sv 37_fv2_soc.sv 38_model.v 39_tb_soc.sv probe.sv cosim.cpp -o cosim
+
+old_m_value ok 135  event 602: result 5 0x0 | R 1142 1140 1140 -1 478 406302b3 5 bb bb 0 0 0 68b4f011 | model pc=47c priv=3
+m_before_x ok 130  event 142: result 7 0xfffffb1c | R 266 264 264 -1 210 93a2c393 7 fffff93a fffff93a 0 0 0 96743894 | model pc=214 priv=3
+load_use ok 95  event 890: store 0x100001f2 4 0xa10000 | R 1741 1735 1735 -1 698 9e5e0923 0 0 100001f2 0 4 f50000 d70c8ab6 | model pc=69c priv=3
+load_not_awaited ok 105  event 890: store 0x100001f2 4 0xa10000 | R 1741 1737 1737 -1 698 9e5e0923 0 0 100001f2 0 4 6a0000 d70c8ab6 | model pc=69c priv=3
+store_data_unused ok 102  event 890: store 0x100001f2 4 0xa10000 | R 1741 1735 1735 -1 698 9e5e0923 0 0 100001f2 0 4 f50000 d70c8ab6 | model pc=69c priv=3
+x0_forwarded ok 81  event 1253: result 5 0x80 | R 2468 2463 2463 -1 9e4 260228b 5 81 81 0 0 0 3c2538c2 | model pc=9e8 priv=3
+accumulator_old ok 36  event 2508: result 5 0x80000344 | R 5142 5137 5137 -1 13bc 273028b 5 ffffff8c ffffff8c 0 0 0 afc30e4b | model pc=13c0 priv=0
+accumulator_early ok 9  event 1401: result 6 0x5d9c | R 3628 3623 3623 -1 c18 216830b 6 2201a2 2201a2 0 0 0 c7c7316 | model pc=c1c priv=3
+serial_not_alone ok 26  event 3199: interrupt (7, 0, 0) | I 7233 7233 7233 1998 80000007 | model pc=1994 priv=3
+serial_before_commit ok 149  event 13: pc | R 21 21 21 21 8c 7c005073 0 0 4 0 0 0 fba3bec6 | model pc=88 priv=3
+issue_with_interrupt ok 94  event 305: interrupt not taken in cycle 497 (3, 0, 0) | R 499 497 497 -1 3d8 bb7 17 0 0 0 0 0 68176349 | model pc=3d8 priv=3
+interrupt_in_wfi ok 68  event 2881: state after {'mstatus': ('0x88', '0x1880'), 'mcause': ('0x80000003', '0x80000007')} (model, core) | C 3 1880 1714 80000007 0 58 888 0 0 0 
+wrong_path_issued ok 126  event 76: pc | R 121 119 119 -1 c 100893 11 1 1 0 0 0 e222fbd9 | model pc=1c priv=3
+issue_behind_trap ok 139  event 73: pc | R 114 111 111 -1 168 bb7 17 0 0 0 0 0 2a5d2e9d | model pc=4 priv=3
+commit_behind_trap ok 148  event 73: pc | X 113 110 110 -1 164 205e10a3 6 10000a01 | model pc=4 priv=3
+branch_not_corrected ok 142  event 167: pc | R 310 306 306 -1 254 845e0123 0 0 10000042 0 4 5d0000 622653db | model pc=268 priv=0
+branch_wrong_way_back ok 142  event 167: pc | R 310 306 306 -1 254 845e0123 0 0 10000042 0 4 5d0000 622653db | model pc=268 priv=0
+misaligned_jump_runs ok 134  event 177: the core hangs | W 3318 | model pc=290 priv=0
+misaligned_not_taken ok 119  event 1766: no exception expected | X 3540 3538 3538 -1 e40 fe6001e3 0 e44 | model pc=e44 priv=0
+pmp_fetch_in_x ok 61  event 350: exception 1 0x4b0 | R 627 623 623 -1 4b0 ae4e1723 0 0 100002ee 0 c db570000 49bdfcd3 | model pc=4b0 priv=0
+pmp_fetch_in_d ok 87  event 1139: exception 1 0x8cc | X 2236 2236 2236 2236 8cc 73 8 0 | model pc=8cc priv=0
+pmp_shared_in_issue ok 5  event 1551: exception 1 0xbd0 | R 5693 5684 5684 -1 bd0 623e1223 0 0 10000e24 0 3 0 32f0eada | model pc=bd0 priv=0
+divider_not_stopped ok 17  event 61: result 19 0x0 | R 264 249 249 -1 58 3be59b3 13 1 1 0 0 0 45998cd6 | model pc=5c priv=3
+custom_not_stopped ok 20  event 1242: result 19 0x400 | R 2096 2094 2094 -1 58 1be098b 13 0 0 0 0 0 fac7aa74 | model pc=5c priv=3
+result_not_held ok 16  event 2378: the core hangs | W 7862 | model pc=1288 priv=0
+multiplier_early ok 147  event 95: the core hangs | W 3160 | model pc=198 priv=3
+bus_error_ignored ok 133  event 212: the core hangs | W 3385 | model pc=2c8 priv=3
+range_not_checked ok 98  event 1093: exception 1 0x10000000 | R 2141 2139 2139 -1 10000000 600006f 0 0 10000004 0 0 0 b764d435 | model pc=10000000 priv=3
+old_path_not_dropped ok 124  event 2: instruction 0x10000d37 | R 7 7 7 7 60 34202873 10 0 4 0 0 0 ab253f0e | model pc=60 priv=3
+trap_path_not_dropped ok 150  event 73: instruction 0x34202873 | R 117 115 115 -1 4 bb7 17 0 0 0 0 0 7cac6fdf | model pc=4 priv=3
+queue_not_emptied ok 147  event 76: instruction 0x341028f3 | R 122 120 120 -1 1c 100893 11 1 1 0 0 0 a9baa45e | model pc=1c priv=3
+queue_overrun ok 110  event 64: instruction 0x154b8b93 | R 89 87 87 -1 148 168b8b93 17 168 168 0 0 0 f3fb8f5f | model pc=148 priv=3
+jump_target_lost ok 97  event 167: instruction 0xbb7 | R 308 306 306 -1 268 fff30313 6 7ffffffe 7ffffffe 0 0 0 3f121160 | model pc=268 priv=0
+pc_not_moved ok 150  event 3: pc | R 11 9 9 -1 60 d0d13 1a 10000000 10000000 0 0 0 82b5da0 | model pc=64 priv=3
+FAIL

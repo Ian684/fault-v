@@ -1,4 +1,4 @@
-// Bench wrapper of one core: brings the signals of the trace to the top. Defines: P9_CLIC, P9_SMODE, P9_DEBUG.
+// Bench wrapper of one core: brings the signals of the trace to the top. Defines: P9_CLIC, P9_SMODE, P9_DEBUG, P9_PIPELINE.
 module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000, DMEM_BASE = 32'h1000_0000) (
     input  logic clk, rst,
     input  logic [31:0] lines,                 // interrupt lines by CLIC id: 3 msip, 7 mtip, 11 meip, 17-24 PLIC sources; 9 seip
@@ -11,6 +11,7 @@ module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000, DMEM_BASE = 32'
     output logic retire, trap, irq, deciding, decoding, table_done, state_change,
     output logic [31:0] pc, insn, rd_data, epc, cause, tval, maddr, mdr,
     output logic [4:0] rd, output logic [3:0] rmask,
+    output logic [63:0] issued,                // P9_PIPELINE: cycle in which the instruction of this event left D
     output logic [31:0] csr [16]
 );
     import fault_v_pkg::*;
@@ -40,20 +41,33 @@ module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000, DMEM_BASE = 32'
 `endif
         .retire_valid, .retire_rd_we, .retire_pc, .retire_instruction, .retire_rd_data, .retire_rd_addr);
     assign retire = retire_valid, trap = dut.trap, irq = dut.interrupt_event;
+`ifdef P9_PIPELINE
+    logic [63:0] x_at, m_at, d_at;
+    always_ff @(posedge clk) begin if (!dut.sleeping) d_at <= mtime; if (dut.issue) x_at <= mtime; if (dut.x_go) m_at <= x_at; end
+    assign issued = dut.m_commit || dut.m_trap ? m_at : dut.sleeping ? d_at : mtime, deciding = 0;
+    assign maddr = dut.m_result, mdr = dmem_rsp_data;
+    assign rmask = dut.m_commit && dut.m_load ? (dut.m.size == MEM_BYTE ? 4'd1 : dut.m.size == MEM_HALF ? 4'd3 : 4'd15) << maddr[1:0] : 4'd0;
+    assign state_change = trap || (dut.d_commit && (dut.mret || dut.csr));
+`else
+    assign issued = 0;
     assign deciding = !rst && state == ST_FETCH && !dut.mem_pending
 `ifdef P9_CLIC
         && !dut.table_fetch
 `endif
         ;
+`endif
     assign decoding = state == ST_DECODE;
     assign pc = retire_pc, insn = retire_instruction, rd = retire_rd_addr, rd_data = retire_rd_data;
-    assign epc = dut.event_pc, cause = dut.cause, tval = dut.tval, maddr = dut.aluout, mdr = dut.mdr;
+    assign epc = dut.event_pc, cause = dut.cause, tval = dut.tval;
+`ifndef P9_PIPELINE
+    assign maddr = dut.aluout, mdr = dut.mdr;
     assign rmask = retire_valid && dut.instr_class == IC_LOAD ? (dut.mem_size == MEM_BYTE ? 4'd1 : dut.mem_size == MEM_HALF ? 4'd3 : 4'd15) << maddr[1:0] : 4'd0;
     assign state_change = trap || (retire && (dut.mret || dut.csr_commit
 `ifdef P9_SMODE
         || dut.sret
 `endif
         ));
+`endif
 `ifdef P9_SMODE
     assign csr[0] = dut.u_csr.priv;
 `else

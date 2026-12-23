@@ -1,0 +1,1475 @@
+{
+ "random": {
+  "variant": "pipeline",
+  "programs": 3000,
+  "events": 7856934,
+  "failed": 0,
+  "first failures": [],
+  "seen": {
+   "cut off": 1,
+   "ends waiting": 256,
+   "exception 0 from M": 11520,
+   "exception 0 from U": 2614,
+   "exception 1 from M": 3004,
+   "exception 1 from U": 11969,
+   "exception 11 from M": 13113,
+   "exception 2 from M": 34677,
+   "exception 2 from U": 41049,
+   "exception 3 from M": 4498,
+   "exception 3 from U": 1048,
+   "exception 4 from M": 28019,
+   "exception 4 from U": 6255,
+   "exception 5 from M": 23800,
+   "exception 5 from U": 5412,
+   "exception 6 from M": 7203,
+   "exception 6 from U": 1793,
+   "exception 7 from M": 14786,
+   "exception 7 from U": 3553,
+   "exception 8 from U": 3137,
+   "interrupt 11 from M": 4475,
+   "interrupt 11 from U": 1270,
+   "interrupt 3 from M": 4427,
+   "interrupt 3 from U": 1263,
+   "interrupt 7 from M": 4427,
+   "interrupt 7 from U": 1293
+  },
+  "pass": true
+ },
+ "model_on_h2t": {
+  "variant": "h2t",
+  "programs": 400,
+  "events": 915305,
+  "failed": 0,
+  "first failures": [],
+  "seen": {
+   "ends waiting": 45,
+   "exception 0 from M": 538,
+   "exception 0 from U": 171,
+   "exception 1 from M": 401,
+   "exception 1 from U": 216,
+   "exception 11 from M": 1585,
+   "exception 2 from M": 4443,
+   "exception 2 from U": 4890,
+   "exception 3 from M": 412,
+   "exception 3 from U": 117,
+   "exception 4 from M": 2658,
+   "exception 4 from U": 740,
+   "exception 5 from M": 3700,
+   "exception 5 from U": 583,
+   "exception 6 from M": 929,
+   "exception 6 from U": 248,
+   "exception 7 from M": 2843,
+   "exception 7 from U": 470,
+   "exception 8 from U": 421,
+   "interrupt 11 from M": 529,
+   "interrupt 11 from U": 210,
+   "interrupt 3 from M": 590,
+   "interrupt 3 from U": 185,
+   "interrupt 7 from M": 610,
+   "interrupt 7 from U": 212
+  },
+  "pass": true
+ },
+ "broken_copies": {
+  "mutants": {
+   "depth8": {
+    "change": "int DEPTH = 4 -> int DEPTH = 8",
+    "failed programs": 0,
+    "programs": 150,
+    "first": "[]",
+    "expected": "pass",
+    "pass": true
+   },
+   "old_x_value": {
+    "change": "assign rs1 = x1 ? x_result : m1 -> assign rs1 = m1",
+    "failed programs": 150,
+    "programs": 150,
+    "first": "event 3: result 26 0x10000000 | R 11 9 9 -1 64 d0d13 1a 0 0 0 0 0 82b5da0 | model pc=68 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "old_m_value": {
+    "change": "assign rs2 = x2 ? x_result : m2 ? m_data : rf_rs2 -> assign rs2 = x2 ? x_result : rf_rs2",
+    "failed programs": 135,
+    "programs": 150,
+    "first": "event 602: result 5 0x0 | R 1142 1140 1140 -1 478 406302b3 5 bb bb 0 0 0 68b4f011 | model pc=47c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "m_before_x": {
+    "change": "assign rs1 = x1 ? x_result : m1 ? m_data : rf_rs1 -> assign rs1 = m1 ? m_data : x1 ? x_result : rf_rs1",
+    "failed programs": 130,
+    "programs": 150,
+    "first": "event 142: result 7 0xfffffb1c | R 266 264 264 -1 210 93a2c393 7 fffff93a fffff93a 0 0 0 96743894 | model pc=214 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "load_use": {
+    "change": "wire x_late = x.kind==IC_LOAD || !x_done -> wire x_late = !x_done",
+    "failed programs": 95,
+    "programs": 150,
+    "first": "event 890: store 0x100001f2 4 0xa10000 | R 1741 1735 1735 -1 698 9e5e0923 0 0 100001f2 0 4 f50000 d70c8ab6 | model pc=69c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "load_not_awaited": {
+    "change": "m_late = m.kind==IC_LOAD && !m_commit -> m_late = 0",
+    "failed programs": 105,
+    "programs": 150,
+    "first": "event 890: store 0x100001f2 4 0xa10000 | R 1741 1737 1737 -1 698 9e5e0923 0 0 100001f2 0 4 6a0000 d70c8ab6 | model pc=69c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "store_data_unused": {
+    "change": "use2 = ir[6:0] inside {7'h33, 7'h63, 7'h23, 7'h0b} -> use2 = ir[6:0] inside {7'h33, 7'h63, 7'h0b}",
+    "failed programs": 102,
+    "programs": 150,
+    "first": "event 890: store 0x100001f2 4 0xa10000 | R 1741 1735 1735 -1 698 9e5e0923 0 0 100001f2 0 4 f50000 d70c8ab6 | model pc=69c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "x0_forwarded": {
+    "change": "x.rd_write && x.rd!=0 -> x.rd_write",
+    "failed programs": 81,
+    "programs": 150,
+    "first": "event 1253: result 5 0x80 | R 2468 2463 2463 -1 9e4 260228b 5 81 81 0 0 0 3c2538c2 | model pc=9e8 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "accumulator_old": {
+    "change": "if (d_valid && ready && read_acc) x_acc <= rs2; -> if (d_valid && ready && read_acc) x_acc <= rf_rs2;",
+    "failed programs": 36,
+    "programs": 150,
+    "first": "event 2508: result 5 0x80000344 | R 5142 5137 5137 -1 13bc 273028b 5 ffffff8c ffffff8c 0 0 0 afc30e4b | model pc=13c0 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "accumulator_early": {
+    "change": "if (d_valid && !serial && ready && read_acc) have_acc <= 1; -> if (d_valid && !serial && read_acc) have_acc <= 1;",
+    "failed programs": 9,
+    "programs": 150,
+    "first": "event 1401: result 6 0x5d9c | R 3628 3623 3623 -1 c18 216830b 6 2201a2 2201a2 0 0 0 c7c7316 | model pc=c1c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "serial_not_alone": {
+    "change": "wire drained = !x_valid && !m_valid; -> wire drained = !m_valid;",
+    "failed programs": 26,
+    "programs": 150,
+    "first": "event 3199: interrupt (7, 0, 0) | I 7233 7233 7233 1998 80000007 | model pc=1994 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "serial_before_commit": {
+    "change": "wire drained = !x_valid && !m_valid; -> wire drained = !x_valid;",
+    "failed programs": 149,
+    "programs": 150,
+    "first": "event 13: pc | R 21 21 21 21 8c 7c005073 0 0 4 0 0 0 fba3bec6 | model pc=88 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "issue_with_interrupt": {
+    "change": "d_valid && !serial && !irq && ready -> d_valid && !serial && ready",
+    "failed programs": 94,
+    "programs": 150,
+    "first": "event 305: interrupt not taken in cycle 497 (3, 0, 0) | R 499 497 497 -1 3d8 bb7 17 0 0 0 0 0 68176349 | model pc=3d8 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "interrupt_in_wfi": {
+    "change": "irq && drained && !sleeping && !halted; -> irq && drained && !halted;",
+    "failed programs": 68,
+    "programs": 150,
+    "first": "event 2881: state after {'mstatus': ('0x88', '0x1880'), 'mcause': ('0x80000003', '0x80000007')} (model, core) | C 3 1880 1714 80000007 0 58 888 0 0 0 ",
+    "expected": "fail",
+    "pass": true
+   },
+   "wrong_path_issued": {
+    "change": "!m_trap && !x_jump && !halted; -> !m_trap && !halted;",
+    "failed programs": 126,
+    "programs": 150,
+    "first": "event 76: pc | R 121 119 119 -1 c 100893 11 1 1 0 0 0 e222fbd9 | model pc=1c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "issue_behind_trap": {
+    "change": "if (rst || m_trap) x_valid <= 0; -> if (rst) x_valid <= 0;",
+    "failed programs": 139,
+    "programs": 150,
+    "first": "event 73: pc | R 114 111 111 -1 168 bb7 17 0 0 0 0 0 2a5d2e9d | model pc=4 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "commit_behind_trap": {
+    "change": "if (rst || m_trap) m_valid <= 0; -> if (rst) m_valid <= 0;",
+    "failed programs": 148,
+    "programs": 150,
+    "first": "event 73: pc | X 113 110 110 -1 164 205e10a3 6 10000a01 | model pc=4 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "branch_not_corrected": {
+    "change": "taken!=x_followed -> taken && !x_followed",
+    "failed programs": 142,
+    "programs": 150,
+    "first": "event 167: pc | R 310 306 306 -1 254 845e0123 0 0 10000042 0 4 5d0000 622653db | model pc=268 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "branch_wrong_way_back": {
+    "change": "x.kind==IC_BRANCH && !taken ? x_pc4 : -> ",
+    "failed programs": 142,
+    "programs": 150,
+    "first": "event 167: pc | R 310 306 306 -1 254 845e0123 0 0 10000042 0 4 5d0000 622653db | model pc=268 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "misaligned_jump_runs": {
+    "change": "assign m_trap = !rst && m_valid && (m_fetch_fault || m_misaligned || -> assign m_trap = !rst && m_valid && (m_fetch_fault ||",
+    "failed programs": 134,
+    "programs": 150,
+    "first": "event 177: the core hangs | W 3318 | model pc=290 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "misaligned_not_taken": {
+    "change": "(x_link || (x.kind==IC_BRANCH && taken)) -> (x_link || x.kind==IC_BRANCH)",
+    "failed programs": 119,
+    "programs": 150,
+    "first": "event 1766: no exception expected | X 3540 3538 3538 -1 e40 fe6001e3 0 e44 | model pc=e44 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "pmp_fetch_in_x": {
+    "change": "x_fault <= !pmp_ok; -> x_fault <= 0;",
+    "failed programs": 61,
+    "programs": 150,
+    "first": "event 350: exception 1 0x4b0 | R 627 623 623 -1 4b0 ae4e1723 0 0 100002ee 0 c db570000 49bdfcd3 | model pc=4b0 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "pmp_fetch_in_d": {
+    "change": "wire fetch_fault = outside || !fetch_ok; -> wire fetch_fault = outside;",
+    "failed programs": 87,
+    "programs": 150,
+    "first": "event 1139: exception 1 0x8cc | X 2236 2236 2236 2236 8cc 73 8 0 | model pc=8cc priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "pmp_shared_in_issue": {
+    "change": "x_ready && !m_checking && !m_trap -> x_ready && !m_trap",
+    "failed programs": 5,
+    "programs": 150,
+    "first": "event 1551: exception 1 0xbd0 | R 5693 5684 5684 -1 bd0 623e1223 0 0 10000e24 0 3 0 32f0eada | model pc=bd0 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "divider_not_stopped": {
+    "change": "h2t_div u_div(.clk,.rst(rst || m_trap) -> h2t_div u_div(.clk,.rst(rst)",
+    "failed programs": 17,
+    "programs": 150,
+    "first": "event 61: result 19 0x0 | R 264 249 249 -1 58 3be59b3 13 1 1 0 0 0 45998cd6 | model pc=5c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "custom_not_stopped": {
+    "change": "custom_exec u_custom(.clk,.rst(rst || m_trap) -> custom_exec u_custom(.clk,.rst(rst)",
+    "failed programs": 20,
+    "programs": 150,
+    "first": "event 1242: result 19 0x400 | R 2096 2094 2094 -1 58 1be098b 13 0 0 0 0 0 fac7aa74 | model pc=5c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "result_not_held": {
+    "change": "if (x_mul1 || div_done) x_fin <= 1; -> if (x_mul1) x_fin <= 1;",
+    "failed programs": 16,
+    "programs": 150,
+    "first": "event 2378: the core hangs | W 7862 | model pc=1288 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "multiplier_early": {
+    "change": "x_mul1 <= x_valid && x_first && x_mul; -> x_mul1 <= issue && x_mul;",
+    "failed programs": 147,
+    "programs": 150,
+    "first": "event 95: the core hangs | W 3160 | model pc=198 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "bus_error_ignored": {
+    "change": "(m_valid && m_access && bus_error) -> 1'b0",
+    "failed programs": 133,
+    "programs": 150,
+    "first": "event 212: the core hangs | W 3385 | model pc=2c8 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "range_not_checked": {
+    "change": "d_err || (!halt_mode && d_pc>=32'h4000) -> d_err",
+    "failed programs": 98,
+    "programs": 150,
+    "first": "event 1093: exception 1 0x10000000 | R 2141 2139 2139 -1 10000000 600006f 0 0 10000004 0 0 0 b764d435 | model pc=10000000 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "old_path_not_dropped": {
+    "change": "count <= 0; head <= tail; drop <= left; -> count <= 0; head <= tail;",
+    "failed programs": 124,
+    "programs": 150,
+    "first": "event 2: instruction 0x10000d37 | R 7 7 7 7 60 34202873 10 0 4 0 0 0 ab253f0e | model pc=60 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "trap_path_not_dropped": {
+    "change": "drop <= left + (B+2)'(fire); end -> drop <= left; end",
+    "failed programs": 150,
+    "programs": 150,
+    "first": "event 73: instruction 0x34202873 | R 117 115 115 -1 4 bb7 17 0 0 0 0 0 7cac6fdf | model pc=4 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "queue_not_emptied": {
+    "change": "pc <= target; count <= 0; head <= tail; -> pc <= target;",
+    "failed programs": 147,
+    "programs": 150,
+    "first": "event 76: instruction 0x341028f3 | R 122 120 120 -1 1c 100893 11 1 1 0 0 0 a9baa45e | model pc=1c priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "queue_overrun": {
+    "change": "(flying - drop) + (B+2)'(count) < (B+2)'(DEPTH) -> (B+2)'(count) < (B+2)'(DEPTH)",
+    "failed programs": 110,
+    "programs": 150,
+    "first": "event 64: instruction 0x154b8b93 | R 89 87 87 -1 148 168b8b93 17 168 168 0 0 0 f3fb8f5f | model pc=148 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "jump_target_lost": {
+    "change": "if (!fire) next <= target; -> ",
+    "failed programs": 97,
+    "programs": 150,
+    "first": "event 167: instruction 0xbb7 | R 308 306 306 -1 268 fff30313 6 7ffffffe 7ffffffe 0 0 0 3f121160 | model pc=268 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "pc_not_moved": {
+    "change": "if (take) pc <= pc + 32'd4; -> if (take && count != 0) pc <= pc + 32'd4;",
+    "failed programs": 150,
+    "programs": 150,
+    "first": "event 3: pc | R 11 9 9 -1 60 d0d13 1a 10000000 10000000 0 0 0 82b5da0 | model pc=64 priv=3",
+    "expected": "fail",
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "formal_instructions": {
+  "checks": {
+   "causal_ch0": "PASS",
+   "insn_add_ch0": "PASS",
+   "insn_addi_ch0": "PASS",
+   "insn_and_ch0": "PASS",
+   "insn_andi_ch0": "PASS",
+   "insn_auipc_ch0": "PASS",
+   "insn_beq_ch0": "PASS",
+   "insn_bge_ch0": "PASS",
+   "insn_bgeu_ch0": "PASS",
+   "insn_blt_ch0": "PASS",
+   "insn_bltu_ch0": "PASS",
+   "insn_bne_ch0": "PASS",
+   "insn_div_ch0": "PASS",
+   "insn_divu_ch0": "PASS",
+   "insn_jal_ch0": "PASS",
+   "insn_jalr_ch0": "PASS",
+   "insn_lb_ch0": "PASS",
+   "insn_lbu_ch0": "PASS",
+   "insn_lh_ch0": "PASS",
+   "insn_lhu_ch0": "PASS",
+   "insn_lui_ch0": "PASS",
+   "insn_lw_ch0": "PASS",
+   "insn_mul_ch0": "PASS",
+   "insn_mulh_ch0": "PASS",
+   "insn_mulhsu_ch0": "PASS",
+   "insn_mulhu_ch0": "PASS",
+   "insn_or_ch0": "PASS",
+   "insn_ori_ch0": "PASS",
+   "insn_rem_ch0": "PASS",
+   "insn_remu_ch0": "PASS",
+   "insn_sb_ch0": "PASS",
+   "insn_sh_ch0": "PASS",
+   "insn_sll_ch0": "PASS",
+   "insn_slli_ch0": "PASS",
+   "insn_slt_ch0": "PASS",
+   "insn_slti_ch0": "PASS",
+   "insn_sltiu_ch0": "PASS",
+   "insn_sltu_ch0": "PASS",
+   "insn_sra_ch0": "PASS",
+   "insn_srai_ch0": "PASS",
+   "insn_srl_ch0": "PASS",
+   "insn_srli_ch0": "PASS",
+   "insn_sub_ch0": "PASS",
+   "insn_sw_ch0": "PASS",
+   "insn_xor_ch0": "PASS",
+   "insn_xori_ch0": "PASS",
+   "unique_ch0": "PASS",
+   "reg_ch0": "PASS"
+  },
+  "count": 48,
+  "expected": 48,
+  "solved_with_cadical": {
+   "reg_ch0": {
+    "name": "reg_ch0",
+    "check": "reg_ch0",
+    "netlist": "384af38b2304dc6ae3597d1ab9553869a76f881e5da6d68afa7387dff1850761",
+    "cnf": "1250b8092e350d7d72171c344355e80fff68b7f26624f41b7ec3e1767f7bdbed",
+    "seconds": 597,
+    "answer": "UNSAT"
+   }
+  },
+  "with_helper_assertions": [],
+  "copy_has_every_line_of_the_core": true,
+  "pass": true
+ },
+ "formal_csr_traps_pc": {
+  "checks": {
+   "csr_ill_c02_ch0": "PASS",
+   "csr_ill_302_ch0": "PASS",
+   "csr_ill_c01_ch0": "PASS",
+   "csr_ill_c00_ch0": "PASS",
+   "csr_ill_c82_ch0": "PASS",
+   "csrc_const_mcause_ch0": "PASS",
+   "csr_ill_c81_ch0": "PASS",
+   "csr_ill_c80_ch0": "PASS",
+   "csrc_const_mcountinhibit_ch0": "PASS",
+   "csrc_const_menvcfg_ch0": "PASS",
+   "csrc_const_menvcfgh_ch0": "PASS",
+   "csrc_const_mcounteren_ch0": "PASS",
+   "csrc_const_mfvhalt_ch0": "PASS",
+   "csrc_const_mie_ch0": "PASS",
+   "csrc_const_mepc_ch0": "PASS",
+   "csrc_const_mip_ch0": "PASS",
+   "csrc_const_mstatush_ch0": "PASS",
+   "csrc_const_mstatus_ch0": "PASS",
+   "csrc_const_mtvec_ch0": "PASS",
+   "csrc_const_misa_ch0": "PASS",
+   "csrw_marchid_ch0": "PASS",
+   "csrw_mhartid_ch0": "PASS",
+   "csrw_mconfigptr_ch0": "PASS",
+   "csrw_mcycle_ch0": "PASS",
+   "csrw_minstret_ch0": "PASS",
+   "csrw_mtval_ch0": "PASS",
+   "csrw_mscratch_ch0": "PASS",
+   "csrw_mimpid_ch0": "PASS",
+   "pc_bwd_ch0": "PASS",
+   "ill_ch0": "PASS",
+   "fault_ch0": "PASS",
+   "csrw_mvendorid_ch0": "PASS",
+   "pc_fwd_ch0": "PASS"
+  },
+  "count": 33,
+  "expected": 33,
+  "solved_with_cadical": {},
+  "with_helper_assertions": [
+   "pc_fwd_ch0"
+  ],
+  "copy_has_every_line_of_the_core": true,
+  "pass": true
+ },
+ "formal_broken_copies": {
+  "copies": [
+   {
+    "copy": "branch_not_corrected_pc",
+    "check": "pc_fwd_ch0",
+    "abc": "FAIL",
+    "pass": true
+   },
+   {
+    "copy": "wrong_target_in_d",
+    "check": "pc_fwd_ch0",
+    "abc": "FAIL",
+    "pass": true
+   },
+   {
+    "copy": "wrong_product",
+    "check": "insn_mul_ch0",
+    "abc": "FAIL",
+    "pass": true
+   },
+   {
+    "copy": "x0_forwarded",
+    "check": "insn_add_ch0",
+    "abc": "FAIL",
+    "pass": true
+   },
+   {
+    "copy": "branch_not_corrected",
+    "check": "pc_fwd_ch0",
+    "abc": "FAIL",
+    "pass": true
+   },
+   {
+    "copy": "old_x_value",
+    "check": "reg_ch0",
+    "abc": "FAIL",
+    "pass": true
+   }
+  ],
+  "with cadical": {
+   "broken_old_x_value": {
+    "name": "broken_old_x_value",
+    "check": "reg_ch0",
+    "netlist": "c1a8b02f3217a39904b9500caadae515abbaf39b2ed979ce6aa91063e423fee0",
+    "cnf": "99b364e576ad785c3830d20db46fdd8bf04104fbb3501bbdd6a5b49a744fec7a",
+    "seconds": 200,
+    "answer": "SAT"
+   },
+   "broken_branch_not_corrected": {
+    "name": "broken_branch_not_corrected",
+    "check": "pc_fwd_ch0",
+    "netlist": "720f3e20999d758fa8bbbd5e171c48de43bff081e3c9d3755c738f8b91493bde",
+    "cnf": "cfc24d2af697fa402cde34d73e2d7a75e2c83fee56a0f218e33fa36e9595da36",
+    "seconds": 318,
+    "answer": "SAT"
+   }
+  },
+  "pass": true
+ },
+ "h2t_suites": {
+  "suites": {
+   "fw": {
+    "receipt": "p9pipeline_fw_20261223T184452Z_93e99b",
+    "seconds": 605,
+    "tail": [
+     "{\"mode\": \"fv2_fw_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 11597658.0, \"total_cycles\": 33977078, \"retired\": 18553714}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 154414.0, \"total_cycles\": 934711, \"retired\": 374951}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 633694.0, \"total_cycles\": 1893027, \"retired\": 755094}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "fw_flat": {
+    "receipt": "p9pipeline_fw_20261223T184452Z_47f136",
+    "seconds": 178,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 0}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 114087.0, \"total_cycles\": 2372512, \"retired\": 935513}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 680410.0, \"total_cycles\": 10846373, \"retired\": 4302277}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "fw_gap": {
+    "receipt": "p9pipeline_fw_20261223T184452Z_af804d",
+    "seconds": 185,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 1}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 89578.0, \"total_cycles\": 1980393, \"retired\": 818152}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 655846.0, \"total_cycles\": 10453349, \"retired\": 4184197}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "arch": {
+    "receipt": "p9pipeline_arch_20261223T184452Z_7d2c94",
+    "seconds": 362,
+    "tail": [
+     "privilege/misalign-sh-01 NO_REFERENCE",
+     "privilege/misalign-sw-01 NO_REFERENCE",
+     "privilege/misalign2-jalr-01 NO_REFERENCE"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "I/add-01": "PASS",
+      "I/addi-01": "PASS",
+      "I/and-01": "PASS",
+      "I/andi-01": "PASS",
+      "I/auipc-01": "PASS",
+      "I/beq-01": "BUILD_FAIL",
+      "I/bge-01": "BUILD_FAIL",
+      "I/bgeu-01": "BUILD_FAIL",
+      "I/blt-01": "BUILD_FAIL",
+      "I/bltu-01": "BUILD_FAIL",
+      "I/bne-01": "BUILD_FAIL",
+      "I/fence-01": "PASS",
+      "I/jal-01": "BUILD_FAIL",
+      "I/jalr-01": "PASS",
+      "I/lb-align-01": "PASS",
+      "I/lbu-align-01": "PASS",
+      "I/lh-align-01": "PASS",
+      "I/lhu-align-01": "PASS",
+      "I/lui-01": "PASS",
+      "I/lw-align-01": "PASS",
+      "I/misalign1-jalr-01": "PASS",
+      "I/or-01": "PASS",
+      "I/ori-01": "PASS",
+      "I/sb-align-01": "PASS",
+      "I/sh-align-01": "PASS",
+      "I/sll-01": "PASS",
+      "I/slli-01": "PASS",
+      "I/slt-01": "PASS",
+      "I/slti-01": "PASS",
+      "I/sltiu-01": "PASS",
+      "I/sltu-01": "PASS",
+      "I/sra-01": "PASS",
+      "I/srai-01": "PASS",
+      "I/srl-01": "PASS",
+      "I/srli-01": "PASS",
+      "I/sub-01": "PASS",
+      "I/sw-align-01": "PASS",
+      "I/xor-01": "PASS",
+      "I/xori-01": "PASS",
+      "M/div-01": "PASS",
+      "M/divu-01": "PASS",
+      "M/mul-01": "PASS",
+      "M/mulh-01": "PASS",
+      "M/mulhsu-01": "PASS",
+      "M/mulhu-01": "PASS",
+      "M/rem-01": "PASS",
+      "M/remu-01": "PASS",
+      "privilege/ebreak": "NO_REFERENCE",
+      "privilege/ecall": "NO_REFERENCE",
+      "privilege/misalign-beq-01": "NO_REFERENCE",
+      "privilege/misalign-bge-01": "NO_REFERENCE",
+      "privilege/misalign-bgeu-01": "NO_REFERENCE",
+      "privilege/misalign-blt-01": "NO_REFERENCE",
+      "privilege/misalign-bltu-01": "NO_REFERENCE",
+      "privilege/misalign-bne-01": "NO_REFERENCE",
+      "privilege/misalign-jal-01": "NO_REFERENCE",
+      "privilege/misalign-lh-01": "NO_REFERENCE",
+      "privilege/misalign-lhu-01": "NO_REFERENCE",
+      "privilege/misalign-lw-01": "NO_REFERENCE",
+      "privilege/misalign-sh-01": "NO_REFERENCE",
+      "privilege/misalign-sw-01": "NO_REFERENCE",
+      "privilege/misalign2-jalr-01": "NO_REFERENCE"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "arch_split": {
+    "receipt": "p9pipeline_arch_20261223T184452Z_cb6b4f",
+    "seconds": 843,
+    "tail": [
+     "split/jal-01_b16-31 PASS",
+     "split/jal-01_b4-7 PASS",
+     "split/jal-01_b8-15 PASS"
+    ],
+    "exit_code": 0,
+    "pass": true,
+    "results": [
+     {
+      "split/beq-01_b0-36": "PASS",
+      "split/beq-01_b110-145": "PASS",
+      "split/beq-01_b146-182": "PASS",
+      "split/beq-01_b183-200": "PASS",
+      "split/beq-01_b201-218": "PASS",
+      "split/beq-01_b219-255": "PASS",
+      "split/beq-01_b256-273": "PASS",
+      "split/beq-01_b274-291": "PASS",
+      "split/beq-01_b292-328": "PASS",
+      "split/beq-01_b329-364": "PASS",
+      "split/beq-01_b365-401": "PASS",
+      "split/beq-01_b37-72": "PASS",
+      "split/beq-01_b402-437": "PASS",
+      "split/beq-01_b438-456": "PASS",
+      "split/beq-01_b457-474": "PASS",
+      "split/beq-01_b475-492": "PASS",
+      "split/beq-01_b493-510": "PASS",
+      "split/beq-01_b511-546": "PASS",
+      "split/beq-01_b547-564": "PASS",
+      "split/beq-01_b565-582": "PASS",
+      "split/beq-01_b73-109": "PASS",
+      "split/bge-01_b0-18": "PASS",
+      "split/bge-01_b111-129": "PASS",
+      "split/bge-01_b130-147": "PASS",
+      "split/bge-01_b148-184": "PASS",
+      "split/bge-01_b185-203": "PASS",
+      "split/bge-01_b19-36": "PASS",
+      "split/bge-01_b204-221": "PASS",
+      "split/bge-01_b222-240": "PASS",
+      "split/bge-01_b241-258": "PASS",
+      "split/bge-01_b259-294": "PASS",
+      "split/bge-01_b295-313": "PASS",
+      "split/bge-01_b314-331": "PASS",
+      "split/bge-01_b332-368": "PASS",
+      "split/bge-01_b369-378": "PASS",
+      "split/bge-01_b37-73": "PASS",
+      "split/bge-01_b379-387": "PASS",
+      "split/bge-01_b388-405": "PASS",
+      "split/bge-01_b406-442": "PASS",
+      "split/bge-01_b443-479": "PASS",
+      "split/bge-01_b480-516": "PASS",
+      "split/bge-01_b517-553": "PASS",
+      "split/bge-01_b554-589": "PASS",
+      "split/bge-01_b74-110": "PASS",
+      "split/bgeu-01_b0-45": "PASS",
+      "split/bgeu-01_b137-159": "PASS",
+      "split/bgeu-01_b160-181": "PASS",
+      "split/bgeu-01_b182-204": "PASS",
+      "split/bgeu-01_b205-227": "PASS",
+      "split/bgeu-01_b228-272": "PASS",
+      "split/bgeu-01_b273-295": "PASS",
+      "split/bgeu-01_b296-306": "PASS",
+      "split/bgeu-01_b307-317": "PASS",
+      "split/bgeu-01_b318-340": "PASS",
+      "split/bgeu-01_b341-362": "PASS",
+      "split/bgeu-01_b363-385": "PASS",
+      "split/bgeu-01_b386-408": "PASS",
+      "split/bgeu-01_b409-431": "PASS",
+      "split/bgeu-01_b432-453": "PASS",
+      "split/bgeu-01_b454-465": "PASS",
+      "split/bgeu-01_b46-68": "PASS",
+      "split/bgeu-01_b466-476": "PASS",
+      "split/bgeu-01_b477-499": "PASS",
+      "split/bgeu-01_b500-544": "PASS",
+      "split/bgeu-01_b545-590": "PASS",
+      "split/bgeu-01_b591-613": "PASS",
+      "split/bgeu-01_b614-635": "PASS",
+      "split/bgeu-01_b636-680": "PASS",
+      "split/bgeu-01_b681-703": "PASS",
+      "split/bgeu-01_b69-90": "PASS",
+      "split/bgeu-01_b704-725": "PASS",
+      "split/bgeu-01_b91-136": "PASS",
+      "split/blt-01_b0-18": "PASS",
+      "split/blt-01_b109-144": "PASS",
+      "split/blt-01_b145-181": "PASS",
+      "split/blt-01_b182-217": "PASS",
+      "split/blt-01_b19-36": "PASS",
+      "split/blt-01_b218-253": "PASS",
+      "split/blt-01_b254-289": "PASS",
+      "split/blt-01_b290-308": "PASS",
+      "split/blt-01_b309-326": "PASS",
+      "split/blt-01_b327-344": "PASS",
+      "split/blt-01_b345-362": "PASS",
+      "split/blt-01_b363-380": "PASS",
+      "split/blt-01_b37-72": "PASS",
+      "split/blt-01_b381-398": "PASS",
+      "split/blt-01_b399-434": "PASS",
+      "split/blt-01_b435-471": "PASS",
+      "split/blt-01_b472-507": "PASS",
+      "split/blt-01_b508-543": "PASS",
+      "split/blt-01_b544-561": "PASS",
+      "split/blt-01_b562-579": "PASS",
+      "split/blt-01_b73-90": "PASS",
+      "split/blt-01_b91-108": "PASS",
+      "split/bltu-01_b0-45": "PASS",
+      "split/bltu-01_b114-136": "PASS",
+      "split/bltu-01_b137-181": "PASS",
+      "split/bltu-01_b182-227": "PASS",
+      "split/bltu-01_b228-250": "PASS",
+      "split/bltu-01_b251-272": "PASS",
+      "split/bltu-01_b273-295": "PASS",
+      "split/bltu-01_b296-317": "PASS",
+      "split/bltu-01_b318-340": "PASS",
+      "split/bltu-01_b341-362": "PASS",
+      "split/bltu-01_b363-385": "PASS",
+      "split/bltu-01_b386-397": "PASS",
+      "split/bltu-01_b398-408": "PASS",
+      "split/bltu-01_b409-453": "PASS",
+      "split/bltu-01_b454-476": "PASS",
+      "split/bltu-01_b46-68": "PASS",
+      "split/bltu-01_b477-499": "PASS",
+      "split/bltu-01_b500-544": "PASS",
+      "split/bltu-01_b545-556": "PASS",
+      "split/bltu-01_b557-567": "PASS",
+      "split/bltu-01_b568-590": "PASS",
+      "split/bltu-01_b591-613": "PASS",
+      "split/bltu-01_b614-635": "PASS",
+      "split/bltu-01_b636-658": "PASS",
+      "split/bltu-01_b659-680": "PASS",
+      "split/bltu-01_b681-703": "PASS",
+      "split/bltu-01_b69-90": "PASS",
+      "split/bltu-01_b704-725": "PASS",
+      "split/bltu-01_b91-113": "PASS",
+      "split/bne-01_b0-36": "PASS",
+      "split/bne-01_b110-145": "PASS",
+      "split/bne-01_b146-182": "PASS",
+      "split/bne-01_b183-218": "PASS",
+      "split/bne-01_b219-255": "PASS",
+      "split/bne-01_b256-273": "PASS",
+      "split/bne-01_b274-291": "PASS",
+      "split/bne-01_b292-310": "PASS",
+      "split/bne-01_b311-328": "PASS",
+      "split/bne-01_b329-364": "PASS",
+      "split/bne-01_b365-437": "PASS",
+      "split/bne-01_b37-54": "PASS",
+      "split/bne-01_b438-474": "PASS",
+      "split/bne-01_b475-483": "PASS",
+      "split/bne-01_b484-492": "PASS",
+      "split/bne-01_b493-510": "PASS",
+      "split/bne-01_b511-547": "PASS",
+      "split/bne-01_b548-583": "PASS",
+      "split/bne-01_b55-72": "PASS",
+      "split/bne-01_b73-109": "PASS",
+      "split/jal-01_b1-1": "PASS",
+      "split/jal-01_b16-31": "PASS",
+      "split/jal-01_b4-7": "PASS",
+      "split/jal-01_b8-15": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "jobs": {
+    "receipt": "p9pipeline_jobs_20261223T184750Z_5e7b13",
+    "seconds": 198,
+    "tail": [
+     "{\"name\": \"pu3_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 18999, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_flat\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 7135, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 22588, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "legacy": {
+    "receipt": "p9pipeline_legacy_20261223T184757Z_a4829d",
+    "seconds": 524,
+    "tail": [
+     "    assert actual == (g4/csv).read_text(), csv",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "AssertionError: stream_mode0.csv"
+    ],
+    "exit_code": 1,
+    "pass": false
+   },
+   "isa": {
+    "receipt": "p9pipeline_isa_20261223T185054Z_f12dc8",
+    "seconds": 218,
+    "tail": [
+     " \"verdict\": \"FAIL\"",
+     "}",
+     "{\"programs\": 30, \"retired_compared\": 10174, \"mul_retired\": 1226, \"mismatches\": 0, \"first_mismatch\": null, \"rtl\": \"rtl\\\\h2t\", \"seed\": 2, \"mul\": true, \"verdict\": \"PASS\"}"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "cases": {
+       "div": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "divu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "rem": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "remu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_x0": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 16,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_chain": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 17,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_extremes": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 35,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "fence_i": {
+        "ok": true,
+        "rtl_halt": 1,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 11,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "csrrw": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       }
+      },
+      "rtl": "rtl\\h2t",
+      "verdict": "FAIL"
+     },
+     {
+      "programs": 30,
+      "retired_compared": 10174,
+      "mul_retired": 1226,
+      "mismatches": 0,
+      "first_mismatch": null,
+      "rtl": "rtl\\h2t",
+      "seed": 2,
+      "mul": true,
+      "verdict": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "cert": {
+    "receipt": "p9pipeline_cert_20261223T190153Z_f997f7",
+    "seconds": 73,
+    "tail": [
+     "h2t 12 END cycles=331555 seq_busy=184859 retired=140563 hops=12",
+     "values compared: 216 216",
+     "PASS cert"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "soc": {
+    "receipt": "p9pipeline_soc_20261223T185857Z_3e71f8",
+    "seconds": 46,
+    "tail": [
+     "h2t {'cycles': 197085, 'seq_busy': 175283, 'retired': 87703, 'hops': 12} 144",
+     "values compared: 144 144",
+     "PASS soc"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "directed": {
+    "receipt": "p9pipeline_directed_20261223T185338Z_6a4684",
+    "seconds": 41,
+    "tail": [
+     "h2 [('10', 'FAIL'), ('4', 'FAIL'), ('5', 'FAIL'), ('6', 'FAIL'), ('7', 'FAIL'), ('8', 'FAIL')]",
+     "h2t [('10', 'PASS'), ('4', 'PASS'), ('5', 'PASS'), ('6', 'PASS'), ('7', 'PASS'), ('8', 'PASS')]",
+     "PASS directed"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core5": {
+    "receipt": "p9pipeline_core5_20261223T185419Z_3868ae",
+    "seconds": 23,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core4": {
+    "receipt": "p9pipeline_core4_20261223T185433Z_971618",
+    "seconds": 22,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core3": {
+    "receipt": "p9pipeline_core3_20261223T190107Z_6b4962",
+    "seconds": 38,
+    "tail": [
+     "",
+     "FAILED (failures=1)",
+     ""
+    ],
+    "exit_code": 1,
+    "pass": false
+   },
+   "core2": {
+    "receipt": "p9pipeline_core2_20261223T185455Z_897ec0",
+    "seconds": 22,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core": {
+    "receipt": "p9pipeline_core_20261223T190107Z_a62aed",
+    "seconds": 40,
+    "tail": [
+     "",
+     "FAILED (failures=2)",
+     ""
+    ],
+    "exit_code": 1,
+    "pass": false
+   }
+  },
+  "not_passed": {
+   "legacy": "compares a table of cycle numbers, see legacy_without_cycles",
+   "core3": "test_latency expects H2T's cycle number for a division; the other 10 tests pass",
+   "core": "test_custom_latency and test_run_latency expect H2T's cycle numbers; the other 9 tests pass"
+  },
+  "soc and cert": "values and their order compared, without the cycle column",
+  "legacy_without_cycles": {
+   "rows where only the CPU works": 384,
+   "columns that differ": [
+    "concurrent_cycles",
+    "cpu_overlap",
+    "cpu_useful",
+    "cycles"
+   ],
+   "pass": true
+  },
+  "criterion": "isa, arch and arch_split give the results of H2T",
+  "pass": true
+ },
+ "g10_engine_configurations": {
+  "B6": {
+   "h2t": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 149463,
+    "engine busy": 101951,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 3222
+   },
+   "pipeline": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 115024,
+    "engine busy": 101951,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 3222
+   },
+   "pass": true
+  },
+  "B7": {
+   "h2t": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 19562,
+    "engine busy": 14489,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 516
+   },
+   "pipeline": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 16284,
+    "engine busy": 14489,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 516
+   },
+   "pass": true
+  },
+  "B8": {
+   "h2t": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 149711,
+    "engine busy": 102749,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 3210
+   },
+   "pipeline": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 115604,
+    "engine busy": 102749,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 3210
+   },
+   "pass": true
+  },
+  "B9": {
+   "h2t": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 17479,
+    "engine busy": 15372,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 504
+   },
+   "pipeline": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 15951,
+    "engine busy": 15372,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 504
+   },
+   "pass": true
+  },
+  "B10": {
+   "h2t": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 17130,
+    "engine busy": 14574,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 516
+   },
+   "pipeline": {
+    "status": "OK",
+    "pass": true,
+    "latency (l2, median of hops 3-11)": 15293,
+    "engine busy": 14574,
+    "cls": [
+     5,
+     2,
+     5,
+     3,
+     9,
+     9,
+     5,
+     5,
+     5,
+     9,
+     5,
+     9
+    ],
+    "jobs": 516
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "g10_scalar_firmware": {
+  "three windows fv2_fw_b1_MODE_DENSE": {
+   "h2t": 5697683,
+   "pipeline": 1893027,
+   "cycles_per_instruction": [
+    7.55,
+    2.51
+   ],
+   "speedup": 3.01,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_25173a",
+    "p9pipeline_fw_20261223T184452Z_93e99b"
+   ],
+   "pass": true
+  },
+  "three windows fv2_fw_b1_MODE_STREAM": {
+   "h2t": 2825433,
+   "pipeline": 934711,
+   "cycles_per_instruction": [
+    7.54,
+    2.49
+   ],
+   "speedup": 3.023,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_25173a",
+    "p9pipeline_fw_20261223T184452Z_93e99b"
+   ],
+   "pass": true
+  },
+  "three windows fv2_fw_MODE_DENSE": {
+   "h2t": 123901933,
+   "pipeline": 33977078,
+   "cycles_per_instruction": [
+    6.68,
+    1.83
+   ],
+   "speedup": 3.647,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_25173a",
+    "p9pipeline_fw_20261223T184452Z_93e99b"
+   ],
+   "pass": true
+  },
+  "three windows fv2_fw_MODE_STREAM": {
+   "h2t": 57476627,
+   "pipeline": 15565189,
+   "cycles_per_instruction": [
+    6.63,
+    1.8
+   ],
+   "speedup": 3.693,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_25173a",
+    "p9pipeline_fw_20261223T184452Z_93e99b"
+   ],
+   "pass": true
+  },
+  "g1_flat fv2_fw_b1_MODE_DENSE": {
+   "h2t": 32550280,
+   "pipeline": 10846373,
+   "cycles_per_instruction": [
+    7.57,
+    2.52
+   ],
+   "speedup": 3.001,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_488426",
+    "p9pipeline_fw_20261223T184452Z_47f136"
+   ],
+   "pass": true
+  },
+  "g1_flat fv2_fw_b1_MODE_STREAM": {
+   "h2t": 7104913,
+   "pipeline": 2372512,
+   "cycles_per_instruction": [
+    7.59,
+    2.54
+   ],
+   "speedup": 2.995,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_488426",
+    "p9pipeline_fw_20261223T184452Z_47f136"
+   ],
+   "pass": true
+  },
+  "g1_gap fv2_fw_b1_MODE_DENSE": {
+   "h2t": 31554312,
+   "pipeline": 10453349,
+   "cycles_per_instruction": [
+    7.54,
+    2.5
+   ],
+   "speedup": 3.019,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_8c595d",
+    "p9pipeline_fw_20261223T184452Z_af804d"
+   ],
+   "pass": true
+  },
+  "g1_gap fv2_fw_b1_MODE_STREAM": {
+   "h2t": 6113476,
+   "pipeline": 1980393,
+   "cycles_per_instruction": [
+    7.47,
+    2.42
+   ],
+   "speedup": 3.087,
+   "receipts": [
+    "p9h2t_fw_20261223T184040Z_8c595d",
+    "p9pipeline_fw_20261223T184452Z_af804d"
+   ],
+   "pass": true
+  },
+  "pass": true
+ },
+ "synthesis": {
+  "target_40_ns": {
+   "h2t": {
+    "core": "h2t",
+    "period": 40,
+    "area_um2": 364568.4,
+    "flops": 3238,
+    "slack_ns": 26.58
+   },
+   "pipeline": {
+    "core": "pipeline",
+    "period": 40,
+    "area_um2": 381807.4336,
+    "flops": 3402,
+    "slack_ns": 27.27
+   },
+   "added_area": 0.04728614328614311,
+   "longest_path_ns": {
+    "h2t": 13.42,
+    "pipeline": 12.73
+   }
+  },
+  "target_12_ns": {
+   "h2t": {
+    "core": "h2t",
+    "period": 12,
+    "area_um2": 370870.6944,
+    "flops": 3238,
+    "slack_ns": 2.72
+   },
+   "pipeline": {
+    "core": "pipeline",
+    "period": 12,
+    "area_um2": 387571.712,
+    "flops": 3402,
+    "slack_ns": 1.88
+   },
+   "added_area": 0.04503191503717807,
+   "longest_path_ns": {
+    "h2t": 9.28,
+    "pipeline": 10.12
+   }
+  },
+  "target_8_ns": {
+   "h2t": {
+    "core": "h2t",
+    "period": 8,
+    "area_um2": 420305.6064,
+    "flops": 3238,
+    "slack_ns": 1.51
+   },
+   "pipeline": {
+    "core": "pipeline",
+    "period": 8,
+    "area_um2": 426342.6464,
+    "flops": 3402,
+    "slack_ns": 0.93
+   },
+   "added_area": 0.01436345342073464,
+   "longest_path_ns": {
+    "h2t": 6.49,
+    "pipeline": 7.07
+   }
+  },
+  "note": "ABC crashes on the pipelined core with the first steps used for the other P9 items, so both cores are built here with strash; dch -f",
+  "pass": true
+ },
+ "pass": true
+}

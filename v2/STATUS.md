@@ -1,6 +1,6 @@
 # Fault-V 2.0 STATUS
 
-- **Updated:** 2026-12-23
+- **Updated:** 2026-12-24
 - **Current gate:** G12, all rows closed: E54, E55 and E56 PASS; the last High bug is fixed (ADR-0038) and the fixed firmware has run on the board. Earlier gates: G8 PASS WITH DOCUMENTED SHORTFALLS (ADR-0023, G08_REPORT): board evidence measured on the PYNQ-Z2 on 2026-12-05; 100 MHz not met. G2–G7 PASS WITH DOCUMENTED SHORTFALLS (ADR-0017..0022). G10 PASS WITH DOCUMENTED SHORTFALLS (ADR-0030, 2026-12-12; board run of B10/B7/B6 primary cell done the same day, G10_REPORT §5.5, independently recomputed by the ecosystem; E49 equal-area layer added 2026-12-17). G9 PASS WITH DOCUMENTED SHORTFALLS (ADR-0033, 2026-12-17; sign-off so2 2026-12-14, ADR-0031; E41-E45 PASS; E45 workload power 42.2 mW active / 40.6 mW idle at 25 MHz from gate-level SAIF). E55 PASS (rc1 to rc5 local, 2.0.0 published). H2C (PRESILICON P5-P8) signed off and final 2026-12-23 (ADR-0039). E52/E53 WAIVED by the owner 2026-12-20 (out of closure scope).
 - **Branch:** `main` on GitHub (Ian684/fault-v), `research/fault-v2-diamond` in the local checkout, based on baseline `78ac5da`. Local tag `baseline/fault-v1-diamond-20261203`. Published on 2026-12-23 with the owner's approval: `main` and the release `v2.0.0`. The folders of 1.0 are unchanged; the start page covers both versions. Gate reports that say "not pushed" describe their own date.
 - **Working copy:** `E:/Codex/Fault_V2_Diamond/fault-v`. Data (`../data/*`) and venv (`../venv`) are outside the repo.
@@ -14,6 +14,12 @@
 | R (8) | 4 | 0 | 0 | 0 | 0 | 4 | 0 |
 
 All PASS rows are the project's own assessment. The owner approved the E50 audit, which an AI tool prepared; no third party has reviewed them.
+
+## After 2.0.0: optional extensions P9 (2026-12-24)
+
+- **All seven pass their criteria** (ADR-0041): FreeRTOS, clock gating, self test and scan compression, CLIC, debug support, S-mode with Sv32, pipelined core. Overview: `p9/README.md`. Each is a version of its own; H2T, H2C and 2.0.0 are unchanged.
+- **FPGA, out of context:** debug support fits at 62.5 MHz; S-mode, the pipelined core and CLIC do not (EV-P9-FPGA). No bitstream, no board run.
+- **Not on GitHub yet:** the P9 commits are local.
 
 ## Close-out (2026-12-23, evening)
 
