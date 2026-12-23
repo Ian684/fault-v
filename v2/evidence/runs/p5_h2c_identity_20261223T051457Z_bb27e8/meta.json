@@ -1,0 +1,34 @@
+{
+ "name": "p5_h2c_identity",
+ "evidence_class": "ROUTED (comparison of files of the final H2C layout, no new analysis; no silicon)",
+ "utc": "2026-12-23T05:14:57+00:00",
+ "commit": "8f314f75f762fa38ab693525d2a1d948c516f8f1",
+ "dirty": [],
+ "command": [
+  "python3 -I netlist_same.py h2c_r106/edit.nl.v <archive>/core_so3/signoff/so3/runs/so3/final/nl/fault_v_h2c_top.nl.v",
+  "python3 sram_macro_diff.py <released macro>.gds <macro>.orphan_trim_dedup.gds (KLayout of the LibreLane image, no network)"
+ ],
+ "result": {
+  "netlist": "The signed-off netlist of so3 and the netlist of routing run h2c_r106, which the wrapper proof (ws3 equiv.json) read, have the same 116,562 cells with signal pins, with the same types, names and nets, and the same ports and assignments. They differ only in cells without a signal pin: 116,562 of 170,752 against 116,562 of 409,294 cells. So the wrapper proof holds for the signed-off netlist.",
+  "sram": "The SRAM layout in H2 and H2C is the released OpenRAM macro without one strip of metal 2, 0.14 x 42.62 um (5.9668 um2), in control_logic_r. The strip was a whole piece of metal without a via or a contact to other metal 2. Nothing was added, and the other 38 layers and all 1,122,534 texts are the same. The script of week 25 (final/scripts/H0/week25_closure_scripts/trim_orphan_macro.py) removed it.",
+  "verdict": "PASS"
+ },
+ "notes": [
+  "Both points were raised by the ecosystem session in its audit of the final chip (their docs/adr/0056, findings 1 and 2).",
+  "The netlist comparison has two controls in its result: one exchanged pair of nets and one other cell type are each noticed as one difference."
+ ],
+ "script_sha256": {
+  "v2/asic/h2c/signoff/netlist_same.py": "b0a2fa045fc5c625c18d5649b4c537f4fc0232bba350342d77973d5a96659877",
+  "v2/asic/h2c/signoff/sram_macro_diff.py": "dcdbf4902ebf433d18a7b96e6c04c9cedaef3318f9eb264a0ee8db8b6b6a53bb"
+ },
+ "input_sha256": {
+  "h2c_r106/edit.nl.v": "e85ede82ad29a788e09be30cd29be593c9c42c89765567feaba2316d39517807",
+  "so3 fault_v_h2c_top.nl.v": "e688ca4dfe37cdfa27e9f5eadd47c4ebbd8dd63145086e481ce99e3b9063bcd3",
+  "released macro GDS": "d32efcfe8079379f94070bcbcedad7f1239e27f8996eb184141840e31c9302b2",
+  "used macro GDS": "555bf037e24b33637a6cd23d38b4d5c98c2363ece43cd86f110a442c669eb81d"
+ },
+ "file_sha256": {
+  "netlist_same.json": "125d6899bb36cc5197aff5a9a28ebfb331b118b86896fcf36695b071674a8020",
+  "sram_macro_diff.json": "e16d0d393cd723e39d10755d71916f87c8d4b61c642c1d595e1ecc117bde28d1"
+ }
+}
