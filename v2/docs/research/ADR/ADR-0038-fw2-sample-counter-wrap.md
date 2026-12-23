@@ -39,7 +39,9 @@ written; the report to the owner of the same day names the difference. Do not us
 - `evidence/runs/fw2_regress_20261223T033521Z_246b4a/` (clean commit adf656b): 49 tests, all as expected.
 - `verify/soc/fw2_long.py`, part of that run: the firmware source, compiled for a PC with a model of the sequencer, over the start, one whole period of its counters and the points where they go back. 18 settings are right: six
   trained models and seven shapes that are not powers of two, with windows from 60 to 72,000 samples. Four controls are found, among them the line before the first change and the lines of the trial.
-- `verify/soc/wrap32.py`, also part of it: the RTL of the whole SoC around those points. The two controls without the new lines fail as described above.
+- `evidence/runs/fw2_shapes_20261223T034829Z_7c8753/` (`verify/soc/fw2_shapes.py`): the same test for 284 random shapes that the compiler accepts, each over one whole period of its counters, all right. With the lines of the trial 23 of them are
+  wrong, all with windows of 32,768 samples or more.
+- `verify/soc/wrap32.py`, part of the regression: the RTL of the whole SoC around those points. The two controls without the new lines fail as described above.
 - `evidence/runs/fw2_builds_20261223T033505Z_5c1e0a/`: 222 builds compared. 221 are byte-identical to those of the first change, one links neither before nor after. No firmware image of a trained model changes, so the second change costs them nothing.
 - **Not run on the board.**
 

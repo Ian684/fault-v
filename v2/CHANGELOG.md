@@ -12,6 +12,7 @@
 
 ### Added
 - `verify/soc/fw2_long.py`: the firmware source over the whole range of its counters, on a PC with a model of the sequencer. Part of `fw2_regress.py`.
+- `verify/soc/fw2_shapes.py`: the same for random model shapes; 284 of 284 accepted shapes are right.
 
 ## 2.0.0-rc3 (2026-12-23, local release candidate, not published)
 

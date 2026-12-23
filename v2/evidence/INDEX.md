@@ -313,3 +313,5 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-FW2-BUILDS | record of the same comparison | `evidence/runs/fw2_builds_20261223T033505Z_5c1e0a/meta.json` | `e3224ef0ab1043753042d571cd5934896dc915e5c9d72464e38c7f6c03b6f05a` |
 | EV-H2T-BOARD | target manifest v4, status APPROVED (second firmware change of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-h2t-k4_62.target.json` | `bb8c0138d66e4258e1354a158d1a86ef3d20ac28c2ec514b935b483ab62acc6c` |
 | EV-V2-TARGET | target manifest at adf656b, status APPROVED (second firmware change of ADR-0038, 2026-12-23) | `contracts/fv2-pynq-k4_75.target.json` | `1c6eeb44ced7f8d369ed1cc37cf9e2b7a0d5647f98afe2b85aab127effb29a25` |
+| EV-FW2-SHAPES | SIM (284 random model shapes through the firmware source of adf656b over one whole period of its counters, all right; control found) | `evidence/runs/fw2_shapes_20261223T034829Z_7c8753/README.md` | `0035fa83ea32e9447a76bed3f952a173a1c9d959c69038d9aeccc6b5ea670a12` |
+| EV-FW2-SHAPES | SIM (every shape with its result) | `evidence/runs/fw2_shapes_20261223T034829Z_7c8753/meta.json` | `ca0922f1d5ae7e34eafa3c01b2033581782d69cf5bc05f11e85af95b078fc04e` |

@@ -1,0 +1,4530 @@
+{
+ "name": "fw2_shapes",
+ "evidence_class": "SIM (firmware source on a PC with a model of the sequencer, no RTL)",
+ "utc": "2026-12-23T03:48:29.484721+00:00",
+ "commit": "819397438c3375aa6935d904538e9c7a16c2378d",
+ "dirty": [],
+ "command": "cd v2/verify/soc; python fw2_shapes.py 1 300",
+ "seconds": 131,
+ "summary": {
+  "drawn": 300,
+  "rejected_by_the_compiler": 16,
+  "accepted": 284,
+  "right": 284,
+  "fast_gap": 201,
+  "frames": [
+   1,
+   688
+  ],
+  "total_stride": [
+   4,
+   1024
+  ],
+  "window": [
+   24,
+   266688
+  ],
+  "windows_from_32768": 24,
+  "trial_wrong": 23,
+  "trial_wrong_below_32768": 0
+ },
+ "not_as_expected": [],
+ "control_found": true,
+ "input_sha256_lf": {
+  "v2/verify/soc/fw2_shapes.py": "3a462540b7cb85545fda5b9c4accf302a1488ae4daa541cc65c4e539a24e9c07",
+  "v2/verify/soc/fw2_long.py": "4d6ca34fbd4f8778f84153a8a6658fe229ba434e91518baf0d4761749661a2ac",
+  "v2/verify/soc/wrap32.py": "4e0924c0b65a613ace69084ad77ff9cb58ca15063f7503362321cc38abcaae22",
+  "v2/verify/soc/run_soc.py": "ab154d9c54fdb14bc11f9ec5411df7f8d2fa2f0907a634cfcb85cb3486affa24",
+  "v2/tools/fv2c.py": "19ca3118b423e0c3524438e6997e1addeb9a934fd3d950812ef40f9d6e4ffe97",
+  "v2/runtime/fw2/fv2_main.c": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb",
+  "v2/models/cwru_pilot/fault9_v1/model_gap_s2.json": "4f04b8405787d2037b99c883a4c0c7c7f0f151e6a731f3dda3f791552b3f1292",
+  "v2/models/paderborn/pu3_r1/model_gap_s3.json": "024c1e5264a480573015cab0b3ca2ba1ee563974b436a64bfe193005f85027ce",
+  "v2/models/speech_pilot/kws10_v1/model_gap_s1.json": "24d13b49ad70039005e7c779b609580d6ae2accf276a95e3725f3384e469aed1"
+ },
+ "shapes": [
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 99,
+   "frames_per_hop": 84,
+   "flags": "-DFAST_GAP",
+   "window": 1188,
+   "hops": 79583,
+   "fix": "right hops 79583",
+   "trial": "right hops 79583"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 112,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 86,
+   "frames_per_hop": 70,
+   "flags": "-DFAST_GAP",
+   "window": 1032,
+   "hops": 83328,
+   "fix": "right hops 83328",
+   "trial": "right hops 83328"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 30,
+   "frames_per_hop": 18,
+   "flags": "-DFAST_GAP",
+   "window": 480,
+   "hops": 120154,
+   "fix": "right hops 120154",
+   "trial": "right hops 120154"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    4
+   ],
+   "frames": 486,
+   "frames_per_hop": 83,
+   "flags": "-DFAST_GAP",
+   "window": 15552,
+   "hops": 386123,
+   "rejected": "y: cannot place 'ring2' (5312 B) contiguously; model needs 23296 B of 18432 B (free DMEM 1232 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    3
+   ],
+   "frames": 93,
+   "frames_per_hop": 65,
+   "flags": "",
+   "window": 2232,
+   "hops": 96796,
+   "fix": "right hops 96796",
+   "trial": "right hops 96796"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 9,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 864,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    7,
+    3
+   ],
+   "frames": 6,
+   "frames_per_hop": 4,
+   "flags": "",
+   "window": 2016,
+   "hops": 147461,
+   "fix": "right hops 147461",
+   "trial": "right hops 147461"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    3,
+    7
+   ],
+   "frames": 64,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 5376,
+   "hops": 1463682,
+   "fix": "right hops 1463682",
+   "trial": "right hops 1463682"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    3,
+    3
+   ],
+   "frames": 9,
+   "frames_per_hop": 9,
+   "flags": "",
+   "window": 1296,
+   "hops": 87385,
+   "fix": "right hops 87385",
+   "trial": "right hops 87385"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 621,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 44712,
+   "hops": 40895708,
+   "fix": "right hops 40895708",
+   "trial": "wrong hop 21743388 RUN got 1 want 21847"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    4,
+    7
+   ],
+   "frames": 433,
+   "frames_per_hop": 9,
+   "flags": "-DFAST_GAP",
+   "window": 96992,
+   "hops": 3174953,
+   "fix": "right hops 3174953",
+   "trial": "wrong hop 2045139 RUN got 28093 want 56180"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    8,
+    6
+   ],
+   "frames": 61,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 46848,
+   "hops": 1398144,
+   "fix": "right hops 1398144",
+   "trial": "wrong hop 800995 RUN got 1 want 43692"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    8,
+    1
+   ],
+   "frames": 241,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 23136,
+   "hops": 841647,
+   "fix": "right hops 841647",
+   "trial": "right hops 841647"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 5,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 120,
+   "hops": 174768,
+   "fix": "right hops 174768",
+   "trial": "right hops 174768"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 43,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 4128,
+   "hops": 753687,
+   "fix": "right hops 753687",
+   "trial": "right hops 753687"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 35,
+   "frames_per_hop": 29,
+   "flags": "",
+   "window": 3360,
+   "hops": 85879,
+   "fix": "right hops 85879",
+   "trial": "right hops 85879"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    1
+   ],
+   "frames": 4,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 224,
+   "hops": 458762,
+   "fix": "right hops 458762",
+   "trial": "right hops 458762"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    2
+   ],
+   "frames": 90,
+   "frames_per_hop": 15,
+   "flags": "",
+   "window": 5760,
+   "hops": 406337,
+   "fix": "right hops 406337",
+   "trial": "right hops 406337"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    7,
+    6
+   ],
+   "frames": 11,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 1848,
+   "hops": 183507,
+   "fix": "right hops 183507",
+   "trial": "right hops 183507"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 365,
+   "frames_per_hop": 41,
+   "flags": "-DFAST_GAP",
+   "window": 4380,
+   "hops": 588245,
+   "fix": "right hops 588245",
+   "trial": "right hops 588245"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    3,
+    1
+   ],
+   "frames": 9,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 324,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    7,
+    4
+   ],
+   "frames": 270,
+   "frames_per_hop": 22,
+   "flags": "-DFAST_GAP",
+   "window": 30240,
+   "hops": 813268,
+   "fix": "right hops 813268",
+   "trial": "right hops 813268"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    8,
+    2
+   ],
+   "frames": 363,
+   "frames_per_hop": 16,
+   "flags": "-DFAST_GAP",
+   "window": 46464,
+   "hops": 1499183,
+   "fix": "right hops 1499183",
+   "trial": "wrong hop 876543 accumulator got 58276 want 57688"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    1
+   ],
+   "frames": 395,
+   "frames_per_hop": 101,
+   "flags": "-DFAST_GAP",
+   "window": 9480,
+   "hops": 258260,
+   "fix": "right hops 258260",
+   "trial": "right hops 258260"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 448,
+   "frames_per_hop": 23,
+   "flags": "",
+   "window": 21504,
+   "hops": 1285116,
+   "fix": "right hops 1285116",
+   "trial": "right hops 1285116"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    4,
+    2
+   ],
+   "frames": 12,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 1536,
+   "hops": 327690,
+   "fix": "right hops 327690",
+   "trial": "right hops 327690"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    5,
+    6
+   ],
+   "frames": 66,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 15840,
+   "hops": 753688,
+   "fix": "right hops 753688",
+   "trial": "right hops 753688"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 3,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 196613,
+   "fix": "right hops 196613",
+   "trial": "right hops 196613"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    2
+   ],
+   "frames": 177,
+   "frames_per_hop": 76,
+   "flags": "-DFAST_GAP",
+   "window": 5664,
+   "hops": 155223,
+   "fix": "right hops 155223",
+   "trial": "right hops 155223"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 637,
+   "frames_per_hop": 237,
+   "flags": "-DFAST_GAP",
+   "window": 7644,
+   "hops": 176982,
+   "rejected": ": cannot place 'ring3' (10192 B) contiguously; model needs 32484 B of 18432 B (free DMEM 2944 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    1
+   ],
+   "frames": 688,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 5504,
+   "hops": 5660846,
+   "fix": "right hops 5660846",
+   "trial": "right hops 5660846"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 50,
+   "frames_per_hop": 36,
+   "flags": "-DFAST_GAP",
+   "window": 400,
+   "hops": 96488,
+   "fix": "right hops 96488",
+   "trial": "right hops 96488"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    2
+   ],
+   "frames": 4,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 768,
+   "hops": 458762,
+   "fix": "right hops 458762",
+   "trial": "right hops 458762"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 6,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 768,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 540,
+   "frames_per_hop": 46,
+   "flags": "-DFAST_GAP",
+   "window": 12960,
+   "hops": 773635,
+   "fix": "right hops 773635",
+   "trial": "right hops 773635"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 48,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 1152,
+   "hops": 557074,
+   "fix": "right hops 557074",
+   "trial": "right hops 557074"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 5,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 320,
+   "hops": 174768,
+   "fix": "right hops 174768",
+   "trial": "right hops 174768"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 652,
+   "frames_per_hop": 24,
+   "flags": "-DFAST_GAP",
+   "window": 7824,
+   "hops": 1788643,
+   "fix": "right hops 1788643",
+   "trial": "right hops 1788643"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    6
+   ],
+   "frames": 8,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 960,
+   "hops": 120154,
+   "fix": "right hops 120154",
+   "trial": "right hops 120154"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 216,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    3,
+    4
+   ],
+   "frames": 71,
+   "frames_per_hop": 20,
+   "flags": "",
+   "window": 10224,
+   "hops": 242492,
+   "fix": "right hops 242492",
+   "trial": "right hops 242492"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    3,
+    5
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "",
+   "window": 840,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 316,
+   "frames_per_hop": 57,
+   "flags": "",
+   "window": 10112,
+   "hops": 366784,
+   "fix": "right hops 366784",
+   "trial": "right hops 366784"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 144,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    1,
+    6
+   ],
+   "frames": 10,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 240,
+   "hops": 283998,
+   "fix": "right hops 283998",
+   "trial": "right hops 283998"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    2
+   ],
+   "frames": 13,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 832,
+   "hops": 1048604,
+   "fix": "right hops 1048604",
+   "trial": "right hops 1048604"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    8,
+    4
+   ],
+   "frames": 566,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 217344,
+   "hops": 9322781,
+   "fix": "right hops 9322781",
+   "trial": "wrong hop 1769471 accumulator got -28782 want -36211"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    5
+   ],
+   "frames": 11,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 5280,
+   "hops": 183507,
+   "fix": "right hops 183507",
+   "trial": "right hops 183507"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 366,
+   "frames_per_hop": 48,
+   "flags": "-DFAST_GAP",
+   "window": 8784,
+   "hops": 503825,
+   "fix": "right hops 503825",
+   "trial": "right hops 503825"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    2
+   ],
+   "frames": 67,
+   "frames_per_hop": 12,
+   "flags": "-DFAST_GAP",
+   "window": 4288,
+   "hops": 382306,
+   "fix": "right hops 382306",
+   "trial": "right hops 382306"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 463,
+   "frames_per_hop": 164,
+   "flags": "-DFAST_GAP",
+   "window": 7408,
+   "hops": 186225,
+   "fix": "right hops 186225",
+   "trial": "right hops 186225"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 82,
+   "frames_per_hop": 11,
+   "flags": "-DFAST_GAP",
+   "window": 328,
+   "hops": 506431,
+   "fix": "right hops 506431",
+   "trial": "right hops 506431"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    8,
+    4
+   ],
+   "frames": 7,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 896,
+   "hops": 218460,
+   "fix": "right hops 218460",
+   "trial": "right hops 218460"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 78,
+   "frames_per_hop": 16,
+   "flags": "",
+   "window": 1248,
+   "hops": 331787,
+   "fix": "right hops 331787",
+   "trial": "right hops 331787"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 12,
+   "frames_per_hop": 9,
+   "flags": "-DFAST_GAP",
+   "window": 768,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 28,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 448,
+   "hops": 406336,
+   "fix": "right hops 406336",
+   "trial": "right hops 406336"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 232,
+   "frames_per_hop": 23,
+   "flags": "-DFAST_GAP",
+   "window": 16704,
+   "hops": 669629,
+   "fix": "right hops 669629",
+   "trial": "right hops 669629"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    3
+   ],
+   "frames": 442,
+   "frames_per_hop": 20,
+   "flags": "-DFAST_GAP",
+   "window": 26520,
+   "hops": 1458222,
+   "fix": "right hops 1458222",
+   "trial": "right hops 1458222"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    6,
+    1
+   ],
+   "frames": 58,
+   "frames_per_hop": 20,
+   "flags": "",
+   "window": 4176,
+   "hops": 199892,
+   "fix": "right hops 199892",
+   "trial": "right hops 199892"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 11,
+   "frames_per_hop": 9,
+   "flags": "-DFAST_GAP",
+   "window": 352,
+   "hops": 101949,
+   "fix": "right hops 101949",
+   "trial": "right hops 101949"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    4
+   ],
+   "frames": 372,
+   "frames_per_hop": 11,
+   "flags": "-DFAST_GAP",
+   "window": 23808,
+   "hops": 2234251,
+   "fix": "right hops 2234251",
+   "trial": "right hops 2234251"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    6,
+    1
+   ],
+   "frames": 51,
+   "frames_per_hop": 26,
+   "flags": "-DFAST_GAP",
+   "window": 2448,
+   "hops": 136119,
+   "fix": "right hops 136119",
+   "trial": "right hops 136119"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    8,
+    4
+   ],
+   "frames": 357,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 45696,
+   "hops": 23593676,
+   "fix": "right hops 23593676",
+   "trial": "wrong hop 13238271 accumulator got 5669 want 7134"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    5
+   ],
+   "frames": 135,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 37800,
+   "hops": 9044240,
+   "fix": "right hops 9044240",
+   "trial": "wrong hop 2355551 RUN got 4 want 46816"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    2
+   ],
+   "frames": 8,
+   "frames_per_hop": 8,
+   "flags": "",
+   "window": 384,
+   "hops": 90116,
+   "fix": "right hops 90116",
+   "trial": "right hops 90116"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 342,
+   "frames_per_hop": 78,
+   "flags": "-DFAST_GAP",
+   "window": 5472,
+   "hops": 289881,
+   "fix": "right hops 289881",
+   "trial": "right hops 289881"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    4,
+    6
+   ],
+   "frames": 136,
+   "frames_per_hop": 14,
+   "flags": "",
+   "window": 26112,
+   "hops": 650700,
+   "fix": "right hops 650700",
+   "trial": "right hops 650700"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    8,
+    1
+   ],
+   "frames": 40,
+   "frames_per_hop": 12,
+   "flags": "",
+   "window": 3840,
+   "hops": 234846,
+   "fix": "right hops 234846",
+   "trial": "right hops 234846"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 53,
+   "frames_per_hop": 49,
+   "flags": "-DFAST_GAP",
+   "window": 848,
+   "hops": 74902,
+   "fix": "right hops 74902",
+   "trial": "right hops 74902"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 655,
+   "frames_per_hop": 76,
+   "flags": "",
+   "window": 5240,
+   "hops": 567423,
+   "fix": "right hops 567423",
+   "trial": "right hops 567423"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 93,
+   "frames_per_hop": 40,
+   "flags": "-DFAST_GAP",
+   "window": 2976,
+   "hops": 157293,
+   "fix": "right hops 157293",
+   "trial": "right hops 157293"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 15,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 360,
+   "hops": 196615,
+   "fix": "right hops 196615",
+   "trial": "right hops 196615"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 281,
+   "frames_per_hop": 18,
+   "flags": "-DFAST_GAP",
+   "window": 1124,
+   "hops": 1034045,
+   "fix": "right hops 1034045",
+   "trial": "right hops 1034045"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    5
+   ],
+   "frames": 2,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 960,
+   "hops": 327686,
+   "fix": "right hops 327686",
+   "trial": "right hops 327686"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 31,
+   "frames_per_hop": 15,
+   "flags": "",
+   "window": 3968,
+   "hops": 148554,
+   "fix": "right hops 148554",
+   "trial": "right hops 148554"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    4,
+    8
+   ],
+   "frames": 35,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 17920,
+   "hops": 498089,
+   "fix": "right hops 498089",
+   "trial": "right hops 498089"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 63,
+   "frames_per_hop": 55,
+   "flags": "",
+   "window": 252,
+   "hops": 78647,
+   "fix": "right hops 78647",
+   "trial": "right hops 78647"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    2
+   ],
+   "frames": 11,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 352,
+   "hops": 131077,
+   "fix": "right hops 131077",
+   "trial": "right hops 131077"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    7,
+    5
+   ],
+   "frames": 533,
+   "frames_per_hop": 10,
+   "flags": "-DFAST_GAP",
+   "window": 74620,
+   "hops": 3512838,
+   "fix": "right hops 3512838",
+   "trial": "wrong hop 850470 RUN got 28135 want 56222"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 5,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 40,
+   "hops": 262151,
+   "fix": "right hops 262151",
+   "trial": "right hops 262151"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 59,
+   "frames_per_hop": 41,
+   "flags": "-DFAST_GAP",
+   "window": 1416,
+   "hops": 99108,
+   "fix": "right hops 99108",
+   "trial": "right hops 99108"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 77,
+   "frames_per_hop": 55,
+   "flags": "",
+   "window": 616,
+   "hops": 95329,
+   "fix": "right hops 95329",
+   "trial": "right hops 95329"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    6,
+    7
+   ],
+   "frames": 27,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 4536,
+   "hops": 655380,
+   "fix": "right hops 655380",
+   "trial": "right hops 655380"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 2,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 48,
+   "hops": 163844,
+   "fix": "right hops 163844",
+   "trial": "right hops 163844"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 2,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 96,
+   "hops": 327686,
+   "fix": "right hops 327686",
+   "trial": "right hops 327686"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    8
+   ],
+   "frames": 96,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 43008,
+   "hops": 6488258,
+   "fix": "right hops 6488258",
+   "trial": "wrong hop 2995931 RUN got 4 want 46816"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 9,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 108,
+   "hops": 262152,
+   "fix": "right hops 262152",
+   "trial": "right hops 262152"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 574,
+   "frames_per_hop": 53,
+   "flags": "-DFAST_GAP",
+   "window": 6888,
+   "hops": 713500,
+   "fix": "right hops 713500",
+   "trial": "right hops 713500"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 519,
+   "frames_per_hop": 72,
+   "flags": "",
+   "window": 16608,
+   "hops": 475152,
+   "fix": "right hops 475152",
+   "trial": "right hops 475152"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    3
+   ],
+   "frames": 458,
+   "frames_per_hop": 21,
+   "flags": "-DFAST_GAP",
+   "window": 27480,
+   "hops": 1438716,
+   "fix": "right hops 1438716",
+   "trial": "right hops 1438716"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 40,
+   "frames_per_hop": 27,
+   "flags": "-DFAST_GAP",
+   "window": 640,
+   "hops": 104377,
+   "fix": "right hops 104377",
+   "trial": "right hops 104377"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 75,
+   "frames_per_hop": 36,
+   "flags": "-DFAST_GAP",
+   "window": 2700,
+   "hops": 142000,
+   "fix": "right hops 142000",
+   "trial": "right hops 142000"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 10,
+   "frames_per_hop": 9,
+   "flags": "-DFAST_GAP",
+   "window": 320,
+   "hops": 94667,
+   "fix": "right hops 94667",
+   "trial": "right hops 94667"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    4,
+    6
+   ],
+   "frames": 84,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 24192,
+   "hops": 1140362,
+   "fix": "right hops 1140362",
+   "trial": "right hops 1140362"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    3,
+    1
+   ],
+   "frames": 286,
+   "frames_per_hop": 18,
+   "flags": "-DFAST_GAP",
+   "window": 10296,
+   "hops": 1052250,
+   "fix": "right hops 1052250",
+   "trial": "right hops 1052250"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    1
+   ],
+   "frames": 332,
+   "frames_per_hop": 55,
+   "flags": "-DFAST_GAP",
+   "window": 2656,
+   "hops": 399187,
+   "fix": "right hops 399187",
+   "trial": "right hops 399187"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 237,
+   "frames_per_hop": 221,
+   "flags": "-DFAST_GAP",
+   "window": 948,
+   "hops": 71174,
+   "fix": "right hops 71174",
+   "trial": "right hops 71174"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    3
+   ],
+   "frames": 27,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 2592,
+   "hops": 245768,
+   "fix": "right hops 245768",
+   "trial": "right hops 245768"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 11,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 704,
+   "hops": 229383,
+   "fix": "right hops 229383",
+   "trial": "right hops 229383"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    8,
+    2
+   ],
+   "frames": 582,
+   "frames_per_hop": 10,
+   "flags": "-DFAST_GAP",
+   "window": 148992,
+   "hops": 3833974,
+   "fix": "right hops 3833974",
+   "trial": "wrong hop 917503 accumulator got -10621 want -19436"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 65,
+   "frames_per_hop": 16,
+   "flags": "-DFAST_GAP",
+   "window": 2080,
+   "hops": 278538,
+   "fix": "right hops 278538",
+   "trial": "right hops 278538"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    2
+   ],
+   "frames": 9,
+   "frames_per_hop": 9,
+   "flags": "-DFAST_GAP",
+   "window": 432,
+   "hops": 87385,
+   "fix": "right hops 87385",
+   "trial": "right hops 87385"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 55,
+   "frames_per_hop": 43,
+   "flags": "",
+   "window": 880,
+   "hops": 88401,
+   "fix": "right hops 88401",
+   "trial": "right hops 88401"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 36,
+   "frames_per_hop": 24,
+   "flags": "",
+   "window": 144,
+   "hops": 106501,
+   "fix": "right hops 106501",
+   "trial": "right hops 106501"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    7
+   ],
+   "frames": 16,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 10752,
+   "hops": 622610,
+   "fix": "right hops 622610",
+   "trial": "right hops 622610"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 18,
+   "frames_per_hop": 14,
+   "flags": "-DFAST_GAP",
+   "window": 432,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    7,
+    5
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 2940,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    1
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 24,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    4,
+    7
+   ],
+   "frames": 165,
+   "frames_per_hop": 18,
+   "flags": "",
+   "window": 18480,
+   "hops": 611689,
+   "fix": "right hops 611689",
+   "trial": "right hops 611689"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 108,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 89,
+   "frames_per_hop": 51,
+   "flags": "-DFAST_GAP",
+   "window": 2848,
+   "hops": 118227,
+   "fix": "right hops 118227",
+   "trial": "right hops 118227"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    3
+   ],
+   "frames": 7,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 672,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    2
+   ],
+   "frames": 10,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 640,
+   "hops": 851990,
+   "fix": "right hops 851990",
+   "trial": "right hops 851990"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    5,
+    1
+   ],
+   "frames": 82,
+   "frames_per_hop": 49,
+   "flags": "-DFAST_GAP",
+   "window": 4920,
+   "hops": 113690,
+   "fix": "right hops 113690",
+   "trial": "right hops 113690"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    2
+   ],
+   "frames": 20,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 960,
+   "hops": 215340,
+   "fix": "right hops 215340",
+   "trial": "right hops 215340"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    3,
+    7
+   ],
+   "frames": 551,
+   "frames_per_hop": 20,
+   "flags": "-DFAST_GAP",
+   "window": 46284,
+   "hops": 1815404,
+   "fix": "right hops 1815404",
+   "trial": "wrong hop 1054505 RUN got 77 want 43768"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 62,
+   "frames_per_hop": 12,
+   "flags": "",
+   "window": 2976,
+   "hops": 354999,
+   "fix": "right hops 354999",
+   "trial": "right hops 354999"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 601,
+   "frames_per_hop": 35,
+   "flags": "",
+   "window": 9616,
+   "hops": 1131000,
+   "fix": "right hops 1131000",
+   "trial": "right hops 1131000"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 6,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 768,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 291,
+   "frames_per_hop": 103,
+   "flags": "",
+   "window": 2328,
+   "hops": 187071,
+   "fix": "right hops 187071",
+   "trial": "right hops 187071"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    7,
+    6
+   ],
+   "frames": 372,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 187488,
+   "hops": 12288374,
+   "fix": "right hops 12288374",
+   "trial": "wrong hop 3074990 RUN got 40573 want 3124"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    5,
+    6
+   ],
+   "frames": 78,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 18720,
+   "hops": 5308574,
+   "fix": "right hops 5308574",
+   "trial": "right hops 5308574"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 206,
+   "frames_per_hop": 147,
+   "flags": "-DFAST_GAP",
+   "window": 3296,
+   "hops": 93181,
+   "fix": "right hops 93181",
+   "trial": "right hops 93181"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 42,
+   "frames_per_hop": 34,
+   "flags": "-DFAST_GAP",
+   "window": 168,
+   "hops": 86743,
+   "fix": "right hops 86743",
+   "trial": "right hops 86743"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 56,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 188,
+   "frames_per_hop": 70,
+   "flags": "-DFAST_GAP",
+   "window": 2256,
+   "hops": 178827,
+   "fix": "right hops 178827",
+   "trial": "right hops 178827"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 369,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 47232,
+   "hops": 4876028,
+   "fix": "right hops 4876028",
+   "trial": "wrong hop 2962227 accumulator got 65140 want 74109"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    3,
+    4
+   ],
+   "frames": 341,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 16368,
+   "hops": 11272535,
+   "fix": "right hops 11272535",
+   "trial": "right hops 11272535"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    5,
+    8
+   ],
+   "frames": 166,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 79680,
+   "hops": 3691974,
+   "fix": "right hops 3691974",
+   "trial": "wrong hop 1287418 RUN got 43773 want 21928"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    1,
+    5
+   ],
+   "frames": 8,
+   "frames_per_hop": 2,
+   "flags": "",
+   "window": 480,
+   "hops": 360458,
+   "fix": "right hops 360458",
+   "trial": "right hops 360458"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 6,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 288,
+   "hops": 147461,
+   "fix": "right hops 147461",
+   "trial": "right hops 147461"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 5,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 120,
+   "hops": 104861,
+   "fix": "right hops 104861",
+   "trial": "right hops 104861"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    2
+   ],
+   "frames": 502,
+   "frames_per_hop": 22,
+   "flags": "-DFAST_GAP",
+   "window": 56224,
+   "hops": 1504396,
+   "fix": "right hops 1504396",
+   "trial": "wrong hop 1247737 RUN got 28 want 46840"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 10,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 1280,
+   "hops": 106500,
+   "fix": "right hops 106500",
+   "trial": "right hops 106500"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 603,
+   "frames_per_hop": 183,
+   "flags": "",
+   "window": 4824,
+   "hops": 217029,
+   "fix": "right hops 217029",
+   "trial": "right hops 217029"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    2
+   ],
+   "frames": 168,
+   "frames_per_hop": 23,
+   "flags": "-DFAST_GAP",
+   "window": 10752,
+   "hops": 487262,
+   "fix": "right hops 487262",
+   "trial": "right hops 487262"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    4
+   ],
+   "frames": 319,
+   "frames_per_hop": 41,
+   "flags": "-DFAST_GAP",
+   "window": 15312,
+   "hops": 514714,
+   "fix": "right hops 514714",
+   "trial": "right hops 514714"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    7,
+    7
+   ],
+   "frames": 39,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 30576,
+   "hops": 917532,
+   "fix": "right hops 917532",
+   "trial": "right hops 917532"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    1,
+    6
+   ],
+   "frames": 11,
+   "frames_per_hop": 9,
+   "flags": "",
+   "window": 528,
+   "hops": 101949,
+   "fix": "right hops 101949",
+   "trial": "right hops 101949"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    2
+   ],
+   "frames": 10,
+   "frames_per_hop": 7,
+   "flags": "",
+   "window": 1920,
+   "hops": 121714,
+   "fix": "right hops 121714",
+   "trial": "right hops 121714"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 396,
+   "frames_per_hop": 63,
+   "flags": "",
+   "window": 6336,
+   "hops": 415075,
+   "fix": "right hops 415075",
+   "trial": "right hops 415075"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 100,
+   "frames_per_hop": 15,
+   "flags": "-DFAST_GAP",
+   "window": 9600,
+   "hops": 450029,
+   "fix": "right hops 450029",
+   "trial": "right hops 450029"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    8,
+    5
+   ],
+   "frames": 21,
+   "frames_per_hop": 14,
+   "flags": "-DFAST_GAP",
+   "window": 3360,
+   "hops": 112352,
+   "fix": "right hops 112352",
+   "trial": "right hops 112352"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    4
+   ],
+   "frames": 87,
+   "frames_per_hop": 20,
+   "flags": "-DFAST_GAP",
+   "window": 2784,
+   "hops": 294922,
+   "fix": "right hops 294922",
+   "trial": "right hops 294922"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    1
+   ],
+   "frames": 293,
+   "frames_per_hop": 101,
+   "flags": "-DFAST_GAP",
+   "window": 5860,
+   "hops": 192073,
+   "fix": "right hops 192073",
+   "trial": "right hops 192073"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    3
+   ],
+   "frames": 410,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 68880,
+   "hops": 3383400,
+   "fix": "right hops 3383400",
+   "trial": "wrong hop 326119 RUN got 46820 want 28096"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    3,
+    7
+   ],
+   "frames": 10,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 1680,
+   "hops": 121714,
+   "fix": "right hops 121714",
+   "trial": "right hops 121714"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 181,
+   "frames_per_hop": 165,
+   "flags": "-DFAST_GAP",
+   "window": 1448,
+   "hops": 73086,
+   "fix": "right hops 73086",
+   "trial": "right hops 73086"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    7,
+    3
+   ],
+   "frames": 12,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 4032,
+   "hops": 122885,
+   "fix": "right hops 122885",
+   "trial": "right hops 122885"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 108,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 46,
+   "frames_per_hop": 37,
+   "flags": "-DFAST_GAP",
+   "window": 1656,
+   "hops": 86795,
+   "fix": "right hops 86795",
+   "trial": "right hops 86795"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 132,
+   "frames_per_hop": 69,
+   "flags": "",
+   "window": 3168,
+   "hops": 128228,
+   "fix": "right hops 128228",
+   "trial": "right hops 128228"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 460,
+   "frames_per_hop": 26,
+   "flags": "-DFAST_GAP",
+   "window": 14720,
+   "hops": 1167082,
+   "fix": "right hops 1167082",
+   "trial": "right hops 1167082"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 97,
+   "frames_per_hop": 54,
+   "flags": "",
+   "window": 1164,
+   "hops": 121368,
+   "fix": "right hops 121368",
+   "trial": "right hops 121368"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "",
+   "window": 56,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 92,
+   "frames_per_hop": 63,
+   "flags": "",
+   "window": 2944,
+   "hops": 98829,
+   "fix": "right hops 98829",
+   "trial": "right hops 98829"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 61,
+   "frames_per_hop": 52,
+   "flags": "",
+   "window": 1464,
+   "hops": 80664,
+   "fix": "right hops 80664",
+   "trial": "right hops 80664"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    6,
+    8
+   ],
+   "frames": 5,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 960,
+   "hops": 174768,
+   "fix": "right hops 174768",
+   "trial": "right hops 174768"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 311,
+   "frames_per_hop": 54,
+   "flags": "",
+   "window": 4976,
+   "hops": 381093,
+   "fix": "right hops 381093",
+   "trial": "right hops 381093"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    4
+   ],
+   "frames": 7,
+   "frames_per_hop": 7,
+   "flags": "",
+   "window": 896,
+   "hops": 93626,
+   "fix": "right hops 93626",
+   "trial": "right hops 93626"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    1,
+    2
+   ],
+   "frames": 99,
+   "frames_per_hop": 85,
+   "flags": "-DFAST_GAP",
+   "window": 2376,
+   "hops": 78647,
+   "fix": "right hops 78647",
+   "trial": "right hops 78647"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    5,
+    1
+   ],
+   "frames": 627,
+   "frames_per_hop": 30,
+   "flags": "-DFAST_GAP",
+   "window": 25080,
+   "hops": 1376299,
+   "fix": "right hops 1376299",
+   "trial": "right hops 1376299"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    3
+   ],
+   "frames": 8,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 768,
+   "hops": 720914,
+   "fix": "right hops 720914",
+   "trial": "right hops 720914"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 12,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 768,
+   "hops": 491534,
+   "fix": "right hops 491534",
+   "trial": "right hops 491534"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 6,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    2
+   ],
+   "frames": 104,
+   "frames_per_hop": 65,
+   "flags": "-DFAST_GAP",
+   "window": 1664,
+   "hops": 107887,
+   "fix": "right hops 107887",
+   "trial": "right hops 107887"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    7
+   ],
+   "frames": 75,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 16800,
+   "hops": 1022393,
+   "fix": "right hops 1022393",
+   "trial": "right hops 1022393"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 662,
+   "frames_per_hop": 82,
+   "flags": "-DFAST_GAP",
+   "window": 10592,
+   "hops": 531499,
+   "fix": "right hops 531499",
+   "trial": "right hops 531499"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    2,
+    6
+   ],
+   "frames": 7,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 1008,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 437,
+   "frames_per_hop": 18,
+   "flags": "",
+   "window": 1748,
+   "hops": 1602041,
+   "fix": "right hops 1602041",
+   "trial": "right hops 1602041"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 402,
+   "frames_per_hop": 140,
+   "flags": "-DFAST_GAP",
+   "window": 6432,
+   "hops": 189594,
+   "fix": "right hops 189594",
+   "trial": "right hops 189594"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    2
+   ],
+   "frames": 211,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 10128,
+   "hops": 2003591,
+   "fix": "right hops 2003591",
+   "trial": "right hops 2003591"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 5,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 360,
+   "hops": 524300,
+   "fix": "right hops 524300",
+   "trial": "right hops 524300"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    3
+   ],
+   "frames": 10,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 960,
+   "hops": 283998,
+   "fix": "right hops 283998",
+   "trial": "right hops 283998"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 9,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 216,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    3
+   ],
+   "frames": 136,
+   "frames_per_hop": 41,
+   "flags": "-DFAST_GAP",
+   "window": 3264,
+   "hops": 222191,
+   "fix": "right hops 222191",
+   "trial": "right hops 222191"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 6,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 96,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    1,
+    7
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 168,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    8
+   ],
+   "frames": 9,
+   "frames_per_hop": 6,
+   "flags": "",
+   "window": 1440,
+   "hops": 131077,
+   "fix": "right hops 131077",
+   "trial": "right hops 131077"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    4,
+    1
+   ],
+   "frames": 1,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 48,
+   "hops": 262148,
+   "fix": "right hops 262148",
+   "trial": "right hops 262148"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 95,
+   "frames_per_hop": 26,
+   "flags": "-DFAST_GAP",
+   "window": 760,
+   "hops": 247029,
+   "fix": "right hops 247029",
+   "trial": "right hops 247029"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 49,
+   "frames_per_hop": 42,
+   "flags": "-DFAST_GAP",
+   "window": 3136,
+   "hops": 81144,
+   "fix": "right hops 81144",
+   "trial": "right hops 81144"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 56,
+   "frames_per_hop": 24,
+   "flags": "-DFAST_GAP",
+   "window": 1344,
+   "hops": 161116,
+   "fix": "right hops 161116",
+   "trial": "right hops 161116"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 76,
+   "frames_per_hop": 10,
+   "flags": "",
+   "window": 1216,
+   "hops": 517751,
+   "fix": "right hops 517751",
+   "trial": "right hops 517751"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    4
+   ],
+   "frames": 89,
+   "frames_per_hop": 39,
+   "flags": "-DFAST_GAP",
+   "window": 5696,
+   "hops": 154604,
+   "fix": "right hops 154604",
+   "trial": "right hops 154604"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 71,
+   "frames_per_hop": 10,
+   "flags": "-DFAST_GAP",
+   "window": 6816,
+   "hops": 484982,
+   "fix": "right hops 484982",
+   "trial": "right hops 484982"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    8,
+    8
+   ],
+   "frames": 31,
+   "frames_per_hop": 4,
+   "flags": "",
+   "window": 7936,
+   "hops": 557073,
+   "fix": "right hops 557073",
+   "trial": "right hops 557073"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    7
+   ],
+   "frames": 43,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 6020,
+   "hops": 158672,
+   "fix": "right hops 158672",
+   "trial": "right hops 158672"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 11,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 132,
+   "hops": 183507,
+   "fix": "right hops 183507",
+   "trial": "right hops 183507"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    4,
+    1
+   ],
+   "frames": 247,
+   "frames_per_hop": 48,
+   "flags": "",
+   "window": 11856,
+   "hops": 341345,
+   "fix": "right hops 341345",
+   "trial": "right hops 341345"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    5,
+    5
+   ],
+   "frames": 55,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 16500,
+   "hops": 1900601,
+   "fix": "right hops 1900601",
+   "trial": "right hops 1900601"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 309,
+   "frames_per_hop": 203,
+   "flags": "-DFAST_GAP",
+   "window": 2472,
+   "hops": 100730,
+   "rejected": "pacity: cannot place 'logits' (64 B) contiguously; model needs 18592 B of 18432 B (free DMEM 16 B, free scratchpad 48 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 93,
+   "frames_per_hop": 64,
+   "flags": "-DFAST_GAP",
+   "window": 3348,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    1,
+    6
+   ],
+   "frames": 410,
+   "frames_per_hop": 32,
+   "flags": "-DFAST_GAP",
+   "window": 19680,
+   "hops": 845851,
+   "fix": "right hops 845851",
+   "trial": "right hops 845851"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    5
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 700,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    4
+   ],
+   "frames": 6,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 288,
+   "hops": 117969,
+   "fix": "right hops 117969",
+   "trial": "right hops 117969"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    3,
+    5
+   ],
+   "frames": 1,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 120,
+   "hops": 262148,
+   "fix": "right hops 262148",
+   "trial": "right hops 262148"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 6,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 48,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    4,
+    8
+   ],
+   "frames": 362,
+   "frames_per_hop": 18,
+   "flags": "",
+   "window": 46336,
+   "hops": 1328966,
+   "fix": "right hops 1328966",
+   "trial": "right hops 1328966"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    2
+   ],
+   "frames": 304,
+   "frames_per_hop": 180,
+   "flags": "-DFAST_GAP",
+   "window": 4864,
+   "hops": 111780,
+   "rejected": "y: cannot place 'ring3' (4864 B) contiguously; model needs 21536 B of 18432 B (free DMEM 2768 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 2,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 327686,
+   "fix": "right hops 327686",
+   "trial": "right hops 327686"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 381,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 9144,
+   "hops": 1324559,
+   "fix": "right hops 1324559",
+   "trial": "right hops 1324559"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 12,
+   "frames_per_hop": 10,
+   "flags": "-DFAST_GAP",
+   "window": 96,
+   "hops": 98308,
+   "fix": "right hops 98308",
+   "trial": "right hops 98308"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 60,
+   "frames_per_hop": 56,
+   "flags": "",
+   "window": 2160,
+   "hops": 73732,
+   "fix": "right hops 73732",
+   "trial": "right hops 73732"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    2
+   ],
+   "frames": 242,
+   "frames_per_hop": 84,
+   "flags": "-DFAST_GAP",
+   "window": 7744,
+   "hops": 191154,
+   "fix": "right hops 191154",
+   "trial": "right hops 191154"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 40,
+   "frames_per_hop": 27,
+   "flags": "-DFAST_GAP",
+   "window": 1920,
+   "hops": 104377,
+   "fix": "right hops 104377",
+   "trial": "right hops 104377"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 67,
+   "frames_per_hop": 5,
+   "flags": "-DFAST_GAP",
+   "window": 6432,
+   "hops": 917532,
+   "fix": "right hops 917532",
+   "trial": "right hops 917532"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 3,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 96,
+   "hops": 393224,
+   "fix": "right hops 393224",
+   "trial": "right hops 393224"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    4,
+    6
+   ],
+   "frames": 42,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 12096,
+   "hops": 368652,
+   "fix": "right hops 368652",
+   "trial": "right hops 368652"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 219,
+   "frames_per_hop": 21,
+   "flags": "-DFAST_GAP",
+   "window": 10512,
+   "hops": 692832,
+   "fix": "right hops 692832",
+   "trial": "right hops 692832"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 17,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 1224,
+   "hops": 655379,
+   "fix": "right hops 655379",
+   "trial": "right hops 655379"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 43,
+   "frames_per_hop": 16,
+   "flags": "-DFAST_GAP",
+   "window": 1376,
+   "hops": 188423,
+   "fix": "right hops 188423",
+   "trial": "right hops 188423"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 4,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 48,
+   "hops": 152922,
+   "fix": "right hops 152922",
+   "trial": "right hops 152922"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    2
+   ],
+   "frames": 647,
+   "frames_per_hop": 131,
+   "flags": "",
+   "window": 10352,
+   "hops": 325190,
+   "rejected": "y: cannot place 'ring2' (4224 B) contiguously; model needs 23104 B of 18432 B (free DMEM 3984 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    8,
+    8
+   ],
+   "frames": 3,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 3072,
+   "hops": 196613,
+   "fix": "right hops 196613",
+   "trial": "right hops 196613"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    2
+   ],
+   "frames": 3,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 48,
+   "hops": 393224,
+   "fix": "right hops 393224",
+   "trial": "right hops 393224"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 303,
+   "frames_per_hop": 179,
+   "flags": "-DFAST_GAP",
+   "window": 3636,
+   "hops": 112038,
+   "rejected": "ty: cannot place 'ring1' (4320 B) contiguously; model needs 22148 B of 18432 B (free DMEM 880 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 144,
+   "hops": 196613,
+   "fix": "right hops 196613",
+   "trial": "right hops 196613"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    1,
+    6
+   ],
+   "frames": 8,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 90116,
+   "fix": "right hops 90116",
+   "trial": "right hops 90116"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    5,
+    6
+   ],
+   "frames": 13,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 4680,
+   "hops": 149802,
+   "fix": "right hops 149802",
+   "trial": "right hops 149802"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 43,
+   "frames_per_hop": 17,
+   "flags": "-DFAST_GAP",
+   "window": 516,
+   "hops": 177339,
+   "fix": "right hops 177339",
+   "trial": "right hops 177339"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 5,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 160,
+   "hops": 524300,
+   "fix": "right hops 524300",
+   "trial": "right hops 524300"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 94,
+   "frames_per_hop": 74,
+   "flags": "-DFAST_GAP",
+   "window": 3384,
+   "hops": 85909,
+   "fix": "right hops 85909",
+   "trial": "right hops 85909"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    3,
+    6
+   ],
+   "frames": 47,
+   "frames_per_hop": 6,
+   "flags": "",
+   "window": 10152,
+   "hops": 546151,
+   "fix": "right hops 546151",
+   "trial": "right hops 546151"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    7,
+    8
+   ],
+   "frames": 3,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 1344,
+   "hops": 131076,
+   "fix": "right hops 131076",
+   "trial": "right hops 131076"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 542,
+   "frames_per_hop": 496,
+   "flags": "",
+   "window": 2168,
+   "hops": 72014,
+   "rejected": "y: cannot place 'ring2' (7984 B) contiguously; model needs 24976 B of 18432 B (free DMEM 5664 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    4
+   ],
+   "frames": 625,
+   "frames_per_hop": 36,
+   "flags": "",
+   "window": 40000,
+   "hops": 1143275,
+   "rejected": "y: cannot place 'ring1' (4608 B) contiguously; model needs 21440 B of 18432 B (free DMEM 4336 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 49,
+   "frames_per_hop": 16,
+   "flags": "",
+   "window": 588,
+   "hops": 213000,
+   "fix": "right hops 213000",
+   "trial": "right hops 213000"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    2,
+    8
+   ],
+   "frames": 6,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 1152,
+   "hops": 147461,
+   "fix": "right hops 147461",
+   "trial": "right hops 147461"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    4,
+    7
+   ],
+   "frames": 17,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 3808,
+   "hops": 436920,
+   "fix": "right hops 436920",
+   "trial": "right hops 436920"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 72,
+   "frames_per_hop": 59,
+   "flags": "",
+   "window": 1728,
+   "hops": 83312,
+   "fix": "right hops 83312",
+   "trial": "right hops 83312"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    3
+   ],
+   "frames": 147,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 14112,
+   "hops": 2457675,
+   "fix": "right hops 2457675",
+   "trial": "right hops 2457675"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    3,
+    8
+   ],
+   "frames": 25,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 9600,
+   "hops": 367013,
+   "fix": "right hops 367013",
+   "trial": "right hops 367013"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    4
+   ],
+   "frames": 7,
+   "frames_per_hop": 7,
+   "flags": "",
+   "window": 448,
+   "hops": 93626,
+   "fix": "right hops 93626",
+   "trial": "right hops 93626"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 11,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 44,
+   "hops": 114692,
+   "fix": "right hops 114692",
+   "trial": "right hops 114692"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 97,
+   "frames_per_hop": 53,
+   "flags": "-DFAST_GAP",
+   "window": 3104,
+   "hops": 123658,
+   "fix": "right hops 123658",
+   "trial": "right hops 123658"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    4
+   ],
+   "frames": 688,
+   "frames_per_hop": 62,
+   "flags": "",
+   "window": 22016,
+   "hops": 730433,
+   "rejected": "ty: cannot place 'ring2' (3968 B) contiguously; model needs 23168 B of 18432 B (free DMEM 3328 B, free scratchpad 112 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 3,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 144,
+   "hops": 393224,
+   "fix": "right hops 393224",
+   "trial": "right hops 393224"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 7,
+   "frames_per_hop": 3,
+   "flags": "",
+   "window": 224,
+   "hops": 218460,
+   "fix": "right hops 218460",
+   "trial": "right hops 218460"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    6,
+    5
+   ],
+   "frames": 3,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 1440,
+   "hops": 196613,
+   "fix": "right hops 196613",
+   "trial": "right hops 196613"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 632,
+   "frames_per_hop": 88,
+   "flags": "",
+   "window": 7584,
+   "hops": 472918,
+   "rejected": "y: cannot place 'ring2' (4240 B) contiguously; model needs 19768 B of 18432 B (free DMEM 4224 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    8,
+    6
+   ],
+   "frames": 463,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 266688,
+   "hops": 15270353,
+   "fix": "right hops 15270353",
+   "trial": "wrong hop 517006 RUN got 43765 want 21920"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 81,
+   "frames_per_hop": 54,
+   "flags": "-DFAST_GAP",
+   "window": 648,
+   "hops": 101949,
+   "fix": "right hops 101949",
+   "trial": "right hops 101949"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 38,
+   "frames_per_hop": 13,
+   "flags": "",
+   "window": 3648,
+   "hops": 206698,
+   "fix": "right hops 206698",
+   "trial": "right hops 206698"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 678,
+   "frames_per_hop": 57,
+   "flags": "-DFAST_GAP",
+   "window": 10848,
+   "hops": 783008,
+   "rejected": "city: cannot place 'ring0' (916 B) contiguously; model needs 19480 B of 18432 B (free DMEM 608 B, free scratchpad 448 B)"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    4,
+    2
+   ],
+   "frames": 39,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 2496,
+   "hops": 2752592,
+   "fix": "right hops 2752592",
+   "trial": "right hops 2752592"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    1
+   ],
+   "frames": 95,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 1520,
+   "hops": 338039,
+   "fix": "right hops 338039",
+   "trial": "right hops 338039"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    2
+   ],
+   "frames": 228,
+   "frames_per_hop": 11,
+   "flags": "-DFAST_GAP",
+   "window": 10944,
+   "hops": 1376299,
+   "fix": "right hops 1376299",
+   "trial": "right hops 1376299"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    4
+   ],
+   "frames": 681,
+   "frames_per_hop": 45,
+   "flags": "",
+   "window": 43584,
+   "hops": 996179,
+   "rejected": "ty: cannot place 'ring2' (2880 B) contiguously; model needs 21892 B of 18432 B (free DMEM 544 B, free scratchpad 1216 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 300,
+   "frames_per_hop": 128,
+   "flags": "",
+   "window": 3600,
+   "hops": 155142,
+   "fix": "right hops 155142",
+   "trial": "right hops 155142"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    2
+   ],
+   "frames": 9,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 72,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    5,
+    6
+   ],
+   "frames": 2,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 480,
+   "hops": 163844,
+   "fix": "right hops 163844",
+   "trial": "right hops 163844"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 12,
+   "frames_per_hop": 5,
+   "flags": "",
+   "window": 384,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 44,
+   "frames_per_hop": 37,
+   "flags": "",
+   "window": 176,
+   "hops": 83252,
+   "fix": "right hops 83252",
+   "trial": "right hops 83252"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    5,
+    3
+   ],
+   "frames": 49,
+   "frames_per_hop": 7,
+   "flags": "-DFAST_GAP",
+   "window": 11760,
+   "hops": 486854,
+   "fix": "right hops 486854",
+   "trial": "right hops 486854"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    1
+   ],
+   "frames": 3,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 24,
+   "hops": 393224,
+   "fix": "right hops 393224",
+   "trial": "right hops 393224"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    2,
+    2
+   ],
+   "frames": 100,
+   "frames_per_hop": 44,
+   "flags": "",
+   "window": 3200,
+   "hops": 153420,
+   "fix": "right hops 153420",
+   "trial": "right hops 153420"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    8,
+    3
+   ],
+   "frames": 432,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 41472,
+   "hops": 14254514,
+   "fix": "right hops 14254514",
+   "trial": "wrong hop 5941930 RUN got 0 want 21846"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    4
+   ],
+   "frames": 3,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 48,
+   "hops": 393224,
+   "fix": "right hops 393224",
+   "trial": "right hops 393224"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 98,
+   "frames_per_hop": 12,
+   "flags": "-DFAST_GAP",
+   "window": 3136,
+   "hops": 551613,
+   "fix": "right hops 551613",
+   "trial": "right hops 551613"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    3,
+    7
+   ],
+   "frames": 79,
+   "frames_per_hop": 16,
+   "flags": "",
+   "window": 6636,
+   "hops": 335883,
+   "fix": "right hops 335883",
+   "trial": "right hops 335883"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 275,
+   "frames_per_hop": 20,
+   "flags": "",
+   "window": 26400,
+   "hops": 910979,
+   "fix": "right hops 910979",
+   "trial": "right hops 910979"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    1,
+    3
+   ],
+   "frames": 173,
+   "frames_per_hop": 168,
+   "flags": "",
+   "window": 2076,
+   "hops": 68660,
+   "rejected": "annot place 'conv1.weight' (512 B) contiguously; model needs 19144 B of 18432 B (free DMEM 172 B, free scratchpad 304 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    4,
+    1
+   ],
+   "frames": 78,
+   "frames_per_hop": 62,
+   "flags": "-DFAST_GAP",
+   "window": 2496,
+   "hops": 85624,
+   "fix": "right hops 85624",
+   "trial": "right hops 85624"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    4
+   ],
+   "frames": 70,
+   "frames_per_hop": 17,
+   "flags": "-DFAST_GAP",
+   "window": 6720,
+   "hops": 281429,
+   "fix": "right hops 281429",
+   "trial": "right hops 281429"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    8,
+    5
+   ],
+   "frames": 77,
+   "frames_per_hop": 4,
+   "flags": "",
+   "window": 49280,
+   "hops": 1310760,
+   "fix": "right hops 1310760",
+   "trial": "wrong hop 845414 RUN got 2 want 39324"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    7,
+    8
+   ],
+   "frames": 11,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 9856,
+   "hops": 917528,
+   "fix": "right hops 917528",
+   "trial": "right hops 917528"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    3
+   ],
+   "frames": 5,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 180,
+   "hops": 524300,
+   "fix": "right hops 524300",
+   "trial": "right hops 524300"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 95,
+   "frames_per_hop": 70,
+   "flags": "-DFAST_GAP",
+   "window": 3040,
+   "hops": 91755,
+   "fix": "right hops 91755",
+   "trial": "right hops 91755"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    2,
+    3
+   ],
+   "frames": 10,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 240,
+   "hops": 851990,
+   "fix": "right hops 851990",
+   "trial": "right hops 851990"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 389,
+   "frames_per_hop": 159,
+   "flags": "",
+   "window": 6224,
+   "hops": 161579,
+   "rejected": "ity: cannot place 'conv2.bias' (64 B) contiguously; model needs 18672 B of 18432 B (free DMEM 48 B, free scratchpad 0 B)"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    8
+   ],
+   "frames": 663,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 169728,
+   "hops": 43648304,
+   "fix": "right hops 43648304",
+   "trial": "wrong hop 3014655 accumulator got 69565 want 73811"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    1,
+    1
+   ],
+   "frames": 73,
+   "frames_per_hop": 26,
+   "flags": "-DFAST_GAP",
+   "window": 292,
+   "hops": 191574,
+   "fix": "right hops 191574",
+   "trial": "right hops 191574"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    8,
+    4,
+    4
+   ],
+   "frames": 421,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 53888,
+   "hops": 1462533,
+   "fix": "right hops 1462533",
+   "trial": "wrong hop 1138256 accumulator got -14359 want -16837"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 2,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 48,
+   "hops": 327686,
+   "fix": "right hops 327686",
+   "trial": "right hops 327686"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    8,
+    7
+   ],
+   "frames": 7,
+   "frames_per_hop": 1,
+   "flags": "",
+   "window": 4704,
+   "hops": 655376,
+   "fix": "right hops 655376",
+   "trial": "right hops 655376"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 9,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 648,
+   "hops": 196614,
+   "fix": "right hops 196614",
+   "trial": "right hops 196614"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 4,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 114692,
+   "fix": "right hops 114692",
+   "trial": "right hops 114692"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    4,
+    3
+   ],
+   "frames": 5,
+   "frames_per_hop": 2,
+   "flags": "",
+   "window": 240,
+   "hops": 262151,
+   "fix": "right hops 262151",
+   "trial": "right hops 262151"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    1,
+    7
+   ],
+   "frames": 8,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 896,
+   "hops": 180230,
+   "fix": "right hops 180230",
+   "trial": "right hops 180230"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    5,
+    7
+   ],
+   "frames": 4,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 560,
+   "hops": 229382,
+   "fix": "right hops 229382",
+   "trial": "right hops 229382"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    4
+   ],
+   "frames": 669,
+   "frames_per_hop": 80,
+   "flags": "-DFAST_GAP",
+   "window": 21408,
+   "hops": 550521,
+   "rejected": "y: cannot place 'ring1' (5136 B) contiguously; model needs 25744 B of 18432 B (free DMEM 3632 B, free scratchpad 4096 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 3,
+   "frames_per_hop": 2,
+   "flags": "-DFAST_GAP",
+   "window": 96,
+   "hops": 196613,
+   "fix": "right hops 196613",
+   "trial": "right hops 196613"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    2,
+    4
+   ],
+   "frames": 550,
+   "frames_per_hop": 14,
+   "flags": "-DFAST_GAP",
+   "window": 70400,
+   "hops": 2588752,
+   "fix": "right hops 2588752",
+   "trial": "wrong hop 355766 accumulator got 24786 want 43681"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    6,
+    3
+   ],
+   "frames": 93,
+   "frames_per_hop": 2,
+   "flags": "",
+   "window": 6696,
+   "hops": 3145823,
+   "fix": "right hops 3145823",
+   "trial": "right hops 3145823"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    4,
+    6,
+    8
+   ],
+   "frames": 98,
+   "frames_per_hop": 3,
+   "flags": "-DFAST_GAP",
+   "window": 18816,
+   "hops": 2206446,
+   "fix": "right hops 2206446",
+   "trial": "right hops 2206446"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    4
+   ],
+   "frames": 193,
+   "frames_per_hop": 51,
+   "flags": "-DFAST_GAP",
+   "window": 6176,
+   "hops": 251873,
+   "fix": "right hops 251873",
+   "trial": "right hops 251873"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 7,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 112,
+   "hops": 109231,
+   "fix": "right hops 109231",
+   "trial": "right hops 109231"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    1
+   ],
+   "frames": 6,
+   "frames_per_hop": 1,
+   "flags": "-DFAST_GAP",
+   "window": 72,
+   "hops": 589838,
+   "fix": "right hops 589838",
+   "trial": "right hops 589838"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    12,
+    6,
+    5
+   ],
+   "frames": 541,
+   "frames_per_hop": 6,
+   "flags": "-DFAST_GAP",
+   "window": 194760,
+   "hops": 5942113,
+   "fix": "right hops 5942113",
+   "trial": "wrong hop 1876271 RUN got 36426 want 58272"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 314,
+   "frames_per_hop": 50,
+   "flags": "",
+   "window": 15072,
+   "hops": 415512,
+   "fix": "right hops 415512",
+   "trial": "right hops 415512"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    3,
+    3
+   ],
+   "frames": 12,
+   "frames_per_hop": 11,
+   "flags": "-DFAST_GAP",
+   "window": 864,
+   "hops": 89371,
+   "fix": "right hops 89371",
+   "trial": "right hops 89371"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    2,
+    2
+   ],
+   "frames": 12,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 192,
+   "hops": 245768,
+   "fix": "right hops 245768",
+   "trial": "right hops 245768"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    3,
+    4
+   ],
+   "frames": 12,
+   "frames_per_hop": 8,
+   "flags": "-DFAST_GAP",
+   "window": 576,
+   "hops": 122885,
+   "fix": "right hops 122885",
+   "trial": "right hops 122885"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    4,
+    3,
+    2
+   ],
+   "frames": 356,
+   "frames_per_hop": 102,
+   "flags": "",
+   "window": 8544,
+   "hops": 230670,
+   "rejected": "pacity: cannot place 'logits' (64 B) contiguously; model needs 18568 B of 18432 B (free DMEM 48 B, free scratchpad 32 B)"
+  },
+  {
+   "model": "pu3",
+   "strides": [
+    8,
+    1,
+    1
+   ],
+   "frames": 182,
+   "frames_per_hop": 119,
+   "flags": "",
+   "window": 1456,
+   "hops": 101888,
+   "fix": "right hops 101888",
+   "trial": "right hops 101888"
+  },
+  {
+   "model": "kws1",
+   "strides": [
+    16,
+    1,
+    3
+   ],
+   "frames": 8,
+   "frames_per_hop": 4,
+   "flags": "-DFAST_GAP",
+   "window": 384,
+   "hops": 180230,
+   "fix": "right hops 180230",
+   "trial": "right hops 180230"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    8,
+    2,
+    3
+   ],
+   "frames": 35,
+   "frames_per_hop": 19,
+   "flags": "-DFAST_GAP",
+   "window": 1680,
+   "hops": 131077,
+   "fix": "right hops 131077",
+   "trial": "right hops 131077"
+  },
+  {
+   "model": "f9",
+   "strides": [
+    4,
+    4,
+    1
+   ],
+   "frames": 11,
+   "frames_per_hop": 11,
+   "flags": "-DFAST_GAP",
+   "window": 176,
+   "hops": 83413,
+   "fix": "right hops 83413",
+   "trial": "right hops 83413"
+  }
+ ]
+}

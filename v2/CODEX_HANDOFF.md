@@ -4,7 +4,7 @@ Last updated: 2026-12-23, by Claude (firmware counter right for every model shap
 
 ## Update 2026-12-23 final (latest, read this first)
 - The owner answered the open questions on 2026-12-23: firmware fix yes, H2C stays as it is and is final, install cvc and run the OEB check, pin map approved.
-- **Firmware** (ADR-0038): two changes in `runtime/fw2/fv2_main.c`, 161d78a and adf656b, both approved by the owner; both target manifests issued again at adf656b. Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 49 tests).
+- **Firmware** (ADR-0038): two changes in `runtime/fw2/fv2_main.c`, 161d78a and adf656b, both approved by the owner; both target manifests issued again at adf656b. Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 49 tests) and `python fw2_shapes.py` (2 minutes, random model shapes).
   No limit of the running time is known. The second change alters no existing firmware image. Do not use the lines in `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/general_fix_trial/`: they overflow for windows of 32,768 samples or more.
 - **H2C is final** (ADR-0039): tag `h2c-so3-ws3-20261223` (local), archive `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`, rules for later changes in the ADR. Never change so3, ws3 or the archive.
 - **Acceptance:** E 53 PASS, 3 waived by the owner; R 4 PASS, 4 NOT_SUPPORTED. rc4 receipt: EV-G12-RC4.
