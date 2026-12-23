@@ -136,11 +136,11 @@ oracle. Hardware-side re-verification: `evidence/runs/g10b_board_verify_*_4bf352
 
 The first board run (tooling 3fe49b2) stopped at unit 9, hop 27 with STAT 0x140: the host fed 64 hops ahead at hop 32, and
 the 256-word output FIFO overflowed. The tooling was fixed in 4bf3529 to keep at most 21 hops in flight; the peak output
-level in run 2 was 235 words. The failed receipts are kept by ecosystem.
+level in run 2 was 235 words. The failed receipts are kept by ecosystem. The board streams are in `data/derived/g10b/board/` (4,396 files; manifest in
+the frozen-run evidence directory).
 
 ## Not covered here
 
-  `data/derived/g10b/board/` (2,198 records, 4,396 files; manifest in the frozen-run evidence directory). The run
-  needs the owner and ecosystem.
+- The standard RISC-V cores (B0 to B5 of ADR-0037 §4) were not run under this registration. ADR-0040 says why, and what is done instead.
 - Energy: dropped from O07 by the owner (2026-12-21). No measured energy is claimed.
 

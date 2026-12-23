@@ -1,8 +1,16 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23, by Claude (firmware counter right for every model shape, H2C final, all acceptance rows closed). Update it at every milestone.
+Last updated: 2026-12-23 evening, by Claude (fixed firmware run on the board, LAB04 audited, rc5). Update it at every milestone.
 
-## Update 2026-12-23 final (latest, read this first)
+## Update 2026-12-23 evening (latest, read this first)
+- **Board run of the fixed firmware: done, PASS** (`evidence/runs/fw2_board_20261223T082339Z_8195cc/`, EV-FW2-BOARD, last section of ADR-0038). How to repeat it: `verify/fw2_board/README.md`. Every new run on the board needs the owner's approval.
+  The manifests were not issued again: hardware, bitstream and firmware did not change.
+- **LAB04 audited** (`evidence/runs/lab04_audit_20261223T082531Z_f8c20b/`, ADR-0040): `benchmarks/lab04_audit/audit.py run` agrees with the ecosystem's run `lab04-registered-20261223T052023Z-6eee3e7a` (commit 7aa3ad8), and `extension.py simulation` with `lab04-own-run-20261223T054522Z-846c5892` (commit 72af93b). The ecosystem's board runs of all six cores are still to come: `extension.py board <repository> <commit> <run id> <output>`.
+- **H2C identity** (EV-P5-H2C-IDENTITY): answers findings 1 and 2 of the ecosystem's ADR 0056.
+- **Open:** nothing that blocks a gate. The ecosystem's board runs of B0 to B5 (its ADR 0057) are still to come; `benchmarks/lab04_audit/extension.py board` is ready to audit them. The ecosystem pins firmware commit adf656b itself.
+- rc5 receipt: EV-G12-RC5.
+
+## Update 2026-12-23 final
 - The owner answered the open questions on 2026-12-23: firmware fix yes, H2C stays as it is and is final, install cvc and run the OEB check, pin map approved.
 - **Firmware** (ADR-0038): two changes in `runtime/fw2/fv2_main.c`, 161d78a and adf656b, both approved by the owner; both target manifests issued again at adf656b. Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 49 tests) and `python fw2_shapes.py` (2 minutes, random model shapes).
   No limit of the running time is known. The second change alters no existing firmware image. Do not use the lines in `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/general_fix_trial/`: they overflow for windows of 32,768 samples or more.
@@ -11,7 +19,7 @@ Last updated: 2026-12-23, by Claude (firmware counter right for every model shap
 - **OEB check and electrical rule check: done** (`p5_h2c_precheck_cvc_20261223T001512Z_99eea7`), both clean, five controls found. cvc_rv 1.1.7 is built without sudo by `asic/h2c/wrapper/precheck/build_cvc.sh`.
 - **Magic rule check of ws3: done** (`p5_h2c_magic_drc_20261223T003305Z_aeb65d`). ChipFoundry's optional check says FAIL, 2 markers of met4.5b in the whole wrapper. Both come from the PDK's abstract of the SRAM and are gone with the SRAM as drawn, so ws3 was not changed.
   Latch-up tap distances: 0 markers. Scripts: `precheck.sh ... magic` (16 minutes, one thread), `precheck/magic_controls.sh`.
-- **Open:** (1) LAB04: the owner answers in the ecosystem session. (2) The ecosystem pins the new firmware commit itself. (3) A board run of the fixed firmware needs a session with the owner.
+- **Open at that time:** LAB04, the pin of the new firmware commit in the ecosystem, a board run of the fixed firmware. What became of them is in the section above.
 
 ## Update 2026-12-23 closing
 - **Core so3 PASS** (`p5_h2c_signoff_so3_20261222T142706Z_782b713`) and **Caravel wrapper ws3 PASS** (66 checks, `p5_h2c_signoff_ws3_20261222T222343Z_3082211`), 25 MHz TT. Nine corners also with a 5 % derate.

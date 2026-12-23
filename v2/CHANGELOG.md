@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0-rc5 (2026-12-23, local release candidate, not published)
+
+### Added
+- Board run of the fixed firmware (ADR-0038) on both approved targets: 33 of 33 jobs each as expected, one of them past 2^32 samples (BOARD_MEASURED, EV-FW2-BOARD). Programs in `verify/fw2_board/`.
+- `benchmarks/lab04_audit/`: independent audit of the ecosystem's LAB04 run, three standard RISC-V cores against B10 on 30 ECG patients (SIM, EV-LAB04-AUDIT, ADR-0040). Primary comparison, CV32E40P + XPULP: 6.364× [6.363, 6.364]. Not faster: B5 on gap hop 32 (1.001×). The three modes of the 1.0 chip on the same cells, outside LAB04: B10 is faster in 12 of 12, 18.33× [18.32, 18.33] against the DOT4 engine on the primary cell.
+- H2C: the signed-off core netlist equals the one that the wrapper proof reads, apart from fill cells, and the SRAM layout equals the released macro without one isolated strip of metal 2 (EV-P5-H2C-IDENTITY).
+
+### Unchanged
+- RTL, firmware, compiler, bitstreams, both target manifests and all sign-off results.
+
 ## 2.0.0-rc4 (2026-12-23, local release candidate, not published)
 
 ### Fixed

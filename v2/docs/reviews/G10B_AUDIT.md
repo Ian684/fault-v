@@ -91,7 +91,7 @@ Only INT8 confusion matrices are supplied. Rows are true labels and columns are 
 
 ## Registration gaps outside the decision rows
 
-- ADR §4 calls for capacity handling for B0–B5. The README explicitly excludes that study. Document the missing dispositions before claiming complete registration coverage. The 720 count covers the frozen B6/B7/B10 grid only.
+- ADR §4 calls for capacity handling for B0–B5. The README explicitly excludes that study. Document the missing dispositions before claiming complete registration coverage. The 720 count covers the frozen B6/B7/B10 grid only. (Answered on 2026-12-23 by ADR-0040.)
 - ADR §3 estimates about 124 hops at 32. SIM checks 156 including startup, with 153 warm. Warm counts at 64, 128 and 256 are 75, 36 and 16. Flag the last two as below the cited 40-warm-hop reference. They remain descriptive. Do not extrapolate board coverage from SIM checks.
 - Link the confusion matrices in accuracy.json and per-job L1 records in raw LAB11 for ADR §§2,5. Identify the pending paired primary board runs under §8 separately from X. The harness README contains the PTB-XL attribution required by §1.
 

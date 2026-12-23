@@ -1,0 +1,26 @@
+{
+ "name": "lab04_audit",
+ "evidence_class": "SIM (audit of the ecosystem's archived RTL traces; nothing was simulated here)",
+ "verdict": "AGREES",
+ "utc": "2026-12-23T08:25:31+00:00",
+ "commit": "0b7a92da2eaddc87a98319468b5da3b1203634ad",
+ "dirty": [],
+ "command": [
+  "cd v2/benchmarks/lab04_audit",
+  "python -I -B audit.py run <ecosystem repository> 7aa3ad8 lab04-registered-20261223T052023Z-6eee3e7a audit.json",
+  "python -I -B extension.py simulation <ecosystem repository> 72af93b lab04-own-run-20261223T054522Z-846c5892 extension_simulation.json",
+  "python -I -B extension.py pilot <ecosystem repository> cb1e6a8 extension_pilot.json"
+ ],
+ "programs": {
+  "audit.py": "d9897a7cd87208fc9660a274e3f09ac2272410987a4b1cdd7962f494cd4ec170",
+  "extension.py": "76f210496a0f098dd6b445cc0b07e79770e62738803307dcd0b271066b3d25d4",
+  "test_audit.py": "9a5033359f379adebf301d74cedd815f13f9f6370b0f9165a4c58eb88683b54a",
+  "test_extension.py": "eb47eae8b66b1883a5438a6a42a91d5e08341392cabe133f190a41738751e8dd"
+ },
+ "owner_approval": "evidence/owner-approval-20261223-lab04-registration of the ecosystem, its commit d6b438d",
+ "file_sha256": {
+  "audit.json": "5cb3879c06354f36fb6e073b7cf38e2e261616763e32464f690feb2412713876",
+  "extension_pilot.json": "9d0512db467457069bec75073f892ac72065ee2ffadc8e5c7efed89559770b76",
+  "extension_simulation.json": "007495ba6684b07a5cd63af9042855121ec9db2a12d2da929bed70673553f36f"
+ }
+}
