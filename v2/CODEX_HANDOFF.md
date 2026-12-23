@@ -100,7 +100,7 @@ scratch path for logs; adjust `S=`). Export `FV2_PPA=h2c FV2_TOP=fault_v_h2c_top
 - The ecosystem session waits for the H2C freeze data (commit, folder, tag, archive path, hashes, per-corner numbers); show the owner the draft first.
 
 ## Standing rules (read first)
-- Repo: `E:\Codex\Fault_V2_Diamond\fault-v`, branch `research/fault-v2-diamond`. Published on 2026-12-23 (branch and release `v2.0.0` on GitHub, `Ian684/fault-v`). **Never push on your own:** each further push or release needs the owner's word in chat.
+- Repo: `E:\Codex\Fault_V2_Diamond\fault-v`, branch `research/fault-v2-diamond`. Published on 2026-12-23 (this branch, `main` and release `v2.0.0` on GitHub, `Ian684/fault-v`). **Never push on your own:** each further push or release needs the owner's word in chat.
 - Read `v2/CLAUDE.md` (session protocol), `v2/STATUS.md`, `v2/docs/acceptance/ACCEPTANCE.csv`, `v2/asic/h2/G9_ROUTING_HANDOVER.md`.
 - Never edit the pinned paths listed in `v2/CLAUDE.md` (rtl, runtime/fw2, fpga/fw_v1, verify/fw_v1, tools/fv2c.py, spec/{abi_v1,
   numeric_contract,theorem_R,cert_theorem}.md, contracts, scripts/make_target_manifest.py, fpga/g8_board, verify/board, models,

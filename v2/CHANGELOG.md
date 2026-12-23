@@ -2,7 +2,7 @@
 
 ## 2.0.0 (2026-12-23, first published version)
 
-The owner approved the publication on 2026-12-23: the branch `research/fault-v2-diamond` and the release `v2.0.0` on GitHub. The branch `main` stays at 1.0.
+The owner approved the publication on 2026-12-23: the branch `research/fault-v2-diamond`, the branch `main` (moved forward to it, nothing overwritten) and the release `v2.0.0` on GitHub. The files of 1.0 stay as they are.
 The content is that of rc1 to rc5 below, and:
 
 - The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there).
