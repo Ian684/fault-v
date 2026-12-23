@@ -8,7 +8,9 @@ Last updated: 2026-12-23 20:00, by Claude (2.0.0 published; P9 extensions starte
 - **FreeRTOS: done, PASS in simulation** (EV-P9-RTOS, `p9/freertos/README.md`).
 - **Clock gating: done, PASS before placement** (EV-P9-CG, `p9/clockgate/README.md`). `all.sh` = synthesis, timing, two proofs; `gls.py` = gate-level run; `collect.py` = power and receipt. Trap: after `dfflegalize` use `opt -nosdff`.
   A plain `opt` puts the sync reset back into the flop, and `clockgate` of yosys 0.62 then stops the clock during reset. The proof found it (11 flops).
-- **Not started:** LBIST and scan compression (base: `asic/h2d/atpg/`), CLIC, debug module (OpenOCD and GDB are in WSL under `~/fv2_tools/p9_*`), S-mode with Sv32, pipelined core.
+- **LBIST and scan compression: done, PASS before placement** (EV-P9-LBIST, `p9/lbist/README.md`). `run.py` = everything, 12 minutes.
+- **In work:** CLIC in `p9/clic/` (rules: riscv-fast-interrupt tag v0.9), with the bench and the independent model of `p9/cosim/`, which S-mode and the pipelined core will use too.
+- **Not started:** debug module (OpenOCD and GDB are in WSL under `~/fv2_tools/p9_*`), S-mode with Sv32, pipelined core.
   Tell the ecosystem before a variant with CLIC, debug or S-mode goes into an FPGA build.
 
 ## Update 2026-12-23 evening

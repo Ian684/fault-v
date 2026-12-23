@@ -1,0 +1,16 @@
+# Maps only the logic that insert.py added; the cells of the netlist are black boxes here.
+read_liberty -lib lib.lib
+read_verilog -sv in.v dft.v blackbox.v
+hierarchy -check -top fault_v_asic_top
+proc
+flatten
+opt_clean
+opt_expr
+techmap
+dfflibmap -liberty lib.lib -dont_use sky130_fd_sc_hd__*_1 -dont_use sky130_fd_sc_hd__*edf* -dont_use sky130_fd_sc_hd__*sdf*
+abc -liberty lib.lib -constr abc.sdc -D 40000 -dont_use sky130_fd_sc_hd__*_0 -dont_use sky130_fd_sc_hd__*_1 -dont_use sky130_fd_sc_hd__*lpflow* -dont_use sky130_fd_sc_hd__*probe* -dont_use sky130_fd_sc_hd__*edf* -dont_use sky130_fd_sc_hd__*sdf* -dont_use sky130_fd_sc_hd__*dlclk*
+splitnets
+opt_clean -purge
+check
+tee -o out.stat stat -liberty lib.lib
+write_verilog -noattr -noexpr -nohex -nodec out.nl.v
