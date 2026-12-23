@@ -19,3 +19,9 @@
    `... verify <out>/manifest.json`; record the archive sha256, the manifest sha256 and both outputs in
    `evidence/runs/release_<ver>_<utc>/`.
 5. Publishing, tagging or pushing needs the owner's approval; this runbook stops before that.
+
+## A fresh clone
+
+Clone with the bytes git stores: `git clone -c core.autocrlf=false <repository>`. With Windows' line-ending conversion the audit reports
+more mismatches, all of them line endings. Without it, on 2026-12-23, the audit of a clone listed 52 issues, none of them different
+content: 37 receipts recorded from Windows CRLF working copies (step 3) and 15 files that are not in git (datasets, papers, local runs).
