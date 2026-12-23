@@ -1361,7 +1361,7 @@ endmodule
 | --- | --- | --- |
 | 共用型別 | fault_v_pkg.sv | Design Sources，唯一一份，編譯在前 |
 | 控制器 | control_fsm.sv | Design Sources |
-| 整合既有模組 | [decoder.sv](http://decoder.sv/)、[alu.sv](http://alu.sv/)、imm_gen.sv、[regfile.sv](http://regfile.sv/)、pc_reg.sv | Design Sources，已有同名模組時沿用或一致替換 |
+| 整合既有模組 | `decoder.sv`、`alu.sv`、imm_gen.sv、`regfile.sv`、pc_reg.sv | Design Sources，已有同名模組時沿用或一致替換 |
 | 控制器單元測試 | tb_control_fsm.sv | Simulation Sources |
 | 資料路徑整合測試 | tb_control_path.sv | Simulation Sources |
 

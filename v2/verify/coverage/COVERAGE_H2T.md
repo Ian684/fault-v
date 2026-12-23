@@ -30,7 +30,7 @@ The script prints its receipt path. The Windows venv runs the original Python ge
 
 ## P1 directed follow-up (SIM)
 
-Compare the supplied [before receipt](../../evidence/runs/p1_cov_h2t_20261218T123939Z_7b5c7e/) at `96aee3d` with the [after receipt](../../evidence/runs/p1_cov_h2t_20261218T130123Z_e3e54f/) at `287f605` plus the working changes hashed in `meta.json`. Both are local ignored runs. The same bench, monitor, bin definitions, RTL scope and random sequence apply. The shell runner picks up core5 through `prepare.py` and checks it through `check.py`.
+Compare the supplied [before receipt](../../evidence/runs/p1_cov_h2t_20261218T123939Z_7b5c7e/) at `96aee3d` with the after receipt `p1_cov_h2t_20261218T130123Z_e3e54f` (its folder was not kept; the rerun on main below is) at `287f605` plus the working changes hashed in `meta.json`. Both are local ignored runs. The same bench, monitor, bin definitions, RTL scope and random sequence apply. The shell runner picks up core5 through `prepare.py` and checks it through `check.py`.
 
 The run grew from 121 to 146 images (25 new directed images) and from 12,767 to 19,383 events. All 46 tests passed, up from 35. The same 10,174 random retirements matched the ISS. See `check.log`, `functional.md`, `code.md` and `unhit.csv` in the new receipt.
 

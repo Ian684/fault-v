@@ -232,6 +232,7 @@ endpackage
 | Branch | InstrPC／imm | B | 另由 branch_op 指定比較 A、B 的方式 |
 | JAL | InstrPC／imm | J | InstrPC＋4 作為返回位址 |
 | JALR | A／imm | I | 原始結果清 bit 0；InstrPC＋4 作為返回位址 |
+
 | branch_op | 成立條件 |  |  |
 | --- | --- |  |  |
 | BR_EQ | A＝B |  |  |
@@ -979,8 +980,8 @@ SRAI 第 19 筆的 imm＝0000041F 是預期的 I-type 原始輸出；低 5-bit �
 | 用途 | 檔案 | 加入位置 |
 | --- | --- | --- |
 | 共用型別 | fault_v_pkg.sv | Design Sources，僅一份 |
-| 新模組 | [decoder.sv](http://decoder.sv/) | Design Sources |
-| 既有模組 | [alu.sv](http://alu.sv/)、imm_gen.sv | Design Sources，已有者沿用即可 |
+| 新模組 | `decoder.sv` | Design Sources |
+| 既有模組 | `alu.sv`、imm_gen.sv | Design Sources，已有者沿用即可 |
 | Decoder 測試 | tb_decoder.sv | Simulation Sources |
 | 局部整合測試 | tb_decode_path.sv | Simulation Sources |
 
@@ -1065,6 +1066,7 @@ IR 在一條指令執行期間保持不變，因此 Decoder 的輸出亦保持�
 | IC_JAL／IC_JALR | JUMP_EXEC → JUMP_COMMIT |
 | IC_FENCE | FENCE_COMMIT |
 | IC_ECALL／IC_EBREAK | 保存對應停止原因 → HALTED |
+
 | 訊號 | 誰產生 |
 | --- | --- |
 | rd_write | Decoder |

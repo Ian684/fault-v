@@ -26,8 +26,8 @@ Earlier pilot runs are kept and superseded, not deleted: g0_pilot_20261203T07384
 Data files live outside the repo in data/cwru (not redistributed); see SHA256SUMS.
 
 ## Second batch (direction (a))
-| Evidence ID | Class | Artifact |
-|---|---|---|
+| Evidence ID | Class | Artifact | SHA256 |
+|---|---|---|---|
 | EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T080801Z_5285416a` (CWRU fault9, hop 128) |
 | EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T084025Z_efebe69b` (CWRU fault9 flat, hop 64) |
 | EV-G0-HARDER | SIM+op-count | `evidence/runs/g0_harder_20261203T082536Z_2457358b` (Speech kws10, hop 256) |
@@ -64,6 +64,9 @@ a3c8913b1f7a6a61708178c11b9e816a17298e4bcc4ec85993dc064d90e1bd1d  fpga/alt1_ooc/
 6fef479371cd16ef95c0a1b93e335aee168f1a0d1c6a9add2e0edd7f3d6ba4b8  evidence/g1/baseline_repro/stream_mode0.csv
 7a516c8767d204d3c2f9eda979433e821ce6fffc288f47fb78d74297e2642bd1  evidence/g1/fw_v1/gap/result_fv2_fw_b1_MODE_STREAM.json
 2a7280ff7d664d0004b2cadc323ef61ab60225245eaa782cc2fd3b645201f556  evidence/g1/fw_v1/flat/result_fv2_fw_b1_MODE_STREAM.json
+
+| Evidence ID | Class | Artifact | SHA256 |
+|---|---|---|---|
 | EV-G1-TEST | SIM | `evidence/g1/test_once/` (speech), `evidence/g1/test_once_pu/` (Paderborn); freeze manifests `models/manifests/freeze_g1*.json` |
 
 ## G2 batch 1
@@ -149,16 +152,16 @@ aa6b80cb0235ecbe17d98ae88c8da133a1f31ca354424f374cd01967428a8dba *verify/formal/
 
 ## E20 RVFI groundwork (2026-12-06)
 
-| ID | Class | Artifacts |
-|---|---|---|
+| ID | Class | Artifacts | SHA256 |
+|---|---|---|---|
 | EV-G3-RVFI-EQUIV | FORMAL_PROVEN (structural equivalence) | `evidence/g3/rvfi_equiv/` — tap copy of the frozen CPU vs `rtl/v1_zmmul_p/fault_v_cpu.sv` (sha in the next row): 5,094/5,094 `$equiv` cells proven; mutant PC+8: 60 unproven, assert fails. riscv-formal results: EV-G3-RVFI. |
 | EV-G3-RVFI-EQUIV | source of the equivalence check | `rtl/v1_zmmul_p/fault_v_cpu.sv` | `1cf6acfbf9d06f79083574ec47efb051ce1d25e4c7135bccea2a1be952726b51` |
 | EV-G3-RVFI | FORMAL_BOUNDED (BMC depth 24-32, abc bmc3) | `evidence/g3/rvfi/` — riscv-formal c992aa61: 42 PASS, MUL x4 inconclusive (timeout; see EV-G4-CPU SIM), reach 21/21, mutants `mutants/`, `meta.json`, `SHA256SUMS` |
 
 ## E04 full-text pass 2 (2026-12-06)
 
-| ID | Class | Artifacts |
-|---|---|---|
+| ID | Class | Artifacts | SHA256 |
+|---|---|---|---|
 | EV-G0-LIT2 | LITERATURE (full text) | `docs/research/RELATED_WORK.md` §"E04 full-text pass 2", `docs/research/novelty_matrix.csv` P17–P26. PDFs outside git: `E:\Codex\Fault_V2_Diamond\data\papers\` with SHA256SUMS (rows below). |
 | EV-G0-LIT2 | literature PDF (outside git) | `data/papers/wand_cikm2003.pdf` | `8ca7bb3d85f4f142f1e5912b1bedbb61917ceef269a49f21b9cb6de578f8cceb` |
 | EV-G0-LIT2 | literature PDF (outside git) | `data/papers/fagin_ta_pods2001.pdf` | `e51706555bbc3592c5aab763e21ef68d7d8d8838a8e8c31fc97a67e58238eb52` |
@@ -218,6 +221,9 @@ Owner approval of the audit and of Claude's judgement table: recorded in the ses
 
 `evidence/g10/board/20261212T102658Z/` (meta.json, SHA256SUMS, pair_B7_B10.json; receipts, manifests and verified.json per B10/B7/B6). Tools f09fb96, bundles f90b429. Report: G10_REPORT §5.5.
 Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-20261212T145559Z-e9875c7f (all numbers equal; 15/15 mutants caught).
+
+| Evidence ID | Class | Artifact | SHA256 |
+|---|---|---|---|
 | EV-G9-SO2 | ROUTED (ASIC sign-off, not silicon; folder evidence/g9/so2: verdict, metrics, STA checks nom/min/max, SDC, fill reports, meta.json; GDS 78b6d0f9, netlist da1173e0 and SPEF stay in the WSL store and are listed in this file) | `evidence/g9/so2/large_artifacts.sha256` | `f91356d30298a63e5714270b05499762bc287c883cfcc6fb160400233273b997` |
 | EV-G9-SO2 | ROUTED (ASIC sign-off, not silicon; folder evidence/g9/so2: verdict, metrics, STA checks nom/min/max, SDC, fill reports, meta.json; GDS 78b6d0f9, netlist da1173e0 and SPEF stay in the WSL store and are listed in this file) | `evidence/g9/so2/large_artifacts.sha256` | `f91356d30298a63e5714270b05499762bc287c883cfcc6fb160400233273b997` |
 | EV-G9-SO2 | ROUTED (ASIC power/clock sweep, tool estimate) | `evidence/g9/so2/power/power.log` (E45 2026-12-17: split, activity sensitivity, 25/40/50 MHz x nom/min/max) | `0a1d20b15faf21114ba61f986af107f5d5ed47561ec62b4fe421b45fd04da74d` |
@@ -226,7 +232,6 @@ Independent recompute: fault-v-ecosystem fb966dc, receipt k8-g10-board-audit-202
 | EV-G12-RELCHK | audit (E55 release checker on main, 15 issues) | `evidence/runs/e55_audit_20261217_main/audit.txt` | `ed4df439f1c4b3c1dd49faae9379c9a146d3b989a1a6087e6b6d613d3ccba658` |
 | EV-G0-DATA | data (outside git; CWRU, 36 files, the list in use since the extension; checked 2026-12-17) | `data/cwru/SHA256SUMS` | `8f2d154e1320d4d71168ac98a32f2efcf38d59d8a5ad38249396e3641f0bde7f` |
 | EV-E49-AREA | SYNTH (sky130 hd std-cell area) + SIM cycle ratios | `evidence/e49/equal_area.json` | `e8b621dd7cdccdd8d5d535464b3623f129e561a3973d54366a35f5fe84ccf8a5` |
-
 | EV-G0-EXHAUSTIVE-R | THEORETICAL+SIM (rerun 2026-12-17, replaces the unverifiable G0 digest) | `evidence/runs/e55_exhaustive_rerun_20261217/exhaustive_reduced_result.json` | `59837e008da3003dc21c6ef237ede952c364e72b21ef2a23669cf39b4eaed1b1` |
 | EV-G10-FROZEN | registered analysis script | `benchmarks/g10/analyze.py` | `19b01477c2eb9f07da9100211207d2bd4276ab6fff09745be87f4a3ef4be381a` |
 | EV-G12-RC1 | release candidate 2.0.0-rc1 (local; archive outside git, sha256 in meta.json of the same run) | `evidence/runs/release_2.0.0-rc1_20261217/manifest.json` | `5e903bb72b044e15f2edc8d7e27cca28fcc9276527de436c1cacc9d6f4a05040` |

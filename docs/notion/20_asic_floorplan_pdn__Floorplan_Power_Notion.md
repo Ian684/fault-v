@@ -71,7 +71,7 @@ Pitch 是整組電源／接地線的重複距離，不是每兩條相鄰線的�
 
 上述線寬與間距是初版電源幾何配置，仍須依後續負載、IR drop、電遷移與繞線結果調整。
 
-電源主幹只在同一電源網的合法交會處建立 via；巨集上層供電方式依 SRAM pin layer 接到更高一層。[LibreLane PDN 說明](https://librelane.readthedocs.io/en/latest/usage/pdn.html)、[OpenROAD PDN 指令](https://openroad.readthedocs.io/en/latest/main/src/pdn/README.html)。
+電源主幹只在同一電源網的合法交會處建立 via；巨集上層供電方式依 SRAM pin layer 接到更高一層。[LibreLane PDN 說明](https://librelane.readthedocs.io/en/latest/usage/pdn.html)、[OpenROAD PDN 指令](https://openroad.readthedocs.io/en/latest/main/openroad/pdn/README.html)。
 
 ## 4．核心訊號腳配置
 
@@ -93,4 +93,4 @@ Pitch 是整組電源／接地線的重複距離，不是每兩條相鄰線的�
 
 Clock／reset 的電路語意及 40 ns 約束沿用既有設計；PDN 建立不代表時序、IR drop、電遷移、DRC、LVS 或 antenna 已完成簽核。
 
-![Fault-V Floorplan 與 PDN](figures/Floorplan_PDN.png)
+![Fault-V Floorplan 與 PDN](../../history/20_asic_floorplan_pdn/figures/Floorplan_PDN.png)

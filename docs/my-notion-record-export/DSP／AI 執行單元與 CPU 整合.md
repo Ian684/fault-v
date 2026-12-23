@@ -105,7 +105,7 @@ WAIT 保存結果與 COMMIT 寫回使用不同 edge，因此不會在保存結�
 | 元件 | 整合方式 |
 | --- | --- |
 | fault_v_pkg.sv | 新增 custom_op_t、IC_CUSTOM、WB_CUSTOM；cpu_state_t 改 5-bit，18 種狀態 |
-| [decoder.sv](http://decoder.sv/) | 新增 custom-0 解碼；其他指令原有行為保留 |
+| `decoder.sv` | 新增 custom-0 解碼；其他指令原有行為保留 |
 | custom_exec.sv | 獨立運算單元 |
 | control_fsm.sv | 三個 custom 狀態、請求／回應與 custom_result_we |
 | fault_v_cpu.sv | 實例化單元、新增 CustomResult 暫存器與 WB MUX 來源 |
@@ -211,7 +211,7 @@ python .\deploy_and_receive.py
 | --- | --- |
 | rtl/ | 完整整合後 CPU／SoC RTL，含 custom_exec |
 | board/、constraints/ | 50 MHz PS 平台的 payload／reset 與 Z2 接腳約束 |
-| [generate.py](http://generate.py/)、build_custom.py | 產生模型向量、Assembly、mem 與固定預期答案 |
+| `generate.py`、build_custom.py | 產生模型向量、Assembly、mem 與固定預期答案 |
 | programs/custom_demo.S／.mem | 自我檢查程式與 FPGA 指令映像 |
 | verify/ | 新增測試與原有回歸向量 |
 | build.tcl／create_project.tcl／ps_preset.tcl | FPGA 平台與建置流程 |

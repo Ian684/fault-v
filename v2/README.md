@@ -45,4 +45,4 @@
 | `asic/` | `h2/` 和 `h2c/` 的合成、佈局繞線、簽核流程，以及其他版圖實驗 |
 | `bringup/`、`board/` | 開機測試程式和電路板草稿；沒有做板 |
 | `docs/` | 資料表、設計決策（ADR）、審查紀錄 |
-| `evidence/` | 每次執行的收據和雜湊，索引在 [evidence/INDEX.md](evidence/INDEX.md)。沒過的執行也保留 |
+| `evidence/` | 執行的收據和雜湊，索引在 [evidence/INDEX.md](evidence/INDEX.md)，沒過的執行也保留。早期試跑和部分大型原始資料沒有放進 repo，文件裡只有名稱 |

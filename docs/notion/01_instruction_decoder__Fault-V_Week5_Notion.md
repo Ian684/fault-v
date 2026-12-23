@@ -247,6 +247,7 @@ endpackage
 | Branch | InstrPC／imm | B | 另由 branch_op 指定比較 A、B 的方式 |
 | JAL | InstrPC／imm | J | InstrPC＋4 作為返回位址 |
 | JALR | A／imm | I | 原始結果清 bit 0；InstrPC＋4 作為返回位址 |
+
 | branch_op | 成立條件 |
 | --- | --- |
 | BR_EQ | A＝B |
@@ -1082,6 +1083,7 @@ IR 在一條指令執行期間保持不變，因此 Decoder 的輸出亦保持�
 | IC_JAL／IC_JALR | JUMP_EXEC → JUMP_COMMIT |
 | IC_FENCE | FENCE_COMMIT |
 | IC_ECALL／IC_EBREAK | 保存對應停止原因 → HALTED |
+
 | 訊號 | 誰產生 | 使用規則 |
 | --- | --- | --- |
 | rd_write | Decoder | 指令有寫回需求 |

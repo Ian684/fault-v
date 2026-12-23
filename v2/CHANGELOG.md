@@ -6,6 +6,7 @@ The owner approved the publication on 2026-12-23: the branch `main` (moved forwa
 The content is that of rc1 to rc5 below, and:
 
 - The start page of the repository covers 2.0 next to 1.0, with an architecture figure, the speedups (both drawn by `scripts/readme_figures.py`, the speedups from the evidence files) and a picture of the H2C layout. This folder has a `README.md`.
+- A scan of the whole repository: tables of `evidence/INDEX.md` that GitHub did not show, one link to a receipt that was not kept, and broken links and tables in the notes of 1.0 under `docs/`. No number changes.
 - The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there).
 - `NOTICE.md` names the PTB-XL weights and the two files from the Caravel template (Apache-2.0); the text of that license is in `LICENSES/`.
 

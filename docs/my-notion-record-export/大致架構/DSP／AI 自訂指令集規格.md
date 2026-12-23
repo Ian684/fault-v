@@ -233,7 +233,7 @@ Python 模型驗證只代表語意與資料檢查，不等於執行單元 RTL、
 
 | 檔案 | 用途 |
 | --- | --- |
-| [reference.py](http://reference.py/) | 指令語意、encoder／decoder、暫存器提交與 shift/add 基準模型 |
+| `reference.py` | 指令語意、encoder／decoder、暫存器提交與 shift/add 基準模型 |
 | verify_spec.py | directed／隨機 oracle、完整寄存器組合、非法編碼與工作負載核對 |
 | directed_vectors.json | RTL 可沿用的邊界輸入与預期 32-bit 結果 |
 | encoding.json | funct、match、mask 與機器碼示例 |
