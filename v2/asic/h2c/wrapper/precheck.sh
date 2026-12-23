@@ -1,31 +1,36 @@
 #!/usr/bin/env bash
 # precheck.sh <implementation dir under ~/fv2_asic> <sign-off tag> [group ...]: ChipFoundry's precheck (cf_precheck, unchanged source) on the
 # wrapper GDS of a sign-off run, without its Docker image. Run in WSL. Groups run at the same time, JOBS (2) at once, each in its own container.
+# OUT=<dir> writes to another place than <impl>/signoff/<tag>/precheck.
 # Two inputs differ from ChipFoundry's own run:
 #   xor           the reference frame is the wrapper GDS of their caravel_user_project template (user_project_wrapper_empty.gds is not here);
 #                 the check erases everything inside the die on both sides first
 #   gpio_defines  same rules through iverilog's preprocessor (precheck/gpio_defines.py), pyverilog is not here
-# oeb needs cvc_rv, which is not here: it is left out and listed as NOT_RUN. The lvs group also starts cvc_rv (its electrical rule check); without it
-# the netlist comparison still decides the group, by ChipFoundry's own rule, and the rule check counts as NOT_RUN.
+# oeb and the electrical rule check inside lvs need cvc_rv (CVC, built by precheck/build_cvc.sh). Without it oeb is left out and both count as NOT_RUN.
+# The netlist comparison alone decides the lvs group, by ChipFoundry's own rule; findings of the electrical rule check are counted in precheck.json.
 set -uo pipefail
-W=$(cd "$(dirname "$0")" && pwd); R=~/fv2_asic; I=$R/$1; tag=$2; shift 2; O=$I/signoff/$tag/precheck; T=~/fv2_tools/src
+W=$(cd "$(dirname "$0")" && pwd); R=~/fv2_asic; I=$R/$1; tag=$2; shift 2; O=${OUT:-$I/signoff/$tag/precheck}; T=~/fv2_tools/src
+CVC=${CVC:-$R/cvc/bin/cvc_rv}
 IMG=$(sed -n "s/^image='\(.*\)'/\1/p" "$W/../../h2/signoff/run_signoff.sh")
 PDK=$(cd "$R" && ls -d pdk/ciel/sky130/versions/*/sky130A | head -1); top=user_project_wrapper
 declare -A G=(
   [quick]="topcell_check illegal_cellname_check openram_sram_check rom_image_check spike_check"
   [xor]="xor" [feol]="klayout_feol" [beol]="klayout_beol"
-  [small]="klayout_offgrid klayout_met_min_ca_density klayout_pin_label_purposes_overlapping_drawing klayout_zeroarea" [lvs]="lvs" )
+  [small]="klayout_offgrid klayout_met_min_ca_density klayout_pin_label_purposes_overlapping_drawing klayout_zeroarea" [lvs]="lvs"
+  [magic]="--magic-drc magic_drc" )  # optional in ChipFoundry's own run and not in the default list below
+[ ! -x "$CVC" ] || G[lvs]="lvs oeb"  # oeb reads the netlist that lvs extracted
 [ $# -gt 0 ] || set -- quick xor small feol beol lvs
 gds=$(ls "$I/signoff/$tag/runs/$tag/"*-klayout-streamout/$top.gds) || exit 1
 pnl=$(ls "$I/signoff/$tag/runs/$tag/"*-openroad-fillinsertion/$top.pnl.v) || exit 1
 P=$O/project; mkdir -p "$P"/{gds,verilog/gl,verilog/rtl,lvs/$top} "$O/caravel/gds" "$O/bin"
 ln -f "$gds" "$P/gds/$top.gds"; ln -f "$pnl" "$P/verilog/gl/$top.v"
 cp "$W/user_defines.v" "$P/verilog/rtl/"; cp "$W/precheck/lvs_config.json" "$P/lvs/$top/"
-cp "$W/precheck/bin/"* "$O/bin/"; chmod +x "$O/bin/"*; for t in awk gawk sed cmp diff; do ln -sf host "$O/bin/$t"; done
+cp "$W/precheck/bin/"* "$O/bin/"; chmod +x "$O/bin/"*; for t in awk gawk sed cmp diff perl; do ln -sf host "$O/bin/$t"; done
+if [ -x "$CVC" ]; then cp "$CVC" "$O/bin/cvc_rv.bin"; else rm -f "$O/bin/"cvc_rv*; fi
 # The LVS scripts start with #!/bin/bash; the image only has /bin/sh.
 mkdir -p "$O/rootbin"; for t in bash sh; do ln -sfn /root/.nix-profile/bin/bash "$O/rootbin/$t"; done
 { sha256sum "$gds" "$pnl" "$T/caravel_user_project_chipfoundry/gds/$top.gds" "$P/verilog/rtl/user_defines.v" "$P/lvs/$top/lvs_config.json"
-  git -C "$T/mpw_precheck_chipfoundry" rev-parse HEAD; git -C "$T/mpw_precheck_chipfoundry" status --porcelain; } > "$O/inputs.txt"
+  [ ! -x "$CVC" ] || sha256sum "$CVC"; git -C "$T/mpw_precheck_chipfoundry" rev-parse HEAD; git -C "$T/mpw_precheck_chipfoundry" status --porcelain; } > "$O/inputs.txt"
 box() { # <name> <memory> <cpus> <command...>
   local n=$1 m=$2 c=$3; shift 3
   docker run --rm --name "fv2h2c-pc-$tag-$n" --network none --pull never --user "$(id -u):$(id -g)" --memory="$m" --cpus="$c" \

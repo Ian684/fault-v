@@ -1,0 +1,1813 @@
+CVC: Log output to /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.log
+CVC: Error output to /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.error.gz
+CVC: Debug output to /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.debug.gz
+CVC: Circuit Validation Check  Version 1.1.7
+CVC: Start: Wed Dec 23 08:14:08 2026
+
+Using the following parameters for CVC (Circuit Validation Check) from /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvcrc
+CVC_TOP = 'user_project_wrapper'
+CVC_NETLIST = '/home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/user_project_wrapper.cdl.gz'
+CVC_MODE = 'user_project_wrapper'
+CVC_MODEL_FILE = '/home/anton/fv2_tools/src/mpw_precheck_chipfoundry/src/cf_precheck/be_checks/tech/sky130A/cvc.models'
+CVC_POWER_FILE = '/home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.power.user_project_wrapper'
+CVC_FUSE_FILE = ''
+CVC_REPORT_FILE = '/home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.log'
+CVC_REPORT_TITLE = 'CVC user_project_wrapper'
+CVC_CIRCUIT_ERROR_LIMIT = '0'
+CVC_SEARCH_LIMIT = '100'
+CVC_LEAK_LIMIT = '0.0002'
+CVC_SOI = 'false'
+CVC_SCRC = 'false'
+CVC_VTH_GATES = 'false'
+CVC_MIN_VTH_GATES = 'false'
+CVC_IGNORE_VTH_FLOATING = 'false'
+CVC_IGNORE_NO_LEAK_FLOATING = 'false'
+CVC_LEAK_OVERVOLTAGE = 'true'
+CVC_LOGIC_DIODES = 'false'
+CVC_ANALOG_GATES = 'true'
+CVC_BACKUP_RESULTS = 'false'
+CVC_MOS_DIODE_ERROR_THRESHOLD = '0'
+CVC_SHORT_ERROR_THRESHOLD = '0'
+CVC_BIAS_ERROR_THRESHOLD = '0'
+CVC_FORWARD_ERROR_THRESHOLD = '0'
+CVC_FLOATING_ERROR_THRESHOLD = '0'
+CVC_GATE_ERROR_THRESHOLD = '0'
+CVC_LEAK?_ERROR_THRESHOLD = '0'
+CVC_EXPECTED_ERROR_THRESHOLD = '0'
+CVC_OVERVOLTAGE_ERROR_THRESHOLD = '0'
+CVC_PARALLEL_CIRCUIT_PORT_LIMIT = '0'
+CVC_CELL_ERROR_LIMIT_FILE = ''
+CVC_CELL_CHECKSUM_FILE = ''
+CVC_LARGE_CIRCUIT_SIZE = '10000000'
+CVC_NET_CHECK_FILE = ''
+CVC_MODEL_CHECK_FILE = ''
+End of parameters
+
+CVC: Reading device model settings...
+CVC: Reading power settings...
+CVC: Parsing netlist /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/user_project_wrapper.cdl.gz
+Cdl fixed data size 16175550
+Usage CDL: Time: 1  Memory: 245956  I/O: 16  Swap: 0
+CVC: Counting and linking...
+CVC: Assigning IDs ...
+Usage DB: Time: 1  Memory: 292804  I/O: 16  Swap: 0
+CVC: 409655(409655) instances, 476596(476596) nets, 1316141(1316141) devices.
+CVC: Setting models ...
+Setting model tolerances...
+CVC: Shorting switches...
+	Shorted 0 short
+	Shorted 0 sky130_fd_pr__res_generic_l1
+	Shorted 0 sky130_fd_pr__res_generic_m1
+	Shorted 0 sky130_fd_pr__res_generic_m2
+	Shorted 0 sky130_fd_pr__res_generic_m3
+	Shorted 0 sky130_fd_pr__res_generic_m4
+	Shorted 0 sky130_fd_pr__res_generic_m5
+Setting instance power...
+
+ModelList> filename /home/anton/fv2_tools/src/mpw_precheck_chipfoundry/src/cf_precheck/be_checks/tech/sky130A/cvc.models
+ Model> sky130_fd_pr__cap_mim_m3_1         0 C->capacitor  Parameters>
+ Model> sky130_fd_pr__cap_mim_m3_2         0 C->capacitor  Parameters>
+ Model> sky130_fd_pr__cap_var         0 C->capacitor  Parameters>
+ Model> sky130_fd_pr__cap_var_hvt         0 C->capacitor  Parameters>
+ Model> sky130_fd_pr__cap_var_lvt         0 C->capacitor  Parameters>
+ Model> condiode           0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pd2nw_05v5         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pd2nw_05v5_hvt         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pd2nw_05v5_lvt         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pd2nw_11v0         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pw2nd_05v5     17392 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pw2nd_05v5_lvt         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pw2nd_05v5_nvt         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__diode_pw2nd_11v0         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__model__parasitic__diode_ps2dn         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__model__parasitic__diode_ps2nw         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__model__parasitic__diode_pw2dn         0 D->diode      Parameters> Diodes> 1-2
+ Model> sky130_fd_pr__photodiode         0 D->diode      Parameters> Diodes> 1-2
+ Model> nfet_01v8          0 M->nmos       Parameters> Vth=0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> pfet_01v8_hvt         0 M->pmos       Parameters> Vth=-0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_bs_flash__special_sonosfet_star         0 M->nmos       Parameters> Vth=0.2 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__esd_nfet_g5v0d10v5         0 M->nmos       Parameters> Vth=0.2 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_01v8    599549 M->nmos       Parameters> Vth=0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_01v8_lvt         0 M->nmos       Parameters> Vth=0.1 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_03v3_nvt         0 M->nmos       Parameters> Vth=0.2 Vds=3.3 Vgs=3.3 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_05v0_nvt         0 M->nmos       Parameters> Vth=0.2 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_g5v0d10v5         0 M->nmos       Parameters> Vth=0.2 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__nfet_g5v0d16v0         0 M->nmos       Parameters> Vth=0.2 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__pfet_01v8         0 M->pmos       Parameters> Vth=-0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__pfet_01v8_hvt    646552 M->pmos       Parameters> Vth=-0.3 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__pfet_01v8_lvt         0 M->pmos       Parameters> Vth=-0.1 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__pfet_01v8_mvt         0 M->pmos       Parameters> Vth=-0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__pfet_g5v0d10v5         0 M->pmos       Parameters> Vth=-0.2 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__pfet_g5v0d16v0         0 M->pmos       Parameters> Vth=-0.2 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__special_nfet_01v8     52250 M->nmos       Parameters> Vth=0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__special_nfet_latch         0 M->nmos       Parameters> Vth=0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__special_nfet_pass         0 M->nmos       Parameters> Vth=0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 4-1 4-3
+ Model> sky130_fd_pr__special_pfet_01v8_hvt         0 M->pmos       Parameters> Vth=-0.3 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__special_pfet_latch         0 M->pmos       Parameters> Vth=-0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__special_pfet_pass         0 M->pmos       Parameters> Vth=-0.2 Vds=1.8 Vgs=1.8 R=L/W*7000 Diodes> 1-4 3-4
+ Model> sky130_fd_pr__npn_05v5         0 Q->bipolar    Parameters>
+ Model> sky130_fd_pr__npn_11v0         0 Q->bipolar    Parameters>
+ Model> sky130_fd_pr__npn_11v0_W1p00L1p00         0 Q->bipolar    Parameters>
+ Model> sky130_fd_pr__pnp_05v5         0 Q->bipolar    Parameters>
+ Model> sky130_fd_pr__pnp_05v5_W0p68L0p68         0 Q->bipolar    Parameters>
+ Model> sky130_fd_pr__pnp_05v5_W3p40L3p40         0 Q->bipolar    Parameters>
+ Model> short              0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_l1         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_m1         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_m2         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_m3         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_m4         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_m5         0 R->switch_on  Parameters>
+ Model> sky130_fd_pr__res_generic_nd         0 R->resistor   Parameters> R=l/w*120
+ Model> sky130_fd_pr__res_generic_nd__hv         0 R->resistor   Parameters> R=l/w*114
+ Model> sky130_fd_pr__res_generic_pd         0 R->resistor   Parameters> R=l/w*197
+ Model> sky130_fd_pr__res_generic_pd__hv         0 R->resistor   Parameters> R=l/w*191
+ Model> sky130_fd_pr__res_generic_po       398 R->resistor   Parameters> R=l/w*48
+ Model> sky130_fd_pr__res_high_po         0 R->resistor   Parameters> R=l/w*300
+ Model> sky130_fd_pr__res_high_po_0p35         0 R->resistor   Parameters> R=l/0.35*300
+ Model> sky130_fd_pr__res_high_po_0p69         0 R->resistor   Parameters> R=l/0.69*300
+ Model> sky130_fd_pr__res_high_po_1p41         0 R->resistor   Parameters> R=l/1.41*300
+ Model> sky130_fd_pr__res_high_po_2p85         0 R->resistor   Parameters> R=l/2.85*300
+ Model> sky130_fd_pr__res_high_po_5p73         0 R->resistor   Parameters> R=l/5.73*300
+ Model> sky130_fd_pr__res_iso_pw         0 R->resistor   Parameters> R=l/w*4400
+ Model> sky130_fd_pr__res_xhigh_po         0 R->resistor   Parameters> R=l/w*2000
+ Model> sky130_fd_pr__res_xhigh_po_0p35         0 R->resistor   Parameters> R=l/0.35*2000
+ Model> sky130_fd_pr__res_xhigh_po_0p69         0 R->resistor   Parameters> R=l/0.69*2000
+ Model> sky130_fd_pr__res_xhigh_po_1p41         0 R->resistor   Parameters> R=l/1.41*2000
+ Model> sky130_fd_pr__res_xhigh_po_2p85         0 R->resistor   Parameters> R=l/2.85*2000
+ Model> sky130_fd_pr__res_xhigh_po_5p73         0 R->resistor   Parameters> R=l/5.73*2000
+ModelList> end
+
+Power List> filename /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.power.user_project_wrapper
+vccd* power 1.8
+ ->vccd1 power 1.8 -> 1.8 power
+ ->vccd2 power 1.8 -> 1.8 power
+vdda* power 3.3
+ ->vdda1 power 3.3 -> 3.3 power
+ ->vdda2 power 3.3 -> 3.3 power
+vssa* power 0.0
+ ->vssa1 power 0.0 -> 0.0 power
+ ->vssa2 power 0.0 -> 0.0 power
+vssd* power 0.0
+ ->vssd1 power 0.0 -> 0.0 power
+ ->vssd2 power 0.0 -> 0.0 power
+ user_clock2 input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ wb_clk_i input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ wb_rst_i input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ wbs_cyc_i input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ wbs_stb_i input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ wbs_we_i input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+io_in[*] input min@0.0 max@1.8
+ ->io_in[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[32] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[33] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[34] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[35] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[36] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[37] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->io_in[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+la_data_in[*] input min@0.0 max@1.8
+ ->la_data_in[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[39] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[40] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[41] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[42] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[43] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[44] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[45] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[46] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[32] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[33] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[34] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[35] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[36] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[37] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[38] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[47] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[48] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[49] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[50] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[51] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[52] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[53] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[54] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[55] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[56] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[57] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[58] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[59] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[60] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[61] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[62] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[63] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[64] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[65] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[66] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[67] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[72] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[73] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[74] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[75] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[76] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[77] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[78] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[79] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[80] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[81] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[82] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[83] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[84] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[85] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[86] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[87] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[69] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[70] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[71] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[68] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[101] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[102] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[103] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[104] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[105] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[106] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[107] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[108] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[100] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[90] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[91] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[92] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[93] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[94] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[95] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[96] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[97] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[98] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[99] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[88] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[89] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[119] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[116] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[117] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[112] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[118] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[120] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[121] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[122] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[123] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[124] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[125] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[126] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[127] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[113] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[114] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[109] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[110] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[111] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_data_in[115] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+la_oenb[*] input min@0.0 max@1.8
+ ->la_oenb[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[45] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[46] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[38] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[39] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[37] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[40] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[41] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[42] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[43] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[44] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[32] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[33] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[34] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[35] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[36] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[47] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[48] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[49] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[50] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[51] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[52] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[53] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[54] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[55] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[56] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[57] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[58] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[59] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[60] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[61] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[62] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[63] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[64] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[65] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[66] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[67] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[68] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[69] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[70] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[71] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[72] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[73] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[74] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[75] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[76] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[77] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[78] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[79] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[80] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[81] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[82] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[83] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[84] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[85] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[86] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[87] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[88] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[89] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[90] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[91] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[92] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[93] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[94] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[95] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[96] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[97] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[98] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[99] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[100] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[101] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[102] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[103] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[104] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[105] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[106] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[107] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[109] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[110] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[111] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[112] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[113] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[114] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[115] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[116] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[117] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[118] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[119] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[120] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[121] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[122] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[123] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[124] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[125] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[126] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[127] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->la_oenb[108] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+wbs_adr_i[*] input min@0.0 max@1.8
+ ->wbs_adr_i[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_adr_i[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+wbs_dat_i[*] input min@0.0 max@1.8
+ ->wbs_dat_i[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_dat_i[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+wbs_sel_i[*] input min@0.0 max@1.8
+ ->wbs_sel_i[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_sel_i[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_sel_i[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->wbs_sel_i[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+*(sky130_sram_2kbyte_1rw1r_32x512_8)/dout0[31:0] input min@0.0 max@1.8
+ ->/sky130_fd_sc_hd__buf_4_103/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_114/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_125/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_420/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_464/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2531/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_743/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_754/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1104/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1126/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2350/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_104/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_126/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_137/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_159/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_410/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_421/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_454/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_465/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3469/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2009/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1105/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_820/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_105/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_127/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_138/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_400/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_411/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_422/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_455/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_466/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1106/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2160/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2193/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_350/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_372/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_106/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_128/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_139/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_401/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_423/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_456/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_467/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2523/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_0/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1129/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2353/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2364/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2161/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2194/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_800/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_844/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2908/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2919/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_129/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_402/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_424/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_457/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_468/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2535/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_758/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_1/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2354/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2365/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2151/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2162/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2195/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_801/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2909/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_403/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_414/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_425/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_469/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2525/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_759/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_2/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_415/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2618/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_418/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_419/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_750/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_752/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_416/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_417/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_877/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_404/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_753/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_406/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_407/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_405/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_409/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_408/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_426/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2355/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2366/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2141/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2152/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1440/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2196/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_342/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_375/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_813/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1270/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1281/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_459/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_1140/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2526/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_3/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_398/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_399/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_394/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_741/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2541/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_395/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_390/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_392/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_391/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_729/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2530/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_397/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2508/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_856/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2527/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_389/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_381/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_382/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_384/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_376/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_379/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_378/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_377/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_373/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_374/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2367/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_0/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2153/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1430/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2197/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_376/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_803/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_814/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1282/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_46/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_44/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_56/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_58/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_57/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_59/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_53/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_52/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_29/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_30/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_3/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_31/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_24/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_49/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_43/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_45/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_25/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_27/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_26/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_38/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_39/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_40/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_4/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_35/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_11/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_10/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1090/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_197/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_1141/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_809/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_808/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_799/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_819/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_817/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_818/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_815/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3465/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_828/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_806/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_207/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_216/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_203/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_204/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_205/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_197/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_200/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_198/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_199/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_212/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_213/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_214/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_215/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_209/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_210/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2346/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2368/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2110/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2198/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_113/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_98/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_100/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_99/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_140/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_132/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_123/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_112/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_111/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_154/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_152/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_133/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_135/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_134/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_130/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_131/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_160/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_153/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_155/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1080/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1091/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_198/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3207/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_250/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_261/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2370/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2369/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2347/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2348/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3463/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2336/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2371/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3178/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3187/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3183/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3182/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3191/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3190/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3189/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3188/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3177/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3176/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3174/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3175/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3179/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3180/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2111/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2144/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1432/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2199/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_345/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3390/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1251/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_62/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_217/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_65/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_64/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_713/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_223/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_220/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_221/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_222/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_234/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_226/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_227/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_228/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_224/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_218/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_219/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_61/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_66/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_67/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_225/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_231/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_233/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_232/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_70/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_68/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_230/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_229/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_276/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_59/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_60/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1081/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1092/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_240/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_251/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_262/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1065/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1064/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1060/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1059/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1062/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1061/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1055/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1054/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1056/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1057/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1047/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1049/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1048/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3464/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1033/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1067/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1063/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_269/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_263/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_253/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_252/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_244/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_243/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_246/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_245/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_239/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_241/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2112/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2156/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1422/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1433/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1252/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1263/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1124/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1098/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1099/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1100/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1101/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1089/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1113/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1114/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1110/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1111/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1130/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1123/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1087/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1086/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1082/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1079/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1077/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1076/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1075/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1074/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1084/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1085/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1429/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1423/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1424/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1425/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1435/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1436/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1437/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1438/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1434/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3467/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1402/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1427/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_534/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_576/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_527/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_528/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_529/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_522/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_523/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_524/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_525/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_539/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_540/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_541/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_542/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_531/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_536/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2861/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2113/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2146/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2157/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1990/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1220/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_147/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_146/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_154/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_348/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_349/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1206/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_152/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_153/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_150/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1200/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_151/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_148/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1169/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_145/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1218/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1217/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_149/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1197/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1196/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1222/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1221/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1224/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_157/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1219/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_155/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_156/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1216/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1215/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1930/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1929/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1936/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1935/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1934/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1933/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1942/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1941/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1940/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1948/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1946/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1947/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1945/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3470/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1965/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1973/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1932/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2923/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2935/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2910/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2914/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2913/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2911/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2912/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2921/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2922/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2920/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2924/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2925/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_1111/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2114/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2158/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3382/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3393/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1980/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1991/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1345/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_196/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1256/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1257/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_174/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1247/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_172/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1278/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_177/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_197/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1355/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_195/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1314/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_176/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_175/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1304/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1305/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1306/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_179/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1301/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1302/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1312/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1313/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1718/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1719/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1713/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1714/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1715/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1716/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1709/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1710/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1711/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1712/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1706/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1708/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1707/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1721/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1741/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1717/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2831/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2847/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2848/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2849/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2841/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2842/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2845/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2846/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2834/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2835/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2836/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2837/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2830/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2832/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2115/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2159/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3383/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1981/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1992/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2243/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2241/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2205/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2204/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2201/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2202/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2209/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2208/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2206/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2207/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2237/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2238/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2242/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2212/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2211/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2218/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2217/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2215/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2216/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2222/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2221/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2220/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2219/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2213/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2214/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2116/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2149/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1982/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2081/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2079/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2139/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2078/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2077/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2080/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2109/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2107/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2108/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2117/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2118/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_1137/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2035/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2034/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2015/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2017/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2020/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2021/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2010/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2012/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2013/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2004/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2005/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2006/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2007/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2036/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2038/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2029/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1995/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2003/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2002/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1989/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1984/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1985/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1986/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1987/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1979/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3386/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3389/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3388/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_1116/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_470/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_452/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_460/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_462/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_463/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_461/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_471/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_451/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_450/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+*(sky130_sram_2kbyte_1rw1r_32x512_8)/dout1[31:0] input min@0.0 max@1.8
+ ->/sky130_fd_sc_hd__buf_4_3402/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3435/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3446/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3221/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2180/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2191/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3403/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3425/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3436/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3447/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3211/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3222/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2170/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2181/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2192/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3415/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3437/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3448/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3212/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3223/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2182/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_412/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3405/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3416/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3438/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3449/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3213/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3224/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2556/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2172/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2183/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3406/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3417/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3428/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2568/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2310/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2173/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2184/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3407/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3226/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2558/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2569/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3358/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3359/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3356/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3357/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3361/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3362/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3360/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3367/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3365/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3366/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3363/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3318/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3320/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3315/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3317/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3323/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3372/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3369/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3370/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3375/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3376/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3374/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3381/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3379/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3380/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3377/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3354/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3355/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3350/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3352/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3368/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3371/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2311/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2130/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2174/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3408/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3216/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3227/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2559/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2584/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2583/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2581/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2580/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2570/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2562/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_427/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2635/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2631/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2630/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2641/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2613/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2612/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2611/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2606/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2605/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2603/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2609/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2608/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2607/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2574/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2573/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2572/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2571/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2610/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2614/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2312/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2323/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2120/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2131/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2164/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2175/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2186/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_0/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3217/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3228/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_12/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2302/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2313/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2891/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2121/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2132/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2165/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2176/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2187/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_1/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3218/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3229/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3219/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3231/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2466/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2467/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2468/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2476/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2475/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2474/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2473/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2460/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2458/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2457/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2465/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2462/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2461/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2463/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2452/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2469/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2303/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2892/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2100/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2122/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2133/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2166/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2177/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2188/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_90/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_89/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_88/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_87/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_92/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_93/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_91/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_97/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_235/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_96/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_95/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_762/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_100/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_99/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_98/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_12_256/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_74/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_73/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_72/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_77/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_78/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_76/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_82/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_80/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_81/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_79/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_85/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_86/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_84/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_83/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_71/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_75/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_14/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2304/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2893/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2123/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2134/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2167/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2178/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2189/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_3/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_15/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2305/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2894/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2168/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2179/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_4/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3135/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3136/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3133/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3134/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3141/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3142/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3139/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3140/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3151/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3152/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3150/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3168/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3160/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3166/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3158/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3121/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2299/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2296/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2297/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2309/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2308/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2317/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2298/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2884/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2895/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2103/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2125/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2169/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[16] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[17] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[18] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[19] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[20] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[21] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[22] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[23] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[24] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[25] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[26] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[27] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[28] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[29] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[30] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[31] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[2] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[3] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[4] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[5] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[6] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[7] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[8] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[9] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[10] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[11] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[12] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[13] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[14] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[15] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[0] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_sram_2kbyte_1rw1r_32x512_8_5/dout1[1] input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2897/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2896/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2903/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2902/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2899/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2898/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2886/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2885/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2889/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2864/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1913/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1910/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1909/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1920/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1919/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1916/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1915/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1904/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1903/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1902/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1908/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1907/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1906/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1905/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1950/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_1911/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2104/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2126/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2276/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_366/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2274/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2275/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2287/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2288/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2289/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2290/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2291/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2292/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2293/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2294/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2283/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2285/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2284/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2286/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2270/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_682/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2271/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2277/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2278/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2279/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_684/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2280/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2282/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_367/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2281/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2273/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_683/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_8_365/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_6_679/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2272/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2105/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2127/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2190/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2231/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2229/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2230/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2227/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2233/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2106/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2128/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2099/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2098/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2097/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2095/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2094/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2092/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2096/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2065/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2063/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2064/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2129/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2119/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2057/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_2066/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3422/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3421/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3420/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3453/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3410/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3411/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3400/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3399/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3401/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3431/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3433/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3432/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+ ->/sky130_fd_sc_hd__buf_4_3412/A input min@0.0 max@1.8 -> min@0.0 max@1.8 input
+> expected values
+io_out[6:0] expectMin@0.0 expectMax@1.8
+ ->io_out[1] expectMin@0.0 expectMax@1.8
+ ->io_out[2] expectMin@0.0 expectMax@1.8
+ ->io_out[3] expectMin@0.0 expectMax@1.8
+ ->io_out[4] expectMin@0.0 expectMax@1.8
+ ->io_out[5] expectMin@0.0 expectMax@1.8
+ ->io_out[6] expectMin@0.0 expectMax@1.8
+ ->io_out[0] expectMin@0.0 expectMax@1.8
+io_oeb[6:0] expectMin@0.0 expectMax@1.8
+ ->io_oeb[2] expectMin@0.0 expectMax@1.8
+ ->io_oeb[0] expectMin@0.0 expectMax@1.8
+ ->io_oeb[1] expectMin@0.0 expectMax@1.8
+ ->io_oeb[3] expectMin@0.0 expectMax@1.8
+ ->io_oeb[4] expectMin@0.0 expectMax@1.8
+ ->io_oeb[5] expectMin@0.0 expectMax@1.8
+ ->io_oeb[6] expectMin@0.0 expectMax@1.8
+> macros
+Power List> end
+
+CVC: Linking devices...
+Usage EQUIV: Time: 2  Memory: 417476  I/O: 272  Swap: 0
+Power nets 1548
+Hash dump:parameter->resistance map
+Contains 359 buckets, 693 elements
+Element count 0, 36
+Element count 1, 103
+Element count 2, 113
+Element count 3, 76
+Element count 4, 20
+Element count 5, 10
+Element count 6, 1
+Unused hash: 0.10, average depth 2.66
+Hash dump:text->circuit map
+Contains 167 buckets, 163 elements
+Element count 0, 62
+Element count 1, 65
+Element count 2, 28
+Element count 3, 8
+Element count 4, 2
+Element count 5, 2
+Unused hash: 0.37, average depth 2.03
+Hash dump:string->text map
+Contains 444487 buckets, 512916 elements
+Element count 0, 140218
+Element count 1, 161412
+Element count 2, 93679
+Element count 3, 36043
+Element count 4, 10289
+Element count 5, 2314
+Element count 6, 453
+Element count 7, 63
+Element count 8, 12
+Element count 9, 4
+Unused hash: 0.32, average depth 2.15
+CVC: Shorting non conducting resistors...
+CVC: Calculating resistor voltages...
+Usage RES: Time: 2  Memory: 417476  I/O: 272  Swap: 0
+Power nets 1548
+CVC: Calculating min/max voltages...
+Processing trivial nets found 146141 trivial nets
+CVC: Ignoring invalid calculations...
+CVC:   Removed 0 calculations
+Copying master nets
+CVC: Ignoring non-conducting devices...
+CVC:   Ignored 0 devices
+Usage MIN/MAX1: Time: 3  Memory: 432196  I/O: 280  Swap: 0
+Power nets 189996
+! Checking forward bias diode errors: 
+
+! Checking nmos source/drain vs bias errors: 
+
+! Checking nmos gate vs source errors: 
+
+! Checking pmos source/drain vs bias errors: 
+
+! Checking pmos gate vs source errors: 
+
+Usage ERROR: Time: 4  Memory: 432196  I/O: 280  Swap: 0
+CVC: Propagating Simulation voltages 1...
+Usage SIM1: Time: 4  Memory: 441412  I/O: 280  Swap: 0
+Power nets 189996
+CVC: Propagating Simulation voltages 3...
+Usage SIM2: Time: 5  Memory: 445636  I/O: 280  Swap: 0
+Power nets 189996
+Added 0 latch voltages
+CVC: Calculating min/max voltages...
+Processing trivial nets found 146141 trivial nets
+CVC: Ignoring invalid calculations...
+CVC:   Removed 0 calculations
+Copying master nets
+CVC: Ignoring non-conducting devices...
+CVC:   Ignored 0 devices
+Usage MIN/MAX2: Time: 6  Memory: 460484  I/O: 280  Swap: 0
+Power nets 378444
+! Checking overvoltage errors
+
+! Checking nmos possible leak errors: 
+
+! Checking pmos possible leak errors: 
+
+! Checking mos floating input errors:
+
+! Checking expected values:
+
+CVC: Error Counts
+CVC: Fuse Problems:         0
+CVC: Min Voltage Conflicts: 0
+CVC: Max Voltage Conflicts: 0
+CVC: Leaks:                 0
+CVC: LDD drain->source:     0
+CVC: HI-Z Inputs:           0
+CVC: Forward Bias Diodes:   0
+CVC: NMOS Source vs Bulk:   0
+CVC: NMOS Gate vs Source:   0
+CVC: NMOS Possible Leaks:   0
+CVC: PMOS Source vs Bulk:   0
+CVC: PMOS Gate vs Source:   0
+CVC: PMOS Possible Leaks:   0
+CVC: Overvoltage-VBG:       0
+CVC: Overvoltage-VBS:       0
+CVC: Overvoltage-VDS:       0
+CVC: Overvoltage-VGS:       0
+CVC: Model errors:          0
+CVC: Unexpected voltage :   0
+CVC: Total:                 0
+Usage Total: Time: 7  Memory: 460868  I/O: 320  Swap: 0
+Virtual net update/access 4402756/124222598
+CVC: Log output to /home/anton/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/cases/erc_declared/tmp/cvc.log
+CVC: End: Wed Dec 23 08:14:17 2026
+
+Runtime: 0:00:07 (hh:mm:ss)

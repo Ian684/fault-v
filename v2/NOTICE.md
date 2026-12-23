@@ -12,4 +12,4 @@ The MIT License does **not** extend to third-party data or to model weights deri
 | `models/cwru_pilot/` | Case Western Reserve University Bearing Data Center | no explicit license from the data owner (ADR-0012): research and evaluation use only; no rights are granted here |
 
 The datasets themselves are not part of this repository (`../data`, outside Git). External cores used as baselines
-(PicoRV32, CV32E40P) and the sky130 PDK and SRAM macro are referenced, not redistributed; their own licenses apply.
+(PicoRV32, CV32E40P), the sky130 PDK and SRAM macro, and tools such as cvc_rv (GPL-3.0) are referenced, not redistributed; their own licenses apply.

@@ -1,0 +1,88 @@
+{
+ "sram_macros": 18,
+ "macro_output_nets": 1152,
+ "macro_output_nets_used": 896,
+ "cells": 409654,
+ "cases": {
+  "erc_official": {
+   "changed": "nothing",
+   "exit": 4,
+   "total": 3584,
+   "findings": {
+    "HI-Z Inputs": 3584
+   },
+   "floating_nets": 1792,
+   "on_macro_outputs": 896,
+   "used_macro_outputs_missing": [],
+   "inside_the_cells_behind_them": 896,
+   "elsewhere": [],
+   "as_expected": true
+  },
+  "erc_declared": {
+   "changed": "macro outputs declared as driven",
+   "exit": 0,
+   "total": 0,
+   "findings": {},
+   "floating_nets": [],
+   "as_expected": true
+  },
+  "erc_no_driver": {
+   "changed": "Xsky130_fd_sc_hd__buf_4_3358 removed, so sky130_fd_sc_hd__buf_4_3358/X has no driver",
+   "exit": 4,
+   "total": 2,
+   "findings": {
+    "HI-Z Inputs": 2
+   },
+   "floating_nets": [
+    "sky130_fd_sc_hd__buf_4_3358/X"
+   ],
+   "as_expected": true
+  },
+  "erc_swapped_supply": {
+   "changed": "supply and ground of Xsky130_fd_sc_hd__inv_2_90 swapped",
+   "exit": 4,
+   "total": 2,
+   "findings": {
+    "NMOS Gate vs Source": 1,
+    "PMOS Gate vs Source": 1
+   },
+   "floating_nets": [],
+   "as_expected": true
+  },
+  "oeb_official": {
+   "changed": "nothing",
+   "exit": 0,
+   "messages": [
+    "No warnings or errors detected"
+   ],
+   "as_expected": true
+  },
+  "oeb_stuck_high": {
+   "changed": "input of Xsky130_fd_sc_hd__buf_4_2518 tied to vccd1, so the enable of output pad 9 never goes low",
+   "exit": 4,
+   "messages": [
+    "GPIO  9: Warning: user oeb is always high - output disabled"
+   ],
+   "as_expected": true
+  },
+  "oeb_no_output": {
+   "changed": "Xsky130_fd_sc_hd__buf_12_206 removed, so output pad 12 has no driver",
+   "exit": 6,
+   "messages": [
+    "GPIO 12: ERROR: missing user output connection for output gpio"
+   ],
+   "as_expected": true
+  },
+  "oeb_wrong_mode": {
+   "changed": "input pad 10 declared as an output",
+   "exit": 6,
+   "messages": [
+    "GPIO 10: ERROR: user input connection to user output gpio - undriven",
+    "GPIO 10: Warning: user output fixed at vssd*",
+    "GPIO 10: Warning: user oeb is always high - output disabled"
+   ],
+   "as_expected": true
+  }
+ },
+ "all_as_expected": true
+}

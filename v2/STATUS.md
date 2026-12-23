@@ -21,12 +21,13 @@ All PASS rows are the project's own assessment. The owner approved the E50 audit
 - **Original 1.0 CNN on 2.0:** 11,304 to 852 cycles, same outputs (SIM, `benchmarks/cnn10/README.md`).
 - **H2C core so3 PASS** (25 MHz, TT, 59 checks, setup +10.66, hold +0.196 ns; `p5_h2c_signoff_so3_20261222T142706Z_782b713`). so2 failed and is kept.
 - **Caravel wrapper ws3 PASS** (setup +10.48, hold +0.197 ns; `p5_h2c_signoff_ws3_20261222T222343Z_3082211`). ws1 (pins without a via) and ws2 (supply rings not connected) failed and are kept.
-- **Precheck:** 12 pass; FAIL: klayout_beol, openram_sram_check, both because of the OpenRAM macros, which the shuttle no longer accepts; not run: oeb. This layout cannot be submitted as it is.
+- **Precheck:** 13 pass, with `oeb` since 2026-12-23 (`p5_h2c_precheck_cvc_20261223T001512Z_99eea7`); FAIL: klayout_beol, openram_sram_check, both because of the OpenRAM macros, which the shuttle no longer accepts. This layout cannot be submitted as it is.
+- **Electrical rule check** (CVC): no finding once the outputs of the black-boxed SRAMs are declared as driven; controls found.
 - **Gate-level runs with delays:** H2C so3 passes at TT, FF and SS. The H2 runs of 2026-12-17 had no wire delays (xsim ignores them without a message); repeated, same result.
 - **Formal:** RTL = synthesis = routed core = wrapper. **Power, IR, EM** with a gate-level speech run. **ATPG** 99.33 % (scan is not in the layout).
 - **Firmware counter fixed** (ADR-0038, 161d78a): 42 of 42 regression tests as expected, SIM only. Both target manifests issued again. Two model shapes that no trained model has still need a restart before 2^32 samples.
 - **H2C is final** (ADR-0039): layout as a finished study, pin map and pad modes approved, local tag `h2c-so3-ws3-20261223`, archive in `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`.
-- **Still open:** OEB and electrical rule check (cvc_rv, approved, packages not installed yet); LAB04 registration (decided in the ecosystem session); a board run of the fixed firmware (needs a session with the owner).
+- **Still open:** LAB04 registration (decided in the ecosystem session); a board run of the fixed firmware (needs a session with the owner).
 
 ## Earlier (2026-12-06, PARTIAL fixes + competitions)
 

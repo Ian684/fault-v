@@ -1,0 +1,101 @@
+{
+ "name": "p5_h2c_precheck_cvc",
+ "evidence_class": "ROUTED (checks on the signed GDS of wrapper ws3, sky130A; no silicon)",
+ "utc": "2026-12-23T00:15:12.866679+00:00",
+ "commit": "39fcd3f34d3b000c7b6d4feeb2667501c2da8245",
+ "dirty": [
+  " M v2/asic/h2c/wrapper/precheck.sh",
+  " M v2/asic/h2c/wrapper/precheck/summary.py",
+  "?? v2/asic/h2c/wrapper/precheck/bin/cvc_rv",
+  "?? v2/asic/h2c/wrapper/precheck/build_cvc.sh",
+  "?? v2/asic/h2c/wrapper/precheck/cvc_cases.py"
+ ],
+ "commands": [
+  "OUT=~/fv2_asic/ppa/h2c/h2c_wrap/precheck_cvc/ws3 bash v2/asic/h2c/wrapper/precheck.sh ppa/h2c/h2c_wrap ws3 lvs",
+  "python3 -I v2/asic/h2c/wrapper/precheck/cvc_cases.py <that folder> <result folder>"
+ ],
+ "inputs": {
+  "gds_sha256": "6231972817146b851570c2bcf6140969eccf4f6981f054e59de79acd358a14fa",
+  "netlist_sha256": "bbbf5921088716622b00f33e0a4d9ae155ef3b467e408a1f36ec371413fc30b3",
+  "user_defines_sha256": "80428b8e00acbae83d4baed524d1e9edce94692f2f28b3d02a75042e29e7cd35",
+  "extracted_netlist_gz_sha256": "8b7d333206e11a96d7177d6855c94d928b23ac92aab3fce702df3ff61e941e0c",
+  "precheck_commit": "053b6d269a4dab940318fbb1c856d2f409d82340"
+ },
+ "tool": {
+  "name": "cvc_rv 1.1.7",
+  "source": "https://github.com/d-m-bailey/cvc tag v1.1.7, GPL-3.0",
+  "source_tar_sha256": "3e2fc0c072ca7934ea3d4aa43a360df8e09a86458cb4d5f87aa4d9050b1e3ad3",
+  "program_sha256": "62dbe42f7218263960cfa6154d76dc554352cd14558563191d62d0b7640f9e73",
+  "build_packages": {
+   "bison_2%3a3.8.2+dfsg-1ubuntu0.24.04.1_amd64.deb": "9d75084d1293f68f3c1a2ee677dea5baa4e010bac2d4c455d8e23177e97aa353",
+   "flex_2.6.4-8.2build1_amd64.deb": "c5604f55827b50e3f568b4731b7799f86b147454c867be02bc141d9d8ce561ff",
+   "libreadline-dev_8.2-4build1_amd64.deb": "7298fb8ba3b779cead0c908c8c7a572ff6e271239527d2de5e0f59786f136613",
+   "m4_1.4.19-4build1_amd64.deb": "30ea715845a1863abd55d11e47ab91513130bf347852d4cdeae69e9d98fa795c"
+  }
+ },
+ "scripts_sha256": {
+  "precheck.sh": "79cbb008328e45995f5b2ef0f01cd0bf4b2a8a3bde323830c5a40908dbf4e91d",
+  "precheck/build_cvc.sh": "edea59108588f111588d7f7b8d7171368bf88a5e3450c806892010e2e78f5996",
+  "precheck/cvc_cases.py": "72149f94fddbf0076daaf1c94237fd45ff3b0fb96d2e306e41e21aa9a5b02b82",
+  "precheck/summary.py": "f78f9755d545a84ee799f8e7c2b98dba0d80c580ddc16db5669d52d65169a6ea",
+  "precheck/bin/cvc_rv": "faaad70393d2ab02e7157743a5bd4bc011bc3a588f4e0e92f5166e0876d3d262",
+  "precheck/bin/host": "b7fba47879657e0570c2e8913840e3ee8249a99cb7b1a008a65227366729edb1"
+ },
+ "note": "the lvs group ran before the optional magic group was added to precheck.sh; no other line changed after the run",
+ "results": {
+  "oeb": "PASS",
+  "lvs": "PASS",
+  "electrical_rule_check": {
+   "total": 3584,
+   "findings": {
+    "HI-Z Inputs": 3584
+   }
+  },
+  "cases_as_expected": true
+ },
+ "file_sha256": {
+  "README.md": "d2fa819c261a49292dbf5a5d3614849bded85eee986748b238fb969b542693c0",
+  "cases/cases.json": "7bd70330bed1a85964cc25245ce4436db7524f2241af362ba4e917465488608c",
+  "cases/erc_declared/console.txt": "8f0ff3eda831d937ea26f130eeb3f25f4f7475ee991a2fccef082d786c131692",
+  "cases/erc_declared/cvc.error.gz": "70d83d1cb2da5065cf10ca602c0cfe7874ac56c2d87f5539d3aa56010c2dd091",
+  "cases/erc_declared/cvc.log": "9e3f23f53b7a6b13b53ac1de064d6d3747b6523e747f0f1ff19b8856ac40b8af",
+  "cases/erc_no_driver/console.txt": "77140d1ea65a82432e77a130024ad7444228ea4a21e34b9865758da143b540b9",
+  "cases/erc_no_driver/cvc.error.gz": "47c647e833dd1425e4355e47a8cafbbc840cb77adbdf5dd39daeddd892ed2900",
+  "cases/erc_no_driver/cvc.log": "1b958f080d01bf5df1f9d2fe5bc35f47d228774a10b32b1b60b7639dc548aabc",
+  "cases/erc_official/console.txt": "20f99432912ad9300f8e37bb3195dc29cd52417448aa4fbca94db34d5f6ba64a",
+  "cases/erc_official/cvc.error.gz": "431b9bafdfe10e2f8738d28fac59d9e8837fb84b81c09f25c61561614a107a2f",
+  "cases/erc_official/cvc.log": "c287d0fa43c2d3b7e951b447c915ed54e9682acd004fc4d0d3b2c6e57978a79a",
+  "cases/erc_swapped_supply/console.txt": "d77ddb3f540c95cafe95894313bad5c4fa88efe2f905f4d06ea1991907b16f56",
+  "cases/erc_swapped_supply/cvc.error.gz": "b005aa36b58fa287ca015c6decd4843ab3cf8554e0d06626658485fd03dfca4d",
+  "cases/erc_swapped_supply/cvc.log": "a9797a529dc156e1ca66e194b6ffedbb36bb1bbfa6072a4e6f3418f802131823",
+  "cases/oeb_no_output/cvc.oeb.log": "8d415b3f377deaeba572c3f10335678f200804603b263ffe154c2805c3182493",
+  "cases/oeb_no_output/cvc.oeb.report": "3d21064e6dde8d23742e32492ea966beafbb5b4f1ab20bc0e27cef8ab9cf3129",
+  "cases/oeb_official/cvc.oeb.log": "9923da21975922e6164ff16642649b1a9a4ec50689018ee687c177a7b7802e5b",
+  "cases/oeb_official/cvc.oeb.report": "fb58150ab1751029f107c613364dede13a917be2e67e5c2685d888b35c25cc0a",
+  "cases/oeb_stuck_high/cvc.oeb.log": "e09a16cf1452034253e0979f1e2eed89b0476cd8ab949f043dca32201ce6bc9f",
+  "cases/oeb_stuck_high/cvc.oeb.report": "7d35cff54abca894ebac07e74d0398dd894ded972b72869e2d76f76c502fda08",
+  "cases/oeb_wrong_mode/cvc.oeb.log": "6d5fedff42d53c7e9fdceb5ea03b0f09aaeb8f981bcc6284fc7aaae41ecdc871",
+  "cases/oeb_wrong_mode/cvc.oeb.report": "ad4755489e1393171d2ded4d748d4c0e2fa379cffd5cb065b3b91a59c230a76e",
+  "precheck/gpio_defines.report": "ba46822ce0a80e751e4b6d883a8b43cd93dd8ad967e0d517241e439abd9d2244",
+  "precheck/gpio_defines.txt": "de58b73be8a7d1a47d6827e7913d14c1e77faf5a8530feb470f4f0ee52c45119",
+  "precheck/inputs.txt": "60723610286f892c3d13862b42a9110032601b4ba0dd736c7eeecc24743be198",
+  "precheck/lvs/console.txt": "14ea8efb5b7ac2e98aa4cf266a0006e0be220fb7d196e994d493b8b724897628",
+  "precheck/lvs/logs/LVS_check.log": "02f206eff0e3f15b178b32d4ab9766b86e38bc8c51e8d0021719c7f39e75d904",
+  "precheck/lvs/logs/OEB_check.log": "6a2e4ca79034597ca31eb97eae086dff3daa7b17bfc9565ba47de142f99eecfc",
+  "precheck/lvs/logs/cvc.log": "2784c3de6f1a87916de55de1b0a629f5eb97900f73500eb2d6ac8d6aee49e4a6",
+  "precheck/lvs/logs/cvc.oeb.log": "3e416e89b420a8fcb1dd700ea77386cb661dbd708bdb2b46305bea1fe1a602fd",
+  "precheck/lvs/logs/ext.log": "baf89cba80b449294acf90d6980523cc4344a217755ee3d1bca7f6347e14c095",
+  "precheck/lvs/logs/gds.info": "dc7304e70f2692c18db6ed27f1db6d236e052fb09a5eb9bc45bd0383b9035b8e",
+  "precheck/lvs/logs/hier.log": "64a27604f724887eb2e0c741fba6b344ca0db290035a91885b983ad731fdf581",
+  "precheck/lvs/logs/lvs.log": "dc6097f0a0a0c2cb90a26365517ecbf2b318f1056a4eae8379f1ba7bab7e3794",
+  "precheck/lvs/logs/pdks.info": "1ea055aca1a76ea2d0a8644eddeeb3ab389885f02050a977c6ea22782c117d7b",
+  "precheck/lvs/logs/precheck.log": "18bec52203ff833eb0c55855527e08c76616f2103c20041cfd0e509e2188702e",
+  "precheck/lvs/logs/tools.info": "90129532463cbda7efe5181af4cff8b0379026438601a4a5bd14d86475226433",
+  "precheck/lvs/outputs/reports/cvc.error.gz": "4828e2006417dd2ad01c1733a4fc61559405265d51c164c2476cd0641109c987",
+  "precheck/lvs/outputs/reports/cvc.oeb.report": "fb58150ab1751029f107c613364dede13a917be2e67e5c2685d888b35c25cc0a",
+  "precheck/lvs/outputs/reports/hier.csv": "2b250955fd9057b964c0d222606af0a178eb7ebbacf6fd601e3dc289e2284970",
+  "precheck/lvs/outputs/reports/lvs.report": "b955c7d8b32d3c47f0a35ff3e92fa6e80b80428a575168924ca9c0566816f8e3",
+  "precheck/lvs/outputs/reports/lvs.unflattened": "c23485df8da322cb871bded558a82a498eb4651e182de898391efcb8421b6d5d",
+  "precheck/precheck.json": "6ff98e0a90b5559a46017b6415d5dd7ba3ea77826e1af358fee5c1fc81f97127"
+ }
+}

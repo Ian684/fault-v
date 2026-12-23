@@ -1,0 +1,3 @@
+#!/bin/sh
+# cvc_rv is built on the host (build_cvc.sh); precheck.sh puts the program next to this file.
+exec /host/lib64/ld-linux-x86-64.so.2 --library-path /host/lib/x86_64-linux-gnu /pcbin/cvc_rv.bin "$@"

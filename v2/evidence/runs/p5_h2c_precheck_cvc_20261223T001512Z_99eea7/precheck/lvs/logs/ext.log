@@ -1,0 +1,2377 @@
+BEGIN: Wed Dec 23 00:05:35 2026
+Extracting as digital. Top ports unique.
+
+Magic 8.3 revision 623 - Compiled on Tue Mar 17 08:19:38 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design magicrc.well for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Loading tech file /out/lvs/tmp/sky130A.tech
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading "/out/lvs/tmp/ext/abstract.tcl" from command line.
+Abstracting
+CIF input style is now "sky130()"
+Abstracting /project/gds/user_project_wrapper.gds
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_11".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_12".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_360_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_15".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_29".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_28".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m2_w0_740_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_16".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_14".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_13".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w7_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p".
+Reading "sky130_fd_bd_sram__openram_dp_nand3_dec".
+Reading "sky130_fd_bd_sram__openram_dp_nand2_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sactive_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sli_dactive".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m18_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m22_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m7_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m3_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and2_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_20".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_17".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and3_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w2_880_sli_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_23".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_22".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_21".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_19".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_7".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m41_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m14_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m5_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_16".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_15".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sactive_dactive".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m24_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m8_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m3_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m42_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m15_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m5_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m2_w1_260_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_2".
+Reading "sky130_fd_bd_sram__openram_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wordline_driver".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode3x8".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_27".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_26".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_25".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_24".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2".
+Reading "sky130_fd_bd_sram__openram_write_driver".
+Reading "sky130_fd_bd_sram__openram_sense_amp".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_0".
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_row".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 259110): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 259814): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 260774): Unknown layer/datatype in boundary, layer=22 type=21
+Reading "sky130_fd_bd_sram__openram_dp_cell_dummy".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 277056): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 280832): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285024): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285472): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285728): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_fd_bd_sram__openram_dp_cell_replica".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 304108): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 307884): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 312076): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 313036): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 313292): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_col".
+Reading "sky130_fd_bd_sram__openram_dp_cell".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 334350): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 338126): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 342318): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 343278): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 343534): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_20".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_19".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_18".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_17".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_5".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_14".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_13".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_12".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_11".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_10".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_9".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_8".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_7".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and2_dec_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wordline_driver_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_decoder".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_write_driver_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_sense_amp_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_9".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_8".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_cap_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_cap_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_cap_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_cap_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dummy_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_bitcell_array".
+    5000 uses
+    10000 uses
+    15000 uses
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_6".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand3_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_2".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_address".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_data_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_data".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_33".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_32".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_39".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_38".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_5".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_r".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_rw".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_bank".
+Reading "VIA_L1M1_PR_M".
+Reading "VIA_M1M2_PR_MR".
+Reading "VIA_M4M5_PR".
+Reading "VIA_M1M2_PR".
+Reading "VIA_L1M1_PR_MR".
+Reading "VIA_M3M4_PR".
+Reading "VIA_M2M3_PR".
+Reading "VIA_via5_6_1740_2740_1_1_1600_1600".
+Reading "VIA_via2_3_3000_480_1_9_320_320".
+Reading "VIA_via3_4_3000_480_1_7_400_400".
+Reading "VIA_via4_5_3000_480_1_7_400_400".
+Reading "VIA_via5_6_3000_3000_1_1_1600_1600".
+Reading "VIA_via5_6_3000_5000_3_1_1600_1600".
+Reading "VIA_via5_6_5000_3000_1_3_1600_1600".
+Reading "VIA_via5_6_5000_5000_3_3_1600_1600".
+Reading "VIA_via5_6_1740_3000_1_1_1600_1600".
+Reading "VIA_ring_corner_3100".
+Reading "sky130_fd_sc_hd__dfrtp_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8".
+    5000 uses
+Reading "sky130_fd_sc_hd__a41oi_4".
+Reading "sky130_fd_sc_hd__o221a_4".
+Reading "sky130_fd_sc_hd__a32oi_4".
+Reading "sky130_fd_sc_hd__buf_16".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
+Reading "sky130_fd_sc_hd__inv_16".
+Reading "sky130_fd_sc_hd__clkinv_8".
+Reading "sky130_fd_sc_hd__inv_8".
+Reading "sky130_fd_sc_hd__clkinvlp_4".
+Reading "sky130_fd_sc_hd__clkinv_4".
+Reading "sky130_fd_sc_hd__clkinv_2".
+Reading "sky130_fd_sc_hd__inv_12".
+Reading "sky130_fd_sc_hd__bufinv_16".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__buf_12".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__dfstp_4".
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "sky130_fd_sc_hd__dfstp_2".
+Reading "sky130_fd_sc_hd__dfxtp_4".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__nor4_4".
+Reading "sky130_fd_sc_hd__o311ai_4".
+Reading "sky130_fd_sc_hd__o311ai_2".
+Reading "sky130_fd_sc_hd__and4b_4".
+Reading "sky130_fd_sc_hd__a41oi_2".
+Reading "sky130_fd_sc_hd__o41a_4".
+Reading "sky130_fd_sc_hd__o31a_4".
+Reading "sky130_fd_sc_hd__o41ai_4".
+Reading "sky130_fd_sc_hd__nand4bb_2".
+Reading "sky130_fd_sc_hd__or3b_4".
+Reading "sky130_fd_sc_hd__a21bo_4".
+Reading "sky130_fd_sc_hd__nor3b_4".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__and3_4".
+Reading "sky130_fd_sc_hd__buf_8".
+Reading "sky130_fd_sc_hd__o2111ai_4".
+Reading "sky130_fd_sc_hd__buf_6".
+Reading "sky130_fd_sc_hd__a2111o_4".
+Reading "sky130_fd_sc_hd__a22oi_4".
+Reading "sky130_fd_sc_hd__a211oi_4".
+Reading "sky130_fd_sc_hd__nand4b_2".
+Reading "sky130_fd_sc_hd__o211a_4".
+Reading "sky130_fd_sc_hd__and2_4".
+Reading "sky130_fd_sc_hd__a2bb2o_4".
+Reading "sky130_fd_sc_hd__a21o_4".
+Reading "sky130_fd_sc_hd__a32o_4".
+Reading "sky130_fd_sc_hd__o32ai_4".
+Reading "sky130_fd_sc_hd__and3b_4".
+Reading "sky130_fd_sc_hd__o21a_4".
+Reading "sky130_fd_sc_hd__a211o_4".
+Reading "sky130_fd_sc_hd__a22o_4".
+Reading "sky130_fd_sc_hd__mux4_2".
+Reading "sky130_fd_sc_hd__a31oi_4".
+Reading "sky130_fd_sc_hd__or4b_4".
+Reading "sky130_fd_sc_hd__mux2_4".
+Reading "sky130_fd_sc_hd__a221oi_4".
+Reading "sky130_fd_sc_hd__a221o_4".
+Reading "sky130_fd_sc_hd__a2111oi_4".
+Reading "sky130_fd_sc_hd__nor3_4".
+Reading "sky130_fd_sc_hd__or4_4".
+Reading "sky130_fd_sc_hd__a2111oi_2".
+Reading "sky130_fd_sc_hd__nor4b_2".
+Reading "sky130_fd_sc_hd__a41o_2".
+Reading "sky130_fd_sc_hd__o2111ai_2".
+Reading "sky130_fd_sc_hd__buf_2".
+Reading "sky130_fd_sc_hd__a311oi_2".
+Reading "sky130_fd_sc_hd__inv_4".
+Reading "sky130_fd_sc_hd__o221ai_2".
+Reading "sky130_fd_sc_hd__o311a_2".
+Reading "sky130_fd_sc_hd__buf_4".
+Reading "sky130_fd_sc_hd__or3_4".
+Reading "sky130_fd_sc_hd__o2111a_2".
+Reading "sky130_fd_sc_hd__or4bb_4".
+Reading "sky130_fd_sc_hd__or4b_2".
+Reading "sky130_fd_sc_hd__nor4b_4".
+Reading "sky130_fd_sc_hd__nor2_4".
+Reading "sky130_fd_sc_hd__o21ai_4".
+Reading "sky130_fd_sc_hd__o32a_2".
+Reading "sky130_fd_sc_hd__a21oi_4".
+Reading "sky130_fd_sc_hd__or2_4".
+Reading "sky130_fd_sc_hd__nand2_4".
+Reading "sky130_fd_sc_hd__o32ai_2".
+Reading "sky130_fd_sc_hd__o31ai_2".
+Reading "sky130_fd_sc_hd__and4_4".
+Reading "sky130_fd_sc_hd__o41a_2".
+Reading "sky130_fd_sc_hd__a221oi_2".
+Reading "sky130_fd_sc_hd__or4bb_2".
+Reading "sky130_fd_sc_hd__a2bb2oi_2".
+Reading "sky130_fd_sc_hd__nor4_2".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__clkbuf_2".
+Reading "sky130_fd_sc_hd__nand3b_2".
+Reading "sky130_fd_sc_hd__a2111o_2".
+Reading "sky130_fd_sc_hd__xnor2_4".
+Reading "sky130_fd_sc_hd__a32oi_2".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__a21boi_2".
+Reading "sky130_fd_sc_hd__nor2b_2".
+Reading "sky130_fd_sc_hd__a31oi_2".
+Reading "sky130_fd_sc_hd__o211a_2".
+Reading "sky130_fd_sc_hd__and4b_2".
+Reading "sky130_fd_sc_hd__a211oi_2".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__and4bb_2".
+Reading "sky130_fd_sc_hd__o2bb2a_2".
+Reading "sky130_fd_sc_hd__or3b_2".
+Reading "sky130_fd_sc_hd__o21ba_2".
+Reading "sky130_fd_sc_hd__nor3_2".
+Reading "sky130_fd_sc_hd__nor3b_2".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_fd_sc_hd__inv_6".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__a31o_4".
+Reading "sky130_fd_sc_hd__xor2_4".
+Reading "sky130_fd_sc_hd__o31ai_4".
+Reading "sky130_fd_sc_hd__a22oi_2".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__o31a_2".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__mux2_2".
+Reading "sky130_fd_sc_hd__or3_2".
+Reading "sky130_fd_sc_hd__or4_2".
+Reading "sky130_fd_sc_hd__a311o_2".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__or2b_2".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__buf_1".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__decap_8".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__decap_6".
+Reading "sky130_fd_sc_hd__decap_12".
+Reading "sky130_fd_sc_hd__decap_4".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_fd_sc_hd__diode_2".
+Reading "user_project_wrapper".
+    5000 uses
+    10000 uses
+    15000 uses
+    20000 uses
+    25000 uses
+    30000 uses
+    35000 uses
+    40000 uses
+    45000 uses
+    50000 uses
+    55000 uses
+    60000 uses
+    65000 uses
+    70000 uses
+    75000 uses
+    80000 uses
+    85000 uses
+    90000 uses
+    95000 uses
+    100000 uses
+    105000 uses
+    110000 uses
+    115000 uses
+    120000 uses
+    125000 uses
+    130000 uses
+    135000 uses
+    140000 uses
+    145000 uses
+    150000 uses
+    155000 uses
+    160000 uses
+    165000 uses
+    170000 uses
+    175000 uses
+    180000 uses
+    185000 uses
+    190000 uses
+    195000 uses
+    200000 uses
+    205000 uses
+    210000 uses
+    215000 uses
+    220000 uses
+    225000 uses
+    230000 uses
+    235000 uses
+    240000 uses
+    245000 uses
+    250000 uses
+    255000 uses
+    260000 uses
+    265000 uses
+    270000 uses
+    275000 uses
+    280000 uses
+    285000 uses
+    290000 uses
+    295000 uses
+    300000 uses
+    305000 uses
+    310000 uses
+    315000 uses
+    320000 uses
+    325000 uses
+    330000 uses
+    335000 uses
+    340000 uses
+    345000 uses
+    350000 uses
+    355000 uses
+    360000 uses
+    365000 uses
+    370000 uses
+    375000 uses
+    380000 uses
+    385000 uses
+    390000 uses
+    395000 uses
+    400000 uses
+    405000 uses
+    410000 uses
+    415000 uses
+    420000 uses
+    425000 uses
+    430000 uses
+    435000 uses
+    440000 uses
+    445000 uses
+    450000 uses
+    455000 uses
+    460000 uses
+    465000 uses
+    470000 uses
+    475000 uses
+    480000 uses
+    485000 uses
+    490000 uses
+    495000 uses
+    500000 uses
+    505000 uses
+    510000 uses
+    515000 uses
+    520000 uses
+    525000 uses
+    530000 uses
+    535000 uses
+    540000 uses
+    545000 uses
+    550000 uses
+    555000 uses
+    560000 uses
+    565000 uses
+    570000 uses
+    575000 uses
+    580000 uses
+    585000 uses
+    590000 uses
+    595000 uses
+    600000 uses
+    605000 uses
+    610000 uses
+    615000 uses
+    620000 uses
+    625000 uses
+    630000 uses
+    635000 uses
+    640000 uses
+    645000 uses
+    650000 uses
+    655000 uses
+    660000 uses
+    665000 uses
+    670000 uses
+    675000 uses
+    680000 uses
+    685000 uses
+    690000 uses
+    695000 uses
+    700000 uses
+    705000 uses
+    710000 uses
+    715000 uses
+    720000 uses
+    725000 uses
+    730000 uses
+    735000 uses
+    740000 uses
+    745000 uses
+    750000 uses
+    755000 uses
+    760000 uses
+    765000 uses
+    770000 uses
+    775000 uses
+    780000 uses
+    785000 uses
+    790000 uses
+    795000 uses
+    800000 uses
+    805000 uses
+    810000 uses
+    815000 uses
+    820000 uses
+    825000 uses
+    830000 uses
+    835000 uses
+    840000 uses
+    845000 uses
+    850000 uses
+    855000 uses
+    860000 uses
+    865000 uses
+    870000 uses
+    875000 uses
+    880000 uses
+    885000 uses
+    890000 uses
+    895000 uses
+    900000 uses
+    905000 uses
+    910000 uses
+    915000 uses
+    920000 uses
+    925000 uses
+    930000 uses
+    935000 uses
+    940000 uses
+    945000 uses
+    950000 uses
+    955000 uses
+    960000 uses
+    965000 uses
+    970000 uses
+    975000 uses
+    980000 uses
+    985000 uses
+    990000 uses
+    995000 uses
+    1000000 uses
+    1005000 uses
+    1010000 uses
+    1015000 uses
+    1020000 uses
+    1025000 uses
+    1030000 uses
+    1035000 uses
+    1040000 uses
+    1045000 uses
+    1050000 uses
+    1055000 uses
+    1060000 uses
+    1065000 uses
+    1070000 uses
+    1075000 uses
+    1080000 uses
+    1085000 uses
+    1090000 uses
+    1095000 uses
+    1100000 uses
+    1105000 uses
+    1110000 uses
+    1115000 uses
+    1120000 uses
+    1125000 uses
+    1130000 uses
+    1135000 uses
+    1140000 uses
+    1145000 uses
+    1150000 uses
+    1155000 uses
+    1160000 uses
+    1165000 uses
+    1170000 uses
+    1175000 uses
+    1180000 uses
+    1185000 uses
+    1190000 uses
+    1195000 uses
+    1200000 uses
+    1205000 uses
+    1210000 uses
+    1215000 uses
+    1220000 uses
+    1225000 uses
+    1230000 uses
+    1235000 uses
+    1240000 uses
+    1245000 uses
+    1250000 uses
+    1255000 uses
+    1260000 uses
+    1265000 uses
+    1270000 uses
+    1275000 uses
+    1280000 uses
+    1285000 uses
+    1290000 uses
+    1295000 uses
+    1300000 uses
+    1305000 uses
+    1310000 uses
+    1315000 uses
+    1320000 uses
+    1325000 uses
+    1330000 uses
+    1335000 uses
+    1340000 uses
+    1345000 uses
+    1350000 uses
+    1355000 uses
+    1360000 uses
+    1365000 uses
+    1370000 uses
+    1375000 uses
+    1380000 uses
+
+TIME: read GDS: 00:00:31 
+
+
+TIME: create subcut: 00:00:00 
+
+Abstracting sky130_fd_sc_hd__fill_1
+instance count:0 port count:5
+Abstracting sky130_fd_sc_hd__fill_2
+instance count:0 port count:5
+Abstracting sky130_fd_sc_hd__tapvpwrvgnd_1
+instance count:0 port count:3
+Abstracting sky130_sram_2kbyte_1rw1r_32x512_8
+instance count:7357 port count:131
+Full size 0 0 136620 83308
+Setting deletion window size to 102400. Estimate 0 steps.
+Step 1/0: deleting 0 objects at 0 0 102400 102400
+Step 2/0: deleting 2541 objects at 102400 0 204800 102400
+Deleting 0 final objects
+Deleting dnwell
+Deleting nwell
+Deleting metal1
+Deleting metal2
+Generating LEF output sky130_sram_2kbyte_1rw1r_32x512_8.lef for cell sky130_sram_2kbyte_1rw1r_32x512_8:
+Diagnostic:  Write LEF header for cell sky130_sram_2kbyte_1rw1r_32x512_8
+Diagnostic:  Writing LEF output for cell sky130_sram_2kbyte_1rw1r_32x512_8
+Diagnostic:  Scale value is 0.005000
+
+TIME: create abstract: 00:00:00 
+
+Using technology "sky130A", version 1.0.530-0-g8afc834
+
+Magic 8.3 revision 623 - Compiled on Tue Mar 17 08:19:38 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design magicrc.well for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Loading tech file /out/lvs/tmp/sky130A.tech
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading "/out/lvs/tmp/ext/extract.tcl" from command line.
+Extracting with top ports unique (digital)
+CIF input style is now "sky130()"
+Using abstracted sky130_sram_2kbyte_1rw1r_32x512_8
+Reading LEF data from file /out/lvs/tmp/ext/sky130_sram_2kbyte_1rw1r_32x512_8.lef.
+This action cannot be undone.
+LEF read: Processed 928 lines.
+Flattening *_CDNS_*
+
+Extracting /project/gds/user_project_wrapper.gds
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_11".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_11
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_12".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_12
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_360_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p" (byte position 2838): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p" (byte position 2838): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_15".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_15
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_29".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_29
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_28".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_28
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m2_w0_740_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p" (byte position 6546): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p" (byte position 6546): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w1_260_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_16".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_16
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_14".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_14
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_13".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_13
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w7_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p" (byte position 9722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p" (byte position 9722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w7_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_fd_bd_sram__openram_dp_nand3_dec".
+Reading "sky130_fd_bd_sram__openram_dp_nand2_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec" (byte position 21068): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec" (byte position 21068): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sactive_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sli_dactive".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli" (byte position 25580): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli" (byte position 25580): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w1_120_sli_dli boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m18_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p" (byte position 34840): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p" (byte position 34840): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m18_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m22_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p" (byte position 45820): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p" (byte position 45820): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m22_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m7_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p" (byte position 50312): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p" (byte position 50312): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m7_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m3_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p" (byte position 53084): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p" (byte position 53084): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w1_680_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0" (byte position 56852): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0" (byte position 56852): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pinv_dec_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and2_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_20".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_20
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_17".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_17
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and3_dec".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w2_880_sli_dli".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_23".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_23
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_22".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_22
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_21".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_21
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli" (byte position 67304): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli" (byte position 67304): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m1_w0_550_sli_dli boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_19".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_19
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_7".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_7
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m41_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p" (byte position 87216): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p" (byte position 87216): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m41_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m14_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p" (byte position 94756): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p" (byte position 94756): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m14_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m5_w1_680_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_16".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_15".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sactive_dactive".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m1_w0_740_sactive_dactive
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m24_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p" (byte position 115446): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p" (byte position 115446): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m24_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m8_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p" (byte position 120406): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p" (byte position 120406): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m8_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m3_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p" (byte position 123178): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p" (byte position 123178): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m3_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m42_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p" (byte position 145030): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p" (byte position 145030): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m42_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m15_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p" (byte position 152962): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p" (byte position 152962): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m15_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m5_w2_000_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p" (byte position 156594): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p" (byte position 156594): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m5_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_nmos_m2_w1_260_sli_dli_da_p".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p" (byte position 158846): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p" (byte position 158846): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_pmos_m2_w2_000_sli_dli_da_p boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_2".
+Reading "sky130_fd_bd_sram__openram_dff".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wordline_driver".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode3x8".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0" (byte position 218536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0" (byte position 218536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_1".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_1" (byte position 221628): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_1 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_27".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_27
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_26".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_26
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_25".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_25
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_24".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_24
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux" (byte position 226364): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux" (byte position 226364): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2".
+Reading "sky130_fd_bd_sram__openram_write_driver".
+Reading "sky130_fd_bd_sram__openram_sense_amp".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_0" (byte position 255916): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_0 boundary was redefined.
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_row".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 259110): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 259814): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_cap_row" (byte position 260774): Unknown layer/datatype in boundary, layer=22 type=21
+Reading "sky130_fd_bd_sram__openram_dp_cell_dummy".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 277056): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 280832): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285024): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285472): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_dummy" (byte position 285728): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_fd_bd_sram__openram_dp_cell_replica".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 304108): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 307884): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 312076): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 313036): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell_replica" (byte position 313292): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_fd_bd_sram__openram_dp_cell_cap_col".
+Reading "sky130_fd_bd_sram__openram_dp_cell".
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 334350): Unknown layer/datatype in boundary, layer=33 type=42
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 338126): Unknown layer/datatype in boundary, layer=33 type=43
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 342318): Unknown layer/datatype in boundary, layer=22 type=21
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 343278): Unknown layer/datatype in boundary, layer=22 type=22
+Error while reading cell "sky130_fd_bd_sram__openram_dp_cell" (byte position 343534): Unknown layer/datatype in boundary, layer=235 type=0
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_20".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_19".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_18".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_17".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_5".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_14".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_13".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_12".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_11".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_10".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_9".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_8".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_7".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pinv_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_and2_dec_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wordline_driver_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_decoder".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_decoder" (byte position 809242): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_decoder boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0" (byte position 1015746): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0" (byte position 1100578): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array" (byte position 1306824): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_column_mux_array boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array" (byte position 1313664): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_write_mask_and_array boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_write_driver_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_sense_amp_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array" (byte position 1548780): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_precharge_array boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_9".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_9
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_8".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_8
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_cap_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_cap_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_cap_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_cap_array_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dummy_array".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_column".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_bitcell_array".
+    5000 uses
+    10000 uses
+    15000 uses
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_6".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0" (byte position 10547980): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0" (byte position 10547980): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0" (byte position 10547980): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0" (byte position 10547980): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pnand2_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain" (byte position 10586722): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_delay_chain boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand3_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pand2_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_pdriver_2".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array" (byte position 10597430): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_dff_buf_array boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0" (byte position 10609026): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0" (byte position 10609026): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0" (byte position 10609026): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0" (byte position 10609026): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_hierarchical_predecode2x4_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0" (byte position 10798850): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address_0 boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_address".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_port_address" (byte position 10988678): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_port_address boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_data_0".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_port_data".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array" (byte position 11813816): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array" (byte position 11813816): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array" (byte position 11813816): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array" (byte position 11813816): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_replica_bitcell_array boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_33".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_33
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_32".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_32
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_39".
+Saving contents of cell sky130_sram_2kbyte_1rw1r_32x512_8_contact_39
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_contact_38".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_5".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_4".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_cr_3".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_data_dff" (byte position 11898056): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_data_dff boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff" (byte position 11904536): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_wmask_dff boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff" (byte position 11907966): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff" (byte position 11907966): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff" (byte position 11907966): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff" (byte position 11907966): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_col_addr_dff boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff" (byte position 11916020): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff boundary was redefined.
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff" (byte position 11916020): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_row_addr_dff boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_r".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_r" (byte position 11932852): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_r boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_rw".
+Error while reading cell "sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_rw" (byte position 11955390): Warning:  Cell sky130_sram_2kbyte_1rw1r_32x512_8_control_logic_rw boundary was redefined.
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8_bank".
+Reading "VIA_L1M1_PR_M".
+Saving contents of cell VIA_L1M1_PR_M
+Reading "VIA_M1M2_PR_MR".
+Saving contents of cell VIA_M1M2_PR_MR
+Reading "VIA_M4M5_PR".
+Saving contents of cell VIA_M4M5_PR
+Reading "VIA_M1M2_PR".
+Saving contents of cell VIA_M1M2_PR
+Reading "VIA_L1M1_PR_MR".
+Saving contents of cell VIA_L1M1_PR_MR
+Reading "VIA_M3M4_PR".
+Saving contents of cell VIA_M3M4_PR
+Reading "VIA_M2M3_PR".
+Saving contents of cell VIA_M2M3_PR
+Reading "VIA_via5_6_1740_2740_1_1_1600_1600".
+Saving contents of cell VIA_via5_6_1740_2740_1_1_1600_1600
+Reading "VIA_via2_3_3000_480_1_9_320_320".
+Reading "VIA_via3_4_3000_480_1_7_400_400".
+Saving contents of cell VIA_via3_4_3000_480_1_7_400_400
+Reading "VIA_via4_5_3000_480_1_7_400_400".
+Saving contents of cell VIA_via4_5_3000_480_1_7_400_400
+Reading "VIA_via5_6_3000_3000_1_1_1600_1600".
+Saving contents of cell VIA_via5_6_3000_3000_1_1_1600_1600
+Reading "VIA_via5_6_3000_5000_3_1_1600_1600".
+Saving contents of cell VIA_via5_6_3000_5000_3_1_1600_1600
+Reading "VIA_via5_6_5000_3000_1_3_1600_1600".
+Saving contents of cell VIA_via5_6_5000_3000_1_3_1600_1600
+Reading "VIA_via5_6_5000_5000_3_3_1600_1600".
+Reading "VIA_via5_6_1740_3000_1_1_1600_1600".
+Saving contents of cell VIA_via5_6_1740_3000_1_1_1600_1600
+Reading "VIA_ring_corner_3100".
+Saving contents of cell VIA_ring_corner_3100
+Reading "sky130_fd_sc_hd__dfrtp_1".
+Reading "sky130_sram_2kbyte_1rw1r_32x512_8".
+Note:  cell sky130_sram_2kbyte_1rw1r_32x512_8 already existed before reading GDS.
+Using pre-existing cell definition
+Reading "sky130_fd_sc_hd__a41oi_4".
+Reading "sky130_fd_sc_hd__o221a_4".
+Reading "sky130_fd_sc_hd__a32oi_4".
+Reading "sky130_fd_sc_hd__buf_16".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
+Reading "sky130_fd_sc_hd__inv_16".
+Reading "sky130_fd_sc_hd__clkinv_8".
+Reading "sky130_fd_sc_hd__inv_8".
+Reading "sky130_fd_sc_hd__clkinvlp_4".
+Reading "sky130_fd_sc_hd__clkinv_4".
+Reading "sky130_fd_sc_hd__clkinv_2".
+Reading "sky130_fd_sc_hd__inv_12".
+Reading "sky130_fd_sc_hd__bufinv_16".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__buf_12".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__dfstp_4".
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "sky130_fd_sc_hd__dfstp_2".
+Reading "sky130_fd_sc_hd__dfxtp_4".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__nor4_4".
+Reading "sky130_fd_sc_hd__o311ai_4".
+Reading "sky130_fd_sc_hd__o311ai_2".
+Reading "sky130_fd_sc_hd__and4b_4".
+Reading "sky130_fd_sc_hd__a41oi_2".
+Reading "sky130_fd_sc_hd__o41a_4".
+Reading "sky130_fd_sc_hd__o31a_4".
+Reading "sky130_fd_sc_hd__o41ai_4".
+Reading "sky130_fd_sc_hd__nand4bb_2".
+Reading "sky130_fd_sc_hd__or3b_4".
+Reading "sky130_fd_sc_hd__a21bo_4".
+Reading "sky130_fd_sc_hd__nor3b_4".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__and3_4".
+Reading "sky130_fd_sc_hd__buf_8".
+Reading "sky130_fd_sc_hd__o2111ai_4".
+Reading "sky130_fd_sc_hd__buf_6".
+Reading "sky130_fd_sc_hd__a2111o_4".
+Reading "sky130_fd_sc_hd__a22oi_4".
+Reading "sky130_fd_sc_hd__a211oi_4".
+Reading "sky130_fd_sc_hd__nand4b_2".
+Reading "sky130_fd_sc_hd__o211a_4".
+Reading "sky130_fd_sc_hd__and2_4".
+Reading "sky130_fd_sc_hd__a2bb2o_4".
+Reading "sky130_fd_sc_hd__a21o_4".
+Reading "sky130_fd_sc_hd__a32o_4".
+Reading "sky130_fd_sc_hd__o32ai_4".
+Reading "sky130_fd_sc_hd__and3b_4".
+Reading "sky130_fd_sc_hd__o21a_4".
+Reading "sky130_fd_sc_hd__a211o_4".
+Reading "sky130_fd_sc_hd__a22o_4".
+Reading "sky130_fd_sc_hd__mux4_2".
+Reading "sky130_fd_sc_hd__a31oi_4".
+Reading "sky130_fd_sc_hd__or4b_4".
+Reading "sky130_fd_sc_hd__mux2_4".
+Reading "sky130_fd_sc_hd__a221oi_4".
+Reading "sky130_fd_sc_hd__a221o_4".
+Reading "sky130_fd_sc_hd__a2111oi_4".
+Reading "sky130_fd_sc_hd__nor3_4".
+Reading "sky130_fd_sc_hd__or4_4".
+Reading "sky130_fd_sc_hd__a2111oi_2".
+Reading "sky130_fd_sc_hd__nor4b_2".
+Reading "sky130_fd_sc_hd__a41o_2".
+Reading "sky130_fd_sc_hd__o2111ai_2".
+Reading "sky130_fd_sc_hd__buf_2".
+Reading "sky130_fd_sc_hd__a311oi_2".
+Reading "sky130_fd_sc_hd__inv_4".
+Reading "sky130_fd_sc_hd__o221ai_2".
+Reading "sky130_fd_sc_hd__o311a_2".
+Reading "sky130_fd_sc_hd__buf_4".
+Reading "sky130_fd_sc_hd__or3_4".
+Reading "sky130_fd_sc_hd__o2111a_2".
+Reading "sky130_fd_sc_hd__or4bb_4".
+Reading "sky130_fd_sc_hd__or4b_2".
+Reading "sky130_fd_sc_hd__nor4b_4".
+Reading "sky130_fd_sc_hd__nor2_4".
+Reading "sky130_fd_sc_hd__o21ai_4".
+Reading "sky130_fd_sc_hd__o32a_2".
+Reading "sky130_fd_sc_hd__a21oi_4".
+Reading "sky130_fd_sc_hd__or2_4".
+Reading "sky130_fd_sc_hd__nand2_4".
+Reading "sky130_fd_sc_hd__o32ai_2".
+Reading "sky130_fd_sc_hd__o31ai_2".
+Reading "sky130_fd_sc_hd__and4_4".
+Reading "sky130_fd_sc_hd__o41a_2".
+Reading "sky130_fd_sc_hd__a221oi_2".
+Reading "sky130_fd_sc_hd__or4bb_2".
+Reading "sky130_fd_sc_hd__a2bb2oi_2".
+Reading "sky130_fd_sc_hd__nor4_2".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__clkbuf_2".
+Reading "sky130_fd_sc_hd__nand3b_2".
+Reading "sky130_fd_sc_hd__a2111o_2".
+Reading "sky130_fd_sc_hd__xnor2_4".
+Reading "sky130_fd_sc_hd__a32oi_2".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__a21boi_2".
+Reading "sky130_fd_sc_hd__nor2b_2".
+Reading "sky130_fd_sc_hd__a31oi_2".
+Reading "sky130_fd_sc_hd__o211a_2".
+Reading "sky130_fd_sc_hd__and4b_2".
+Reading "sky130_fd_sc_hd__a211oi_2".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__and4bb_2".
+Reading "sky130_fd_sc_hd__o2bb2a_2".
+Reading "sky130_fd_sc_hd__or3b_2".
+Reading "sky130_fd_sc_hd__o21ba_2".
+Reading "sky130_fd_sc_hd__nor3_2".
+Reading "sky130_fd_sc_hd__nor3b_2".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_fd_sc_hd__inv_6".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__a31o_4".
+Reading "sky130_fd_sc_hd__xor2_4".
+Reading "sky130_fd_sc_hd__o31ai_4".
+Reading "sky130_fd_sc_hd__a22oi_2".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__o31a_2".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__mux2_2".
+Reading "sky130_fd_sc_hd__or3_2".
+Reading "sky130_fd_sc_hd__or4_2".
+Reading "sky130_fd_sc_hd__a311o_2".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__or2b_2".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__buf_1".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__decap_8".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__decap_6".
+Reading "sky130_fd_sc_hd__decap_12".
+Reading "sky130_fd_sc_hd__decap_4".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_fd_sc_hd__diode_2".
+Reading "user_project_wrapper".
+    5000 uses
+    10000 uses
+    15000 uses
+    20000 uses
+    25000 uses
+    30000 uses
+    35000 uses
+    40000 uses
+    45000 uses
+    50000 uses
+    55000 uses
+    60000 uses
+    65000 uses
+    70000 uses
+    75000 uses
+    80000 uses
+    85000 uses
+    90000 uses
+    95000 uses
+    100000 uses
+    105000 uses
+    110000 uses
+    115000 uses
+    120000 uses
+    125000 uses
+    130000 uses
+    135000 uses
+    140000 uses
+    145000 uses
+    150000 uses
+    155000 uses
+    160000 uses
+    165000 uses
+    170000 uses
+    175000 uses
+    180000 uses
+    185000 uses
+    190000 uses
+    195000 uses
+    200000 uses
+    205000 uses
+    210000 uses
+    215000 uses
+    220000 uses
+    225000 uses
+    230000 uses
+    235000 uses
+    240000 uses
+    245000 uses
+    250000 uses
+    255000 uses
+    260000 uses
+    265000 uses
+    270000 uses
+    275000 uses
+    280000 uses
+    285000 uses
+    290000 uses
+    295000 uses
+    300000 uses
+    305000 uses
+    310000 uses
+    315000 uses
+    320000 uses
+    325000 uses
+    330000 uses
+    335000 uses
+    340000 uses
+    345000 uses
+    350000 uses
+    355000 uses
+    360000 uses
+    365000 uses
+    370000 uses
+    375000 uses
+    380000 uses
+    385000 uses
+    390000 uses
+    395000 uses
+    400000 uses
+    405000 uses
+    410000 uses
+    415000 uses
+    420000 uses
+    425000 uses
+    430000 uses
+    435000 uses
+    440000 uses
+    445000 uses
+    450000 uses
+    455000 uses
+    460000 uses
+    465000 uses
+    470000 uses
+    475000 uses
+    480000 uses
+    485000 uses
+    490000 uses
+    495000 uses
+    500000 uses
+    505000 uses
+    510000 uses
+    515000 uses
+    520000 uses
+    525000 uses
+    530000 uses
+    535000 uses
+    540000 uses
+    545000 uses
+    550000 uses
+    555000 uses
+    560000 uses
+    565000 uses
+    570000 uses
+    575000 uses
+    580000 uses
+    585000 uses
+    590000 uses
+    595000 uses
+    600000 uses
+    605000 uses
+    610000 uses
+    615000 uses
+    620000 uses
+    625000 uses
+    630000 uses
+    635000 uses
+    640000 uses
+    645000 uses
+    650000 uses
+    655000 uses
+    660000 uses
+    665000 uses
+    670000 uses
+    675000 uses
+    680000 uses
+    685000 uses
+    690000 uses
+    695000 uses
+    700000 uses
+    705000 uses
+    710000 uses
+    715000 uses
+    720000 uses
+    725000 uses
+    730000 uses
+    735000 uses
+    740000 uses
+    745000 uses
+    750000 uses
+    755000 uses
+    760000 uses
+    765000 uses
+    770000 uses
+    775000 uses
+    780000 uses
+    785000 uses
+    790000 uses
+    795000 uses
+    800000 uses
+    805000 uses
+    810000 uses
+    815000 uses
+    820000 uses
+    825000 uses
+    830000 uses
+    835000 uses
+    840000 uses
+    845000 uses
+    850000 uses
+    855000 uses
+    860000 uses
+    865000 uses
+    870000 uses
+    875000 uses
+    880000 uses
+    885000 uses
+    890000 uses
+    895000 uses
+    900000 uses
+    905000 uses
+    910000 uses
+    915000 uses
+    920000 uses
+    925000 uses
+    930000 uses
+    935000 uses
+    940000 uses
+    945000 uses
+    950000 uses
+    955000 uses
+    960000 uses
+    965000 uses
+    970000 uses
+    975000 uses
+    980000 uses
+    985000 uses
+    990000 uses
+    995000 uses
+    1000000 uses
+    1005000 uses
+    1010000 uses
+    1015000 uses
+    1020000 uses
+    1025000 uses
+    1030000 uses
+    1035000 uses
+    1040000 uses
+    1045000 uses
+    1050000 uses
+    1055000 uses
+    1060000 uses
+    1065000 uses
+    1070000 uses
+    1075000 uses
+    1080000 uses
+    1085000 uses
+    1090000 uses
+    1095000 uses
+    1100000 uses
+    1105000 uses
+    1110000 uses
+    1115000 uses
+    1120000 uses
+    1125000 uses
+    1130000 uses
+    1135000 uses
+    1140000 uses
+    1145000 uses
+    1150000 uses
+    1155000 uses
+    1160000 uses
+    1165000 uses
+    1170000 uses
+    1175000 uses
+    1180000 uses
+    1185000 uses
+    1190000 uses
+    1195000 uses
+    1200000 uses
+    1205000 uses
+    1210000 uses
+    1215000 uses
+    1220000 uses
+    1225000 uses
+    1230000 uses
+    1235000 uses
+    1240000 uses
+    1245000 uses
+    1250000 uses
+    1255000 uses
+    1260000 uses
+    1265000 uses
+    1270000 uses
+    1275000 uses
+    1280000 uses
+    1285000 uses
+    1290000 uses
+    1295000 uses
+    1300000 uses
+    1305000 uses
+    1310000 uses
+    1315000 uses
+    1320000 uses
+    1325000 uses
+    1330000 uses
+    1335000 uses
+    1340000 uses
+    1345000 uses
+    1350000 uses
+    1355000 uses
+    1360000 uses
+    1365000 uses
+    1370000 uses
+    1375000 uses
+    1380000 uses
+
+TIME: read GDS: 00:02:08 
+
+
+TIME: add subcut: 00:00:00 
+
+Abstracting sky130_fd_sc_hd__fill_1
+Abstracting sky130_fd_sc_hd__fill_2
+Abstracting sky130_fd_sc_hd__tapvpwrvgnd_1
+Abstracting sky130_sram_2kbyte_1rw1r_32x512_8
+
+TIME: set abstract: 00:00:00 
+
+Processing VIA_via5_6_5000_5000_3_3_1600_1600
+Processing sky130_fd_sc_hd__decap_3
+Processing sky130_fd_sc_hd__dfxtp_2
+Processing sky130_fd_sc_hd__dlygate4sd3_1
+Processing sky130_fd_sc_hd__buf_1
+Processing sky130_fd_sc_hd__clkdlybuf4s25_1
+Processing sky130_fd_sc_hd__conb_1
+Processing sky130_fd_sc_hd__inv_8
+Processing sky130_fd_sc_hd__decap_8
+Processing sky130_fd_sc_hd__decap_4
+Processing sky130_fd_sc_hd__mux2_2
+Processing sky130_fd_sc_hd__clkbuf_8
+Processing VIA_via2_3_3000_480_1_9_320_320
+Processing sky130_fd_sc_hd__decap_12
+Processing sky130_fd_sc_hd__diode_2
+Processing sky130_fd_sc_hd__decap_6
+Processing sky130_fd_sc_hd__buf_12
+Processing sky130_fd_sc_hd__clkbuf_4
+Processing sky130_fd_sc_hd__and2_2
+Processing sky130_fd_sc_hd__inv_16
+Processing sky130_fd_sc_hd__buf_4
+Processing sky130_fd_sc_hd__and4bb_2
+Processing sky130_fd_sc_hd__and4_2
+Processing sky130_fd_sc_hd__buf_6
+Processing sky130_fd_sc_hd__nand4_2
+Processing sky130_fd_sc_hd__mux4_2
+Processing sky130_fd_sc_hd__or3b_2
+Processing sky130_fd_sc_hd__or3_2
+Processing sky130_fd_sc_hd__nor3_4
+Processing sky130_fd_sc_hd__and2_4
+Processing sky130_fd_sc_hd__or4_2
+Processing sky130_fd_sc_hd__a21oi_2
+Processing sky130_fd_sc_hd__clkbuf_2
+Processing sky130_fd_sc_hd__a21o_2
+Processing sky130_fd_sc_hd__o221a_2
+Processing sky130_fd_sc_hd__nand2_2
+Processing sky130_fd_sc_hd__buf_2
+Processing sky130_fd_sc_hd__o21a_2
+Processing sky130_fd_sc_hd__o21ai_2
+Processing sky130_fd_sc_hd__a32o_2
+Processing sky130_fd_sc_hd__or2b_2
+Processing sky130_fd_sc_hd__a221o_2
+Processing sky130_fd_sc_hd__a22o_2
+Processing sky130_fd_sc_hd__or2_2
+Processing sky130_fd_sc_hd__buf_8
+Processing sky130_fd_sc_hd__nor2_2
+Processing sky130_fd_sc_hd__or4bb_2
+Processing sky130_fd_sc_hd__dfxtp_4
+Processing sky130_fd_sc_hd__clkinv_2
+Processing sky130_fd_sc_hd__bufinv_16
+Processing sky130_fd_sc_hd__inv_6
+Processing sky130_fd_sc_hd__o211a_2
+Processing sky130_fd_sc_hd__o311a_2
+Processing sky130_fd_sc_hd__a311o_2
+Processing sky130_fd_sc_hd__a211oi_2
+Processing sky130_fd_sc_hd__a31o_2
+Processing sky130_fd_sc_hd__o32a_2
+Processing sky130_fd_sc_hd__a211o_2
+Processing sky130_fd_sc_hd__nor3_2
+Processing sky130_fd_sc_hd__o2bb2a_2
+Processing sky130_fd_sc_hd__o22a_2
+Processing sky130_fd_sc_hd__inv_12
+Processing sky130_fd_sc_hd__inv_2
+Processing sky130_fd_sc_hd__a221oi_2
+Processing sky130_fd_sc_hd__o31a_2
+Processing sky130_fd_sc_hd__xnor2_2
+Processing sky130_fd_sc_hd__and2b_2
+Processing sky130_fd_sc_hd__o21ba_2
+Processing sky130_fd_sc_hd__and3_2
+Processing sky130_fd_sc_hd__nand3_2
+Processing sky130_fd_sc_hd__xor2_2
+Processing sky130_fd_sc_hd__o21bai_2
+Processing sky130_fd_sc_hd__a21bo_2
+Processing sky130_fd_sc_hd__o31ai_2
+Processing sky130_fd_sc_hd__a2bb2o_2
+Processing sky130_fd_sc_hd__a22oi_2
+Processing sky130_fd_sc_hd__nor3b_2
+Processing sky130_fd_sc_hd__xnor2_4
+Processing sky130_fd_sc_hd__a31oi_2
+Processing sky130_fd_sc_hd__and3b_2
+Processing sky130_fd_sc_hd__a21boi_2
+Processing sky130_fd_sc_hd__o211ai_2
+Processing sky130_fd_sc_hd__nand2b_2
+Processing sky130_fd_sc_hd__clkinv_4
+Processing sky130_fd_sc_hd__nor4_2
+Processing sky130_fd_sc_hd__o2bb2ai_2
+Processing sky130_fd_sc_hd__clkinv_8
+Processing sky130_fd_sc_hd__o22ai_2
+Processing sky130_fd_sc_hd__clkinvlp_4
+Processing sky130_fd_sc_hd__o221ai_2
+Processing sky130_fd_sc_hd__o32ai_2
+Processing sky130_fd_sc_hd__a2111o_2
+Processing sky130_fd_sc_hd__or4b_2
+Processing sky130_fd_sc_hd__o21ai_4
+Processing sky130_fd_sc_hd__o311ai_2
+Processing sky130_fd_sc_hd__a211o_4
+Processing sky130_fd_sc_hd__dfrtp_1
+Processing sky130_fd_sc_hd__a311oi_2
+Processing sky130_fd_sc_hd__clkbuf_16
+Processing sky130_fd_sc_hd__inv_4
+Processing sky130_fd_sc_hd__and4b_2
+Processing sky130_fd_sc_hd__or4_4
+Processing sky130_fd_sc_hd__nor2_4
+Processing sky130_fd_sc_hd__nand3b_2
+Processing sky130_fd_sc_hd__or3_4
+Processing sky130_fd_sc_hd__nor4_4
+Processing sky130_fd_sc_hd__o2111a_2
+Processing sky130_fd_sc_hd__or2_4
+Processing sky130_fd_sc_hd__or4b_4
+Processing sky130_fd_sc_hd__a41o_2
+Processing sky130_fd_sc_hd__o41a_4
+Processing sky130_fd_sc_hd__o311ai_4
+Processing sky130_fd_sc_hd__a21o_4
+Processing sky130_fd_sc_hd__o31a_4
+Processing sky130_fd_sc_hd__o21a_4
+Processing sky130_fd_sc_hd__nor2b_2
+Processing sky130_fd_sc_hd__a211oi_4
+Processing sky130_fd_sc_hd__o2111ai_2
+Processing sky130_fd_sc_hd__o41a_2
+Processing sky130_fd_sc_hd__nor4b_4
+Processing sky130_fd_sc_hd__buf_16
+Processing sky130_fd_sc_hd__nor4b_2
+Processing sky130_fd_sc_hd__a22o_4
+Processing sky130_fd_sc_hd__o211a_4
+Processing sky130_fd_sc_hd__a22oi_4
+Processing sky130_fd_sc_hd__a2bb2oi_2
+Processing sky130_fd_sc_hd__dfstp_2
+Processing sky130_fd_sc_hd__dfstp_4
+Processing sky130_fd_sc_hd__mux2_4
+Processing sky130_fd_sc_hd__a31o_4
+Processing sky130_fd_sc_hd__a21oi_4
+Processing sky130_fd_sc_hd__a221oi_4
+Processing sky130_fd_sc_hd__nand4b_2
+Processing sky130_fd_sc_hd__a2111oi_4
+Processing sky130_fd_sc_hd__nand2_4
+Processing sky130_fd_sc_hd__o41ai_4
+Processing sky130_fd_sc_hd__or4bb_4
+Processing sky130_fd_sc_hd__a2111oi_2
+Processing sky130_fd_sc_hd__a32oi_2
+Processing sky130_fd_sc_hd__a32o_4
+Processing sky130_fd_sc_hd__a32oi_4
+Processing sky130_fd_sc_hd__and4_4
+Processing sky130_fd_sc_hd__a2bb2o_4
+Processing sky130_fd_sc_hd__nor3b_4
+Processing sky130_fd_sc_hd__o32ai_4
+Processing sky130_fd_sc_hd__o2111ai_4
+Processing sky130_fd_sc_hd__a31oi_4
+Processing sky130_fd_sc_hd__or3b_4
+Processing sky130_fd_sc_hd__a2111o_4
+Processing sky130_fd_sc_hd__a221o_4
+Processing sky130_fd_sc_hd__a41oi_4
+Processing sky130_fd_sc_hd__and3b_4
+Processing sky130_fd_sc_hd__o31ai_4
+Processing sky130_fd_sc_hd__xor2_4
+Processing sky130_fd_sc_hd__a41oi_2
+Processing sky130_fd_sc_hd__and3_4
+Processing sky130_fd_sc_hd__and4b_4
+Processing sky130_fd_sc_hd__o221a_4
+Processing sky130_fd_sc_hd__a21bo_4
+Processing sky130_fd_sc_hd__nand4bb_2
+Processing user_project_wrapper
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Extraction style is now "ngspice()"
+Extracting VIA_via5_6_5000_5000_3_3_1600_1600 into VIA_via5_6_5000_5000_3_3_1600_1600.ext:
+Extracting sky130_fd_sc_hd__decap_3 into sky130_fd_sc_hd__decap_3.ext:
+freeMagic called with NULL argument.
+sky130_fd_sc_hd__decap_3: 2 warnings
+Extracting sky130_fd_sc_hd__dfxtp_2 into sky130_fd_sc_hd__dfxtp_2.ext:
+Extracting sky130_fd_sc_hd__dlygate4sd3_1 into sky130_fd_sc_hd__dlygate4sd3_1.ext:
+Extracting sky130_fd_sc_hd__buf_1 into sky130_fd_sc_hd__buf_1.ext:
+Extracting sky130_fd_sc_hd__fill_1 into sky130_fd_sc_hd__fill_1.ext:
+Extracting sky130_fd_sc_hd__clkdlybuf4s25_1 into sky130_fd_sc_hd__clkdlybuf4s25_1.ext:
+Extracting sky130_fd_sc_hd__conb_1 into sky130_fd_sc_hd__conb_1.ext:
+Extracting sky130_fd_sc_hd__tapvpwrvgnd_1 into sky130_fd_sc_hd__tapvpwrvgnd_1.ext:
+Extracting sky130_fd_sc_hd__inv_8 into sky130_fd_sc_hd__inv_8.ext:
+Extracting sky130_fd_sc_hd__decap_8 into sky130_fd_sc_hd__decap_8.ext:
+sky130_fd_sc_hd__decap_8: 2 warnings
+Extracting sky130_fd_sc_hd__decap_4 into sky130_fd_sc_hd__decap_4.ext:
+sky130_fd_sc_hd__decap_4: 2 warnings
+Extracting sky130_fd_sc_hd__mux2_2 into sky130_fd_sc_hd__mux2_2.ext:
+Extracting sky130_fd_sc_hd__clkbuf_8 into sky130_fd_sc_hd__clkbuf_8.ext:
+Extracting VIA_via2_3_3000_480_1_9_320_320 into VIA_via2_3_3000_480_1_9_320_320.ext:
+Extracting sky130_fd_sc_hd__decap_12 into sky130_fd_sc_hd__decap_12.ext:
+sky130_fd_sc_hd__decap_12: 2 warnings
+Extracting sky130_fd_sc_hd__diode_2 into sky130_fd_sc_hd__diode_2.ext:
+sky130_fd_sc_hd__diode_2: 1 warning
+Extracting sky130_fd_sc_hd__decap_6 into sky130_fd_sc_hd__decap_6.ext:
+sky130_fd_sc_hd__decap_6: 2 warnings
+Extracting sky130_fd_sc_hd__buf_12 into sky130_fd_sc_hd__buf_12.ext:
+Extracting sky130_fd_sc_hd__clkbuf_4 into sky130_fd_sc_hd__clkbuf_4.ext:
+Extracting sky130_fd_sc_hd__fill_2 into sky130_fd_sc_hd__fill_2.ext:
+Extracting sky130_fd_sc_hd__and2_2 into sky130_fd_sc_hd__and2_2.ext:
+Extracting sky130_fd_sc_hd__inv_16 into sky130_fd_sc_hd__inv_16.ext:
+Extracting sky130_fd_sc_hd__buf_4 into sky130_fd_sc_hd__buf_4.ext:
+Extracting sky130_fd_sc_hd__and4bb_2 into sky130_fd_sc_hd__and4bb_2.ext:
+Extracting sky130_fd_sc_hd__and4_2 into sky130_fd_sc_hd__and4_2.ext:
+Extracting sky130_fd_sc_hd__buf_6 into sky130_fd_sc_hd__buf_6.ext:
+Extracting sky130_fd_sc_hd__nand4_2 into sky130_fd_sc_hd__nand4_2.ext:
+Extracting sky130_fd_sc_hd__mux4_2 into sky130_fd_sc_hd__mux4_2.ext:
+Extracting sky130_fd_sc_hd__or3b_2 into sky130_fd_sc_hd__or3b_2.ext:
+Extracting sky130_fd_sc_hd__or3_2 into sky130_fd_sc_hd__or3_2.ext:
+Extracting sky130_fd_sc_hd__nor3_4 into sky130_fd_sc_hd__nor3_4.ext:
+Extracting sky130_fd_sc_hd__and2_4 into sky130_fd_sc_hd__and2_4.ext:
+Extracting sky130_fd_sc_hd__or4_2 into sky130_fd_sc_hd__or4_2.ext:
+Extracting sky130_fd_sc_hd__a21oi_2 into sky130_fd_sc_hd__a21oi_2.ext:
+Extracting sky130_fd_sc_hd__clkbuf_2 into sky130_fd_sc_hd__clkbuf_2.ext:
+Extracting sky130_fd_sc_hd__a21o_2 into sky130_fd_sc_hd__a21o_2.ext:
+Extracting sky130_fd_sc_hd__o221a_2 into sky130_fd_sc_hd__o221a_2.ext:
+Extracting sky130_fd_sc_hd__nand2_2 into sky130_fd_sc_hd__nand2_2.ext:
+Extracting sky130_fd_sc_hd__buf_2 into sky130_fd_sc_hd__buf_2.ext:
+Extracting sky130_fd_sc_hd__o21a_2 into sky130_fd_sc_hd__o21a_2.ext:
+Extracting sky130_fd_sc_hd__o21ai_2 into sky130_fd_sc_hd__o21ai_2.ext:
+Extracting sky130_fd_sc_hd__a32o_2 into sky130_fd_sc_hd__a32o_2.ext:
+Extracting sky130_fd_sc_hd__or2b_2 into sky130_fd_sc_hd__or2b_2.ext:
+Extracting sky130_fd_sc_hd__a221o_2 into sky130_fd_sc_hd__a221o_2.ext:
+Extracting sky130_fd_sc_hd__a22o_2 into sky130_fd_sc_hd__a22o_2.ext:
+Extracting sky130_fd_sc_hd__or2_2 into sky130_fd_sc_hd__or2_2.ext:
+Extracting sky130_sram_2kbyte_1rw1r_32x512_8 into sky130_sram_2kbyte_1rw1r_32x512_8.ext:
+Extracting sky130_fd_sc_hd__buf_8 into sky130_fd_sc_hd__buf_8.ext:
+Extracting sky130_fd_sc_hd__nor2_2 into sky130_fd_sc_hd__nor2_2.ext:
+Extracting sky130_fd_sc_hd__or4bb_2 into sky130_fd_sc_hd__or4bb_2.ext:
+Extracting sky130_fd_sc_hd__dfxtp_4 into sky130_fd_sc_hd__dfxtp_4.ext:
+Extracting sky130_fd_sc_hd__clkinv_2 into sky130_fd_sc_hd__clkinv_2.ext:
+Extracting sky130_fd_sc_hd__bufinv_16 into sky130_fd_sc_hd__bufinv_16.ext:
+Extracting sky130_fd_sc_hd__inv_6 into sky130_fd_sc_hd__inv_6.ext:
+Extracting sky130_fd_sc_hd__o211a_2 into sky130_fd_sc_hd__o211a_2.ext:
+Extracting sky130_fd_sc_hd__o311a_2 into sky130_fd_sc_hd__o311a_2.ext:
+Extracting sky130_fd_sc_hd__a311o_2 into sky130_fd_sc_hd__a311o_2.ext:
+Extracting sky130_fd_sc_hd__a211oi_2 into sky130_fd_sc_hd__a211oi_2.ext:
+Extracting sky130_fd_sc_hd__a31o_2 into sky130_fd_sc_hd__a31o_2.ext:
+Extracting sky130_fd_sc_hd__o32a_2 into sky130_fd_sc_hd__o32a_2.ext:
+Extracting sky130_fd_sc_hd__a211o_2 into sky130_fd_sc_hd__a211o_2.ext:
+Extracting sky130_fd_sc_hd__nor3_2 into sky130_fd_sc_hd__nor3_2.ext:
+Extracting sky130_fd_sc_hd__o2bb2a_2 into sky130_fd_sc_hd__o2bb2a_2.ext:
+Extracting sky130_fd_sc_hd__o22a_2 into sky130_fd_sc_hd__o22a_2.ext:
+Extracting sky130_fd_sc_hd__inv_12 into sky130_fd_sc_hd__inv_12.ext:
+Extracting sky130_fd_sc_hd__inv_2 into sky130_fd_sc_hd__inv_2.ext:
+Extracting sky130_fd_sc_hd__a221oi_2 into sky130_fd_sc_hd__a221oi_2.ext:
+Extracting sky130_fd_sc_hd__o31a_2 into sky130_fd_sc_hd__o31a_2.ext:
+Extracting sky130_fd_sc_hd__xnor2_2 into sky130_fd_sc_hd__xnor2_2.ext:
+Extracting sky130_fd_sc_hd__and2b_2 into sky130_fd_sc_hd__and2b_2.ext:
+Extracting sky130_fd_sc_hd__o21ba_2 into sky130_fd_sc_hd__o21ba_2.ext:
+Extracting sky130_fd_sc_hd__and3_2 into sky130_fd_sc_hd__and3_2.ext:
+Extracting sky130_fd_sc_hd__nand3_2 into sky130_fd_sc_hd__nand3_2.ext:
+Extracting sky130_fd_sc_hd__xor2_2 into sky130_fd_sc_hd__xor2_2.ext:
+Extracting sky130_fd_sc_hd__o21bai_2 into sky130_fd_sc_hd__o21bai_2.ext:
+Extracting sky130_fd_sc_hd__a21bo_2 into sky130_fd_sc_hd__a21bo_2.ext:
+Extracting sky130_fd_sc_hd__o31ai_2 into sky130_fd_sc_hd__o31ai_2.ext:
+Extracting sky130_fd_sc_hd__a2bb2o_2 into sky130_fd_sc_hd__a2bb2o_2.ext:
+Extracting sky130_fd_sc_hd__a22oi_2 into sky130_fd_sc_hd__a22oi_2.ext:
+Extracting sky130_fd_sc_hd__nor3b_2 into sky130_fd_sc_hd__nor3b_2.ext:
+Extracting sky130_fd_sc_hd__xnor2_4 into sky130_fd_sc_hd__xnor2_4.ext:
+Extracting sky130_fd_sc_hd__a31oi_2 into sky130_fd_sc_hd__a31oi_2.ext:
+Extracting sky130_fd_sc_hd__and3b_2 into sky130_fd_sc_hd__and3b_2.ext:
+Extracting sky130_fd_sc_hd__a21boi_2 into sky130_fd_sc_hd__a21boi_2.ext:
+Extracting sky130_fd_sc_hd__o211ai_2 into sky130_fd_sc_hd__o211ai_2.ext:
+Extracting sky130_fd_sc_hd__nand2b_2 into sky130_fd_sc_hd__nand2b_2.ext:
+Extracting sky130_fd_sc_hd__clkinv_4 into sky130_fd_sc_hd__clkinv_4.ext:
+Extracting sky130_fd_sc_hd__nor4_2 into sky130_fd_sc_hd__nor4_2.ext:
+Extracting sky130_fd_sc_hd__o2bb2ai_2 into sky130_fd_sc_hd__o2bb2ai_2.ext:
+Extracting sky130_fd_sc_hd__clkinv_8 into sky130_fd_sc_hd__clkinv_8.ext:
+Extracting sky130_fd_sc_hd__o22ai_2 into sky130_fd_sc_hd__o22ai_2.ext:
+Extracting sky130_fd_sc_hd__clkinvlp_4 into sky130_fd_sc_hd__clkinvlp_4.ext:
+Extracting sky130_fd_sc_hd__o221ai_2 into sky130_fd_sc_hd__o221ai_2.ext:
+Extracting sky130_fd_sc_hd__o32ai_2 into sky130_fd_sc_hd__o32ai_2.ext:
+Extracting sky130_fd_sc_hd__a2111o_2 into sky130_fd_sc_hd__a2111o_2.ext:
+Extracting sky130_fd_sc_hd__or4b_2 into sky130_fd_sc_hd__or4b_2.ext:
+Extracting sky130_fd_sc_hd__o21ai_4 into sky130_fd_sc_hd__o21ai_4.ext:
+Extracting sky130_fd_sc_hd__o311ai_2 into sky130_fd_sc_hd__o311ai_2.ext:
+Extracting sky130_fd_sc_hd__a211o_4 into sky130_fd_sc_hd__a211o_4.ext:
+Extracting sky130_fd_sc_hd__dfrtp_1 into sky130_fd_sc_hd__dfrtp_1.ext:
+Extracting sky130_fd_sc_hd__a311oi_2 into sky130_fd_sc_hd__a311oi_2.ext:
+Extracting sky130_fd_sc_hd__clkbuf_16 into sky130_fd_sc_hd__clkbuf_16.ext:
+Extracting sky130_fd_sc_hd__inv_4 into sky130_fd_sc_hd__inv_4.ext:
+Extracting sky130_fd_sc_hd__and4b_2 into sky130_fd_sc_hd__and4b_2.ext:
+Extracting sky130_fd_sc_hd__or4_4 into sky130_fd_sc_hd__or4_4.ext:
+Extracting sky130_fd_sc_hd__nor2_4 into sky130_fd_sc_hd__nor2_4.ext:
+Extracting sky130_fd_sc_hd__nand3b_2 into sky130_fd_sc_hd__nand3b_2.ext:
+Extracting sky130_fd_sc_hd__or3_4 into sky130_fd_sc_hd__or3_4.ext:
+Extracting sky130_fd_sc_hd__nor4_4 into sky130_fd_sc_hd__nor4_4.ext:
+Extracting sky130_fd_sc_hd__o2111a_2 into sky130_fd_sc_hd__o2111a_2.ext:
+Extracting sky130_fd_sc_hd__or2_4 into sky130_fd_sc_hd__or2_4.ext:
+Extracting sky130_fd_sc_hd__or4b_4 into sky130_fd_sc_hd__or4b_4.ext:
+Extracting sky130_fd_sc_hd__a41o_2 into sky130_fd_sc_hd__a41o_2.ext:
+Extracting sky130_fd_sc_hd__o41a_4 into sky130_fd_sc_hd__o41a_4.ext:
+Extracting sky130_fd_sc_hd__o311ai_4 into sky130_fd_sc_hd__o311ai_4.ext:
+Extracting sky130_fd_sc_hd__a21o_4 into sky130_fd_sc_hd__a21o_4.ext:
+Extracting sky130_fd_sc_hd__o31a_4 into sky130_fd_sc_hd__o31a_4.ext:
+Extracting sky130_fd_sc_hd__o21a_4 into sky130_fd_sc_hd__o21a_4.ext:
+Extracting sky130_fd_sc_hd__nor2b_2 into sky130_fd_sc_hd__nor2b_2.ext:
+Extracting sky130_fd_sc_hd__a211oi_4 into sky130_fd_sc_hd__a211oi_4.ext:
+Extracting sky130_fd_sc_hd__o2111ai_2 into sky130_fd_sc_hd__o2111ai_2.ext:
+Extracting sky130_fd_sc_hd__o41a_2 into sky130_fd_sc_hd__o41a_2.ext:
+Extracting sky130_fd_sc_hd__nor4b_4 into sky130_fd_sc_hd__nor4b_4.ext:
+Extracting sky130_fd_sc_hd__buf_16 into sky130_fd_sc_hd__buf_16.ext:
+Extracting sky130_fd_sc_hd__nor4b_2 into sky130_fd_sc_hd__nor4b_2.ext:
+Extracting sky130_fd_sc_hd__a22o_4 into sky130_fd_sc_hd__a22o_4.ext:
+Extracting sky130_fd_sc_hd__o211a_4 into sky130_fd_sc_hd__o211a_4.ext:
+Extracting sky130_fd_sc_hd__a22oi_4 into sky130_fd_sc_hd__a22oi_4.ext:
+Extracting sky130_fd_sc_hd__a2bb2oi_2 into sky130_fd_sc_hd__a2bb2oi_2.ext:
+Extracting sky130_fd_sc_hd__dfstp_2 into sky130_fd_sc_hd__dfstp_2.ext:
+Extracting sky130_fd_sc_hd__dfstp_4 into sky130_fd_sc_hd__dfstp_4.ext:
+Extracting sky130_fd_sc_hd__mux2_4 into sky130_fd_sc_hd__mux2_4.ext:
+Extracting sky130_fd_sc_hd__a31o_4 into sky130_fd_sc_hd__a31o_4.ext:
+Extracting sky130_fd_sc_hd__a21oi_4 into sky130_fd_sc_hd__a21oi_4.ext:
+Extracting sky130_fd_sc_hd__a221oi_4 into sky130_fd_sc_hd__a221oi_4.ext:
+Extracting sky130_fd_sc_hd__nand4b_2 into sky130_fd_sc_hd__nand4b_2.ext:
+Extracting sky130_fd_sc_hd__a2111oi_4 into sky130_fd_sc_hd__a2111oi_4.ext:
+Extracting sky130_fd_sc_hd__nand2_4 into sky130_fd_sc_hd__nand2_4.ext:
+Extracting sky130_fd_sc_hd__o41ai_4 into sky130_fd_sc_hd__o41ai_4.ext:
+Extracting sky130_fd_sc_hd__or4bb_4 into sky130_fd_sc_hd__or4bb_4.ext:
+Extracting sky130_fd_sc_hd__a2111oi_2 into sky130_fd_sc_hd__a2111oi_2.ext:
+Extracting sky130_fd_sc_hd__a32oi_2 into sky130_fd_sc_hd__a32oi_2.ext:
+Extracting sky130_fd_sc_hd__a32o_4 into sky130_fd_sc_hd__a32o_4.ext:
+Extracting sky130_fd_sc_hd__a32oi_4 into sky130_fd_sc_hd__a32oi_4.ext:
+Extracting sky130_fd_sc_hd__and4_4 into sky130_fd_sc_hd__and4_4.ext:
+Extracting sky130_fd_sc_hd__a2bb2o_4 into sky130_fd_sc_hd__a2bb2o_4.ext:
+Extracting sky130_fd_sc_hd__nor3b_4 into sky130_fd_sc_hd__nor3b_4.ext:
+Extracting sky130_fd_sc_hd__o32ai_4 into sky130_fd_sc_hd__o32ai_4.ext:
+Extracting sky130_fd_sc_hd__o2111ai_4 into sky130_fd_sc_hd__o2111ai_4.ext:
+Extracting sky130_fd_sc_hd__a31oi_4 into sky130_fd_sc_hd__a31oi_4.ext:
+Extracting sky130_fd_sc_hd__or3b_4 into sky130_fd_sc_hd__or3b_4.ext:
+Extracting sky130_fd_sc_hd__a2111o_4 into sky130_fd_sc_hd__a2111o_4.ext:
+Extracting sky130_fd_sc_hd__a221o_4 into sky130_fd_sc_hd__a221o_4.ext:
+Extracting sky130_fd_sc_hd__a41oi_4 into sky130_fd_sc_hd__a41oi_4.ext:
+Extracting sky130_fd_sc_hd__and3b_4 into sky130_fd_sc_hd__and3b_4.ext:
+Extracting sky130_fd_sc_hd__o31ai_4 into sky130_fd_sc_hd__o31ai_4.ext:
+Extracting sky130_fd_sc_hd__xor2_4 into sky130_fd_sc_hd__xor2_4.ext:
+Extracting sky130_fd_sc_hd__a41oi_2 into sky130_fd_sc_hd__a41oi_2.ext:
+Extracting sky130_fd_sc_hd__and3_4 into sky130_fd_sc_hd__and3_4.ext:
+Extracting sky130_fd_sc_hd__and4b_4 into sky130_fd_sc_hd__and4b_4.ext:
+Extracting sky130_fd_sc_hd__o221a_4 into sky130_fd_sc_hd__o221a_4.ext:
+Extracting sky130_fd_sc_hd__a21bo_4 into sky130_fd_sc_hd__a21bo_4.ext:
+Extracting sky130_fd_sc_hd__nand4bb_2 into sky130_fd_sc_hd__nand4bb_2.ext:
+Extracting user_project_wrapper into user_project_wrapper.ext:
+Total of 11 warnings.
+
+TIME: extract: 00:03:18 
+
+Devs merged: 0
+Devs merged: 0
+Devs merged: 0
+Devs merged: 6
+Devs merged: 12
+Devs merged: 16
+Devs merged: 18
+Devs merged: 20
+Devs merged: 26
+Devs merged: 32
+Devs merged: 34
+Devs merged: 34
+Devs merged: 38
+Devs merged: 48
+Devs merged: 50
+Devs merged: 52
+Devs merged: 52
+Devs merged: 52
+Devs merged: 54
+Devs merged: 64
+Devs merged: 72
+Devs merged: 80
+Devs merged: 116
+Devs merged: 118
+Devs merged: 120
+Devs merged: 120
+Devs merged: 122
+Devs merged: 138
+Devs merged: 140
+Devs merged: 148
+Devs merged: 152
+Devs merged: 158
+Devs merged: 164
+Devs merged: 166
+Devs merged: 168
+Devs merged: 170
+Devs merged: 198
+Devs merged: 200
+Devs merged: 202
+Devs merged: 202
+Devs merged: 204
+Devs merged: 206
+Devs merged: 224
+Devs merged: 254
+Devs merged: 256
+Devs merged: 274
+Devs merged: 280
+Devs merged: 290
+Devs merged: 296
+Devs merged: 298
+Devs merged: 300
+Devs merged: 302
+Devs merged: 304
+Devs merged: 308
+Devs merged: 318
+Devs merged: 320
+Devs merged: 332
+Devs merged: 338
+Devs merged: 346
+Devs merged: 354
+Devs merged: 364
+Devs merged: 364
+Devs merged: 366
+Devs merged: 369
+Devs merged: 369
+Devs merged: 371
+Devs merged: 373
+Devs merged: 375
+Devs merged: 377
+Devs merged: 421
+Devs merged: 429
+Devs merged: 432
+Devs merged: 440
+Devs merged: 442
+Devs merged: 450
+Devs merged: 456
+Devs merged: 462
+Devs merged: 472
+Devs merged: 482
+Devs merged: 484
+Devs merged: 494
+Devs merged: 514
+Devs merged: 516
+Devs merged: 526
+Devs merged: 536
+Devs merged: 560
+Devs merged: 566
+Devs merged: 568
+Devs merged: 608
+Devs merged: 610
+Devs merged: 612
+Devs merged: 630
+Devs merged: 632
+Devs merged: 638
+Devs merged: 648
+Devs merged: 656
+Devs merged: 658
+Devs merged: 688
+Devs merged: 694
+Devs merged: 716
+Devs merged: 730
+Devs merged: 730
+Devs merged: 760
+Devs merged: 790
+Devs merged: 802
+Devs merged: 812
+Devs merged: 816
+Devs merged: 840
+Devs merged: 848
+Devs merged: 850
+Devs merged: 860
+Devs merged: 862
+Devs merged: 864
+Devs merged: 874
+Devs merged: 880
+Devs merged: 898
+Devs merged: 914
+Devs merged: 930
+Devs merged: 948
+Devs merged: 950
+Devs merged: 952
+Devs merged: 958
+Devs merged: 968
+Devs merged: 974
+Devs merged: 978
+Devs merged: 984
+Devs merged: 990
+Devs merged: 1020
+Devs merged: 1050
+Devs merged: 1062
+Devs merged: 1078
+Devs merged: 1084
+Devs merged: 1098
+Devs merged: 1108
+Devs merged: 1124
+Devs merged: 1132
+Devs merged: 1143
+Devs merged: 1157
+Devs merged: 1163
+Devs merged: 1165
+Devs merged: 1173
+Devs merged: 1175
+Devs merged: 1205
+Devs merged: 1229
+Devs merged: 1237
+Devs merged: 1267
+Devs merged: 1277
+Devs merged: 1307
+Devs merged: 1337
+Devs merged: 1367
+Devs merged: 1373
+Devs merged: 1391
+Devs merged: 1415
+Devs merged: 1425
+Devs merged: 1449
+Devs merged: 1465
+Devs merged: 1481
+Devs merged: 1487
+Devs merged: 1487
+exttospice finished.
+
+TIME: netlist: 00:00:17 
+
+Using technology "sky130A", version 1.0.530-0-g8afc834
+END: Wed Dec 23 00:12:09 2026
+Runtime: 0:06:34 (hh:mm:ss)

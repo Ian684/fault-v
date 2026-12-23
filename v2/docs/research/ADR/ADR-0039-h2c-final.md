@@ -33,6 +33,7 @@
 
 ## Known open points at the freeze
 
-- The OEB check of the precheck and the electrical rule check need cvc_rv. The owner approved running them; they were not run when this was decided. A finding would be recorded and shown to the owner.
+- The OEB check of the precheck and the electrical rule check were not run when this was decided. The owner approved running them. **Done later the same day** (`evidence/runs/p5_h2c_precheck_cvc_20261223T001512Z_99eea7/`): OEB PASS without a warning;
+  electrical rule check without a finding once the outputs of the black-boxed SRAMs are declared as driven. Nothing in so3 or ws3 changed.
 - No timing or simulation with the real Caravel harness, no Magic DRC, no latch-up check, SRAM models for TT only. The full list is in `docs/datasheet/LIMITS.md`.
 - Fabrication, payment, package and board are not part of this decision. Each needs its own approval.

@@ -1,0 +1,75 @@
+{
+ "topcell_check": {
+  "status": "NOT_RUN"
+ },
+ "illegal_cellname_check": {
+  "status": "NOT_RUN"
+ },
+ "openram_sram_check": {
+  "status": "NOT_RUN"
+ },
+ "rom_image_check": {
+  "status": "NOT_RUN"
+ },
+ "spike_check": {
+  "status": "NOT_RUN"
+ },
+ "xor": {
+  "status": "NOT_RUN"
+ },
+ "klayout_feol": {
+  "status": "NOT_RUN"
+ },
+ "klayout_beol": {
+  "status": "NOT_RUN"
+ },
+ "klayout_offgrid": {
+  "status": "NOT_RUN"
+ },
+ "klayout_met_min_ca_density": {
+  "status": "NOT_RUN"
+ },
+ "klayout_pin_label_purposes_overlapping_drawing": {
+  "status": "NOT_RUN"
+ },
+ "klayout_zeroarea": {
+  "status": "NOT_RUN"
+ },
+ "lvs": {
+  "status": "PASS",
+  "seconds": 476.5,
+  "electrical_rule_check": {
+   "total": 3584,
+   "findings": {
+    "HI-Z Inputs": 3584
+   }
+  }
+ },
+ "oeb": {
+  "status": "PASS",
+  "seconds": 9.1
+ },
+ "gpio_defines": {
+  "status": "PASS",
+  "note": "same rules, iverilog preprocessor instead of pyverilog"
+ },
+ "passed": [
+  "gpio_defines",
+  "lvs",
+  "oeb"
+ ],
+ "not_passed": [
+  "illegal_cellname_check",
+  "klayout_beol",
+  "klayout_feol",
+  "klayout_met_min_ca_density",
+  "klayout_offgrid",
+  "klayout_pin_label_purposes_overlapping_drawing",
+  "klayout_zeroarea",
+  "openram_sram_check",
+  "rom_image_check",
+  "spike_check",
+  "topcell_check",
+  "xor"
+ ]
+}
