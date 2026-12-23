@@ -1,0 +1,25 @@
+{
+ "version": "2.0.0-rc5",
+ "commit": "2994b774426e1828ad34db6df124910f2ae9808f",
+ "dirty": [],
+ "local_only": true,
+ "published": false,
+ "utc": "20261223T082714Z",
+ "commands": [
+  "-m unittest v2/scripts/test_release_check.py",
+  "v2/scripts/release_check.py audit",
+  "git -c core.autocrlf=false archive --format=tar.gz --prefix=fault-v2/ -o E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc5\\fault-v2-2.0.0-rc5.tar.gz 2994b774426e1828ad34db6df124910f2ae9808f v2",
+  "v2/scripts/release_check.py --root E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc5\\x\\fault-v2\\v2 build E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\evidence\\runs\\release_2.0.0-rc5_20261223T082714Z\\manifest.json .",
+  "v2/scripts/release_check.py --root E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc5\\x\\fault-v2\\v2 verify E:\\Codex\\Fault_V2_Diamond\\fault-v\\v2\\evidence\\runs\\release_2.0.0-rc5_20261223T082714Z\\manifest.json",
+  "v2/scripts/release_check.py --root E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc5\\x\\fault-v2\\v2 audit"
+ ],
+ "archive": "E:/Codex/Fault_V2_Diamond/release/2.0.0-rc5/fault-v2-2.0.0-rc5.tar.gz (outside git)",
+ "archive_sha256": "a4efac01214f1df76f439f83547e5c35ce4f0e6635822de20b4b25389c010f42",
+ "manifest_sha256": "32693865d7a9b2a3b32a2b85c654376270bb0db3b13fff70bd0a9d41cf2c0a0b",
+ "manifest_entries": 5948,
+ "tracked_files_under_v2": 5948,
+ "verify_fresh_extraction": "OK",
+ "audit_source_checkout": "OK, 163/163 digests (audit_source.txt)",
+ "audit_extraction": "56 issues: 36 eol-only (receipts hashed from Windows CRLF working copies; content identical after removing CR, eol_compare.txt), 20 not in the payload (gitignored local runs and datasets outside git); 0 content differences",
+ "by": "Claude"
+}
