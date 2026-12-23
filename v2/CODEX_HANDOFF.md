@@ -5,9 +5,9 @@ Last updated: 2026-12-23 evening, by Claude (fixed firmware run on the board, LA
 ## Update 2026-12-23 evening (latest, read this first)
 - **Board run of the fixed firmware: done, PASS** (`evidence/runs/fw2_board_20261223T082339Z_8195cc/`, EV-FW2-BOARD, last section of ADR-0038). How to repeat it: `verify/fw2_board/README.md`. Every new run on the board needs the owner's approval.
   The manifests were not issued again: hardware, bitstream and firmware did not change.
-- **LAB04 audited** (`evidence/runs/lab04_audit_20261223T082531Z_f8c20b/`, ADR-0040): `benchmarks/lab04_audit/audit.py run` agrees with the ecosystem's run `lab04-registered-20261223T052023Z-6eee3e7a` (commit 7aa3ad8), and `extension.py simulation` with `lab04-own-run-20261223T054522Z-846c5892` (commit 72af93b). The ecosystem's board runs of all six cores are still to come: `extension.py board <repository> <commit> <run id> <output>`.
+- **LAB04 audited** (`evidence/runs/lab04_audit_20261223T082531Z_f8c20b/`, ADR-0040): `benchmarks/lab04_audit/audit.py run` agrees with the ecosystem's run `lab04-registered-20261223T052023Z-6eee3e7a` (commit 7aa3ad8), and `extension.py simulation` with `lab04-own-run-20261223T054522Z-846c5892` (commit 72af93b). The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there). This came after rc5.
 - **H2C identity** (EV-P5-H2C-IDENTITY): answers findings 1 and 2 of the ecosystem's ADR 0056.
-- **Open:** nothing that blocks a gate. The ecosystem's board runs of B0 to B5 (its ADR 0057) are still to come; `benchmarks/lab04_audit/extension.py board` is ready to audit them. The ecosystem pins firmware commit adf656b itself.
+- **Open:** nothing that blocks a gate. The ecosystem pins firmware commit adf656b itself.
 - rc5 receipt: EV-G12-RC5.
 
 ## Update 2026-12-23 final

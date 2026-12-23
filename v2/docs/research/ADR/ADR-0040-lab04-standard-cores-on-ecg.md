@@ -11,7 +11,7 @@
 1. The ecosystem runs B3, B4 and B5 under a registration of its own (its ADR 0052, `contracts/lab04_registration.json`, sha256 `e88da2bb935be69b7c01ccaf6a2fa3c3a92d84557aa88f7da3acc8b63c309209`).
 2. This side audits the archived traces with its own oracle, its own B10 records and its own statistics: `benchmarks/lab04_audit/audit.py`. `test_audit.py` changes a correct set of traces in 86 ways, and the audit notices each one.
 3. The ecosystem also runs B0, B1 and B2 on the same cells and patients, and later all six cores on the PYNQ-Z2 (its ADR 0057, `contracts/lab04_extension.json`, sha256 `0f91e9ff5c39f7fc01779850790c708fdf0a594feb8075ca8c73dca769035041`, committed before the first of these runs).
-   This is outside the registration of LAB04. This side audits the simulations with `benchmarks/lab04_audit/extension.py`; `test_extension.py` makes 24 changes, and each one is noticed. The board part is NOT_RUN at the date of this record.
+   This is outside the registration of LAB04. This side audits the simulations with `benchmarks/lab04_audit/extension.py`; `test_extension.py` makes 24 changes, and each one is noticed. The board part came later the same day, see the last section.
 
 | | Core |
 |---|---|
@@ -53,3 +53,8 @@ It repeats the 360 runs of B3 to B5 in the simulator of the board design, with t
 The primary comparison here is B2 on flat hop 32. B0 multiplies in software, so its cycles depend on the data and its intervals are wide.
 
 **Consequence.** G10b keeps its verdicts. The claim map has a row for these cells (C24). LAB04 is a row of the ecosystem's matrix, so the ecosystem decides on it.
+
+**Board runs of all six cores (added the same day, BOARD_MEASURED, `evidence/runs/lab04_board_audit_20261223T085040Z_5a465c/`).** The ecosystem ran the 720 programs of the simulations on the PYNQ-Z2 (run `lab04-board-20261223T084854Z-57f608fc`, commit ca9d6b4), B5 at 40 MHz and the others at 50 MHz.
+This audit compares its archived records with the simulated traces: all 567,720 status writes have the same word in the same cycle, and every run ends in the same way. So the cycles above also hold on the board.
+- B10 did not run again. On this board it ran on 2026-12-21 for flat hop 32 only, with the cycles of its frozen records (`benchmarks/g10b/G10B_REPORT.md`). For the other three cells its cycles come from simulation only.
+- The memories are block RAM with one cycle of delay, as in the simulation. The FPGA clocks say nothing about the speed of these cores in a chip.

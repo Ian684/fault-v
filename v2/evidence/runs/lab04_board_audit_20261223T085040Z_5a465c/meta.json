@@ -1,0 +1,20 @@
+{
+ "name": "lab04_board_audit",
+ "evidence_class": "BOARD_MEASURED (audit of the ecosystem's archived board records; nothing ran on the board for this)",
+ "verdict": "PASS",
+ "utc": "2026-12-23T08:50:40+00:00",
+ "commit": "523265ef92a1578d1ad9d0ac27de9abbfc0b1732",
+ "dirty": [],
+ "command": [
+  "cd v2/benchmarks/lab04_audit; python -I -B extension.py board <ecosystem repository> ca9d6b4 lab04-board-20261223T084854Z-57f608fc board.json"
+ ],
+ "programs": {
+  "audit.py": "d9897a7cd87208fc9660a274e3f09ac2272410987a4b1cdd7962f494cd4ec170",
+  "extension.py": "76f210496a0f098dd6b445cc0b07e79770e62738803307dcd0b271066b3d25d4",
+  "test_audit.py": "9a5033359f379adebf301d74cedd815f13f9f6370b0f9165a4c58eb88683b54a",
+  "test_extension.py": "eb47eae8b66b1883a5438a6a42a91d5e08341392cabe133f190a41738751e8dd"
+ },
+ "file_sha256": {
+  "board.json": "82323fa008f40400541c0ddee5b81973948df02fb6ade8a8ee11bfcdb6dd70e1"
+ }
+}

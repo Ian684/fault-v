@@ -19,7 +19,8 @@ All PASS rows are the project's own assessment. The owner approved the E50 audit
 
 - **Fixed firmware on the board: PASS** (BOARD_MEASURED, `fw2_board_20261223T082339Z_8195cc`). 33 of 33 jobs on each approved target. A trained model ran past 2^32 samples in one stream, all outputs right.
 - **LAB04 audited: agrees with the ecosystem** (SIM, `lab04_audit_20261223T082531Z_f8c20b`, ADR-0040). CV32E40P + XPULP / B10 on the primary cell: 6.364× [6.363, 6.364]; B10 faster in 11 of 12 comparisons. Not faster: B5 on gap hop 32 (1.001×). The three modes of the 1.0 chip, outside LAB04: 12 of 12.
-- **Open:** nothing that blocks a gate. The ecosystem's board runs of B0 to B5 (its ADR 0057) are still to come; `benchmarks/lab04_audit/extension.py board` is ready to audit them.
+- **Board runs of B0 to B5:** The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there).
+- **Open:** nothing that blocks a gate.
 
 ## Earlier the same day (2026-12-23, H2C sign-off and closing)
 
