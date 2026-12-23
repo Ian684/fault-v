@@ -1,0 +1,43 @@
+tlb2 ok 0 [] []
+tlb16 ok 0 [] []
+sfence_dead ok 4 ['new_map'] event 1656: exception 15 0x400810 | X 6924 6919 6919 6921 400918 5f2023 7 400810 | model pc=400918 priv=0
+satp_keeps_tlb ok 10 ['new_map', 'two_processes'] event 3513: exception 1 0xc000c0 | R 13750 13748 13748 13750 c000c0 14202a73 14 80000009 800ff0 0 0 0 eaa43100 | model pc=c000c0 priv=1
+pmp_keeps_tlb ok 0 ['table_protected'] []
+sum_ignored ok 33 ['permissions', 'sum_and_mxr', 'machine_as_supervisor'] event 571: exception 13 0x104023e4 | R 3297 3274 3274 3278 800410 f0103 2 ffffffda 104023e4 1 0 0 335df2da | model pc=800410 priv=1
+sum_for_fetch ok 10 ['sum_and_mxr'] event 1247: exception 12 0x78c | R 5108 5104 5104 5106 78c bb7 17 0 0 0 0 0 a70a85e7 | model pc=78c priv=1
+user_everywhere ok 49 ['user_mode', 'machine_as_supervisor'] event 353: exception 15 0x40000200 | R 1394 1381 1381 1383 400418 21eda023 0 0 40000200 0 f 80 b5b7fbe1 | model pc=400418 priv=0
+mxr_ignored ok 8 ['sum_and_mxr'] event 3674: no exception expected | X 14964 14955 14955 14957 800ff8 f5503 d 40400460 | model pc=800ffc priv=1
+no_dirty_check ok 2 ['permissions', 'more_rights'] event 842: exception 15 0x10401dfc | R 3744 3726 3726 3728 800538 f0023 0 0 10401dfc 0 1 0 8b0409cb | model pc=800538 priv=1
+no_accessed_check ok 6 ['permissions'] event 1610: exception 13 0x1040dd84 | X 6761 6745 6745 6747 400900 f2583 5 1040dd84 | model pc=400900 priv=0
+megapage_alignment ok 13 ['megapages'] event 3032: exception 12 0xc000c0 | R 11371 11369 11369 11371 c000c0 14202a73 14 80000009 400d44 0 0 0 4feb46d3 | model pc=c000c0 priv=1
+pointer_at_the_end ok 2 [] event 970: exception 15 0x10000e5f | X 3841 3820 3820 3822 800648 64fe0fa3 7 10000e5f | model pc=800648 priv=1
+pointer_reserved_bits ok 10 [] event 147: exception 12 0x2c0 | X 549 541 541 -1 2c0 30200073 1 2c0 | model pc=2c0 priv=1
+write_only_page ok 2 [] event 1140: exception 15 0x10800354 | X 4720 4709 4709 4711 8006b0 ff1023 7 10800354 | model pc=8006b0 priv=1
+megapage_offset ok 32 ['megapages', 'more_rights', 'new_map', 'two_processes'] event 4831: instruction 0x10409f37 | R 20912 20908 20908 20910 801000 1580006f 0 0 801158 0 0 0 930f6259 | model pc=801000 priv=1
+table_in_devices ok 21 ['physical_errors'] event 228: exception 1 0x8002e8 | R 846 842 842 844 8002e8 bb7 17 0 0 0 0 0 0 | model pc=8002e8 priv=1
+table_not_checked ok 7 ['table_protected'] event 113: exception 1 0x800280 | X 447 441 441 -1 800280 10200073 c 800280 | model pc=800280 priv=1
+walk_bus_error ok 17 [] event 3513: exception 1 0xc000c0 | X 13752 13746 13746 -1 c000c0 30200073 c c000c0 | model pc=c000c0 priv=1
+second_entry ok 0 ['more_rights'] []
+fetch_as_loads ok 56 ['user_mode', 'counters', 'interrupts', 'trapped_instructions', 'two_processes'] event 312: no exception expected | X 1163 1157 1157 -1 400384 30200073 c 400384 | model pc=400388 priv=0
+mprv_mode ok 7 ['machine_as_supervisor'] event 3177: exception 13 0x1000034a | R 13356 13348 13348 13350 104c 34ad1303 6 4f84 1000034a c 0 0 4f84170c | model pc=104c priv=3
+mprv_not_translated ok 17 ['machine_as_supervisor'] event 1551: exception 5 0x10000da8 | R 5662 5655 5655 5657 7fc 5a8e5203 4 3752 10000da8 3 0 0 fcdd3752 | model pc=7fc priv=3
+old_address ok 4 [] event 1554: no exception expected | X 6125 6125 6125 -1 c000c0 30200073 1 c000c0 | model pc=c000c4 priv=1
+fault_address ok 46 [] event 147: exception 12 0x2c0 | X 547 541 541 -1 2c0 30200073 c 40000204 | model pc=2c0 priv=1
+alignment_after_walk ok 52 [] event 1395: exception 4 0x10000be6 | X 5977 5963 5963 5965 4006d8 3e6e2283 d 10000be6 | model pc=4006d8 priv=0
+high_address_fetch ok 0 ['halt_mode_above_4_gb'] []
+high_address_data ok 1 ['physical_errors'] event 4903: exception 5 0x10406350 | R 19715 19696 19696 19698 801560 f5183 3 75a8 10406350 3 0 0 a68975a8 | model pc=801560 priv=1
+wfi_in_user_mode ok 2 ['trapped_instructions'] event 709: exception 2 0x10500073 | R 3675 2717 2717 2719 4004a0 10500073 0 0 78 0 0 0 0 | model pc=4004a0 priv=0
+sret_with_tsr ok 7 ['trapped_instructions'] event 3299: exception 2 0x10200073 | R 13861 13859 13859 13861 c00134 10200073 0 0 c0013c 0 0 0 d423cdc3 | model pc=c00134 priv=1
+sfence_with_tvm ok 1 ['trapped_instructions'] event 5567: exception 2 0x12500073 | R 23314 23312 23312 23314 801684 12500073 0 0 78 0 0 0 8c8e092c | model pc=801684 priv=1
+satp_with_tvm ok 2 ['trapped_instructions'] event 1178: exception 2 0x180f1273 | R 4671 4669 4669 4671 8006d4 180f1273 4 80010002 80040000 0 0 0 dd44cdb2 | model pc=8006d4 priv=1
+delegated_from_m ok 72 [] event 3884: state after {'priv': ('0x3', '0x1'), 'mstatus': ('0x1980', '0x188'), 'mepc': ('0xc08', '0x148'), 'mcause': ('0x5', '0x2'), 'mtval': ('0x10
+s_interrupt_in_m ok 33 ['interrupts'] event 3490: interrupt without a reason | I 13668 13668 13668 f9c 80000009 | model pc=f9c priv=3
+interrupt_order ok 21 [] event 135: interrupt (5, 0, 0) | I 509 509 509 2c0 80000001 | model pc=2c0 priv=1
+sret_keeps_mprv ok 11 [] event 3684: state after {'mstatus': ('0x6c00aa', '0x6e00aa')} (model, core) | C 1 6e00aa 1140 b 0 4 222 0 1450223 801168 2 10200073 c000c0 0 80010002 
+mret_keeps_mprv ok 9 [] event 1736: state after {'mstatus': ('0x200088', '0x220088')} (model, core) | C 1 220088 800894 b 0 4 222 0 2510201 4004f4 80000009 0 c000c0 0 8011000
+seip_line_written_back ok 19 [] event 2006: state after {'scounteren/fiom/mip': ('0x20', '0x220')} (model, core) | C 3 200088 988 b 0 4 808 0 3100223 0 0 0 c0 0 0 220 | model pc=9c8 
+scounteren_ignored ok 0 ['counters'] []
+sie_writes_all ok 33 [] event 2172: state after {'mie': ('0x80', '0x0')} (model, core) | C 1 88 400ab4 2 0 4 0 0 3080223 400ab4 80000009 0 c000c0 0 80010002 200 | model pc=c0
+sip_not_delegated ok 3 [] event 5300: state after {'scounteren/fiom/mip': ('0x20', '0x22')} (model, core) | C 3 6c0188 1a30 5 10409b98 4 202 0 11d0021 19e4 2 10200073 c000c0 0 
+off_keeps_state ok 44 [] event 683: state after {'mstatus': ('0x88', '0x188'), 'mie': ('0x0', '0x222'), 'medeleg/mideleg/S_EN': ('0x0', '0xb1590020'), 'sepc': ('0x0', '0x4f8')
+PASS

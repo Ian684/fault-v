@@ -1,0 +1,43 @@
+# name ;; file ;; old text ;; new text        "+": another configuration that must pass
++tlb2 ;; h2t_mmu.sv ;; int ENTRIES = 8 ;; int ENTRIES = 2
++tlb16 ;; h2t_mmu.sv ;; int ENTRIES = 8 ;; int ENTRIES = 16
+sfence_dead ;; fault_v_cpu.sv ;; .flush(tlb_flush || (instr_done && sfence)) ;; .flush(tlb_flush)
+satp_keeps_tlb ;; h2t_csr.sv ;; (addr==12'h180 || addr==12'h7c1 || ;; (addr==12'h7c1 ||
+pmp_keeps_tlb ;; h2t_csr.sv ;; addr==12'h7c1 || pmpcfg_hit || pmpaddr_hit) ;; addr==12'h7c1)
+sum_ignored ;; h2t_mmu.sv ;; !u || (s && !p[2]) ;; !u || !p[2]
+sum_for_fetch ;; h2t_mmu.sv ;; !u || (s && !p[2]) ;; !u || s
+user_everywhere ;; h2t_mmu.sv ;; (is_user ? u : ;; (is_user ? 1'b1 :
+mxr_ignored ;; h2t_mmu.sv ;; (r || (m && x)) ;; r
+no_dirty_check ;; h2t_mmu.sv ;; (p[1] && w && d) ;; (p[1] && w)
+no_accessed_check ;; h2t_mmu.sv ;; || !pte[6] || !allowed ;; || !allowed
+megapage_alignment ;; h2t_mmu.sv ;; (level && pte[19:10] != 0) || ;;
+pointer_at_the_end ;; h2t_mmu.sv ;; : !level || pte[7] ;; : pte[7]
+pointer_reserved_bits ;; h2t_mmu.sv ;; !level || pte[7] || pte[6] || pte[4] ;; !level
+write_only_page ;; h2t_mmu.sv ;; !pte[0] || (pte[2] && !pte[1]) ;; !pte[0]
+megapage_offset ;; h2t_mmu.sv ;; e.mega ? va[21:12] : e.ppn[9:0] ;; e.ppn[9:0]
+table_in_devices ;; h2t_mmu.sv ;; !(pte_ok && pte_addr[33:28] == TABLES) ;; !pte_ok
+table_not_checked ;; h2t_mmu.sv ;; !(pte_ok && pte_addr[33:28] == TABLES) ;; !(pte_addr[33:28] == TABLES)
+walk_bus_error ;; h2t_mmu.sv ;; || (w == W_RSP && rsp_valid && rsp_err) ;;
+second_entry ;; h2t_mmu.sv ;; tlb[|match ? at : next] ;; tlb[next]
+fetch_as_loads ;; fault_v_cpu.sv ;; .user(data_phase ? data_u : priv_u) ;; .user(data_u && data_phase)
+mprv_mode ;; fault_v_cpu.sv ;; .user(data_phase ? data_u : priv_u) ;; .user(priv_u)
+mprv_not_translated ;; fault_v_cpu.sv ;; xlate_data = satp_mode && !data_m ;; xlate_data = satp_mode && !priv_m
+old_address ;; fault_v_cpu.sv ;; (state==ST_FETCH && pa_ready && !ir_we && !halt_event) ;; (state==ST_FETCH && pa_ready && !ir_we)
+fault_address ;; control_fsm.sv ;; event_addr=data_phase ? mem_addr : pc; ;; event_addr=mem_addr;
+alignment_after_walk ;; control_fsm.sv ;; if (data_phase && data_misaligned) begin ;; if (0) begin
+high_address_fetch ;; control_fsm.sv ;; || fetch_addr[33:32]!=0 ;;
+high_address_data ;; control_fsm.sv ;; || phys[33:32]!=0 ;;
+wfi_in_user_mode ;; fault_v_cpu.sv ;; || (s_en && priv_u))) ;; ))
+sret_with_tsr ;; fault_v_cpu.sv ;; (priv_u || (!priv_m && tsr)) ;; priv_u
+sfence_with_tvm ;; fault_v_cpu.sv ;; (priv_u || (!priv_m && tvm)) ;; priv_u
+satp_with_tvm ;; h2t_csr.sv ;; || (addr==12'h180 && priv==2'd1 && tvm) ;;
+delegated_from_m ;; h2t_csr.sv ;; to_s = !priv_m && ( ;; to_s = (
+s_interrupt_in_m ;; h2t_csr.sv ;; (priv_u || (priv==2'd1 && sie)) ;; (priv_u || sie)
+interrupt_order ;; h2t_csr.sv ;; irq_m ? for_m : for_s ;; pending
+sret_keeps_mprv ;; h2t_csr.sv ;; spp<=0; mstatus_mprv<=0; ;; spp<=0;
+mret_keeps_mprv ;; h2t_csr.sv ;; if (mstatus_mpp!=2'd3) mstatus_mprv<=0; ;; if (mstatus_mpp==2'd0) mstatus_mprv<=0;
+seip_line_written_back ;; h2t_csr.sv ;; {csr_data[31:10],seip_sw,csr_data[8:0]} ;; csr_data
+scounteren_ignored ;; h2t_csr.sv ;; && (!priv_u || !s_en || scounteren[addr[1:0]]) ;;
+sie_writes_all ;; h2t_csr.sv ;; (mie & ~deleg) | (new_value & deleg) ;; new_value & 32'h222
+sip_not_delegated ;; h2t_csr.sv ;; if (mideleg[1]) ssip<= ;; ssip<=
+off_keeps_state ;; h2t_csr.sv ;; if (rst || (write_en && addr==12'h7c1 && !new_value[1])) begin ;; if (rst) begin

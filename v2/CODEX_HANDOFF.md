@@ -1,6 +1,6 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-24 02:55, by Claude (2.0.0 published; P9 extensions: five of seven done). Update it at every milestone.
+Last updated: 2026-12-24 03:05, by Claude (2.0.0 published; P9 extensions: six of seven done). Update it at every milestone.
 
 ## Update 2026-12-23 20:00: P9 extensions (latest, read this first)
 - 2.0.0 is published (`main` and the release `v2.0.0`). The owner then asked for all seven optional extensions of P9. Rules and pass criteria: ADR-0041, written before the work. Everything goes into `p9/<item>/`;
@@ -12,7 +12,8 @@ Last updated: 2026-12-24 02:55, by Claude (2.0.0 published; P9 extensions: five 
 - **CLIC: done, PASS in simulation** (EV-P9-CLIC, `p9/clic/README.md`). First `python -B v2/p9/regress.py clic` (16 H2T suites, 10 minutes), then `python -B v2/p9/clic/run.py` (5 minutes). Same order for the next variants.
   `arch` and `isa` end with an error on H2T itself, so `regress.py` compares every single result with `p9/h2t_reference.json`.
 - **Debug support: done, PASS in simulation** (EV-P9-DEBUG, `p9/debug/README.md`). `regress.py debug`, then `debug/run.py` (15 minutes). It needs OpenOCD and GDB under `~/fv2_tools/p9_openocd` and `p9_gdb` in WSL.
-- **In work, not committed:** S-mode with Sv32 in `p9/smode/` (all checks pass, receipt running), pipelined core in `p9/pipeline/` (lock-step and broken copies pass; H2T suites, riscv-formal and receipt running), out-of-context FPGA comparison `p9/fpga_ooc.py`.
+- **S-mode with Sv32: done, PASS in simulation** (EV-P9-SMODE, `p9/smode/README.md`). `regress.py smode`, then `smode/run.py` (7 minutes). It needs the riscv-arch-test checkout in WSL and the Spike of the ecosystem (read only).
+- **In work, not committed:** pipelined core in `p9/pipeline/` (lock-step and broken copies pass; H2T suites, riscv-formal and receipt running), out-of-context FPGA comparison `p9/fpga_ooc.py`.
   Tell the ecosystem before a variant with CLIC, debug or S-mode goes into an FPGA build.
 
 ## Update 2026-12-23 evening
