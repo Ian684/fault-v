@@ -1,0 +1,61 @@
+{
+ "fast": {
+  "ticks": 1200,
+  "regcheck1": 340,
+  "regcheck2": 45,
+  "queue_items": 2244,
+  "inherited": 17,
+  "high_rounds": 284,
+  "timer_calls": 239,
+  "stream_words": 800,
+  "sequencer_irqs": 311,
+  "yield_cycles": 7170,
+  "free_heap": 2720,
+  "stack_margin_words": 41,
+  "worst_tick_error_cycles": 2773,
+  "slowest_stream_wake_cycles": 27277,
+  "pass": false
+ },
+ "real": {
+  "ticks": 1000,
+  "regcheck1": 13138,
+  "regcheck2": 529,
+  "queue_items": 5016,
+  "inherited": 59,
+  "high_rounds": 195,
+  "timer_calls": 199,
+  "stream_words": 1498,
+  "sequencer_irqs": 256,
+  "yield_cycles": 7170,
+  "free_heap": 2720,
+  "stack_margin_words": 41,
+  "worst_tick_error_cycles": 2344,
+  "slowest_stream_wake_cycles": 53916,
+  "pass": false
+ },
+ "bad_register": {
+  "control": true,
+  "code": "0xe0000304",
+  "regfail": "0x0",
+  "tick_error": 0,
+  "would_pass": false,
+  "pass": false
+ },
+ "bad_tick": {
+  "control": true,
+  "code": "0x0",
+  "regfail": "0x0",
+  "tick_error": 100339,
+  "would_pass": false,
+  "pass": true
+ },
+ "bad_stack": {
+  "control": true,
+  "code": "0xe0000158",
+  "regfail": "0x0",
+  "tick_error": 0,
+  "would_pass": false,
+  "pass": true
+ },
+ "pass": false
+}
