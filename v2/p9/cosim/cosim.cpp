@@ -69,7 +69,8 @@ int main(int argc, char** argv) {
         if (ireq) ia = d->imem_req_addr, iw = rnd() % 100 < stall ? 1+rnd()%4 : 0;
         if (dreq) {
             da = d->dmem_req_addr, dw = rnd() % 100 < stall ? 1+rnd()%4 : 0, de = false, dd = 0;
-            if (da >> 28 == 1) {
+            if (da >> 28 == 1 && (da & ~7u) == 0x10007008) de = true;     // two words that answer with a bus error (only the 32 KB of S-mode reach here)
+            else if (da >> 28 == 1) {
                 uint32_t& m = dm[(da >> 2) & 0xfffff];
                 dd = m;
                 if (d->dmem_req_write) for (int b = 0; b < 4; b++) if (d->dmem_req_wstrb >> b & 1) m = (m & ~(255u << 8*b)) | (d->dmem_req_wdata & 255u << 8*b);

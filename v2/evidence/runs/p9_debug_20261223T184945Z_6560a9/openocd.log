@@ -1,0 +1,26 @@
+Info : tcl server disabled
+Info : telnet server disabled
+Info : Initializing remote_bitbang driver
+Info : Connecting to 127.0.0.1:37737
+Info : remote_bitbang driver initialized
+Info : Note: The adapter "remote_bitbang" doesn't support configurable speed
+Info : JTAG tap: fv2.cpu tap/device found: 0x1fa57001 (mfg: 0x000 (<invalid>), part: 0xfa57, ver: 0x1)
+Info : datacount=1 progbufsize=4
+Info : Disabling abstract command reads from CSRs.
+Info : Examined RISC-V core; found 1 harts
+Info :  hart 0: XLEN=32, misa=0x40901100
+Info : [fv2.cpu] Examination succeed
+Info : [fv2.cpu] starting gdb server on pipe
+Info : accepting 'gdb' connection from pipe
+Warn : Failed to read memory via system bus.
+Warn : Failed to read memory via program buffer.
+Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)
+Error:   progbuf=failed, sysbus=failed, abstract=disabled
+Info : JTAG tap: fv2.cpu tap/device found: 0x1fa57001 (mfg: 0x000 (<invalid>), part: 0xfa57, ver: 0x1)
+Info : Disabling abstract command writes to CSRs.
+Info : [fv2.cpu] Found 2 triggers
+Info : JTAG tap: fv2.cpu tap/device found: 0x1fa57001 (mfg: 0x000 (<invalid>), part: 0xfa57, ver: 0x1)
+Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)
+Error:   progbuf=failed, sysbus=failed, abstract=disabled
+Info : dropped 'gdb' connection
+Info : remote_bitbang interface quit

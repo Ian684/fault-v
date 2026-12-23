@@ -1,5 +1,5 @@
 // Bench wrapper of one core: brings the signals of the trace to the top. Defines: P9_CLIC, P9_SMODE, P9_DEBUG.
-module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000) (
+module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000, DMEM_BASE = 32'h1000_0000) (
     input  logic clk, rst,
     input  logic [31:0] lines,                 // interrupt lines by CLIC id: 3 msip, 7 mtip, 11 meip, 17-24 PLIC sources; 9 seip
     input  logic [63:0] mtime,
@@ -18,8 +18,13 @@ module cosim_top #(parameter logic [31:0] DMEM_BYTES = 32'h4000) (
     cpu_state_t state; halt_cause_t hc; logic retire_valid, retire_rd_we, reject_data;
     assign halt_cause = hc;
     // Data map: RAM at 0x10000000, devices at 0x40000000 (0x000 random read, 0x100 bus error, 0x200 interrupt lines)
-    assign reject_data = !((dmem_req_addr >= 32'h1000_0000 && dmem_req_addr < 32'h1000_0000 + DMEM_BYTES) || dmem_req_addr[31:12] == 20'h40000);
-    fault_v_cpu dut(.clk, .rst, .msip(lines[3]), .mtip(lines[7]), .meip(lines[11]), .reject_data, .mtime, .trap_seen, .trap_cause,
+    assign reject_data = !(dmem_req_addr - DMEM_BASE < DMEM_BYTES || dmem_req_addr[31:12] == 20'h40000);
+    fault_v_cpu
+`ifdef P9_SMODE
+    // DMEM_BASE = 0x80000000: one memory for instructions and data (smode/arch)
+    #(.FETCH_LIMIT(DMEM_BASE[31] ? 34'h1_0000_0000 : 34'h4000), .TABLES({2'b00, DMEM_BASE[31:28]}))
+`endif
+    dut(.clk, .rst, .msip(lines[3]), .mtip(lines[7]), .meip(lines[11]), .reject_data, .mtime, .trap_seen, .trap_cause,
         .imem_req_valid, .imem_req_ready, .imem_req_addr, .imem_rsp_valid, .imem_rsp_err, .imem_rsp_data, .imem_rsp_ready,
         .dmem_req_valid, .dmem_req_ready, .dmem_req_write, .dmem_req_addr, .dmem_req_wdata, .dmem_req_wstrb,
         .dmem_rsp_valid, .dmem_rsp_err, .dmem_rsp_data, .dmem_rsp_ready, .halted, .halt_cause(hc), .fault_pc, .fault_addr, .pc(fetch_pc), .state,

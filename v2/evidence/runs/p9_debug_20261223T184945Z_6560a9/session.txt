@@ -1,0 +1,559 @@
+
+>>> set pagination off
+Reading symbols from demo.elf...
+
+
+>>> set confirm off
+
+
+>>> set width 0
+
+
+>>> set architecture riscv:rv32
+The target architecture is set to "riscv:rv32".
+
+
+>>> set remotetimeout 60
+
+
+>>> target extended-remote | /home/anton/fv2_tools/p9_openocd/xpack-openocd-0.12.0-7/bin/openocd -s /home/anton/fv2_tools/p9_openocd/xpack-openocd-0.12.0-7/openocd/scripts -c "set PORT 37737" -f /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/openocd.cfg
+Remote debugging using | /home/anton/fv2_tools/p9_openocd/xpack-openocd-0.12.0-7/bin/openocd -s /home/anton/fv2_tools/p9_openocd/xpack-openocd-0.12.0-7/openocd/scripts -c "set PORT 37737" -f /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/openocd.cfg
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:42)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+37737
+DEPRECATED! use 'gdb port', not 'gdb_port'
+DEPRECATED! use 'telnet port', not 'telnet_port'
+DEPRECATED! use 'tcl port' not 'tcl_port'
+_start () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/start.S:4
+4	    la   sp, __stack
+
+
+>>> monitor reset halt
+JTAG tap: fv2.cpu tap/device found: 0x1fa57001 (mfg: 0x000 (<invalid>), part: 0xfa57, ver: 0x1)
+
+
+>>> p/x $pc
+$1 = 0x0
+
+
+>>> load
+Loading section .text, size 0x18c lma 0x0
+Loading section .data, size 0x38 lma 0x10000000
+Start address 0x00000000, load size 452
+Transfer rate: 4 KB/sec, 226 bytes/write.
+
+
+>>> compare-sections
+Section .text, range 0x0 -- 0x18c: matched.
+Section .data, range 0x10000000 -- 0x10000038: matched.
+
+
+>>> p/x $misa
+$2 = 0x40901100
+
+
+>>> break main
+Breakpoint 1 at 0x144: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 22.
+
+
+>>> continue
+Continuing.
+Disabling abstract command writes to CSRs.
+
+Breakpoint 1, main () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:22
+22	        result = add_squares(8);
+
+
+>>> delete 1
+
+
+>>> print table
+$3 = {3, 1, 4, 1, 5, 9, 2, 6}
+
+
+>>> print text
+$4 = "fault-v debug"
+
+
+>>> print item
+$5 = {id = 7, level = -5, tag = "ok"}
+
+
+>>> tbreak factorial if n == 3
+Temporary breakpoint 2 at 0xf0: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 18.
+
+
+>>> continue
+Continuing.
+
+Temporary breakpoint 2, factorial (n=3) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+18	u32 __attribute__((noinline)) factorial(u32 n) { return n < 2 ? 1 : n * factorial(n - 1); }
+
+
+>>> backtrace
+#0  factorial (n=3) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#1  0x0000010c in factorial (n=4) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#2  0x0000010c in factorial (n=5) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#3  0x0000010c in factorial (n=6) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#4  0x00000160 in main () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:23
+
+
+>>> finish
+Run till exit from #0  factorial (n=3) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+0x0000010c in factorial (n=4) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+18	u32 __attribute__((noinline)) factorial(u32 n) { return n < 2 ? 1 : n * factorial(n - 1); }
+Value returned is $6 = 6
+
+
+>>> up
+#1  0x0000010c in factorial (n=5) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+18	u32 __attribute__((noinline)) factorial(u32 n) { return n < 2 ? 1 : n * factorial(n - 1); }
+
+
+>>> print result
+$7 = 173
+
+
+>>> set var table[0] = 10
+
+
+>>> print table[0]
+$8 = 10
+
+
+>>> set var item.level = 1234
+
+
+>>> set var item.tag[1] = 0x7a
+
+
+>>> print item
+$9 = {id = 7, level = 1234, tag = "oz"}
+
+
+>>> hbreak add_squares
+Hardware assisted breakpoint 3 at 0x5c: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 11.
+
+
+>>> continue
+Continuing.
+
+Breakpoint 3, add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:11
+11	    u32 sum = 0;
+
+
+>>> delete 3
+
+
+>>> p/x $pc
+$10 = 0x5c
+
+
+>>> stepi
+12	    for (u32 i = 0; i < n; i++)
+
+
+>>> p/x $pc
+$11 = 0x60
+
+
+>>> next
+13	        sum += square(table[i]);
+
+
+>>> step
+square (v=10) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:8
+8	static u32 __attribute__((noinline)) square(u32 v) { return v * v; }
+
+
+>>> tbreak square
+Temporary breakpoint 4 at 0x30: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 8.
+
+
+>>> continue
+Continuing.
+
+Temporary breakpoint 4, square (v=1) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:8
+8	static u32 __attribute__((noinline)) square(u32 v) { return v * v; }
+
+
+>>> step
+add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:12
+12	    for (u32 i = 0; i < n; i++)
+
+
+>>> finish
+Run till exit from #0  add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:12
+0x0000014c in main () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:22
+22	        result = add_squares(8);
+Value returned is $12 = 264
+
+
+>>> tbreak demo.c:15
+Temporary breakpoint 5 at 0xc4: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 15.
+
+
+>>> continue
+Continuing.
+
+Temporary breakpoint 5, add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:15
+15	    return sum;
+
+
+>>> print sum
+$13 = 264
+
+
+>>> watch calls
+Hardware watchpoint 6: calls
+
+
+>>> print calls
+$14 = 3
+
+
+>>> continue
+Continuing.
+
+Hardware watchpoint 6: calls
+
+Old value = 3
+New value = 4
+add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:15
+15	    return sum;
+
+
+>>> continue
+Continuing.
+
+Hardware watchpoint 6: calls
+
+Old value = 4
+New value = 5
+add_squares (n=8) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:15
+15	    return sum;
+
+
+>>> info watchpoints
+Num     Type           Disp Enb Address    What
+6       hw watchpoint  keep y              calls
+	breakpoint already hit 2 times
+
+
+>>> delete
+
+
+>>> rwatch item.id
+Hardware read watchpoint 7: item.id
+
+
+>>> continue
+Continuing.
+
+Hardware read watchpoint 7: item.id
+
+Value = 11
+0x00000178 in main () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:24
+24	        item.id++;
+
+
+>>> delete
+
+
+>>> info registers
+ra             0x160	0x160 <main+44>
+sp             0x10002ff0	0x10002ff0
+gp             0x0	0x0 <_start>
+tp             0x0	0x0 <_start>
+t0             0x1c	28
+t1             0x0	0
+t2             0x0	0
+fp             0x10003000	0x10003000
+s1             0x0	0
+a0             0x2d0	720
+a1             0x0	0
+a2             0x0	0
+a3             0x0	0
+a4             0x2d0	720
+a5             0xb	11
+a6             0x0	0
+a7             0x0	0
+s2             0x0	0
+s3             0x0	0
+s4             0x0	0
+s5             0x0	0
+s6             0x0	0
+s7             0x0	0
+s8             0x0	0
+s9             0x0	0
+s10            0x0	0
+s11            0x0	0
+t3             0x0	0
+t4             0x0	0
+t5             0x0	0
+t6             0x0	0
+pc             0x178	0x178 <main+68>
+
+
+>>> set $ra = 0x369d035
+
+
+>>> p/x $ra
+$15 = 0x369d035
+
+
+>>> set $ra = 0x160
+
+
+>>> set $t0 = 0x48d159c
+
+
+>>> p/x $t0
+$16 = 0x48d159c
+
+
+>>> set $t0 = 0x1c
+
+
+>>> set $t1 = 0x5b05b03
+
+
+>>> p/x $t1
+$17 = 0x5b05b03
+
+
+>>> set $t1 = 0x0
+
+
+>>> set $t2 = 0x6d3a06a
+
+
+>>> p/x $t2
+$18 = 0x6d3a06a
+
+
+>>> set $t2 = 0x0
+
+
+>>> set $s1 = 0x7f6e5d1
+
+
+>>> p/x $s1
+$19 = 0x7f6e5d1
+
+
+>>> set $s1 = 0x0
+
+
+>>> set $a2 = 0x91a2b38
+
+
+>>> p/x $a2
+$20 = 0x91a2b38
+
+
+>>> set $a2 = 0x0
+
+
+>>> set $a3 = 0xa3d709f
+
+
+>>> p/x $a3
+$21 = 0xa3d709f
+
+
+>>> set $a3 = 0x0
+
+
+>>> set $a4 = 0xb60b606
+
+
+>>> p/x $a4
+$22 = 0xb60b606
+
+
+>>> set $a4 = 0x2d0
+
+
+>>> set $a5 = 0xc83fb6d
+
+
+>>> p/x $a5
+$23 = 0xc83fb6d
+
+
+>>> set $a5 = 0xb
+
+
+>>> set $a6 = 0xda740d4
+
+
+>>> p/x $a6
+$24 = 0xda740d4
+
+
+>>> set $a6 = 0x0
+
+
+>>> set $a7 = 0xeca863b
+
+
+>>> p/x $a7
+$25 = 0xeca863b
+
+
+>>> set $a7 = 0x0
+
+
+>>> set $s2 = 0xfedcba2
+
+
+>>> p/x $s2
+$26 = 0xfedcba2
+
+
+>>> set $s2 = 0x0
+
+
+>>> set $s11 = 0x11111109
+
+
+>>> p/x $s11
+$27 = 0x11111109
+
+
+>>> set $s11 = 0x0
+
+
+>>> set $t3 = 0x12345670
+
+
+>>> p/x $t3
+$28 = 0x12345670
+
+
+>>> set $t3 = 0x0
+
+
+>>> set $t4 = 0x13579bd7
+
+
+>>> p/x $t4
+$29 = 0x13579bd7
+
+
+>>> set $t4 = 0x0
+
+
+>>> set $t5 = 0x147ae13e
+
+
+>>> p/x $t5
+$30 = 0x147ae13e
+
+
+>>> set $t5 = 0x0
+
+
+>>> set $t6 = 0x159e26a5
+
+
+>>> p/x $t6
+$31 = 0x159e26a5
+
+
+>>> set $t6 = 0x0
+
+
+>>> p/x $mcycle
+$32 = 0x3cdc
+
+
+>>> set $mscratch = 0xcafe0123
+
+
+>>> p/x $mscratch
+$33 = 0xcafe0123
+
+
+>>> dump binary memory back.bin 0 396
+
+
+>>> monitor mdb 0x10000020 4
+0x10000020: 05 00 00 00 
+
+
+>>> print item.id
+$34 = 11
+
+
+>>> continue, then Ctrl-C
+Continuing.
+
+Program received signal SIGINT, Interrupt.
+0x00000058 in add_squares (n=268) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:10
+10	u32 __attribute__((noinline)) add_squares(u32 n) {
+
+
+>>> print item.id
+$35 = 630
+
+
+>>> print result == 264 || result == 720
+$36 = 1
+
+
+>>> break factorial if n == 1
+Breakpoint 8 at 0xf0: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 18.
+
+
+>>> continue
+Continuing.
+
+Breakpoint 8, factorial (n=1) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+18	u32 __attribute__((noinline)) factorial(u32 n) { return n < 2 ? 1 : n * factorial(n - 1); }
+
+
+>>> backtrace 3
+#0  factorial (n=1) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#1  0x0000010c in factorial (n=2) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+#2  0x0000010c in factorial (n=3) at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:18
+(More stack frames follow...)
+
+
+>>> delete
+
+
+>>> monitor reset halt
+JTAG tap: fv2.cpu tap/device found: 0x1fa57001 (mfg: 0x000 (<invalid>), part: 0xfa57, ver: 0x1)
+
+
+>>> maintenance flush register-cache
+Register cache flushed.
+
+
+>>> stepi
+0x00000004	4	    la   sp, __stack
+
+
+>>> p/x $pc
+$37 = 0x4
+
+
+>>> break main
+Breakpoint 9 at 0x144: file /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c, line 22.
+
+
+>>> continue
+Continuing.
+
+Breakpoint 9, main () at /mnt/e/Codex/Fault_V2_Diamond/fault-v/v2/p9/debug/gdb/demo.c:22
+22	        result = add_squares(8);
+
+
+>>> detach
+Detaching from program: /home/anton/fv2_p9/debug_run/gdb2/demo.elf, Remote target
+[Inferior 1 (Remote target) detached]
+

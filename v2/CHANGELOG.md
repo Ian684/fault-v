@@ -8,6 +8,7 @@
 - P9, second item: clock gating of the H2C core, proved equal to the plain netlist (`p9/clockgate/`, EV-P9-CG): 23 % less power before placement, 71 % without the SRAM macros. A netlist study, no layout. Nothing of H2T, H2C or 2.0.0 changes.
 - P9, third item: built-in self test and scan compression around the finished H2 netlist (`p9/lbist/`, EV-P9-LBIST). The self test finds 97.50 % of the stuck-at faults in 0.33 s at 25 MHz; compressed patterns need 24.3 times less data than plain scan and lose 0.0002 points of coverage. 583 of 583 injected faults give the predicted signature. Before placement.
 - P9, fourth item: CLIC interrupt controller for H2T with preemption, vector table and `mnxti` (`p9/clic/`, EV-P9-CLIC). An interrupt reaches its work after 66.5 cycles instead of 185.5 with software nesting; the core grows by 3.8 %. Off after reset, then equal to H2T in every cycle. Simulation and synthesis only.
+- P9, fifth item: debug support for H2T (`p9/debug/`, EV-P9-DEBUG): JTAG port, debug module, two triggers. Unmodified OpenOCD and GDB load a program, set breakpoints and watchpoints and step through it on the simulated chip. 59,834 halts at random times, all precise. Without a debugger equal to H2T in every cycle; 10.5 % of the core area. Simulation and synthesis only.
 
 ## 2.0.0 (2026-12-23, first published version)
 

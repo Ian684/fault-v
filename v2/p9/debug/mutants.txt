@@ -1,0 +1,32 @@
+# name ;; file ;; old text ;; new text        every one must be found by halts or directed
+exec_trigger_any_mode ;; debug_core.sv ;; assign here[i] = priv_m ? tctl[i][4] : tctl[i][3]; ;; assign here[i] = |tctl[i][4:3];
+load_store_swapped ;; debug_core.sv ;; is_store ? tctl[i][1] : tctl[i][0] ;; is_store ? tctl[i][0] : tctl[i][1]
+data_trigger_word ;; debug_core.sv ;; && mem_addr == tdata2[i] ;; && mem_addr[31:2] == tdata2[i][31:2]
+second_trigger_dead ;; debug_core.sv ;; wire by_exec = fetch_idle && |exec_hit; ;; wire by_exec = fetch_idle && exec_hit[0];
+step_runs_none ;; debug_core.sv ;; if (resume) begin dbg_mode <= 0; moved <= 0; end ;; if (resume) begin dbg_mode <= 0; end
+step_skips_traps ;; debug_core.sv ;; if (!dbg_mode && (instr_done || trap)) moved <= 1; ;; if (!dbg_mode && instr_done) moved <= 1;
+step_takes_interrupts ;; debug_core.sv ;; assign step_irq_off = step && !stepie; ;; assign step_irq_off = 0;
+stepie_ignored ;; debug_core.sv ;; assign step_irq_off = step && !stepie; ;; assign step_irq_off = step;
+sleep_holds_halt ;; debug_core.sv ;; assign wake_now = at_wfi && (dbg_mode || haltreq || step); ;; assign wake_now = 0;
+ebreak_modes_swapped ;; debug_core.sv ;; (priv_m ? ebreakm : ebreaku) ;; (priv_m ? ebreaku : ebreakm)
+halt_state_deaf ;; debug_core.sv ;; (at_halted && (haltreq || rst_halt || step)) ;; 1'b0
+no_halt_on_reset ;; debug_core.sv ;; rst_halt <= resethaltreq; ;; rst_halt <= 0;
+cause_order ;; debug_core.sv ;; cause <= by_exec || by_data ? 3'd2 ;; cause <= stepped ? 3'd4 : by_exec || by_data ? 3'd2
+program_writes_triggers ;; debug_core.sv ;; if (csr_we && dbg_mode) case (csr_addr) ;; if (csr_we) case (csr_addr)
+prv_not_restored ;; h2t_csr.sv ;; priv_m<=dcsr_prv_m; if (!dcsr_prv_m) mstatus_mprv<=0; ;; priv_m<=1;
+mprv_in_debug ;; h2t_csr.sv ;; mstatus_mpp==2'b00 && !dbg_mode) ;; mstatus_mpp==2'b00)
+mcycle_runs ;; h2t_csr.sv ;; dbg_mode ? mcycle : mcycle+1 ;; mcycle+1
+minstret_counts_debugger ;; h2t_csr.sv ;; else if (instr_done && !dbg_mode) minstret ;; else if (instr_done) minstret
+exception_reaches_program ;; fault_v_cpu.sv ;; wire trap = halt_event && !halt_mode && !dbg_mode; ;; wire trap = halt_event && !halt_mode;
+halt_starts_fetch ;; control_fsm.sv ;; if (dbg_enter) begin end ;; if (0) begin end
+debugger_halts_core ;; control_fsm.sv ;; next_state=halt_mode && !dbg_mode ? ST_HALTED ;; next_state=halt_mode ? ST_HALTED
+bus_ignores_core ;; fv2_soc.sv ;; else if (!data_busy) sb_state<=B_CHECK; ;; else sb_state<=B_CHECK;
+core_ignores_bus ;; control_fsm.sv ;; ST_ADDR_EXEC: if (!data_hold) begin ;; ST_ADDR_EXEC: begin
+bus_lanes ;; fv2_soc.sv ;; (sb_size==0 ? 4'd1 : sb_size==1 ? 4'd3 : 4'd15) << sb_addr[1:0] ;; (sb_size==0 ? 4'd1 : sb_size==1 ? 4'd3 : 4'd15)
+fetch_gets_bus_word ;; fv2_soc.sv ;; assign f_req_ready=imem_req_ready && !sb_fetch ;; assign f_req_ready=imem_req_ready
+wrong_register ;; debug_dm.sv ;; {12'h7b4, regno, 3'b001, 5'd0, 7'h73} ;; {12'h7b4, regno ^ 5'd16, 3'b001, 5'd0, 7'h73}
+busy_not_reported ;; debug_dm.sv ;; if (busy_access) begin if (cmderr == 0) cmderr <= 1; end ;; if (busy_access) begin end
+runs_after_error ;; debug_dm.sv ;; wire run_command = cmderr == 0 && !busy ;; wire run_command = !busy
+postexec_only ;; debug_dm.sv ;; postexec ? progbuf[2'(insn_index - 3'd1)] : 32'h00100073 ;; progbuf[2'(insn_index - 3'd1)]
+no_ndmreset ;; fv2_soc.sv ;; wire rst_s=rst || ndmreset; ;; wire rst_s=rst;
+jtag_busy_lost ;; debug_dtm.sv ;; dr <= {addr, rdata_clk, {2{failed || under_way}}}; ;; dr <= {addr, rdata_clk, 2'b00};

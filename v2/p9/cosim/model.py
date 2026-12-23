@@ -107,6 +107,8 @@ class Clic:
 
 
 class Hart:
+    BUS_ERROR = 0x10007008          # two words of the data memory that the bench answers with an error
+
     def __init__(self, imem, dmem, dmem_bytes=0x4000, clic=None, smode=False, imem_bytes=0x4000):
         self.IMEM_BYTES = imem_bytes
         self.imem, self.ram = list(imem), bytearray(dmem_bytes)
@@ -193,7 +195,7 @@ class Hart:
         base = (self.satp & 0x3fffff) << 12
         for level in (1, 0):
             at = base + 4 * (va >> 12 + 10 * level & 1023)
-            if not 0x10000000 <= at < 0x10000000 + len(self.ram) or not self.allowed(at, 1, 1):
+            if not 0x10000000 <= at < 0x10000000 + len(self.ram) or at & ~7 == self.BUS_ERROR or not self.allowed(at, 1, 1):
                 raise Trap(access, va)
             pte = int.from_bytes(self.ram[at - 0x10000000:][:4], "little")
             v, r, w, x, u, _, a, d = (pte >> i & 1 for i in range(8))
@@ -209,7 +211,7 @@ class Hart:
         low = 12 + 10 * level
         if not ok or not mode or (level and pte >> 10 & 1023) or not a or (perm == 2 and not d):
             raise Trap(page, va)
-        self.seen[f"{'megapage' if level else 'page'} {'U S'[priv]} {perm}"] += 1
+        self.seen[f"{'megapage' if level else 'page'} {'US'[priv]} {perm}"] += 1
         return pte >> 10 << 12 & ~((1 << low) - 1) | va & (1 << low) - 1
 
     def fetch(self, va):
@@ -230,7 +232,7 @@ class Hart:
         if self.translated(priv):
             a = self.translate(va, 2 if store else 1, priv)
         ram, dev = 0x10000000 <= a < 0x10000000 + len(self.ram), a >> 12 == 0x40000
-        if not (ram or dev) or not self.allowed(a, 2 if store else 1, priv) or (dev and a & 0xf00 == 0x100):
+        if not (ram or dev) or not self.allowed(a, 2 if store else 1, priv) or (dev and a & 0xf00 == 0x100) or a & ~7 == self.BUS_ERROR:
             raise Trap(c + 1, va)
         return a if ram else None
 

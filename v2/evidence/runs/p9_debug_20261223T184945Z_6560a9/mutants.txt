@@ -1,0 +1,32 @@
+ok  exec_trigger_any_mode | directed trigger_registers: user only: no halt in M-mode 3, expected 0; 
+ok  load_store_swapped | directed trigger_on_a_byte: halt 0, expected 1; dpc 0, expected 724; first load done, second not 0, expected 1; 
+ok  data_trigger_word | directed trigger_on_a_byte: dpc 720, expected 724; first load done, second not 1f, expected 1; 
+ok  second_trigger_dead | halts 1: no halt by a trigger at event 3704 cycle 3074402
+ok  step_runs_none | directed step_and_interrupts: dpc, stepie 0 400, expected 404; dpc, stepie 0 400, expected 408; dpc, stepie 0 400, expected 40c; dpc, stepie
+ok  step_skips_traps | directed step_and_interrupts: dpc, stepie 1 44, expected 40; handler not started 1, expected 0; 
+ok  step_takes_interrupts | directed step_and_interrupts: dpc, stepie 0 40, expected 404; dpc, stepie 0 44, expected 408; dpc, stepie 0 48, expected 40c; dpc, stepie 0 
+ok  stepie_ignored | directed step_and_interrupts: dpc, stepie 1 414, expected 40; mepc 0, expected 410; 
+ok  sleep_holds_halt | directed sleep: halt 0, expected 1; dpc 0, expected 604; step over wfi 0, expected 1; dpc 0, expected 604; 
+ok  ebreak_modes_swapped | directed halt_state_of_h2t: ebreakm in halt mode 0, expected 1; dpc ebreak 0, expected 208; 
+ok  halt_state_deaf | directed halt_state_of_h2t: halt 0, expected 1; dpc 0, expected 208; x6 0, expected 4d; cause 0, expected 3; dpc again 0, expected 208; re
+ok  no_halt_on_reset | directed halt_on_reset: halted 0, expected 1; cause 0, expected 5; nothing ran 4b, expected 0; 
+ok  cause_order | directed step_onto_a_trigger: cause 4, expected 2; 
+ok  program_writes_triggers | directed program_cannot_change_triggers: tdata1 28001000, expected 28001044; tdata2 0, expected 108; 
+ok  prv_not_restored | directed user_mode: ebreakm does not hold in U-mode 3, expected 0; exception 0, expected 1; mcause 0, expected 3; ebreaku 0, expec
+ok  mprv_in_debug | directed mprv_in_debug_mode: load 3, expected 0; value 10000004, expected 1001; 
+ok  mcycle_runs | directed counters_stop: mcycle 5337, expected 12af; 
+ok  minstret_counts_debugger | directed counters_stop: minstret ac, expected a4; one instruction b5, expected a5; 
+ok  exception_reaches_program | directed step_and_interrupts: dpc, stepie 1 414, expected 40; mepc 4, expected 410; handled 0, expected 1; mcause 0, expected 80000003; 
+ok  halt_starts_fetch | halts 1: x8 000000cc, expected ffffeff2 at event 25807 cycle 2366685
+ok  debugger_halts_core | directed halt_on_reset: cause 0, expected 5; transport stuck
+ok  bus_ignores_core | halts 2: event differs: 0 000006ec 27882083 00000000, expected 0 000006ec 27882083 ffca3b53 at event 21847 cycle 1690314
+ok  core_ignores_bus | directed bus_and_refused_stores: every store refused 0, expected 1; 
+ok  bus_lanes | directed system_bus: read back 0, expected ef; read back 0, expected de; read back 0, expected cd; read back 0, expected bc; read b
+ok  fetch_gets_bus_word | halts 1: event differs: 1 00000070 00000002 00000000, expected 0 00000070 30200073 00000000 at event 6717 cycle 495521
+ok  wrong_register | directed halt_on_reset: counter runs 0, expected 1; cause 0, expected 5; 
+ok  busy_not_reported | directed command_errors: cmderr busy 0, expected 1; 
+ok  runs_after_error | directed command_errors: x5 unchanged 0, expected 1; 
+ok  postexec_only | directed halt_on_reset: cause 0, expected 5; 
+ok  no_ndmreset | directed halt_on_reset: in reset 3, expected 30; dpc 100, expected 0; cause 3, expected 5; nothing ran 4b, expected 0; runs after clea
+ok  jtag_busy_lost | directed dmi_too_fast: busy answer 0, expected 1; sticky 0, expected 3; 
+PASS

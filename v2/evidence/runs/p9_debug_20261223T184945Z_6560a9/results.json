@@ -1,0 +1,1026 @@
+{
+ "halts": {
+  "operations": 24000,
+  "halts": 59834,
+  "steps": 26229,
+  "triggers": 7170,
+  "ebreaks": 2435,
+  "halts_in_u_mode": 4430,
+  "registers_read": 436439,
+  "edits": 34989,
+  "bus": 27866,
+  "dmi": 5498859,
+  "busy": 2644,
+  "cycles": 2328748811,
+  "events": 17349948,
+  "stores": 1398271,
+  "runs": 48,
+  "state at the halt request": {
+   "FETCH": 3759,
+   "FETCH+pending": 7507,
+   "DECODE": 4651,
+   "ALU_EXEC": 1865,
+   "ALU_WB": 1360,
+   "ADDR_EXEC": 571,
+   "MEM_CHECK": 583,
+   "LOAD_WAIT": 191,
+   "LOAD_WAIT+pending": 609,
+   "LOAD_WB": 210,
+   "STORE_WAIT": 303,
+   "STORE_WAIT+pending": 803,
+   "BR_EXEC": 440,
+   "BR_COMMIT": 457,
+   "JUMP_COMMIT": 42,
+   "FENCE_COMMIT": 33,
+   "CUSTOM_START": 86,
+   "CUSTOM_WAIT": 228,
+   "CUSTOM_COMMIT": 89,
+   "MUL_B": 54,
+   "MUL_A": 50,
+   "JUMP_EXEC": 41,
+   "MUL_C": 42,
+   "CUSTOM_ACC_READ": 26
+  },
+  "states never hit": [],
+  "errors": [],
+  "pass": true
+ },
+ "directed": {
+  "tests": [
+   {
+    "test": "jtag_registers",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "dmi_too_fast",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "status_fields",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "halt_on_reset",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "halt_state_of_h2t",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "command_errors",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "autoexec",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "system_bus",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "step_and_interrupts",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "step_over_exception",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "debug_registers_outside",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "user_mode",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "mprv_in_debug_mode",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "sleep",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "counters_stop",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "trigger_registers",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "trigger_on_a_byte",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "step_onto_a_trigger",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "bus_and_refused_stores",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "program_cannot_change_triggers",
+    "pass": true,
+    "error": ""
+   },
+   {
+    "test": "write_program",
+    "pass": true,
+    "error": ""
+   }
+  ],
+  "pass": true
+ },
+ "gdb_through_openocd": {
+  "half_period_1": {
+   "checks": 72,
+   "passed": 72,
+   "openocd_errors": [
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled",
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled"
+   ],
+   "missed": [],
+   "chip": "cycles 31277106 edges 4968100"
+  },
+  "half_period_2": {
+   "checks": 72,
+   "passed": 72,
+   "openocd_errors": [
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled",
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled"
+   ],
+   "missed": [],
+   "chip": "cycles 38128567 edges 4958280"
+  },
+  "half_period_5": {
+   "checks": 72,
+   "passed": 72,
+   "openocd_errors": [
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled",
+    "Error: Target fv2.cpu: Failed to read memory (addr=0xfffffffc)",
+    "Error:   progbuf=failed, sysbus=failed, abstract=disabled"
+   ],
+   "missed": [],
+   "chip": "cycles 51457490 edges 4970596"
+  },
+  "other errors of OpenOCD": [],
+  "pass": true
+ },
+ "unused_equals_h2t": {
+  "programs": 600,
+  "trace lines": 1212336,
+  "different": [],
+  "pass": true,
+  "what": "every retirement, trap, value and cycle number; programs that do not touch CSR 0x7a0 and 0x7c1"
+ },
+ "h2t_suites": {
+  "suites": {
+   "fw": {
+    "receipt": "p9debug_fw_20261223T151504Z_23454c",
+    "seconds": 1138,
+    "tail": [
+     "{\"mode\": \"fv2_fw_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 42567510.0, \"total_cycles\": 123901933, \"retired\": 18553714}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 475992.0, \"total_cycles\": 2825433, \"retired\": 374951}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 1912101.0, \"total_cycles\": 5697683, \"retired\": 755094}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "fw_flat": {
+    "receipt": "p9debug_fw_20261223T151504Z_325945",
+    "seconds": 284,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 0}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 342791.0, \"total_cycles\": 7104913, \"retired\": 935513}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 2045161.0, \"total_cycles\": 32550280, \"retired\": 4302277}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "fw_gap": {
+    "receipt": "p9debug_fw_20261223T151504Z_884ee2",
+    "seconds": 271,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 1}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 280815.0, \"total_cycles\": 6113476, \"retired\": 818152}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 1982913.0, \"total_cycles\": 31554312, \"retired\": 4184197}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "arch": {
+    "receipt": "p9debug_arch_20261223T151504Z_77692e",
+    "seconds": 424,
+    "tail": [
+     "privilege/misalign-sh-01 NO_REFERENCE",
+     "privilege/misalign-sw-01 NO_REFERENCE",
+     "privilege/misalign2-jalr-01 NO_REFERENCE"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "I/add-01": "PASS",
+      "I/addi-01": "PASS",
+      "I/and-01": "PASS",
+      "I/andi-01": "PASS",
+      "I/auipc-01": "PASS",
+      "I/beq-01": "BUILD_FAIL",
+      "I/bge-01": "BUILD_FAIL",
+      "I/bgeu-01": "BUILD_FAIL",
+      "I/blt-01": "BUILD_FAIL",
+      "I/bltu-01": "BUILD_FAIL",
+      "I/bne-01": "BUILD_FAIL",
+      "I/fence-01": "PASS",
+      "I/jal-01": "BUILD_FAIL",
+      "I/jalr-01": "PASS",
+      "I/lb-align-01": "PASS",
+      "I/lbu-align-01": "PASS",
+      "I/lh-align-01": "PASS",
+      "I/lhu-align-01": "PASS",
+      "I/lui-01": "PASS",
+      "I/lw-align-01": "PASS",
+      "I/misalign1-jalr-01": "PASS",
+      "I/or-01": "PASS",
+      "I/ori-01": "PASS",
+      "I/sb-align-01": "PASS",
+      "I/sh-align-01": "PASS",
+      "I/sll-01": "PASS",
+      "I/slli-01": "PASS",
+      "I/slt-01": "PASS",
+      "I/slti-01": "PASS",
+      "I/sltiu-01": "PASS",
+      "I/sltu-01": "PASS",
+      "I/sra-01": "PASS",
+      "I/srai-01": "PASS",
+      "I/srl-01": "PASS",
+      "I/srli-01": "PASS",
+      "I/sub-01": "PASS",
+      "I/sw-align-01": "PASS",
+      "I/xor-01": "PASS",
+      "I/xori-01": "PASS",
+      "M/div-01": "PASS",
+      "M/divu-01": "PASS",
+      "M/mul-01": "PASS",
+      "M/mulh-01": "PASS",
+      "M/mulhsu-01": "PASS",
+      "M/mulhu-01": "PASS",
+      "M/rem-01": "PASS",
+      "M/remu-01": "PASS",
+      "privilege/ebreak": "NO_REFERENCE",
+      "privilege/ecall": "NO_REFERENCE",
+      "privilege/misalign-beq-01": "NO_REFERENCE",
+      "privilege/misalign-bge-01": "NO_REFERENCE",
+      "privilege/misalign-bgeu-01": "NO_REFERENCE",
+      "privilege/misalign-blt-01": "NO_REFERENCE",
+      "privilege/misalign-bltu-01": "NO_REFERENCE",
+      "privilege/misalign-bne-01": "NO_REFERENCE",
+      "privilege/misalign-jal-01": "NO_REFERENCE",
+      "privilege/misalign-lh-01": "NO_REFERENCE",
+      "privilege/misalign-lhu-01": "NO_REFERENCE",
+      "privilege/misalign-lw-01": "NO_REFERENCE",
+      "privilege/misalign-sh-01": "NO_REFERENCE",
+      "privilege/misalign-sw-01": "NO_REFERENCE",
+      "privilege/misalign2-jalr-01": "NO_REFERENCE"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "arch_split": {
+    "receipt": "p9debug_arch_20261223T151504Z_25ebaf",
+    "seconds": 891,
+    "tail": [
+     "split/jal-01_b16-31 PASS",
+     "split/jal-01_b4-7 PASS",
+     "split/jal-01_b8-15 PASS"
+    ],
+    "exit_code": 0,
+    "pass": true,
+    "results": [
+     {
+      "split/beq-01_b0-36": "PASS",
+      "split/beq-01_b110-145": "PASS",
+      "split/beq-01_b146-182": "PASS",
+      "split/beq-01_b183-200": "PASS",
+      "split/beq-01_b201-218": "PASS",
+      "split/beq-01_b219-255": "PASS",
+      "split/beq-01_b256-273": "PASS",
+      "split/beq-01_b274-291": "PASS",
+      "split/beq-01_b292-328": "PASS",
+      "split/beq-01_b329-364": "PASS",
+      "split/beq-01_b365-401": "PASS",
+      "split/beq-01_b37-72": "PASS",
+      "split/beq-01_b402-437": "PASS",
+      "split/beq-01_b438-456": "PASS",
+      "split/beq-01_b457-474": "PASS",
+      "split/beq-01_b475-492": "PASS",
+      "split/beq-01_b493-510": "PASS",
+      "split/beq-01_b511-546": "PASS",
+      "split/beq-01_b547-564": "PASS",
+      "split/beq-01_b565-582": "PASS",
+      "split/beq-01_b73-109": "PASS",
+      "split/bge-01_b0-18": "PASS",
+      "split/bge-01_b111-129": "PASS",
+      "split/bge-01_b130-147": "PASS",
+      "split/bge-01_b148-184": "PASS",
+      "split/bge-01_b185-203": "PASS",
+      "split/bge-01_b19-36": "PASS",
+      "split/bge-01_b204-221": "PASS",
+      "split/bge-01_b222-240": "PASS",
+      "split/bge-01_b241-258": "PASS",
+      "split/bge-01_b259-294": "PASS",
+      "split/bge-01_b295-313": "PASS",
+      "split/bge-01_b314-331": "PASS",
+      "split/bge-01_b332-368": "PASS",
+      "split/bge-01_b369-378": "PASS",
+      "split/bge-01_b37-73": "PASS",
+      "split/bge-01_b379-387": "PASS",
+      "split/bge-01_b388-405": "PASS",
+      "split/bge-01_b406-442": "PASS",
+      "split/bge-01_b443-479": "PASS",
+      "split/bge-01_b480-516": "PASS",
+      "split/bge-01_b517-553": "PASS",
+      "split/bge-01_b554-589": "PASS",
+      "split/bge-01_b74-110": "PASS",
+      "split/bgeu-01_b0-45": "PASS",
+      "split/bgeu-01_b137-159": "PASS",
+      "split/bgeu-01_b160-181": "PASS",
+      "split/bgeu-01_b182-204": "PASS",
+      "split/bgeu-01_b205-227": "PASS",
+      "split/bgeu-01_b228-272": "PASS",
+      "split/bgeu-01_b273-295": "PASS",
+      "split/bgeu-01_b296-306": "PASS",
+      "split/bgeu-01_b307-317": "PASS",
+      "split/bgeu-01_b318-340": "PASS",
+      "split/bgeu-01_b341-362": "PASS",
+      "split/bgeu-01_b363-385": "PASS",
+      "split/bgeu-01_b386-408": "PASS",
+      "split/bgeu-01_b409-431": "PASS",
+      "split/bgeu-01_b432-453": "PASS",
+      "split/bgeu-01_b454-465": "PASS",
+      "split/bgeu-01_b46-68": "PASS",
+      "split/bgeu-01_b466-476": "PASS",
+      "split/bgeu-01_b477-499": "PASS",
+      "split/bgeu-01_b500-544": "PASS",
+      "split/bgeu-01_b545-590": "PASS",
+      "split/bgeu-01_b591-613": "PASS",
+      "split/bgeu-01_b614-635": "PASS",
+      "split/bgeu-01_b636-680": "PASS",
+      "split/bgeu-01_b681-703": "PASS",
+      "split/bgeu-01_b69-90": "PASS",
+      "split/bgeu-01_b704-725": "PASS",
+      "split/bgeu-01_b91-136": "PASS",
+      "split/blt-01_b0-18": "PASS",
+      "split/blt-01_b109-144": "PASS",
+      "split/blt-01_b145-181": "PASS",
+      "split/blt-01_b182-217": "PASS",
+      "split/blt-01_b19-36": "PASS",
+      "split/blt-01_b218-253": "PASS",
+      "split/blt-01_b254-289": "PASS",
+      "split/blt-01_b290-308": "PASS",
+      "split/blt-01_b309-326": "PASS",
+      "split/blt-01_b327-344": "PASS",
+      "split/blt-01_b345-362": "PASS",
+      "split/blt-01_b363-380": "PASS",
+      "split/blt-01_b37-72": "PASS",
+      "split/blt-01_b381-398": "PASS",
+      "split/blt-01_b399-434": "PASS",
+      "split/blt-01_b435-471": "PASS",
+      "split/blt-01_b472-507": "PASS",
+      "split/blt-01_b508-543": "PASS",
+      "split/blt-01_b544-561": "PASS",
+      "split/blt-01_b562-579": "PASS",
+      "split/blt-01_b73-90": "PASS",
+      "split/blt-01_b91-108": "PASS",
+      "split/bltu-01_b0-45": "PASS",
+      "split/bltu-01_b114-136": "PASS",
+      "split/bltu-01_b137-181": "PASS",
+      "split/bltu-01_b182-227": "PASS",
+      "split/bltu-01_b228-250": "PASS",
+      "split/bltu-01_b251-272": "PASS",
+      "split/bltu-01_b273-295": "PASS",
+      "split/bltu-01_b296-317": "PASS",
+      "split/bltu-01_b318-340": "PASS",
+      "split/bltu-01_b341-362": "PASS",
+      "split/bltu-01_b363-385": "PASS",
+      "split/bltu-01_b386-397": "PASS",
+      "split/bltu-01_b398-408": "PASS",
+      "split/bltu-01_b409-453": "PASS",
+      "split/bltu-01_b454-476": "PASS",
+      "split/bltu-01_b46-68": "PASS",
+      "split/bltu-01_b477-499": "PASS",
+      "split/bltu-01_b500-544": "PASS",
+      "split/bltu-01_b545-556": "PASS",
+      "split/bltu-01_b557-567": "PASS",
+      "split/bltu-01_b568-590": "PASS",
+      "split/bltu-01_b591-613": "PASS",
+      "split/bltu-01_b614-635": "PASS",
+      "split/bltu-01_b636-658": "PASS",
+      "split/bltu-01_b659-680": "PASS",
+      "split/bltu-01_b681-703": "PASS",
+      "split/bltu-01_b69-90": "PASS",
+      "split/bltu-01_b704-725": "PASS",
+      "split/bltu-01_b91-113": "PASS",
+      "split/bne-01_b0-36": "PASS",
+      "split/bne-01_b110-145": "PASS",
+      "split/bne-01_b146-182": "PASS",
+      "split/bne-01_b183-218": "PASS",
+      "split/bne-01_b219-255": "PASS",
+      "split/bne-01_b256-273": "PASS",
+      "split/bne-01_b274-291": "PASS",
+      "split/bne-01_b292-310": "PASS",
+      "split/bne-01_b311-328": "PASS",
+      "split/bne-01_b329-364": "PASS",
+      "split/bne-01_b365-437": "PASS",
+      "split/bne-01_b37-54": "PASS",
+      "split/bne-01_b438-474": "PASS",
+      "split/bne-01_b475-483": "PASS",
+      "split/bne-01_b484-492": "PASS",
+      "split/bne-01_b493-510": "PASS",
+      "split/bne-01_b511-547": "PASS",
+      "split/bne-01_b548-583": "PASS",
+      "split/bne-01_b55-72": "PASS",
+      "split/bne-01_b73-109": "PASS",
+      "split/jal-01_b1-1": "PASS",
+      "split/jal-01_b16-31": "PASS",
+      "split/jal-01_b4-7": "PASS",
+      "split/jal-01_b8-15": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "jobs": {
+    "receipt": "p9debug_jobs_20261223T151935Z_9464d5",
+    "seconds": 208,
+    "tail": [
+     "{\"name\": \"pu3_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 68510, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_flat\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 10630, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 75294, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "legacy": {
+    "receipt": "p9debug_legacy_20261223T151948Z_e0b78e",
+    "seconds": 426,
+    "tail": [
+     "tb_asic_streams PASS",
+     "stream_mode0.csv equal G4, rows different from G3 63",
+     "stream_mode1.csv equal G4, rows different from G3 63"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "isa": {
+    "receipt": "p9debug_isa_20261223T152208Z_513dbd",
+    "seconds": 176,
+    "tail": [
+     " \"verdict\": \"FAIL\"",
+     "}",
+     "{\"programs\": 30, \"retired_compared\": 10174, \"mul_retired\": 1226, \"mismatches\": 0, \"first_mismatch\": null, \"rtl\": \"rtl\\\\h2t\", \"seed\": 2, \"mul\": true, \"verdict\": \"PASS\"}"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "cases": {
+       "div": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "divu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "rem": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "remu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_x0": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 16,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_chain": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 17,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_extremes": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 35,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "fence_i": {
+        "ok": true,
+        "rtl_halt": 1,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 11,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "csrrw": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       }
+      },
+      "rtl": "rtl\\h2t",
+      "verdict": "FAIL"
+     },
+     {
+      "programs": 30,
+      "retired_compared": 10174,
+      "mul_retired": 1226,
+      "mismatches": 0,
+      "first_mismatch": null,
+      "rtl": "rtl\\h2t",
+      "seed": 2,
+      "mul": true,
+      "verdict": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "cert": {
+    "receipt": "p9debug_cert_20261223T152303Z_7fa345",
+    "seconds": 57,
+    "tail": [
+     "{\"config\": \"B9\", \"status\": \"OK\", \"hops_checked\": 12, \"hops_ok\": 12, \"l2_med\": 17479.0, \"l0_med\": 15372.0}",
+     "h2t 12 END cycles=668298 seq_busy=184859 retired=96442 hops=12",
+     "PASS cert"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "soc": {
+    "receipt": "p9debug_soc_20261223T152400Z_62835a",
+    "seconds": 41,
+    "tail": [
+     "{\"name\": \"h2t\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 21412, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "h2t {'cycles': 258532, 'seq_busy': 175283, 'retired': 37588, 'hops': 12} 144",
+     "PASS soc"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "directed": {
+    "receipt": "p9debug_directed_20261223T152441Z_825f59",
+    "seconds": 29,
+    "tail": [
+     "h2 [('10', 'FAIL'), ('4', 'FAIL'), ('5', 'FAIL'), ('6', 'FAIL'), ('7', 'FAIL'), ('8', 'FAIL')]",
+     "h2t [('10', 'PASS'), ('4', 'PASS'), ('5', 'PASS'), ('6', 'PASS'), ('7', 'PASS'), ('8', 'PASS')]",
+     "PASS directed"
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core5": {
+    "receipt": "p9debug_core5_20261223T152504Z_9642a4",
+    "seconds": 17,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core4": {
+    "receipt": "p9debug_core4_20261223T152509Z_c6f0c1",
+    "seconds": 17,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core3": {
+    "receipt": "p9debug_core3_20261223T152522Z_5fe458",
+    "seconds": 16,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core2": {
+    "receipt": "p9debug_core2_20261223T152526Z_058069",
+    "seconds": 17,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   },
+   "core": {
+    "receipt": "p9debug_core_20261223T152538Z_0628bc",
+    "seconds": 18,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "exit_code": 0,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "broken_copies": {
+  "mutants": {
+   "exec_trigger_any_mode": {
+    "change": "assign here[i] = priv_m ? tctl[i][4] : tctl[i][3]; -> assign here[i] = |tctl[i][4:3];",
+    "found by": [
+     "directed trigger_registers: user only: no halt in M-mode 3, expected 0; "
+    ],
+    "pass": true
+   },
+   "load_store_swapped": {
+    "change": "is_store ? tctl[i][1] : tctl[i][0] -> is_store ? tctl[i][0] : tctl[i][1]",
+    "found by": [
+     "directed trigger_on_a_byte: halt 0, expected 1; dpc 0, expected 724; first load done, second not 0, expected 1; ",
+     "halts 1: trigger stopped after 15 instructions, expected 125 (mode 2) at event 12762 cycle 985844"
+    ],
+    "pass": true
+   },
+   "data_trigger_word": {
+    "change": "&& mem_addr == tdata2[i] -> && mem_addr[31:2] == tdata2[i][31:2]",
+    "found by": [
+     "directed trigger_on_a_byte: dpc 720, expected 724; first load done, second not 1f, expected 1; "
+    ],
+    "pass": true
+   },
+   "second_trigger_dead": {
+    "change": "wire by_exec = fetch_idle && |exec_hit; -> wire by_exec = fetch_idle && exec_hit[0];",
+    "found by": [
+     "halts 1: no halt by a trigger at event 3704 cycle 3074402"
+    ],
+    "pass": true
+   },
+   "step_runs_none": {
+    "change": "if (resume) begin dbg_mode <= 0; moved <= 0; end -> if (resume) begin dbg_mode <= 0; end",
+    "found by": [
+     "directed step_and_interrupts: dpc, stepie 0 400, expected 404; dpc, stepie 0 400, expected 408; dpc, stepie 0 400, expected 40c; dpc, stepie",
+     "directed step_over_exception: dpc 500, expected 40; mcause 0, expected 2; mepc 0, expected 500; ",
+     "directed sleep: dpc 600, expected 604; ",
+     "directed counters_stop: one instruction 9f, expected a0; ",
+     "directed step_onto_a_trigger: dpc 400, expected 404; cause 4, expected 2; ",
+     "halts 1: a step ran 0 instructions at event 310 cycle 23000"
+    ],
+    "pass": true
+   },
+   "step_skips_traps": {
+    "change": "if (!dbg_mode && (instr_done || trap)) moved <= 1; -> if (!dbg_mode && instr_done) moved <= 1;",
+    "found by": [
+     "directed step_and_interrupts: dpc, stepie 1 44, expected 40; handler not started 1, expected 0; ",
+     "directed step_over_exception: dpc 44, expected 40; ",
+     "halts 1: a step ran 2 instructions at event 8371 cycle 603501"
+    ],
+    "pass": true
+   },
+   "step_takes_interrupts": {
+    "change": "assign step_irq_off = step && !stepie; -> assign step_irq_off = 0;",
+    "found by": [
+     "directed step_and_interrupts: dpc, stepie 0 40, expected 404; dpc, stepie 0 44, expected 408; dpc, stepie 0 48, expected 40c; dpc, stepie 0 "
+    ],
+    "pass": true
+   },
+   "stepie_ignored": {
+    "change": "assign step_irq_off = step && !stepie; -> assign step_irq_off = step;",
+    "found by": [
+     "directed step_and_interrupts: dpc, stepie 1 414, expected 40; mepc 0, expected 410; ",
+     "halts 3: event differs: 0 00000ba0 02170133 00000000, expected 1 00000ba0 80000003 00000000 at event 32110 cycle 5478716"
+    ],
+    "pass": true
+   },
+   "sleep_holds_halt": {
+    "change": "assign wake_now = at_wfi && (dbg_mode || haltreq || step); -> assign wake_now = 0;",
+    "found by": [
+     "directed sleep: halt 0, expected 1; dpc 0, expected 604; step over wfi 0, expected 1; dpc 0, expected 604; "
+    ],
+    "pass": true
+   },
+   "ebreak_modes_swapped": {
+    "change": "(priv_m ? ebreakm : ebreaku) -> (priv_m ? ebreaku : ebreakm)",
+    "found by": [
+     "directed halt_state_of_h2t: ebreakm in halt mode 0, expected 1; dpc ebreak 0, expected 208; ",
+     "directed user_mode: ebreakm does not hold in U-mode 3, expected 0; exception 0, expected 1; mcause 0, expected 3; ebreaku 0, expec",
+     "directed write_program: halt 0, expected 1; x15 0, expected 2a; dpc 0, expected 704; "
+    ],
+    "pass": true
+   },
+   "halt_state_deaf": {
+    "change": "(at_halted && (haltreq || rst_halt || step)) -> 1'b0",
+    "found by": [
+     "directed halt_state_of_h2t: halt 0, expected 1; dpc 0, expected 208; x6 0, expected 4d; cause 0, expected 3; dpc again 0, expected 208; re"
+    ],
+    "pass": true
+   },
+   "no_halt_on_reset": {
+    "change": "rst_halt <= resethaltreq; -> rst_halt <= 0;",
+    "found by": [
+     "directed halt_on_reset: halted 0, expected 1; cause 0, expected 5; nothing ran 4b, expected 0; "
+    ],
+    "pass": true
+   },
+   "cause_order": {
+    "change": "cause <= by_exec || by_data ? 3'd2 -> cause <= stepped ? 3'd4 : by_exec || by_data ? 3'd2",
+    "found by": [
+     "directed step_onto_a_trigger: cause 4, expected 2; "
+    ],
+    "pass": true
+   },
+   "program_writes_triggers": {
+    "change": "if (csr_we && dbg_mode) case (csr_addr) -> if (csr_we) case (csr_addr)",
+    "found by": [
+     "directed program_cannot_change_triggers: tdata1 28001000, expected 28001044; tdata2 0, expected 108; "
+    ],
+    "pass": true
+   },
+   "prv_not_restored": {
+    "change": "priv_m<=dcsr_prv_m; if (!dcsr_prv_m) mstatus_mprv<=0; -> priv_m<=1;",
+    "found by": [
+     "directed user_mode: ebreakm does not hold in U-mode 3, expected 0; exception 0, expected 1; mcause 0, expected 3; ebreaku 0, expec",
+     "halts 1: event differs: 1 0000047c 00000004 00000000, expected 1 0000047c 00000004 00000000 at event 8371 cycle 603501"
+    ],
+    "pass": true
+   },
+   "mprv_in_debug": {
+    "change": "mstatus_mpp==2'b00 && !dbg_mode) -> mstatus_mpp==2'b00)",
+    "found by": [
+     "directed mprv_in_debug_mode: load 3, expected 0; value 10000004, expected 1001; "
+    ],
+    "pass": true
+   },
+   "mcycle_runs": {
+    "change": "dbg_mode ? mcycle : mcycle+1 -> mcycle+1",
+    "found by": [
+     "directed counters_stop: mcycle 5337, expected 12af; "
+    ],
+    "pass": true
+   },
+   "minstret_counts_debugger": {
+    "change": "else if (instr_done && !dbg_mode) minstret -> else if (instr_done) minstret",
+    "found by": [
+     "directed counters_stop: minstret ac, expected a4; one instruction b5, expected a5; "
+    ],
+    "pass": true
+   },
+   "exception_reaches_program": {
+    "change": "wire trap = halt_event && !halt_mode && !dbg_mode; -> wire trap = halt_event && !halt_mode;",
+    "found by": [
+     "directed step_and_interrupts: dpc, stepie 1 414, expected 40; mepc 4, expected 410; handled 0, expected 1; mcause 0, expected 80000003; ",
+     "directed step_over_exception: mcause 3, expected 2; mepc 4, expected 500; ",
+     "halts 1: a step ran 13 instructions at event 310 cycle 23000"
+    ],
+    "pass": true
+   },
+   "halt_starts_fetch": {
+    "change": "if (dbg_enter) begin end -> if (0) begin end",
+    "found by": [
+     "halts 1: x8 000000cc, expected ffffeff2 at event 25807 cycle 2366685"
+    ],
+    "pass": true
+   },
+   "debugger_halts_core": {
+    "change": "next_state=halt_mode && !dbg_mode ? ST_HALTED -> next_state=halt_mode ? ST_HALTED",
+    "found by": [
+     "directed halt_on_reset: cause 0, expected 5; transport stuck",
+     "directed halt_state_of_h2t: dpc 0, expected 208; x6 0, expected 4d; cause 0, expected 3; dpc again 0, expected 208; resume 0, expected 1; "
+    ],
+    "pass": true
+   },
+   "bus_ignores_core": {
+    "change": "else if (!data_busy) sb_state<=B_CHECK; -> else sb_state<=B_CHECK;",
+    "found by": [
+     "halts 2: event differs: 0 000006ec 27882083 00000000, expected 0 000006ec 27882083 ffca3b53 at event 21847 cycle 1690314"
+    ],
+    "pass": true
+   },
+   "core_ignores_bus": {
+    "change": "ST_ADDR_EXEC: if (!data_hold) begin -> ST_ADDR_EXEC: begin",
+    "found by": [
+     "directed bus_and_refused_stores: every store refused 0, expected 1; "
+    ],
+    "pass": true
+   },
+   "bus_lanes": {
+    "change": "(sb_size==0 ? 4'd1 : sb_size==1 ? 4'd3 : 4'd15) << sb_addr[1:0] -> (sb_size==0 ? 4'd1 : sb_size==1 ? 4'd3 : 4'd15)",
+    "found by": [
+     "directed system_bus: read back 0, expected ef; read back 0, expected de; read back 0, expected cd; read back 0, expected bc; read b",
+     "halts 1: system bus value while running at event 4191 cycle 460271"
+    ],
+    "pass": true
+   },
+   "fetch_gets_bus_word": {
+    "change": "assign f_req_ready=imem_req_ready && !sb_fetch -> assign f_req_ready=imem_req_ready",
+    "found by": [
+     "halts 1: event differs: 1 00000070 00000002 00000000, expected 0 00000070 30200073 00000000 at event 6717 cycle 495521"
+    ],
+    "pass": true
+   },
+   "wrong_register": {
+    "change": "{12'h7b4, regno, 3'b001, 5'd0, 7'h73} -> {12'h7b4, regno ^ 5'd16, 3'b001, 5'd0, 7'h73}",
+    "found by": [
+     "directed halt_on_reset: counter runs 0, expected 1; cause 0, expected 5; ",
+     "directed halt_state_of_h2t: dpc 0, expected 208; x6 0, expected 4d; cause 0, expected 3; dpc again 0, expected 208; went on 0, expected 4e",
+     "directed autoexec: word 0, expected 1000; word 0, expected 1001; word 0, expected 1002; word 0, expected 1003; word 0, expected 1",
+     "directed step_and_interrupts: dpc, stepie 0 0, expected 404; dpc, stepie 0 0, expected 408; dpc, stepie 0 0, expected 40c; dpc, stepie 0 0, ",
+     "directed step_over_exception: dpc 0, expected 40; mcause 0, expected 2; mepc 0, expected 500; ",
+     "directed debug_registers_outside: four illegal instructions 0, expected 4; mcause 0, expected 2; mepc 0, expected 50c; ",
+     "directed user_mode: dpc 0, expected 340; machine CSR readable 0, expected 40; exception 0, expected 1; mcause 0, expected 3; ebrea",
+     "directed mprv_in_debug_mode: value 0, expected 1001; still set 0, expected 1; ",
+     "directed sleep: dpc 0, expected 604; dpc 0, expected 604; ",
+     "directed counters_stop: one instruction 0, expected 1; ",
+     "directed trigger_registers: tselect 0, expected 1; tinfo 0, expected 4; tdata1 0, expected 28001000; tdata1 written 0, expected 2800104c; ",
+     "directed trigger_on_a_byte: dpc 0, expected 724; first load done, second not 0, expected 1; ",
+     "directed step_onto_a_trigger: dpc 0, expected 404; cause 0, expected 2; ",
+     "directed bus_and_refused_stores: enough stores 0, expected 1; ",
+     "directed program_cannot_change_triggers: tdata1 0, expected 28001044; tdata2 0, expected 108; ",
+     "directed write_program: x15 0, expected 2a; dpc 0, expected 704; ",
+     "halts 1: dpc 00000001, expected 00000060 at event 310 cycle 16016"
+    ],
+    "pass": true
+   },
+   "busy_not_reported": {
+    "change": "if (busy_access) begin if (cmderr == 0) cmderr <= 1; end -> if (busy_access) begin end",
+    "found by": [
+     "directed command_errors: cmderr busy 0, expected 1; "
+    ],
+    "pass": true
+   },
+   "runs_after_error": {
+    "change": "wire run_command = cmderr == 0 && !busy -> wire run_command = !busy",
+    "found by": [
+     "directed command_errors: x5 unchanged 0, expected 1; "
+    ],
+    "pass": true
+   },
+   "postexec_only": {
+    "change": "postexec ? progbuf[2'(insn_index - 3'd1)] : 32'h00100073 -> progbuf[2'(insn_index - 3'd1)]",
+    "found by": [
+     "directed halt_on_reset: cause 0, expected 5; ",
+     "directed halt_state_of_h2t: halted output 0, expected 1; dpc 0, expected 208; x6 0, expected 4d; halts at the same place 0, expected 1; dp",
+     "directed command_errors: running 1, expected 4; transport stuck",
+     "directed step_and_interrupts: dpc, stepie 0 0, expected 404; dpc, stepie 0 0, expected 408; dpc, stepie 0 0, expected 40c; dpc, stepie 0 0, ",
+     "directed step_over_exception: dpc 0, expected 40; mcause 0, expected 2; mepc 0, expected 500; ",
+     "directed debug_registers_outside: four illegal instructions 0, expected 4; mcause 0, expected 2; mepc 0, expected 50c; ",
+     "directed user_mode: prv 3, expected 0; dpc 0, expected 340; ebreakm does not hold in U-mode 40, expected 0; exception 6, expected ",
+     "directed mprv_in_debug_mode: still set 0, expected 1; ",
+     "directed sleep: sleeps 0, expected 1; no instruction 3dc, expected 335; dpc 0, expected 604; step over wfi 0, expected 1; dpc ",
+     "directed counters_stop: one instruction 0, expected 1; ",
+     "directed trigger_registers: tselect 0, expected 1; tdata1 written 28001000, expected 2800104c; halt 0, expected 1; dpc 0, expected 100; ca",
+     "directed trigger_on_a_byte: halt 0, expected 1; dpc 0, expected 724; first load done, second not 0, expected 1; ",
+     "directed step_onto_a_trigger: halt 0, expected 1; dpc 0, expected 404; cause 0, expected 2; ",
+     "directed bus_and_refused_stores: enough stores 0, expected 1; ",
+     "directed program_cannot_change_triggers: tdata1 28001000, expected 28001044; tdata2 700, expected 108; ",
+     "directed write_program: halt 0, expected 1; x15 0, expected 2a; dpc 0, expected 704; ",
+     "halts 1: dcsr or dpc not readable at event 310 cycle 7480"
+    ],
+    "pass": true
+   },
+   "no_ndmreset": {
+    "change": "wire rst_s=rst || ndmreset; -> wire rst_s=rst;",
+    "found by": [
+     "directed halt_on_reset: in reset 3, expected 30; dpc 100, expected 0; cause 3, expected 5; nothing ran 4b, expected 0; runs after clea"
+    ],
+    "pass": true
+   },
+   "jtag_busy_lost": {
+    "change": "dr <= {addr, rdata_clk, {2{failed || under_way}}}; -> dr <= {addr, rdata_clk, 2'b00};",
+    "found by": [
+     "directed dmi_too_fast: busy answer 0, expected 1; sticky 0, expected 3; ",
+     "halts 1: no halt at event 19308 cycle 1920380"
+    ],
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "synthesis": {
+  "parts": {
+   "jtag": {
+    "core": "jtag",
+    "period": 40,
+    "area_um2": 6952.9184,
+    "flops": 148,
+    "slack_ns": 38.67
+   },
+   "module": {
+    "core": "module",
+    "period": 40,
+    "area_um2": 17112.6624,
+    "flops": 279,
+    "slack_ns": 35.89
+   },
+   "h2t": {
+    "core": "h2t",
+    "period": 40,
+    "area_um2": 367187.1616,
+    "flops": 3238,
+    "slack_ns": 26.61
+   },
+   "debug": {
+    "core": "debug",
+    "period": 40,
+    "area_um2": 381614.7488,
+    "flops": 3390,
+    "slack_ns": 26.72
+   }
+  },
+  "added_area_core": 0.039292188586149024,
+  "added_area_core_module_jtag": 0.10483255414559678,
+  "pass": true
+ },
+ "tools": {
+  "openocd": "xpack-openocd 0.12.0-7, unmodified",
+  "gdb": "gdb-multiarch 15.1 (Ubuntu), unmodified"
+ },
+ "pass": true
+}
