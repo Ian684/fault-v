@@ -1,0 +1,1006 @@
+{
+ "random": {
+  "variant": "clic",
+  "programs": 2000,
+  "events": 13025160,
+  "failed": 0,
+  "first failures": [],
+  "seen": {
+   "cut off": 14,
+   "ends waiting": 284,
+   "exception 0 from M": 1866,
+   "exception 0 from U": 615,
+   "exception 1 from M": 742,
+   "exception 1 from U": 5230,
+   "exception 11 from M": 16831,
+   "exception 2 from M": 30337,
+   "exception 2 from U": 56286,
+   "exception 3 from M": 642,
+   "exception 3 from U": 277,
+   "exception 4 from M": 5891,
+   "exception 4 from U": 2029,
+   "exception 5 from M": 4849,
+   "exception 5 from U": 1319,
+   "exception 6 from M": 2027,
+   "exception 6 from U": 718,
+   "exception 7 from M": 3575,
+   "exception 7 from U": 1163,
+   "exception 8 from U": 1258,
+   "hardware vectored": 30893,
+   "interrupt 11 from M": 4174,
+   "interrupt 11 from U": 1064,
+   "interrupt 16 from M": 1173,
+   "interrupt 16 from U": 158,
+   "interrupt 17 from M": 4003,
+   "interrupt 17 from U": 1137,
+   "interrupt 18 from M": 4073,
+   "interrupt 18 from U": 1105,
+   "interrupt 19 from M": 3982,
+   "interrupt 19 from U": 1088,
+   "interrupt 20 from M": 4259,
+   "interrupt 20 from U": 1019,
+   "interrupt 21 from M": 4350,
+   "interrupt 21 from U": 1125,
+   "interrupt 22 from M": 4033,
+   "interrupt 22 from U": 1133,
+   "interrupt 23 from M": 4281,
+   "interrupt 23 from U": 1131,
+   "interrupt 24 from M": 4141,
+   "interrupt 24 from U": 1078,
+   "interrupt 3 from M": 4033,
+   "interrupt 3 from U": 1192,
+   "interrupt 7 from M": 4160,
+   "interrupt 7 from U": 1186,
+   "level entered": 46046,
+   "level raised": 13032,
+   "mnxti empty": 19146,
+   "mnxti hit": 8028,
+   "mnxti takes": 8008,
+   "mret reads the table": 3623,
+   "swapped": 19001,
+   "swapped by level": 11551
+  },
+  "pass": true
+ },
+ "model_on_h2t": {
+  "variant": "h2t",
+  "programs": 400,
+  "events": 916104,
+  "failed": 0,
+  "first failures": [],
+  "seen": {
+   "ends waiting": 45,
+   "exception 0 from M": 537,
+   "exception 0 from U": 172,
+   "exception 1 from M": 401,
+   "exception 1 from U": 216,
+   "exception 11 from M": 1584,
+   "exception 2 from M": 4440,
+   "exception 2 from U": 4908,
+   "exception 3 from M": 411,
+   "exception 3 from U": 118,
+   "exception 4 from M": 2657,
+   "exception 4 from U": 741,
+   "exception 5 from M": 3699,
+   "exception 5 from U": 598,
+   "exception 6 from M": 930,
+   "exception 6 from U": 248,
+   "exception 7 from M": 2843,
+   "exception 7 from U": 473,
+   "exception 8 from U": 422,
+   "interrupt 11 from M": 555,
+   "interrupt 11 from U": 214,
+   "interrupt 3 from M": 594,
+   "interrupt 3 from U": 185,
+   "interrupt 7 from M": 603,
+   "interrupt 7 from U": 219
+  },
+  "pass": true
+ },
+ "directed": {
+  "cases": {
+   "order": {
+    "events": 272,
+    "log": [
+     100,
+     48,
+     49,
+     46,
+     47,
+     40,
+     41,
+     34,
+     35,
+     127
+    ],
+    "pass": true
+   },
+   "preempt": {
+    "events": 283,
+    "log": [
+     34,
+     46,
+     47,
+     35,
+     101,
+     36,
+     37,
+     48,
+     49,
+     127
+    ],
+    "pass": true
+   },
+   "priority_is_not_level": {
+    "events": 218,
+    "log": [
+     34,
+     35,
+     46,
+     47,
+     36,
+     37,
+     127
+    ],
+    "pass": true
+   },
+   "threshold": {
+    "events": 172,
+    "log": [
+     46,
+     47,
+     100,
+     34,
+     35,
+     127
+    ],
+    "pass": true
+   },
+   "pulses": {
+    "events": 157,
+    "log": [
+     34,
+     35,
+     100,
+     101,
+     111,
+     127
+    ],
+    "pass": true
+   },
+   "software": {
+    "events": 116,
+    "log": [
+     32,
+     33,
+     110,
+     127
+    ],
+    "pass": true
+   },
+   "chain": {
+    "events": 121,
+    "log": [
+     23,
+     143,
+     17,
+     79,
+     0,
+     79,
+     127
+    ],
+    "pass": true
+   },
+   "user_mode": {
+    "events": 146,
+    "log": [
+     100,
+     34,
+     35,
+     101,
+     0,
+     744,
+     8
+    ],
+    "pass": true
+   },
+   "table_fault": {
+    "events": 82,
+    "log": [
+     1,
+     32836,
+     1
+    ],
+    "pass": true
+   },
+   "wait": {
+    "events": 111,
+    "log": [
+     100,
+     46,
+     47,
+     127
+    ],
+    "pass": true
+   },
+   "scratch": {
+    "events": 96,
+    "log": [
+     66,
+     55,
+     55,
+     66,
+     127
+    ],
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "off_equals_h2t": {
+  "programs": 600,
+  "trace lines": 1212336,
+  "different": [],
+  "pass": true,
+  "what": "traces of the programs that do not touch CSR 0x7c1: every retirement, trap, value and cycle number"
+ },
+ "h2t_suites": {
+  "suites": {
+   "core": {
+    "receipt": "p9clic_core_20261223T141415Z_fb0c62",
+    "seconds": 27,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "pass": true
+   },
+   "core2": {
+    "receipt": "p9clic_core2_20261223T141415Z_0883ed",
+    "seconds": 23,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "pass": true
+   },
+   "directed": {
+    "receipt": "p9clic_directed_20261223T141415Z_3186ce",
+    "seconds": 36,
+    "tail": [
+     "h2 [('10', 'FAIL'), ('4', 'FAIL'), ('5', 'FAIL'), ('6', 'FAIL'), ('7', 'FAIL'), ('8', 'FAIL')]",
+     "h2t [('10', 'PASS'), ('4', 'PASS'), ('5', 'PASS'), ('6', 'PASS'), ('7', 'PASS'), ('8', 'PASS')]",
+     "PASS directed"
+    ],
+    "pass": true
+   },
+   "fw": {
+    "receipt": "p9clic_fw_20261223T141506Z_3db104",
+    "seconds": 1454,
+    "tail": [
+     "{\"mode\": \"fv2_fw_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 42567510.0, \"total_cycles\": 123901933, \"retired\": 18553714}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 475992.0, \"total_cycles\": 2825433, \"retired\": 374951}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 3, \"windows\": 3, \"steady_median_cycles\": 1912101.0, \"total_cycles\": 5697683, \"retired\": 755094}"
+    ],
+    "pass": true
+   },
+   "fw_flat": {
+    "receipt": "p9clic_fw_20261223T141506Z_f7ae96",
+    "seconds": 345,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 0}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 342791.0, \"total_cycles\": 7104913, \"retired\": 935513}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_flat_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 2045161.0, \"total_cycles\": 32550280, \"retired\": 4302277}"
+    ],
+    "pass": true
+   },
+   "fw_gap": {
+    "receipt": "p9clic_fw_20261223T141506Z_cc2ea9",
+    "seconds": 334,
+    "tail": [
+     "{\"T\": 32, \"rf\": 68, \"dense_history\": 160, \"caps\": [24, 12, 32], \"first_end\": 1183, \"windows\": 16, \"hop\": 128, \"stream_len\": 3104, \"gap\": 1}",
+     "{\"mode\": \"fv2_fw_b1_MODE_STREAM\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 280815.0, \"total_cycles\": 6113476, \"retired\": 818152}",
+     "{\"mode\": \"fv2_fw_b1_MODE_DENSE\", \"model\": \"model_gap_s2.json\", \"verdict\": \"PASS\", \"halt_cause\": 9, \"class_agreement\": 16, \"windows\": 16, \"steady_median_cycles\": 1982913.0, \"total_cycles\": 31554312, \"retired\": 4184197}"
+    ],
+    "pass": true
+   },
+   "arch": {
+    "receipt": "p9clic_arch_20261223T144015Z_fc06b0",
+    "seconds": 347,
+    "tail": [
+     "privilege/misalign-sh-01 NO_REFERENCE",
+     "privilege/misalign-sw-01 NO_REFERENCE",
+     "privilege/misalign2-jalr-01 NO_REFERENCE"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "I/add-01": "PASS",
+      "I/addi-01": "PASS",
+      "I/and-01": "PASS",
+      "I/andi-01": "PASS",
+      "I/auipc-01": "PASS",
+      "I/beq-01": "BUILD_FAIL",
+      "I/bge-01": "BUILD_FAIL",
+      "I/bgeu-01": "BUILD_FAIL",
+      "I/blt-01": "BUILD_FAIL",
+      "I/bltu-01": "BUILD_FAIL",
+      "I/bne-01": "BUILD_FAIL",
+      "I/fence-01": "PASS",
+      "I/jal-01": "BUILD_FAIL",
+      "I/jalr-01": "PASS",
+      "I/lb-align-01": "PASS",
+      "I/lbu-align-01": "PASS",
+      "I/lh-align-01": "PASS",
+      "I/lhu-align-01": "PASS",
+      "I/lui-01": "PASS",
+      "I/lw-align-01": "PASS",
+      "I/misalign1-jalr-01": "PASS",
+      "I/or-01": "PASS",
+      "I/ori-01": "PASS",
+      "I/sb-align-01": "PASS",
+      "I/sh-align-01": "PASS",
+      "I/sll-01": "PASS",
+      "I/slli-01": "PASS",
+      "I/slt-01": "PASS",
+      "I/slti-01": "PASS",
+      "I/sltiu-01": "PASS",
+      "I/sltu-01": "PASS",
+      "I/sra-01": "PASS",
+      "I/srai-01": "PASS",
+      "I/srl-01": "PASS",
+      "I/srli-01": "PASS",
+      "I/sub-01": "PASS",
+      "I/sw-align-01": "PASS",
+      "I/xor-01": "PASS",
+      "I/xori-01": "PASS",
+      "M/div-01": "PASS",
+      "M/divu-01": "PASS",
+      "M/mul-01": "PASS",
+      "M/mulh-01": "PASS",
+      "M/mulhsu-01": "PASS",
+      "M/mulhu-01": "PASS",
+      "M/rem-01": "PASS",
+      "M/remu-01": "PASS",
+      "privilege/ebreak": "NO_REFERENCE",
+      "privilege/ecall": "NO_REFERENCE",
+      "privilege/misalign-beq-01": "NO_REFERENCE",
+      "privilege/misalign-bge-01": "NO_REFERENCE",
+      "privilege/misalign-bgeu-01": "NO_REFERENCE",
+      "privilege/misalign-blt-01": "NO_REFERENCE",
+      "privilege/misalign-bltu-01": "NO_REFERENCE",
+      "privilege/misalign-bne-01": "NO_REFERENCE",
+      "privilege/misalign-jal-01": "NO_REFERENCE",
+      "privilege/misalign-lh-01": "NO_REFERENCE",
+      "privilege/misalign-lhu-01": "NO_REFERENCE",
+      "privilege/misalign-lw-01": "NO_REFERENCE",
+      "privilege/misalign-sh-01": "NO_REFERENCE",
+      "privilege/misalign-sw-01": "NO_REFERENCE",
+      "privilege/misalign2-jalr-01": "NO_REFERENCE"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "jobs": {
+    "receipt": "p9clic_jobs_20261223T141506Z_173b77",
+    "seconds": 180,
+    "tail": [
+     "{\"name\": \"pu3_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 68510, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_flat\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 10630, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "{\"name\": \"f9_gap\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 75294, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}"
+    ],
+    "pass": true
+   },
+   "legacy": {
+    "receipt": "p9clic_legacy_20261223T141805Z_ff5c2c",
+    "seconds": 406,
+    "tail": [
+     "tb_asic_streams PASS",
+     "stream_mode0.csv equal G4, rows different from G3 63",
+     "stream_mode1.csv equal G4, rows different from G3 63"
+    ],
+    "pass": true
+   },
+   "isa": {
+    "receipt": "p9clic_isa_20261223T144015Z_dc2af3",
+    "seconds": 222,
+    "tail": [
+     " \"verdict\": \"FAIL\"",
+     "}",
+     "{\"programs\": 30, \"retired_compared\": 10174, \"mul_retired\": 1226, \"mismatches\": 0, \"first_mismatch\": null, \"rtl\": \"rtl\\\\h2t\", \"seed\": 2, \"mul\": true, \"verdict\": \"PASS\"}"
+    ],
+    "exit_code": 1,
+    "pass": true,
+    "results": [
+     {
+      "cases": {
+       "div": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "divu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "rem": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "remu": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_x0": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 16,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_chain": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 17,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "mul_extremes": {
+        "ok": true,
+        "rtl_halt": 9,
+        "iss_halt": "ebreak",
+        "want": 9,
+        "retired": 35,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "fence_i": {
+        "ok": true,
+        "rtl_halt": 1,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 11,
+        "trace_equal": true,
+        "mem_equal": true,
+        "timeout": false
+       },
+       "csrrw": {
+        "ok": false,
+        "rtl_halt": 9,
+        "iss_halt": "illegal",
+        "want": 1,
+        "retired": 12,
+        "trace_equal": false,
+        "mem_equal": true,
+        "timeout": false
+       }
+      },
+      "rtl": "rtl\\h2t",
+      "verdict": "FAIL"
+     },
+     {
+      "programs": 30,
+      "retired_compared": 10174,
+      "mul_retired": 1226,
+      "mismatches": 0,
+      "first_mismatch": null,
+      "rtl": "rtl\\h2t",
+      "seed": 2,
+      "mul": true,
+      "verdict": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   },
+   "cert": {
+    "receipt": "p9clic_cert_20261223T142039Z_afb2ce",
+    "seconds": 64,
+    "tail": [
+     "{\"config\": \"B9\", \"status\": \"OK\", \"hops_checked\": 12, \"hops_ok\": 12, \"l2_med\": 17479.0, \"l0_med\": 15372.0}",
+     "h2t 12 END cycles=668298 seq_busy=184859 retired=96442 hops=12",
+     "PASS cert"
+    ],
+    "pass": true
+   },
+   "soc": {
+    "receipt": "p9clic_soc_20261223T142050Z_d527f4",
+    "seconds": 50,
+    "tail": [
+     "{\"name\": \"h2t\", \"verdict\": \"PASS\", \"hops_checked\": 12, \"hops_ok\": 12, \"steady_cycles_per_hop\": 21412, \"errors\": [], \"seq_errors\": [], \"timeout\": false, \"halt\": []}",
+     "h2t {'cycles': 258532, 'seq_busy': 175283, 'retired': 37588, 'hops': 12} 144",
+     "PASS soc"
+    ],
+    "pass": true
+   },
+   "core5": {
+    "receipt": "p9clic_core5_20261223T142141Z_7f5973",
+    "seconds": 35,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "pass": true
+   },
+   "core4": {
+    "receipt": "p9clic_core4_20261223T142143Z_455432",
+    "seconds": 31,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "pass": true
+   },
+   "core3": {
+    "receipt": "p9clic_core3_20261223T142215Z_e911b1",
+    "seconds": 23,
+    "tail": [
+     "",
+     "OK",
+     ""
+    ],
+    "pass": true
+   },
+   "arch_split": {
+    "receipt": "p9clic_arch_20261223T144015Z_8ba778",
+    "seconds": 817,
+    "tail": [
+     "split/jal-01_b16-31 PASS",
+     "split/jal-01_b4-7 PASS",
+     "split/jal-01_b8-15 PASS"
+    ],
+    "exit_code": 0,
+    "pass": true,
+    "results": [
+     {
+      "split/beq-01_b0-36": "PASS",
+      "split/beq-01_b110-145": "PASS",
+      "split/beq-01_b146-182": "PASS",
+      "split/beq-01_b183-200": "PASS",
+      "split/beq-01_b201-218": "PASS",
+      "split/beq-01_b219-255": "PASS",
+      "split/beq-01_b256-273": "PASS",
+      "split/beq-01_b274-291": "PASS",
+      "split/beq-01_b292-328": "PASS",
+      "split/beq-01_b329-364": "PASS",
+      "split/beq-01_b365-401": "PASS",
+      "split/beq-01_b37-72": "PASS",
+      "split/beq-01_b402-437": "PASS",
+      "split/beq-01_b438-456": "PASS",
+      "split/beq-01_b457-474": "PASS",
+      "split/beq-01_b475-492": "PASS",
+      "split/beq-01_b493-510": "PASS",
+      "split/beq-01_b511-546": "PASS",
+      "split/beq-01_b547-564": "PASS",
+      "split/beq-01_b565-582": "PASS",
+      "split/beq-01_b73-109": "PASS",
+      "split/bge-01_b0-18": "PASS",
+      "split/bge-01_b111-129": "PASS",
+      "split/bge-01_b130-147": "PASS",
+      "split/bge-01_b148-184": "PASS",
+      "split/bge-01_b185-203": "PASS",
+      "split/bge-01_b19-36": "PASS",
+      "split/bge-01_b204-221": "PASS",
+      "split/bge-01_b222-240": "PASS",
+      "split/bge-01_b241-258": "PASS",
+      "split/bge-01_b259-294": "PASS",
+      "split/bge-01_b295-313": "PASS",
+      "split/bge-01_b314-331": "PASS",
+      "split/bge-01_b332-368": "PASS",
+      "split/bge-01_b369-378": "PASS",
+      "split/bge-01_b37-73": "PASS",
+      "split/bge-01_b379-387": "PASS",
+      "split/bge-01_b388-405": "PASS",
+      "split/bge-01_b406-442": "PASS",
+      "split/bge-01_b443-479": "PASS",
+      "split/bge-01_b480-516": "PASS",
+      "split/bge-01_b517-553": "PASS",
+      "split/bge-01_b554-589": "PASS",
+      "split/bge-01_b74-110": "PASS",
+      "split/bgeu-01_b0-45": "PASS",
+      "split/bgeu-01_b137-159": "PASS",
+      "split/bgeu-01_b160-181": "PASS",
+      "split/bgeu-01_b182-204": "PASS",
+      "split/bgeu-01_b205-227": "PASS",
+      "split/bgeu-01_b228-272": "PASS",
+      "split/bgeu-01_b273-295": "PASS",
+      "split/bgeu-01_b296-306": "PASS",
+      "split/bgeu-01_b307-317": "PASS",
+      "split/bgeu-01_b318-340": "PASS",
+      "split/bgeu-01_b341-362": "PASS",
+      "split/bgeu-01_b363-385": "PASS",
+      "split/bgeu-01_b386-408": "PASS",
+      "split/bgeu-01_b409-431": "PASS",
+      "split/bgeu-01_b432-453": "PASS",
+      "split/bgeu-01_b454-465": "PASS",
+      "split/bgeu-01_b46-68": "PASS",
+      "split/bgeu-01_b466-476": "PASS",
+      "split/bgeu-01_b477-499": "PASS",
+      "split/bgeu-01_b500-544": "PASS",
+      "split/bgeu-01_b545-590": "PASS",
+      "split/bgeu-01_b591-613": "PASS",
+      "split/bgeu-01_b614-635": "PASS",
+      "split/bgeu-01_b636-680": "PASS",
+      "split/bgeu-01_b681-703": "PASS",
+      "split/bgeu-01_b69-90": "PASS",
+      "split/bgeu-01_b704-725": "PASS",
+      "split/bgeu-01_b91-136": "PASS",
+      "split/blt-01_b0-18": "PASS",
+      "split/blt-01_b109-144": "PASS",
+      "split/blt-01_b145-181": "PASS",
+      "split/blt-01_b182-217": "PASS",
+      "split/blt-01_b19-36": "PASS",
+      "split/blt-01_b218-253": "PASS",
+      "split/blt-01_b254-289": "PASS",
+      "split/blt-01_b290-308": "PASS",
+      "split/blt-01_b309-326": "PASS",
+      "split/blt-01_b327-344": "PASS",
+      "split/blt-01_b345-362": "PASS",
+      "split/blt-01_b363-380": "PASS",
+      "split/blt-01_b37-72": "PASS",
+      "split/blt-01_b381-398": "PASS",
+      "split/blt-01_b399-434": "PASS",
+      "split/blt-01_b435-471": "PASS",
+      "split/blt-01_b472-507": "PASS",
+      "split/blt-01_b508-543": "PASS",
+      "split/blt-01_b544-561": "PASS",
+      "split/blt-01_b562-579": "PASS",
+      "split/blt-01_b73-90": "PASS",
+      "split/blt-01_b91-108": "PASS",
+      "split/bltu-01_b0-45": "PASS",
+      "split/bltu-01_b114-136": "PASS",
+      "split/bltu-01_b137-181": "PASS",
+      "split/bltu-01_b182-227": "PASS",
+      "split/bltu-01_b228-250": "PASS",
+      "split/bltu-01_b251-272": "PASS",
+      "split/bltu-01_b273-295": "PASS",
+      "split/bltu-01_b296-317": "PASS",
+      "split/bltu-01_b318-340": "PASS",
+      "split/bltu-01_b341-362": "PASS",
+      "split/bltu-01_b363-385": "PASS",
+      "split/bltu-01_b386-397": "PASS",
+      "split/bltu-01_b398-408": "PASS",
+      "split/bltu-01_b409-453": "PASS",
+      "split/bltu-01_b454-476": "PASS",
+      "split/bltu-01_b46-68": "PASS",
+      "split/bltu-01_b477-499": "PASS",
+      "split/bltu-01_b500-544": "PASS",
+      "split/bltu-01_b545-556": "PASS",
+      "split/bltu-01_b557-567": "PASS",
+      "split/bltu-01_b568-590": "PASS",
+      "split/bltu-01_b591-613": "PASS",
+      "split/bltu-01_b614-635": "PASS",
+      "split/bltu-01_b636-658": "PASS",
+      "split/bltu-01_b659-680": "PASS",
+      "split/bltu-01_b681-703": "PASS",
+      "split/bltu-01_b69-90": "PASS",
+      "split/bltu-01_b704-725": "PASS",
+      "split/bltu-01_b91-113": "PASS",
+      "split/bne-01_b0-36": "PASS",
+      "split/bne-01_b110-145": "PASS",
+      "split/bne-01_b146-182": "PASS",
+      "split/bne-01_b183-218": "PASS",
+      "split/bne-01_b219-255": "PASS",
+      "split/bne-01_b256-273": "PASS",
+      "split/bne-01_b274-291": "PASS",
+      "split/bne-01_b292-310": "PASS",
+      "split/bne-01_b311-328": "PASS",
+      "split/bne-01_b329-364": "PASS",
+      "split/bne-01_b365-437": "PASS",
+      "split/bne-01_b37-54": "PASS",
+      "split/bne-01_b438-474": "PASS",
+      "split/bne-01_b475-483": "PASS",
+      "split/bne-01_b484-492": "PASS",
+      "split/bne-01_b493-510": "PASS",
+      "split/bne-01_b511-547": "PASS",
+      "split/bne-01_b548-583": "PASS",
+      "split/bne-01_b55-72": "PASS",
+      "split/bne-01_b73-109": "PASS",
+      "split/jal-01_b1-1": "PASS",
+      "split/jal-01_b16-31": "PASS",
+      "split/jal-01_b4-7": "PASS",
+      "split/jal-01_b8-15": "PASS"
+     }
+    ],
+    "same_as_h2t": true
+   }
+  },
+  "pass": true
+ },
+ "broken_copies": {
+  "mutants": {
+   "bits2": {
+    "change": "int CTLBITS = 4 -> int CTLBITS = 2",
+    "failed programs": 0,
+    "programs": 60,
+    "first": "[]",
+    "expected": "pass",
+    "pass": true
+   },
+   "bits8": {
+    "change": "int CTLBITS = 4 -> int CTLBITS = 8",
+    "failed programs": 0,
+    "programs": 60,
+    "first": "[]",
+    "expected": "pass",
+    "pass": true
+   },
+   "ties": {
+    "change": "cb >= ca -> cb > ca",
+    "failed programs": 23,
+    "programs": 60,
+    "first": "event 4938: interrupt (17, 191, 1) | I 22273 22273 22273 16d0 80000007 | model pc=16d0 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "level_mask": {
+    "change": "nc[1] | ONES | 8'(9'hff >> nlbits) -> nc[1] | ONES",
+    "failed programs": 21,
+    "programs": 60,
+    "first": "event 1246: state after {'levels': ('0xff000003', '0x2f000003')} (model, core) | C 3 80 bb4 88000015 0 83 0 0 2f000003 600000 1bf0888 480 1005 0 0 0 |",
+    "expected": "fail",
+    "pass": true
+   },
+   "service_keeps_edge": {
+    "change": "else if (service && id == 5'(i)) ip[i] <= 0; -> ",
+    "failed programs": 30,
+    "programs": 60,
+    "first": "event 2442: state after {'clicintip': ('0x0', '0x400000')} (model, core) | C 3 1888 10d4 b8000016 0 83 0 0 9f000003 400000 1ff0888 500 1400 0 0 0 | mo",
+    "expected": "fail",
+    "pass": true
+   },
+   "edge_lost": {
+    "change": "if (x[i] && !prev[i]) ip[i] <= 1; -> if (x[i] && !prev[i] && !(we1 && s_bits)) ip[i] <= 1;",
+    "failed programs": 2,
+    "programs": 60,
+    "first": "event 31127: state after {'clicintip': ('0xe70808', '0x670808')} (model, core) | C 3 1888 39c b89f0018 0 83 0 0 df9f0003 670808 1ef0888 500 1400 0 0 0",
+    "expected": "fail",
+    "pass": true
+   },
+   "polarity": {
+    "change": "(src_q ^ neg) & IDS -> (src_q ^ (neg & ~is_edge)) & IDS",
+    "failed programs": 18,
+    "programs": 60,
+    "first": "event 96: state after {'clicintip': ('0x1640080', '0x1640000')} (model, core) | C 3 1800 0 30000000 0 83 0 0 3 1640000 0 500 1002 0 0 0 | model pc=6c4",
+    "expected": "fail",
+    "pass": true
+   },
+   "equal_level_nests": {
+    "change": "c_level>floor -> c_level>=floor",
+    "failed programs": 27,
+    "programs": 60,
+    "first": "event 2024: interrupt without a reason | I 9162 9162 9162 1a4 80000013 | model pc=1a4 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "threshold_ignored": {
+    "change": "mil>mintthresh ? mil : mintthresh -> mil",
+    "failed programs": 8,
+    "programs": 60,
+    "first": "event 1198: interrupt without a reason | I 7023 7023 7023 b60 80000017 | model pc=b60 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "mnxti_current_level": {
+    "change": "c_level>nxti_pil -> c_level>mil",
+    "failed programs": 21,
+    "programs": 60,
+    "first": "event 2022: result 16 0x54c | R 9161 9159 9159 9161 1a0 34546873 10 0 1a0 0 0 0 0 | model pc=1a4 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "mnxti_vectored": {
+    "change": "c_valid && !c_shv && c_level -> c_valid && c_level",
+    "failed programs": 20,
+    "programs": 60,
+    "first": "event 3599: result 16 0x0 | R 22554 22551 22551 22554 19c 34546873 10 51c 19c 0 0 0 0 | model pc=1a0 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "mret_keeps_level": {
+    "change": "begin mil<=mpil; if (ret_to_u) -> begin if (ret_to_u)",
+    "failed programs": 39,
+    "programs": 60,
+    "first": "event 1075: state after {'levels': ('0x3', '0x2f000003')} (model, core) | C 3 88 bd0 88000015 10000a01 83 0 0 2f000003 0 1ff0888 500 1002 0 0 0 | mode",
+    "expected": "fail",
+    "pass": true
+   },
+   "no_minhv": {
+    "change": "minhv<=table_fetch; -> minhv<=0;",
+    "failed programs": 2,
+    "programs": 60,
+    "first": "event 197: state after {'mcause': ('0x48000001', '0x8000001'), 'mtvt/minhv': ('0x501', '0x500')} (model, core) | C 3 80 7f4 8000001 7f4 83 0 0 3 80000",
+    "expected": "fail",
+    "pass": true
+   },
+   "exception_keeps_level": {
+    "change": "else if (!priv_m) mil<=0; -> ",
+    "failed programs": 2,
+    "programs": 60,
+    "first": "event 6297: state after {'levels': ('0x9f0003', '0x9f9f0003')} (model, core) | C 3 80 1564 89f0002 350f1673 83 0 c6c7c2c5 9f9f0003 e40008 120080 480 1",
+    "expected": "fail",
+    "pass": true
+   },
+   "swap_by_level": {
+    "change": "(mpil==0)!=(mil==0) -> (mpil==0)==(mil==0)",
+    "failed programs": 28,
+    "programs": 60,
+    "first": "event 992: result 16 0xb8000015 | R 4466 4464 4464 4466 80 34981873 10 0 10000a01 0 0 0 38aa6756 | model pc=84 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "odd_mepc": {
+    "change": "mepc<={event_pc[31:2],2'b00}; -> mepc<=event_pc;",
+    "failed programs": 19,
+    "programs": 60,
+    "first": "event 1246: state after {'mepc': ('0xbb4', '0xbb6')} (model, core) | C 3 80 bb6 88000015 0 83 0 0 ff000003 600000 1bf0888 480 1005 0 0 0 | model pc=80",
+    "expected": "fail",
+    "pass": true
+   },
+   "always_on": {
+    "change": "csr_data={mtvt,7'b0}; implemented=clic_en; -> csr_data={mtvt,7'b0};",
+    "failed programs": 1,
+    "programs": 60,
+    "first": "event 1535: exception 2 0x30707273 | R 6811 6809 6809 6811 d10 30707273 4 500 10000172 0 0 0 dbe1ebb8 | model pc=d10 priv=3",
+    "expected": "fail",
+    "pass": true
+   },
+   "irq_in_table_fetch": {
+    "change": "&& irq && !table_fetch; -> && irq;",
+    "failed programs": 14,
+    "programs": 60,
+    "first": "event 1244: interrupt without a reason | I 5596 -1 -1 bb0 80000015 | model pc=bb0 priv=0",
+    "expected": "fail",
+    "pass": true
+   },
+   "table_bit0": {
+    "change": "{imem_rsp_data[31:1],1'b0} -> imem_rsp_data",
+    "failed programs": 31,
+    "programs": 60,
+    "first": "event 821: pc | X 3737 3737 3737 -1 ba9 30200073 0 ba9 | model pc=ba8 priv=0",
+    "expected": "fail",
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "latency": {
+  "plic": {
+   "single": {
+    "min": 183,
+    "mean": 185.5,
+    "max": 188
+   },
+   "single low": {
+    "min": 183,
+    "mean": 185.5,
+    "max": 188
+   },
+   "preempt": {
+    "min": 183,
+    "mean": 185.4,
+    "max": 188
+   },
+   "chain": {
+    "min": 150,
+    "mean": 150.0,
+    "max": 150
+   },
+   "whole interrupt without its work": {
+    "min": 318,
+    "mean": 318.0,
+    "max": 318
+   }
+  },
+  "mnxti": {
+   "single": {
+    "min": 88,
+    "mean": 90.5,
+    "max": 93
+   },
+   "single low": {
+    "min": 88,
+    "mean": 90.5,
+    "max": 93
+   },
+   "preempt": {
+    "min": 88,
+    "mean": 90.6,
+    "max": 93
+   },
+   "chain": {
+    "min": 28,
+    "mean": 28.0,
+    "max": 28
+   },
+   "whole interrupt without its work": {
+    "min": 176,
+    "mean": 176.0,
+    "max": 176
+   }
+  },
+  "vector": {
+   "single": {
+    "min": 64,
+    "mean": 66.5,
+    "max": 69
+   },
+   "single low": {
+    "min": 64,
+    "mean": 66.5,
+    "max": 69
+   },
+   "preempt": {
+    "min": 64,
+    "mean": 66.6,
+    "max": 69
+   },
+   "chain": {
+    "min": 126,
+    "mean": 126.0,
+    "max": 126
+   },
+   "whole interrupt without its work": {
+    "min": 126,
+    "mean": 126.0,
+    "max": 126
+   }
+  },
+  "pass": true
+ },
+ "synthesis": {
+  "cores": {
+   "h2t": {
+    "core": "h2t",
+    "period": 40,
+    "area_um2": 367187.1616,
+    "flops": 3238,
+    "slack_ns": 26.61
+   },
+   "clic": {
+    "core": "clic",
+    "period": 40,
+    "area_um2": 381096.752,
+    "flops": 3420,
+    "slack_ns": 25.03
+   }
+  },
+  "added_area": 0.037881472596671406,
+  "pass": true
+ },
+ "pass": true
+}

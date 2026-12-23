@@ -1,0 +1,20 @@
+# name ;; file ;; old text ;; new text        "+": another configuration that must pass
++bits2 ;; h2t_clic.sv ;; int CTLBITS = 4 ;; int CTLBITS = 2
++bits8 ;; h2t_clic.sv ;; int CTLBITS = 4 ;; int CTLBITS = 8
+ties ;; h2t_clic.sv ;; cb >= ca ;; cb > ca
+level_mask ;; h2t_clic.sv ;; nc[1] | ONES | 8'(9'hff >> nlbits) ;; nc[1] | ONES
+service_keeps_edge ;; h2t_clic.sv ;; else if (service && id == 5'(i)) ip[i] <= 0; ;; 
+edge_lost ;; h2t_clic.sv ;; if (x[i] && !prev[i]) ip[i] <= 1; ;; if (x[i] && !prev[i] && !(we1 && s_bits)) ip[i] <= 1;
+polarity ;; h2t_clic.sv ;; (src_q ^ neg) & IDS ;; (src_q ^ (neg & ~is_edge)) & IDS
+equal_level_nests ;; h2t_csr.sv ;; c_level>floor ;; c_level>=floor
+threshold_ignored ;; h2t_csr.sv ;; mil>mintthresh ? mil : mintthresh ;; mil
+mnxti_current_level ;; h2t_csr.sv ;; c_level>nxti_pil ;; c_level>mil
+mnxti_vectored ;; h2t_csr.sv ;; c_valid && !c_shv && c_level ;; c_valid && c_level
+mret_keeps_level ;; h2t_csr.sv ;; begin mil<=mpil; if (ret_to_u) ;; begin if (ret_to_u)
+no_minhv ;; h2t_csr.sv ;; minhv<=table_fetch; ;; minhv<=0;
+exception_keeps_level ;; h2t_csr.sv ;; else if (!priv_m) mil<=0; ;; 
+swap_by_level ;; h2t_csr.sv ;; (mpil==0)!=(mil==0) ;; (mpil==0)==(mil==0)
+odd_mepc ;; h2t_csr.sv ;; mepc<={event_pc[31:2],2'b00}; ;; mepc<=event_pc;
+always_on ;; h2t_csr.sv ;; csr_data={mtvt,7'b0}; implemented=clic_en; ;; csr_data={mtvt,7'b0};
+irq_in_table_fetch ;; control_fsm.sv ;; && irq && !table_fetch; ;; && irq;
+table_bit0 ;; fault_v_cpu.sv ;; {imem_rsp_data[31:1],1'b0} ;; imem_rsp_data

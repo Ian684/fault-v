@@ -1,6 +1,6 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23 20:00, by Claude (2.0.0 published; P9 extensions started). Update it at every milestone.
+Last updated: 2026-12-23 23:10, by Claude (2.0.0 published; P9 extensions: four of seven done). Update it at every milestone.
 
 ## Update 2026-12-23 20:00: P9 extensions (latest, read this first)
 - 2.0.0 is published (`main` and the release `v2.0.0`). The owner then asked for all seven optional extensions of P9. Rules and pass criteria: ADR-0041, written before the work. Everything goes into `p9/<item>/`;
@@ -9,8 +9,10 @@ Last updated: 2026-12-23 20:00, by Claude (2.0.0 published; P9 extensions starte
 - **Clock gating: done, PASS before placement** (EV-P9-CG, `p9/clockgate/README.md`). `all.sh` = synthesis, timing, two proofs; `gls.py` = gate-level run; `collect.py` = power and receipt. Trap: after `dfflegalize` use `opt -nosdff`.
   A plain `opt` puts the sync reset back into the flop, and `clockgate` of yosys 0.62 then stops the clock during reset. The proof found it (11 flops).
 - **LBIST and scan compression: done, PASS before placement** (EV-P9-LBIST, `p9/lbist/README.md`). `run.py` = everything, 12 minutes.
-- **In work:** CLIC in `p9/clic/` (rules: riscv-fast-interrupt tag v0.9), with the bench and the independent model of `p9/cosim/`, which S-mode and the pipelined core will use too.
-- **Not started:** debug module (OpenOCD and GDB are in WSL under `~/fv2_tools/p9_*`), S-mode with Sv32, pipelined core.
+- **CLIC: done, PASS in simulation** (EV-P9-CLIC, `p9/clic/README.md`). First `python -B v2/p9/regress.py clic` (16 H2T suites, 10 minutes), then `python -B v2/p9/clic/run.py` (5 minutes). Same order for the next variants.
+  `arch` and `isa` end with an error on H2T itself, so `regress.py` compares every single result with `p9/h2t_reference.json`.
+- **In work, not committed:** debug module in `p9/debug/` (RTL, bench, GDB session and broken copies work; H2T suites and receipt are left), S-mode with Sv32 in `p9/smode/` (random programs agree with the model; arch tests, broken copies and receipt are left).
+- **Not started:** pipelined core, FPGA builds of the variants.
   Tell the ecosystem before a variant with CLIC, debug or S-mode goes into an FPGA build.
 
 ## Update 2026-12-23 evening
