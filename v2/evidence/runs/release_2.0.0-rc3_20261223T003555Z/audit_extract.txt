@@ -1,0 +1,59 @@
+WARN INDEX.md:18 historic, not verifiable: | EV-G0-EXHAUSTIVE | THEORETICAL+SIM | `verify/bounds/exhaustive_reduced_result.json` | `18eb8e1926194a51489e48b3b254dc323ba82eb3a259d2e03698e2dd8c153dd7` [hist
+WARN INDEX.md:23 historic, not verifiable: | EV-G0-DATA | data | `data/cwru/SHA256SUMS` | `fc6b4421f592c94fb4252692b3d934ce7bac07e8d4fb2457ef432306b546731e` [historic: unverifiable] (the G0 list; extende
+index: 144 full digests, 144 file checks, 90 exact matches
+acceptance: 61 unique evidence IDs, 0 missing
+ERROR INDEX.md:7 evidence/baseline/fault_v1_baseline_manifest.json: sha256 mismatch: expected 0f62403cada4e94843ca14fd847ad1f026676db049081d8bfe4d55e9fd82e49f, got c2666e8b256fa05f269ac9538cfbe3e7b76669ddad5181ec9f19021633e659ae
+ERROR INDEX.md:8 evidence/baseline/w26_check_package_20261203.txt: sha256 mismatch: expected 5cd17545269426e0dd9dda843a61c3096f3995aa32081cf6b375d4ecf71442a7, got 82c4dba9dff7a5c21a1b470f04072004a3dc15f65addbb6309a5d81152eed2f3
+ERROR INDEX.md:9 docs/competition_rules_27th.md: sha256 mismatch: expected 59606bd4028fdf6a5aefc2bc1c713eaa4c7e36ce11143af478829885187ee399, got dbd2995a999cf2bd88ff59e0a375149764d5bd9c07c1bff19c4f8310898435a0
+ERROR INDEX.md:10 evidence/doctor/doctor_20261203.json: sha256 mismatch: expected ffb019078252c4466cd4c7a544c342f503ee9e60ae433704d7f719fdd486069e, got 363b0458aeb83abf9a1dbb791a497ae6e85a72e7e0a1a7d8ed5a155bb9003d20
+ERROR INDEX.md:11 missing file: evidence/runs/g0_pilot_20261203T074141Z_33948b0c/result.json
+ERROR INDEX.md:12 missing file: evidence/runs/g0_pilot_20261203T074141Z_33948b0c/meta.json
+ERROR INDEX.md:13 missing file: evidence/runs/g0_pilot_20261203T074141Z_33948b0c/windows.csv
+ERROR INDEX.md:14 missing file: evidence/runs/g0_pilot_20261203T074141Z_33948b0c/edge_windows.csv
+ERROR INDEX.md:16 verify/bounds/vectors.txt: sha256 mismatch: expected f738ad2e7f330942210450aeffdba49156a7b8d0f9918e73c04c01bb90a29006, got 401c8061630849602426a30523a3af756b340d7a38907c08018a871d6d20bfd1
+ERROR INDEX.md:17 verify/bounds/mutants_result.txt: sha256 mismatch: expected a9a13b911ca0ca853a5b4df1f323a8bb49384efc9685ee4f847a8b183384a8a6, got e8c4421b8d683864811bc34c343912f69e9c76a459b2a97740807e776f9fc831
+ERROR INDEX.md:20 fpga/g0_ooc/timing_routed_ooc.rpt: sha256 mismatch: expected 8853bee8265176061882234e6b662644383d50f06ca78fa12cb98ff59fe8bd64, got ac5bb2ea45580aa4fa810659141451e979b3046290f6b1feb78c914ecfe7984c
+ERROR INDEX.md:22 Command '['git', '-C', 'E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc3\\x\\fault-v2\\v2', 'rev-parse', '--show-prefix']' returned non-zero exit status 128.
+ERROR INDEX.md:36 missing data file: data/speech_commands/speech_commands_v0.02.tar.gz
+ERROR INDEX.md:48 Command '['git', '-C', 'E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc3\\x\\fault-v2\\v2', 'rev-parse', '--show-prefix']' returned non-zero exit status 128.
+ERROR INDEX.md:49 verify/feed/mutants_result.txt: sha256 mismatch: expected 5849a0cc8ddb090eeff8be635c836dcd56074db748fb8f8dad65edac8d71cfd3, got 4988ef5e71432ff8a83c1ca1a96429c204038d31901dccc53f5ddc83d1ea6e0a
+ERROR INDEX.md:62 evidence/g1/export_check.log: sha256 mismatch: expected 005d2fb4e18a8252f25c02322844a47db0a805d761d73360c3d5be057071d9bc, got 01c9a3e9b38da89fca35bdddba1b6ec8c27da9d665995eaa522c13d4105fef15
+ERROR INDEX.md:63 evidence/g1/native_all.log: sha256 mismatch: expected 305e3bb8d6eda5fff95e5bfeaa2b5a34f1b9612ecaedd26e59569696ec7a3d0e, got 8f577deb62baff1319333170a082b8c3ce44d7df8fc665df351f73901db59990
+ERROR INDEX.md:64 evidence/g1/baseline_repro/stream_mode0.csv: sha256 mismatch: expected 6fef479371cd16ef95c0a1b93e335aee168f1a0d1c6a9add2e0edd7f3d6ba4b8, got bac45184a8a2fc90f9aafb7d8149a9e1b460503cde16a82d65e6eda657523206
+ERROR INDEX.md:65 evidence/g1/fw_v1/gap/result_fv2_fw_b1_MODE_STREAM.json: sha256 mismatch: expected 7a516c8767d204d3c2f9eda979433e821ce6fffc288f47fb78d74297e2642bd1, got ade7304ec9b53bb8ea11fd99304b1526480cd52e1453ef82e3978a1cc98614a3
+ERROR INDEX.md:66 evidence/g1/fw_v1/flat/result_fv2_fw_b1_MODE_STREAM.json: sha256 mismatch: expected 2a7280ff7d664d0004b2cadc323ef61ab60225245eaa782cc2fd3b645201f556, got 61631da2c70a691d692cf2d318df9c31ba7df0c5452fa694947f712c39d19f67
+ERROR INDEX.md:84 evidence/g3/isa/directed_zmmul.json: sha256 mismatch: expected ce1e74707ede9a26063e6372998a83f7d6bc59e843ad9ed063589187c10f3a5c, got 79c1cd3ead9793a957e04cbd28f778ec164a61b06fe1546e06758a0ef061220b
+ERROR INDEX.md:85 evidence/g3/isa/work_rtl.json: sha256 mismatch: expected 0ff1508c62116db87893a2c8e18ae8ee36d2dbd81e040ad27325f6b30c3dda7b, got c16a976727ccd339e4c18c7ed000bddca86353497c104cc7263353d14df93d8c
+ERROR INDEX.md:86 evidence/g3/isa/work_rtl_mut_mulhsu.json: sha256 mismatch: expected a1d286115982840e9644b77f8a49c05bd9a0b7f5df74eb2ed789436259fc8547, got 3aaa94fa24058da907cbbf5a7ab24ba91eee45c3f181d342f47e390305cbaf4e
+ERROR INDEX.md:87 evidence/g3/isa/work_rtl_nomul.json: sha256 mismatch: expected 744b571c09f9d49d7db291f0460efd3504e3e3e4e79315edc9980cfdfe432e50, got 72f53522294fa92747ea88a8e1a3f5a73c80a6c90ed14490e23a93e4a1f6633c
+ERROR INDEX.md:88 evidence/g3/isa/work_v1_zmmul.json: sha256 mismatch: expected f20fd2b86141c2234ccb6bca8086e367fc0914d057b07fd955aba7c7bcdb4089, got 1d02596c420c1f1e91b37cdcca88cbcfc484a15ae67926b6302edd9ef33a1bad
+ERROR INDEX.md:89 evidence/g3/b3/flat_result_fv2_fw_b1_plain_MODE_DENSE.json: sha256 mismatch: expected f5c245408e0b982abeee7a29d110ef1298e19aa63add7fcec5e04b3a278026e9, got d8b0af4408f98604331643bfd5afbaf3d7cbe2d08da73be2bea447334a1a1706
+ERROR INDEX.md:90 evidence/g3/b3/flat_result_fv2_fw_b1_plain_MODE_STREAM.json: sha256 mismatch: expected e2036f0e6ab00c928a1f55aa36c28e08911ca09a2bd600e965f063397f60c379, got 7a1b98d7fe99bd50fe3863d2079d09cc8874fad6093f2af86fafc03e103b4dc2
+ERROR INDEX.md:91 evidence/g3/b3/gap_result_fv2_fw_b1_plain_MODE_DENSE.json: sha256 mismatch: expected bddd6f2b65a3bd8aa911d4442c13b2fc80bad61377ba721432518266a41ae396, got 1625d9d8505af9c48f66892746b910bd57a422bfbd5a48da3219b29575508870
+ERROR INDEX.md:92 evidence/g3/b3/gap_result_fv2_fw_b1_plain_MODE_STREAM.json: sha256 mismatch: expected f7e7481e48761011ab222c6a4037fc5f5ec714a2123d76d2518687c3556b58c1, got 8f1ba89a484cf458a608dd929bf2ed742ced94f2423d66edf1770f432dcc6e5f
+ERROR INDEX.md:144 evidence/doctor/doctor_20261205.json: sha256 mismatch: expected 8c7773843ec54e44a077ca75c774ba6bfc841d8184d9dc7d09d46385e300dfe3, got 906e921fedac31ab839d1ce3dee20c5680126a057381018437136ff305fdff53
+ERROR INDEX.md:145 evidence/g1/goldens_ovf_tie/goldens_result.json: sha256 mismatch: expected f631d912956a78cd599d0e26cd3841fb7bbb56a22e3e716e0c7887c8b9db81d1, got a7c8b688fcc465f228e72b776d2e2b76accecf8982a30adbce0081723a43cdb8
+ERROR INDEX.md:146 evidence/g1/goldens_ovf_tie/acc_bound.json: sha256 mismatch: expected 536d8a16a4d6a5e795ee79b6744feb4ff63af316a6e6b3aa510c18d40bd8cc6b, got d73214447c58a6c5401b02465cb62efeb4ec9148e1b1d519df81caf1fc678333
+ERROR INDEX.md:148 missing data file: data/manifests/w24_transfer_tree_20261205.jsonl.gz
+ERROR INDEX.md:163 missing data file: data/papers/wand_cikm2003.pdf
+ERROR INDEX.md:164 missing data file: data/papers/fagin_ta_pods2001.pdf
+ERROR INDEX.md:165 missing data file: data/papers/vocell_jssc2020.pdf
+ERROR INDEX.md:166 missing data file: data/papers/ultratrail_tcad2020.pdf
+ERROR INDEX.md:167 missing data file: data/papers/giraldo_tvlsi2021.pdf
+ERROR INDEX.md:168 missing data file: data/papers/psb_fpga_2026.pdf
+ERROR INDEX.md:174 missing file: evidence/runs/g10_gate_20261210T002936Z_22f5dde/gate.json
+ERROR INDEX.md:201 missing file: evidence/runs/e51_clean_20261212T050315Z_045a9df/result.json
+ERROR INDEX.md:226 evidence/runs/e55_audit_20261217_main/audit.txt: sha256 mismatch: expected ed4df439f1c4b3c1dd49faae9379c9a146d3b989a1a6087e6b6d613d3ccba658, got 85fc72d9098740c566912f05d32515fd117be894959a331f0a8f34c2ec6b0b4f
+ERROR INDEX.md:227 missing data file: data/cwru/SHA256SUMS
+ERROR INDEX.md:228 evidence/e49/equal_area.json: sha256 mismatch: expected e8b621dd7cdccdd8d5d535464b3623f129e561a3973d54366a35f5fe84ccf8a5, got 4f6cbedd892a41a61e0887656366ea3afd0637fd2a2d38cacc4cae74beb20ce7
+ERROR INDEX.md:230 evidence/runs/e55_exhaustive_rerun_20261217/exhaustive_reduced_result.json: sha256 mismatch: expected 59837e008da3003dc21c6ef237ede952c364e72b21ef2a23669cf39b4eaed1b1, got a9232def200d62cf47acaf55ada160c93add2649ccdfbca29a8448302faedcdd
+ERROR INDEX.md:233 evidence/runs/e45_gls_20261217T051211Z_d26f35/power/summary.json: sha256 mismatch: expected b123d92136a1975e363ff6f660dc75c7999f1b449020e4da45244970d258781b, got e3bfb258a3b3c12f4947637df32fa7071e7f1c7467444cd6704c712514cd8e75
+ERROR INDEX.md:236 evidence/runs/e51_clean_20261217T064759Z_4e3dfd5/result.json: sha256 mismatch: expected ca521d1c141f223b44d091f9ca285db511656b27d7ac734618bfd307abb4f29b, got 323d9f3c91e8e47b0f20198ab70f0d2ec7d837f2786c7beca462a70c1fbcf5bc
+ERROR INDEX.md:237 evidence/r06/same_capacity.json: sha256 mismatch: expected 2fc9bcebf45317bd5fd710101b96ced403f862b2c436362d1570d3204fd97420, got c7a5c70ec60cb1ce037bdce3ebd4ca0d450df5b6475bbc0d87e7a4c4e0e179bc
+ERROR INDEX.md:238 evidence/r06/ablation.json: sha256 mismatch: expected 84e4a9191f78b830a730b4253cee7b9f417eac09bd407731dd45a0462a17b6f5, got 80f8f4687f277f94cdf354827962c51ace9ac43d68f4e6606f6ca400bce04ab2
+ERROR INDEX.md:239 evidence/runs/p1_archtest_split_20261217T075608Z_919cb29/results.json: sha256 mismatch: expected 8aae4bd34b342663db3a32231f6584e5f97673a58585287a88e5d01ed8adebd2, got 716ab84c3f27f40718f990cc3162f7e440fa1bee24208fd0b37262319f867469
+ERROR INDEX.md:240 evidence/h2t_board/board/H2T62_speech_test/summary_20261219T102947Z.json: sha256 mismatch: expected 503caf7f1f1bdbee3b77410e8ecda036203e08b899455f64da0ac8fb06227689, got 75c724060b64376bd831f7684668ead31102fae715c44631d12046df5fb6ca3f
+ERROR INDEX.md:241 evidence/h2t_board/board/H2T62_speech_test/summary_stress_20260930T104617Z.json: sha256 mismatch: expected 9eb81e227272f124f1e1bad3d88e21de34e6d4b2060eee0fbae136755715b175, got 7ea9ce65776856c47d9ecaffde1edac7a2b6c247014d61913cd04e7c9a4d28f4
+ERROR INDEX.md:242 evidence/h2t_board/board/H2T62_c08/summary_c08_20260930T111741Z.json: sha256 mismatch: expected 5536a91466b5033371e5c77127bc13ea43142c57184deb2fa549e40cc898ca56, got 4693459236f753a9506c749d5533a1683eab47a6c3f58e1607f68d88b3a204c1
+ERROR INDEX.md:244 Command '['git', '-C', 'E:\\Codex\\Fault_V2_Diamond\\release\\2.0.0-rc3\\x\\fault-v2\\v2', 'rev-parse', '--show-prefix']' returned non-zero exit status 128.
+FAIL (54 issues)
