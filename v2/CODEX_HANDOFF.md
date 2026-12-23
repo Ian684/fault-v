@@ -1,8 +1,17 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23 evening, by Claude (fixed firmware run on the board, LAB04 audited, rc5). Update it at every milestone.
+Last updated: 2026-12-23 20:00, by Claude (2.0.0 published; P9 extensions started). Update it at every milestone.
 
-## Update 2026-12-23 evening (latest, read this first)
+## Update 2026-12-23 20:00: P9 extensions (latest, read this first)
+- 2.0.0 is published (`main` and the release `v2.0.0`). The owner then asked for all seven optional extensions of P9. Rules and pass criteria: ADR-0041, written before the work. Everything goes into `p9/<item>/`;
+  `rtl/`, H2T, H2C and the release do not change. Commits stay local: ask the owner before a push, a release or a board run.
+- **FreeRTOS: done, PASS in simulation** (EV-P9-RTOS, `p9/freertos/README.md`).
+- **Clock gating: done, PASS before placement** (EV-P9-CG, `p9/clockgate/README.md`). `all.sh` = synthesis, timing, two proofs; `gls.py` = gate-level run; `collect.py` = power and receipt. Trap: after `dfflegalize` use `opt -nosdff`.
+  A plain `opt` puts the sync reset back into the flop, and `clockgate` of yosys 0.62 then stops the clock during reset. The proof found it (11 flops).
+- **Not started:** LBIST and scan compression (base: `asic/h2d/atpg/`), CLIC, debug module (OpenOCD and GDB are in WSL under `~/fv2_tools/p9_*`), S-mode with Sv32, pipelined core.
+  Tell the ecosystem before a variant with CLIC, debug or S-mode goes into an FPGA build.
+
+## Update 2026-12-23 evening
 - **Board run of the fixed firmware: done, PASS** (`evidence/runs/fw2_board_20261223T082339Z_8195cc/`, EV-FW2-BOARD, last section of ADR-0038). How to repeat it: `verify/fw2_board/README.md`. Every new run on the board needs the owner's approval.
   The manifests were not issued again: hardware, bitstream and firmware did not change.
 - **LAB04 audited** (`evidence/runs/lab04_audit_20261223T082531Z_f8c20b/`, ADR-0040): `benchmarks/lab04_audit/audit.py run` agrees with the ecosystem's run `lab04-registered-20261223T052023Z-6eee3e7a` (commit 7aa3ad8), and `extension.py simulation` with `lab04-own-run-20261223T054522Z-846c5892` (commit 72af93b). The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there). This came after rc5.

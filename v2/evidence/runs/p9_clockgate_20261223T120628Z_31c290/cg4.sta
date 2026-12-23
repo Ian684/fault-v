@@ -1,0 +1,18 @@
+worst slack max 13.72
+worst slack min 0.10
+tns max 0.00
+GATE_PINS 344
+max_delay/setup group core_clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_167265_/GATE (sky130_fd_sc_hd__dlclkp_4)   39.63   12.19   27.44 (MET)
+
+min_delay/hold group core_clk
+
+                                     Required  Actual
+Endpoint                               Delay   Delay   Slack
+------------------------------------------------------------
+_167327_/GATE (sky130_fd_sc_hd__dlclkp_4)    0.21    0.44    0.23 (MET)
+

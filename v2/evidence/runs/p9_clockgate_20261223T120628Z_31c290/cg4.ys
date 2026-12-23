@@ -1,0 +1,23 @@
+plugin -i slang
+read_liberty -lib lib.lib
+read_slang --top fault_v_h2c_top src/00_fault_v_pkg.sv src/01_a_stream_pkg.sv src/02_h2t_csr.sv src/03_h2t_clint.sv src/04_h2t_plic.sv src/05_h2t_div.sv src/06_h2t_pmp.sv src/07_alu.sv src/08_branch_compare.sv src/09_control_fsm.sv src/10_custom_exec.sv src/11_decoder.sv src/12_fault_v_accelerator.sv src/13_fault_v_cpu.sv src/14_fault_v_dma.sv src/15_fault_v_dot_pipeline.sv src/16_fault_v_io.sv src/17_fault_v_job_regs.sv src/18_fault_v_loader.sv src/19_fault_v_mem_arbiter.sv src/20_fault_v_memory.sv src/21_fault_v_uart_rx.sv src/22_imm_gen.sv src/23_load_extract.sv src/24_pc_reg.sv src/25_regfile.sv src/26_store_align.sv src/27_uart_tx.sv src/28_fv2_dot_engine2.sv src/29_fv2_ring_chk.sv src/30_fv2_cert_unit.sv src/31_fv2_seq.sv src/32_fv2_mem.sv src/33_fv2_mmio.sv src/34_fv2_soc.sv src/35_fault_v_h2c_top.sv  src/blackbox.v
+hierarchy -check -top fault_v_h2c_top
+synth -flatten -top fault_v_h2c_top
+opt_dff -simple-dffe
+dfflegalize -cell $_DFF_P_ x -cell $_DFFE_PP_ x -cell $_DFF_PN?_ x -cell $_DFFE_PN?P_ x
+opt -nosdff -purge
+select -assert-none t:$_SDFF* t:$_SDFFCE*
+autoname t:$_DFF*
+clockgate -pos sky130_fd_sc_hd__dlclkp_4 GATE:CLK:GCLK -min_net_size 4
+tee -o cg4.icg select -count t:sky130_fd_sc_hd__dlclkp_4
+dfflibmap -liberty lib.lib -dont_use sky130_fd_sc_hd__*_0 -dont_use sky130_fd_sc_hd__*_1 -dont_use sky130_fd_sc_hd__*edf* -dont_use sky130_fd_sc_hd__*sdf* -dont_use sky130_fd_sc_hd__*lpflow* -dont_use sky130_fd_sc_hd__*probe* -dont_use sky130_fd_sc_hd__*dlclk*
+opt
+abc -liberty lib.lib -constr abc.sdc -script abc.scr -dont_use sky130_fd_sc_hd__*_0 -dont_use sky130_fd_sc_hd__*_1 -dont_use sky130_fd_sc_hd__*edf* -dont_use sky130_fd_sc_hd__*sdf* -dont_use sky130_fd_sc_hd__*lpflow* -dont_use sky130_fd_sc_hd__*probe* -dont_use sky130_fd_sc_hd__*dlclk*
+opt_clean -purge
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+setundef -zero
+splitnets
+opt_clean -purge
+check
+tee -o cg4.stat stat -liberty lib.lib
+write_verilog -noattr -noexpr -nohex -nodec cg4.v

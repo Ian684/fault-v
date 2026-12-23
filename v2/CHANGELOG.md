@@ -4,7 +4,8 @@
 
 - Receipt of the 2.0.0 archive (EV-G12-REL).
 - Two outdated statements corrected: `benchmarks/g10b/README.md` (the registry is frozen and the runs are done; one test expects the state before the freeze) and `bringup/README.md` (the management firmware is compiled). No code and no number changes.
-- P9 (ADR-0041), first item: FreeRTOS V11.3.3 runs unmodified on H2T in simulation (`p9/freertos/`, EV-P9-RTOS). Nothing of H2T, H2C or 2.0.0 changes.
+- P9 (ADR-0041), first item: FreeRTOS V11.3.3 runs unmodified on H2T in simulation (`p9/freertos/`, EV-P9-RTOS).
+- P9, second item: clock gating of the H2C core, proved equal to the plain netlist (`p9/clockgate/`, EV-P9-CG): 23 % less power before placement, 71 % without the SRAM macros. A netlist study, no layout. Nothing of H2T, H2C or 2.0.0 changes.
 
 ## 2.0.0 (2026-12-23, first published version)
 

@@ -1,0 +1,8 @@
+======== ABC command line "read_blif plain_cut.blif; strash; print_stats; read_blif gated_bad_cut.blif; strash; print_stats; cec -T 2800 plain_cut.blif gated_bad_cut.blif"
+[1;37mcut                           :[0m i/o =12513/12484  lat =    0  and = 341069  lev =228
+[1;37mcut                           :[0m i/o =12513/12484  lat =    0  and = 336653  lev =237
+Networks are NOT EQUIVALENT.  Time =    13.41 sec
+INPUT: I0 = 1'h1, I1 = 1'h1, I10 = 1'h0, I100 = 1'h0, I1000 = 1'h0, I10000 = 1'h0, I10001 = 1'h0, I10002 = 1'h1, I10003 = 1'h1, I10004 = 1'h0, I10005 = 1'h0, I10006 = 1'h0, I10007 = 1'h1, I10008 = 1'h1, I10009 = 1'h0, I1001 = 1'h0, I10010 = 1'h0, I10011 = 1'h0, I10012 = 1'h0, I10013 = 1'h1, I10014 = 1'h0, I10015 = 1'h0, I10016 = 1'h1, I10017 = 1'h0, I10018 = 1'h1, I10019 = 1'h1, I1002 = 1'h1, I100
+Verification failed for at least 2 outputs:  O5155 O651
+Output O5155: Value in Network1 = 1. Value in Network2 = 0.
+Input pattern:  I113=0 I11231=1 I11230=0 I11320=0 I263=1 I5058=0 I2823=0 I1692=1 I1693=1 I1705=1 I2824=0 I2825=1 I2826=0 I563=1 I564=1 I557=1 I558=1 I561=0 I562=1 I559=1 I560=1 I565=0 I566=0 I572=0 I569=1 I571=1 I570=1 I567=1 I568=1 I573=0 I574=1 I576=1 I577=1 I2841=1 I2848=0 I1890=1 I554=1 I581=0 I582=1 I583=1 I584=0 I579=1 I580=0 I575=0 I578=0 I555=0 I556=1 I856=0 I4890=0 I1181=0 I8990=0 I714=1 
