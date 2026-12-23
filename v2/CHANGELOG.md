@@ -1,5 +1,9 @@
 # Changelog
 
+## After 2.0.0
+
+- Receipt of the 2.0.0 archive (EV-G12-REL).
+
 ## 2.0.0 (2026-12-23, first published version)
 
 The owner approved the publication on 2026-12-23: the branch `main` (moved forward, nothing overwritten) and the release `v2.0.0` on GitHub. The folders of 1.0 stay as they are.
