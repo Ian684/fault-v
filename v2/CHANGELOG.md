@@ -3,6 +3,7 @@
 ## After 2.0.0
 
 - Receipt of the 2.0.0 archive (EV-G12-REL).
+- Two outdated statements corrected: `benchmarks/g10b/README.md` (the registry is frozen and the runs are done; one test expects the state before the freeze) and `bringup/README.md` (the management firmware is compiled). No code and no number changes.
 
 ## 2.0.0 (2026-12-23, first published version)
 

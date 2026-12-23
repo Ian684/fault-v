@@ -1,7 +1,14 @@
 # G10b ECG harness (ADR-0037)
 
-The registry is **unfrozen**. The ADR here is a draft. Only the following
-PowerShell commands from the worktree root are for development without EDA.
+The registry is **frozen** since 2026-12-20 (commit 0353f7b, ADR-0037) and the runs are done; the results are in
+[G10B_REPORT.md](G10B_REPORT.md). The rest of this file describes the steps as they were planned before the runs.
+
+Two locked inputs changed after the ECG runs: `speech_supplement.py` (4e4cee6, the option `--units`) and the firmware
+`v2/runtime/fw2` (ADR-0038). So `frozen()` now stops with "stage-2 inputs changed", as it should; to repeat the scored
+runs, check out 0353f7b. `test_seal` in `test_g10b.py` expects the message from before the freeze ("sealed until stage 2"),
+so it fails since then. The test file is one of the locked inputs and stays as it is. The other seven tests pass.
+
+Only the following PowerShell commands from the worktree root are for development without EDA.
 Use the isolated interpreter for all data access.
 
 ```powershell

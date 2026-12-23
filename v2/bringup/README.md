@@ -2,7 +2,8 @@
 
 Start with the [bench sequence and stop conditions](BRINGUP_PLAN.md). The Caravel
 [map](../asic/h2c/pinmap.md) is approved (ADR-0039). This directory supplies host utilities and
-small IMEM images and [management firmware](mgmt/main.c) (draft, **not compiled**).
+small IMEM images and [management firmware](mgmt/main.c) (compiled and linked against
+the Caravel firmware, see below; never run on a chip).
 No board access is assumed.
 
 ## Offline use
