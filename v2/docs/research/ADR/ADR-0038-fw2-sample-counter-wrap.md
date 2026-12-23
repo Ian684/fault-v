@@ -31,9 +31,9 @@ to 0 had `n0 > n1`, so the rolling frame sum was not updated. That hop and all l
 counts modulo 2^16, so it does not see the difference; the slots of the head ring come from `t` and `fo` together. The lines compile to nothing when both numbers are powers of two.
 No sum can overflow for a model that the compiler accepts: a hop is below 16,384 samples, so the total stride is too, and the head ring holds fewer than 16,384 frames.
 
-**These are not the lines of the trial.** The three lines tried first (`general_fix_trial/` in the first build comparison) were in front of the owner when the approval was given. They overflow for windows of 32,768 samples or
-more: a model with a window of 33,600 samples would have failed after 109 million samples (2.5 h at 12 kHz) instead of 2^32. This was noticed before anything was applied, and other lines with the same purpose were
-written; the report to the owner of the same day names the difference. Do not use the lines of the trial.
+**These are not the lines of the trial.** The owner was asked about, and approved, "three more lines" with this purpose, meaning those tried first (`general_fix_trial/` in the first build comparison). They overflow for windows
+of 32,768 samples or more: a model with a window of 33,600 samples would have failed after 109 million samples (2.5 h at 12 kHz) instead of 2^32. The question to the owner did not say so. Before anything was applied, other
+lines with the same purpose were written; the report to the owner of the same day names the difference. Do not use the lines of the trial.
 
 **Evidence for the second change, all SIM.**
 - `evidence/runs/fw2_regress_20261223T033521Z_246b4a/` (clean commit adf656b): 49 tests, all as expected.
