@@ -1,0 +1,29 @@
+{
+ "name": "fw2_builds",
+ "evidence_class": "byte comparison of the compiled firmware (riscv64-unknown-elf-gcc 13.2.0)",
+ "utc": "2026-12-23T03:35:05+00:00",
+ "commit": "adf656b2e80357c9e5ac21145b1f1f9535f130e2",
+ "dirty": [],
+ "command": "python fwcmp.py 5d0c8d7 <dir>; fwcmp.sh <dir> (WSL)",
+ "old": {
+  "commit": "5d0c8d7 (firmware files of 161d78a)",
+  "fv2_main_sha256": "38431f3e69d50f39180ebac2dfb8993b62871075b7352cdeea10321047b61390"
+ },
+ "new": {
+  "commit": "adf656b",
+  "fv2_main_sha256": "67b462e04f59511014caa633ec0036d56583365b62ca27ce1b9ab3e16d8135cb"
+ },
+ "builds": {
+  "total": 222,
+  "OLD_FAIL/NEW_FAIL": 1,
+  "SAME": 221
+ },
+ "scripts": {
+  "fwcmp.py": "8f7238a233c8d98b49ca48bcf01305eee0eb2bfc8c54c57fdb0bb9764d640a92",
+  "fwcmp.sh": "5fb516060340d2404a718b33094b568171f35740c0eba874a392f85f71e5635d"
+ },
+ "file_sha256": {
+  "builds.tsv": "2f57fbec35807b2be6f7fb501732488a89b5c91190d159a2392a78bff948da6d",
+  "README.md": "04d4724213cd526096451b6d157573d1c17801ebcf3d5a1969a27f7eb87326dc"
+ }
+}

@@ -1,13 +1,13 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-23, by Claude (firmware fixed, H2C final, all acceptance rows closed). Update it at every milestone.
+Last updated: 2026-12-23, by Claude (firmware counter right for every model shape, H2C final, all acceptance rows closed). Update it at every milestone.
 
 ## Update 2026-12-23 final (latest, read this first)
 - The owner answered the open questions on 2026-12-23: firmware fix yes, H2C stays as it is and is final, install cvc and run the OEB check, pin map approved.
-- **Firmware** (ADR-0038): one line in `runtime/fw2/fv2_main.c`, commit 161d78a; both target manifests issued again (bbd7d2b). Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 42 tests).
-  Two model shapes that no trained model has stay a known limit. A more general fix is tried in `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/general_fix_trial/` and not applied: it needs the owner's approval.
+- **Firmware** (ADR-0038): two changes in `runtime/fw2/fv2_main.c`, 161d78a and adf656b, both approved by the owner; both target manifests issued again at adf656b. Regression: `cd v2/verify/soc; python fw2_regress.py` (5 minutes, 49 tests).
+  No limit of the running time is known. The second change alters no existing firmware image. Do not use the lines in `evidence/runs/fw2_builds_20261222T234808Z_ddccf1/general_fix_trial/`: they overflow for windows of 32,768 samples or more.
 - **H2C is final** (ADR-0039): tag `h2c-so3-ws3-20261223` (local), archive `E:/Codex/Fault_V2_Diamond/release/h2c-so3-ws3/`, rules for later changes in the ADR. Never change so3, ws3 or the archive.
-- **Acceptance:** E 53 PASS, 3 waived by the owner; R 4 PASS, 4 NOT_SUPPORTED. rc3 receipt: EV-G12-RC3.
+- **Acceptance:** E 53 PASS, 3 waived by the owner; R 4 PASS, 4 NOT_SUPPORTED. rc4 receipt: EV-G12-RC4.
 - **OEB check and electrical rule check: done** (`p5_h2c_precheck_cvc_20261223T001512Z_99eea7`), both clean, five controls found. cvc_rv 1.1.7 is built without sudo by `asic/h2c/wrapper/precheck/build_cvc.sh`.
 - **Magic rule check of ws3: done** (`p5_h2c_magic_drc_20261223T003305Z_aeb65d`). ChipFoundry's optional check says FAIL, 2 markers of met4.5b in the whole wrapper. Both come from the PDK's abstract of the SRAM and are gone with the SRAM as drawn, so ws3 was not changed.
   Latch-up tap distances: 0 markers. Scripts: `precheck.sh ... magic` (16 minutes, one thread), `precheck/magic_controls.sh`.

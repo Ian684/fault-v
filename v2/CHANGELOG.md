@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.0-rc4 (2026-12-23, local release candidate, not published)
+
+### Fixed
+- Firmware `runtime/fw2`: the sample counter is right for every model shape the compiler accepts, however long the stream runs (ADR-0038, commit adf656b). Before, a number of frames or a total stride
+  that is not a power of two needed a restart of the core before 2^32 samples. No trained model has such a shape, and no existing firmware image changes (222 builds compared).
+  49 of 49 regression tests as expected (SIM); not run on the board.
+
+### Changed
+- Both target manifests issued again at adf656b with the owner's approval. Hardware, bitstream, ISA and ABI are unchanged.
+
+### Added
+- `verify/soc/fw2_long.py`: the firmware source over the whole range of its counters, on a PC with a model of the sequencer. Part of `fw2_regress.py`.
+
 ## 2.0.0-rc3 (2026-12-23, local release candidate, not published)
 
 ### Fixed
@@ -15,7 +28,7 @@
 - OEB check and electrical rule check of the Caravel wrapper (`asic/h2c/wrapper/precheck/`, cvc_rv 1.1.7 built without root rights). The OEB check passes, so 13 precheck checks pass and the same two fail.
 - Magic rule check of the Caravel wrapper, ChipFoundry's optional check: 2 markers of metal 4 beside the PDK's abstract of an SRAM, none with the SRAM as drawn. The latch-up tap distances have no marker.
 
-### Known limits
+### Known limits (fixed in rc4)
 - Two model shapes that no trained model of the project has still need a restart of the core before 2^32 samples (ADR-0038).
 
 ## 2.0.0-rc2 (2026-12-23, local release candidate, not published)
@@ -66,4 +79,4 @@ review of G11. Status of every row: `docs/acceptance/ACCEPTANCE.csv`; summary: `
   25 MHz (P3, to be repaired on H2T).
 
 ### Open
-- Closed in rc2 and rc3, except silicon: no tape-out, no measurement.
+- Closed in rc2 to rc4, except silicon: no tape-out, no measurement.

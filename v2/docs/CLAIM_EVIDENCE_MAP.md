@@ -34,7 +34,7 @@ Evidence classes are never mixed in one sentence: SIM, THEORETICAL, SYNTH, ROUTE
 | C15 | Measured energy | Only tool estimates (ASIC_ESTIMATED), no instrument | R08_STRETCH_TRACKING.md |
 | C16 | Comparisons with numbers from papers on other process nodes | Only the qualitative literature layer (G10_REPORT §5.4) | — |
 | C17 | Board-measured speedups beyond the primary speech cell and the ECG cells | The board sessions cover B10, B7 and B6 on those cells only | EV-G10-BOARD, G10B_REPORT |
-| C21 | Unlimited uptime of the firmware | The counter bug at 2^32 samples is fixed and right for every trained model, in simulation only; the fixed firmware has not run on the board, and two model shapes that no trained model has still need a restart before that point | ADR-0038, EV-FW2-REGRESS |
+| C21 | Unlimited uptime of the firmware | The counter bug at 2^32 samples is fixed for every model the compiler accepts, in simulation only. The fixed firmware has not run on the board, and every board run is far shorter than 2^32 samples | ADR-0038, EV-FW2-REGRESS |
 
 ## 3. Open items behind this map
 
