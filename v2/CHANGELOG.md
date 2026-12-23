@@ -3,6 +3,7 @@
 ## After 2.0.0-rc5 (2026-12-23, in no archive yet)
 
 - The ecosystem's board runs of B0 to B5 are audited: 720 of 720 equal the simulation (BOARD_MEASURED, EV-LAB04-BOARD, commit ca9d6b4 there).
+- `NOTICE.md` names the PTB-XL weights and the two files from the Caravel template (Apache-2.0); the text of that license is in `LICENSES/`.
 
 ## 2.0.0-rc5 (2026-12-23, local release candidate, not published)
 
