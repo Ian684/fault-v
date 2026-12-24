@@ -19,7 +19,7 @@ All PASS rows are the project's own assessment. The owner approved the E50 audit
 
 - **All seven pass their criteria** (ADR-0041): FreeRTOS, clock gating, self test and scan compression, CLIC, debug support, S-mode with Sv32, pipelined core. Overview: `p9/README.md`. Each is a version of its own; H2T, H2C and 2.0.0 are unchanged.
 - **FPGA, out of context:** debug support fits at 62.5 MHz; S-mode, the pipelined core and CLIC do not (EV-P9-FPGA). No bitstream, no board run.
-- **Not on GitHub yet:** the P9 commits are local.
+- **On GitHub:** `main` since 2026-12-24 (8c872b8, owner's approval). Not part of the release `v2.0.0`.
 
 ## Close-out (2026-12-23, evening)
 

@@ -1,6 +1,6 @@
 # Fault-V 2.0 handoff (for Codex or another agent)
 
-Last updated: 2026-12-24 05:45, by Claude (2.0.0 published; P9 extensions: all seven done, not pushed). Update it at every milestone.
+Last updated: 2026-12-24 06:15, by Claude (2.0.0 published; P9 extensions: all seven done, on GitHub `main` since 8c872b8). Update it at every milestone.
 
 ## Update 2026-12-23 20:00: P9 extensions (latest, read this first)
 - 2.0.0 is published (`main` and the release `v2.0.0`). The owner then asked for all seven optional extensions of P9. Rules and pass criteria: ADR-0041, written before the work. Everything goes into `p9/<item>/`;
@@ -15,7 +15,7 @@ Last updated: 2026-12-24 05:45, by Claude (2.0.0 published; P9 extensions: all s
 - **S-mode with Sv32: done, PASS in simulation** (EV-P9-SMODE, `p9/smode/README.md`). `regress.py smode`, then `smode/run.py` (7 minutes). It needs the riscv-arch-test checkout in WSL and the Spike of the ecosystem (read only).
 - **Pipelined core: done, PASS** (EV-P9-PIPE, `p9/pipeline/README.md`). The head of `pipeline/run.py` lists what has to run before it (H2T suites, riscv-formal, firmware on H2T). `core`, `core3` and `legacy` cannot pass on it: they expect the cycle numbers of H2T.
 - **FPGA, out of context: done** (EV-P9-FPGA, `p9/fpga_ooc.py`, 15 minutes). CLIC misses 62.5 MHz by 6.27 ns: the priority comparison needs a register behind it.
-- **All seven items are done.** Overview: `p9/README.md`. Left, all with the owner: push the P9 commits to `main`, and a board run of any of the versions.
+- **All seven items are done.** Overview: `p9/README.md`. On GitHub `main` since 2026-12-24 (8c872b8, owner's approval; no new release). Left, with the owner: a board run of any of the versions.
   Tell the ecosystem before a variant with CLIC, debug or S-mode goes into an FPGA build.
 
 ## Update 2026-12-23 evening
